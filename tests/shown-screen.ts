@@ -31,6 +31,8 @@ export function composeShownScreen(
         typeStep: TYPE_STEP_DEFAULT,
         windowSizes: NO_WINDOW_SIZES,
         hasFightToSave: true,
+        detailsOpenedAt: null,
+        areDetailsAhead: true,
         shelfAnswers: [],
         defects: [],
         opened: null,

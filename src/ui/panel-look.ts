@@ -74,6 +74,7 @@ export type CardColumns = 1 | 2;
 
 /** What a bar control draws, which is a shape and never its glyph (ADR 0036). */
 export const BAR_ICON = {
+    details: "details",
     options: "options",
     shelf: "shelf",
     save: "save",
@@ -105,6 +106,7 @@ export const CLASS = {
     control: "titlebar-button",
     /** The first control on the bar, which pushes every control after it to the far end. */
     controlLead: "titlebar-lead",
+    controlDetails: "titlebar-details",
     frame: "MargoMeter-body",
     folded: "folded",
     meter: "meter",
@@ -449,6 +451,7 @@ const BAR_ICON_DRAWINGS: { readonly [Icon in BarIcon]: string } = {
     [BAR_ICON.options]: "<circle cx='5' cy='5' r='2.4' stroke-width='1.4'/>" +
         "<path stroke-width='1.6' d='M8.2 5L9.6 5M7.26 7.26L8.25 8.25M5 8.2L5 9.6M2.74 7.26L1.75 " +
         "8.25M1.8 5L0.4 5M2.74 2.74L1.75 1.75M5 1.8L5 0.4M7.26 2.74L8.25 1.75'/>",
+    [BAR_ICON.details]: "<path stroke-width='1.2' d='M1 9H9M2.6 8V5.4M5 8V1.6M7.4 8V3.6'/>",
     [BAR_ICON.shelf]: "<path stroke-width='1.2' d='M1 2H9M1 5H9M1 8H9'/>",
     [BAR_ICON.save]: "<path stroke-width='1.2' d='M5 1V6.6M2.4 4.2L5 6.8L7.6 4.2M1 9H9'/>",
     [BAR_ICON.fold]: "<path stroke-width='1.2' d='M1 5H9'/>",
@@ -732,6 +735,9 @@ function composeFrameRules(tokens: TypeTokens): string {
         `.${CLASS.control}:hover{color:var(${VARIABLE_PREFIX}text);}` +
         composeBarIconRules(tokens) +
         `.${CLASS.controlLead}{margin-left:auto;}` +
+        // The one control in a colour of its own, and only where a press opens something.
+        `.${CLASS.controlDetails},.${CLASS.controlDetails}:hover{` +
+        `color:var(${VARIABLE_PREFIX}details);}` +
         // A flex item whose overflow is visible refuses to shrink below its own content, so
         // without `min-height:0` the ceiling on the host stops here and never reaches the list.
         `.${CLASS.frame}{display:flex;flex-direction:column;min-height:0;}` +
@@ -802,6 +808,7 @@ function composeVariables(tokens: TypeTokens): string {
         composeVariable("suspect", formatColour(SIGNAL.suspect)),
         composeVariable("caveat", formatColour(SIGNAL.caveat)),
         composeVariable("defect", formatColour(SIGNAL.defect)),
+        composeVariable("details", formatColour(SIGNAL.details)),
         composeVariable("ours", formatColour(SIGNAL.ours)),
         composeVariable("theirs", formatColour(SIGNAL.theirs)),
         composeVariable("nobody", formatColour(SIGNAL.unknown)),

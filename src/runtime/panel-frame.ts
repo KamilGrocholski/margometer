@@ -73,6 +73,7 @@ import {
     type DetailsAbsence,
     type DetailsChoice,
     type DetailsContent,
+    isDetailsOffered,
     presentDetails,
 } from "#/src/ui/panel-details.ts";
 import {
@@ -286,6 +287,9 @@ export function renderFrame(parts: FrameParts): void {
                 isMeterCollapsed: screen.isMeterCollapsed,
                 defects,
                 hasFightToSave: false,
+                detailsOpenedAt: null,
+                // Before any fight, the chart waits for one; on a kept fight unread, it never opens.
+                areDetailsAhead: unreadKeptFight === undefined,
             };
             const renderedWaiting = parts.view.renderWaiting({
                 ...waiting,
@@ -355,6 +359,8 @@ export function renderFrame(parts: FrameParts): void {
         isMeterCollapsed: parts.screen.isMeterCollapsed,
         defects: getPanelDefects(parts.defects),
         hasFightToSave,
+        detailsOpenedAt: null,
+        areDetailsAhead: false,
         isFightUnread: true,
         keptUnread: null,
         options: presentOptions(parts),
@@ -476,6 +482,12 @@ function presentFrameScreen(
         readerId: liveFight.readerId,
         openedAt: liveFight.openedAt,
     };
+    const shelf = presentShelfRows(parts, liveRow, chosenFightOpenedAt);
+    // The chart on the bar opens the fight drawn, where its shelf row would: the row chosen is it.
+    const shownRow = shelf.find((shelfRow) => shelfRow.isChosen);
+    const detailsOpenedAt = shownRow !== undefined && isDetailsOffered(shownRow)
+        ? shownRow.openedAt
+        : null;
     return {
         ranking,
         listName: composeListName(screen, chosenFightOpenedAt ?? liveFight.openedAt),
@@ -484,11 +496,13 @@ function presentFrameScreen(
         readerSide: view.readerSide,
         // A fight already over numbers nobody's turn, and one read off the shelf has passed.
         turnHolderId: view.isOver ? null : view.turnStatement?.combatantId ?? null,
-        shelf: presentShelfRows(parts, liveRow, chosenFightOpenedAt),
+        shelf,
         options: presentOptions(parts),
         typeStep: screen.typeStep,
         windowSizes: screen.windowSizes,
         hasFightToSave: true,
+        detailsOpenedAt,
+        areDetailsAhead: !view.isOver,
         shelfAnswers: presentShelfAnswers(keeper.getAnswers()),
         defects,
         isOnShelf: screen.isOnShelf,

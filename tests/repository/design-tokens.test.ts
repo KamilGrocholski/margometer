@@ -144,6 +144,7 @@ function readTokensSpent(): Record<string, readonly string[]> {
         suspect: [formatColour(SIGNAL.suspect)],
         caveat: [formatColour(SIGNAL.caveat)],
         defect: [formatColour(SIGNAL.defect)],
+        details: [formatColour(SIGNAL.details)],
         "SIGNAL.unknown": [formatColour(SIGNAL.unknown)],
         spaceHalf: [`${SPACE_PIXELS.half}px`],
         spaceSmall: [`${SPACE_PIXELS.small}px`],

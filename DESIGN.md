@@ -86,6 +86,7 @@ nowhere: the pair is what proves the tint keeps every hue readable.
 | `suspect`        | `#ed9c00` | A figure that may be short.                                   |
 | `caveat`         | `#6bb5ff` | A figure answering a narrower question than its label.        |
 | `defect`         | `#ed78ff` | What the panel itself could not do.                           |
+| `details`        | `#f5e050` | The chart on the bar, where a press opens a fight's details.  |
 | `SIGNAL.unknown` | `#9299a0` | Desaturated on purpose: unknown is the absence of a category. |
 
 `ours` and `theirs` are **not** green-good and red-bad: they are two sides, and the panel takes no
@@ -110,9 +111,10 @@ its own because the label's will not do: a glyph in `textQuiet` standing beside 
 `textQuiet` is a mark nobody sees.
 
 **No signal and no profession share a hue, and the closest pair of the twelve stands 64.6 apart**,
-measured the same way off `src/ui/panel-palette.ts` on 2026-10-07. That is a rule and not a happy
-result: an exemption by where a colour stands — one in a bar, the other beside a figure — is held by
-nothing, so none is granted.
+measured the same way off `src/ui/panel-palette.ts` on 2026-10-07. `details`, the thirteenth, stands
+104.9 from its nearest, `theirs`, and clears 12.5:1 on the bar, measured on 2026-12-08. That is a
+rule and not a happy result: an exemption by where a colour stands — one in a bar, the other beside
+a figure — is held by nothing, so none is granted.
 
 ### The palette
 
@@ -225,10 +227,15 @@ ask (ADR 0055). Where the fight is being fought is **not** on it: that is the he
 sentence both change with the state — where it has one. Folded, the panel is this bar and nothing
 else: what stands under it is composed empty rather than composed and hidden, because a fight
 redraws every few seconds. The fold is the outermost thing on the bar in every window a reader has
-met, so the others stand left of it: the options, the shelf, then the one that hands the fight over.
-The options stand first so the other three keep the places a reader already knew them in: the
-hand-over comes and goes, and a control standing after it would walk along the bar with it. Those
-three have no state to say, so their marks read the same always.
+met, so the others stand left of it: the chart, the options, the shelf, then the one that hands the
+fight over. The chart stands first so the other four keep the places a reader already knew them in:
+the hand-over comes and goes, and a control standing after it would walk along the bar with it. The
+options, the shelf and the hand-over have no state to say, so their marks read the same always.
+
+**The chart is the one control in a colour of its own**, `details`, and wears it only where a press
+opens a fight's details: the fight drawn has ended and is kept. While it goes on, the chart stands
+in the quiet ink of the rest, states no fight, and its card says the details come once the fight
+ends, so a reader learns the window is there before it can open. **ADR 0060.**
 
 **Every control is one box with its icon drawn in the middle**, on both bars, a little wider than
 tall. The icon is a shape and never a glyph: a glyph's ink stands where its face draws it, which is

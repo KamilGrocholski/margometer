@@ -20,6 +20,8 @@ export const NOTHING_WAITING: WaitingContent = {
     isMeterCollapsed: false,
     defects: [],
     hasFightToSave: false,
+    detailsOpenedAt: null,
+    areDetailsAhead: true,
     isFightUnread: false,
     keptUnread: null,
     options: null,

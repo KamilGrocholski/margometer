@@ -36,9 +36,10 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 
 ## [Niewydane]
 
-- **Nowość** — Zapisana walka otwiera się z półki przyciskiem „Szczegóły” w osobnym oknie nad grą:
-  przebieg tura po turze, kto czego użył, co na kim stało, odnowienia umiejętności i każda postać z
-  osobna, a kliknięcie dowolnej tury pokazuje, co się w niej stało.
+- **Nowość** — Zakończona walka otwiera się żółtą ikoną wykresu na pasku panelu albo przyciskiem
+  „Szczegóły” na półce, w osobnym oknie nad grą: przebieg tura po turze, kto czego użył, co na kim
+  stało, odnowienia umiejętności i każda postać z osobna, a kliknięcie dowolnej tury pokazuje, co
+  się w niej stało.
 
 ## [0.24.0] — 2026-10-13
 

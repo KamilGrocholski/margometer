@@ -19,6 +19,8 @@ export const SIGNAL = {
     caveat: [0x6b, 0xb5, 0xff],
     defect: [0xed, 0x78, 0xff],
     unknown: [0x92, 0x99, 0xa0],
+    /** The way into a kept fight's details window, and nothing else (ADR 0060). */
+    details: [0xf5, 0xe0, 0x50],
 } as const;
 
 const HEX_BASE = 16;

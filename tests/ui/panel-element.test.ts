@@ -22,8 +22,13 @@ import {
     TYPE_STEP,
     TYPE_STEP_DEFAULT,
 } from "#/src/ui/panel-choice.ts";
-import type { PanelDefect, PanelView, ShownScreen } from "#/src/ui/panel-element.ts";
-import { PANEL_INTENT, type PanelIntent } from "#/src/ui/panel-intent.ts";
+import {
+    CARD_ATTRIBUTE,
+    type PanelDefect,
+    type PanelView,
+    type ShownScreen,
+} from "#/src/ui/panel-element.ts";
+import { PANEL_INTENT, PANEL_MARK, type PanelIntent } from "#/src/ui/panel-intent.ts";
 import { composeShownScreen, SHOWN_LIST } from "#/tests/shown-screen.ts";
 import { initTestView, NOTHING_WAITING, TEST_VERSION } from "#/tests/panel-view.ts";
 import { readCard } from "#/tests/drawn-card.ts";
@@ -44,7 +49,14 @@ import {
     SIDE_RELATION,
     UNNAMED_END,
 } from "#/src/ui/panel-content.ts";
-import { CLASS, composeStyleSheet, SPACE_PIXELS, TYPE_TOKENS } from "#/src/ui/panel-look.ts";
+import {
+    BAR_ICON,
+    CLASS,
+    composeBarIconClass,
+    composeStyleSheet,
+    SPACE_PIXELS,
+    TYPE_TOKENS,
+} from "#/src/ui/panel-look.ts";
 import { formatColour, lookupColourForProfession, SIGNAL } from "#/src/ui/panel-palette.ts";
 import {
     getNounForMetric,
@@ -63,6 +75,7 @@ import {
     CAVEAT,
     CHOICE_REFUSED_ANSWER,
     DEFECT_MARK,
+    DETAILS_WORDS,
     FIGHT_CARD_WORDS,
     formatCardSubtitle,
     formatDamageKind,
@@ -2167,6 +2180,46 @@ Deno.test("a fight's card with no place is named by its line, and states only wh
     assertStrictEquals(card.groups, 0, "and no line for anything nobody read");
 });
 
+Deno.test("the chart on the bar opens a fight that ended, and says why it opens nothing else", () => {
+    const document = composeFakeDocument();
+    const pressed: PanelIntent[] = [];
+    const panel = initTestView(document, { onIntent: (intent) => pressed.push(intent) });
+    const host = panel.element as FakeElement;
+    const shown = composeShownScreen(readFight());
+    const chart = () => {
+        const bar = getElementsWithin(host).find((drawn) => drawn.className === CLASS.title);
+        const drawnChart = getElementsWithin(bar ?? host).find((drawn) =>
+            drawn.className.includes(composeBarIconClass(BAR_ICON.details))
+        );
+        assertExists(drawnChart, "the bar carries the chart");
+        return drawnChart;
+    };
+    // **W5**: the first moment there is opens as one, and is not taken for nothing.
+    for (const openedAt of [0, 1786000000000]) {
+        panel.render({ ...shown, detailsOpenedAt: openedAt, areDetailsAhead: false });
+        assert(chart().className.includes(CLASS.controlDetails), `${openedAt}: in its colour`);
+        pointAtElement(host, "pointermove", chart(), 20);
+        assertEquals(readCard(host).name, [DETAILS_WORDS.barOpen], `${openedAt}: says what opens`);
+        clickElement(host, chart());
+        assertEquals(
+            pressed.at(-1),
+            { kind: PANEL_INTENT.openDetails, openedAt },
+            `${openedAt}: and a press opens that fight's details`,
+        );
+    }
+    const cases = [[true, DETAILS_WORDS.barAhead], [false, DETAILS_WORDS.barClosed]] as const;
+    for (const [areDetailsAhead, words] of cases) {
+        pressed.length = 0;
+        panel.render({ ...shown, detailsOpenedAt: null, areDetailsAhead });
+        assert(!chart().className.includes(CLASS.controlDetails), `${words}: in the quiet ink`);
+        assert(!chart().attributes.has(PANEL_MARK.detailsOpen), `${words}: stating no fight`);
+        pointAtElement(host, "pointermove", chart(), 20);
+        assertEquals(readCard(host).name, [words], "and says why");
+        clickElement(host, chart());
+        assertEquals(pressed, [], `${words}: a press asks for nothing`);
+    }
+});
+
 Deno.test("a folded panel is its bar and nothing else, and offers the way back", () => {
     const document = composeFakeDocument();
     const pressed: PanelIntent[] = [];
@@ -2185,10 +2238,12 @@ Deno.test("a folded panel is its bar and nothing else, and offers the way back",
     };
     assertEquals(
         controls().map((control) =>
-            [...control.attributes.keys()].find((key) => key.startsWith("data-"))
+            [...control.attributes.keys()].find((key) =>
+                key.startsWith("data-") && key !== CARD_ATTRIBUTE
+            ) ?? null
         ),
-        ["data-options", "data-shelf", "data-save", "data-fold"],
-        "the bar carries the four controls, the options first so the rest keep their places",
+        [null, "data-options", "data-shelf", "data-save", "data-fold"],
+        "the bar carries five controls, the chart first so the rest keep their places",
     );
     assertStrictEquals(
         controls().filter((control) => control.className.includes(CLASS.controlLead)).length,

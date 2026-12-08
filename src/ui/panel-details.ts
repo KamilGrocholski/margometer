@@ -24,6 +24,7 @@ import {
     TURN_KIND,
     type TurnKind,
 } from "#/src/core/fight-turns.ts";
+import type { ShelfRow } from "./panel-content.ts";
 import { type Colour, lookupColourForProfession, SIGNAL } from "./panel-palette.ts";
 import { type PanelSideChoice, SIDE_CHOICE } from "./panel-screen.ts";
 import {
@@ -1849,4 +1850,14 @@ export function parseInspected(text: string): Inspected | null {
     const skillName = fields.slice(2).join(INSPECT_SEPARATOR);
     if (skillName.length === 0) return null;
     return { kind: INSPECTED.cooldown, combatantId, ownTurn: second, skillName };
+}
+
+/**
+ * Whether a fight opens its details: kept, read and over, the one just ended among them. One going
+ * on has no turns finished to show, and one nobody kept has nothing to read.
+ */
+export function isDetailsOffered(shelfRow: Readonly<ShelfRow>): boolean {
+    if (!shelfRow.isPinnable) return false;
+    if (shelfRow.card.isUnread) return false;
+    return shelfRow.outcome !== null;
 }

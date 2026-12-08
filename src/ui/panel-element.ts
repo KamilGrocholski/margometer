@@ -63,6 +63,7 @@ import {
     type DetailsContent,
     type DetailsControl,
     type InspectorRow,
+    isDetailsOffered,
 } from "./panel-details.ts";
 import { addGuardedListener } from "./panel-listener.ts";
 import {
@@ -386,6 +387,10 @@ export interface WaitingContent {
     hasFightToSave: boolean;
     /** A fight arrived and could not be turned into a screen. Never "there has been no fight". */
     isFightUnread: boolean;
+    /** The kept fight the bar's chart opens, or null where it opens nothing yet (ADR 0060). */
+    detailsOpenedAt: number | null;
+    /** Whether a fight still to end is why the chart opens nothing, rather than one unread. */
+    areDetailsAhead: boolean;
     /** The kept fight the panel stands on, where it no longer reads: when and where it was. */
     keptUnread: KeptUnread | null;
     /** A reader may want the options before any fight has come, and they are drawn then too. */
@@ -435,6 +440,10 @@ export interface ShownScreen {
     windowSizes: WindowSizes;
     /** Whether the bar draws its save. False leaves no control rather than a dead one. */
     hasFightToSave: boolean;
+    /** The kept fight the bar's chart opens, or null where it opens nothing yet (ADR 0060). */
+    detailsOpenedAt: number | null;
+    /** Whether a fight still to end is why the chart opens nothing, rather than one unread. */
+    areDetailsAhead: boolean;
     shelfAnswers: readonly string[];
     /**
      * What the panel could not do, as the ledger stood before this draw began, so a defect this
@@ -774,6 +783,7 @@ const STANDING_CARD_WORDS: ReadonlyMap<StandingCard, string> = new Map([
  * already open: a key naming the state would offer the press just made.
  */
 const FOLD_CARD_KEY = "bar:fold";
+const DETAILS_CARD_KEY = "bar:details";
 const HELPER_FOLD_CARD_KEY = `${HELPER_CARD_PREFIX}bar:fold`;
 /** The crumb's own name, in full where the crumb had to cut it. */
 const CRUMB_HERE_CARD_KEY = "crumb:here";
@@ -783,6 +793,7 @@ const CRUMB_HERE_CARD_KEY = "crumb:here";
  */
 const SAVE_MARK = "⭳";
 const SHELF_MARK = "☰";
+const DETAILS_BAR_MARK = "▤";
 const OPTIONS_MARK = "⚙";
 const FOLD_MARK = "—";
 const UNFOLD_MARK = "+";
@@ -2151,9 +2162,7 @@ function renderListLevel(
             const outcome = renderText(document, "span", outcomeClass, outcomeText);
             for (const cell of [where, outcome]) row.append(cell);
             parts.push(where, outcome);
-            // A fight kept, read and over opens its details, the one just ended among them: one
-            // going on has no turns finished to show, and one nobody kept has nothing to read.
-            if (fight.isPinnable && !fight.card.isUnread && fight.outcome !== null) {
+            if (isDetailsOffered(fight)) {
                 const details = renderText(
                     document,
                     "span",
@@ -2837,6 +2846,8 @@ function renderFold(
     drawn: {
         isMeterCollapsed: boolean;
         hasFightToSave: boolean;
+        detailsOpenedAt: number | null;
+        areDetailsAhead: boolean;
         typeStep: TypeStep;
         windowSizes: WindowSizes;
     },
@@ -2878,6 +2889,10 @@ function renderFold(
     });
     const foldWords = isMeterCollapsed ? PANEL_WORDS.expand : PANEL_WORDS.collapse;
     register.add(FOLD_CARD_KEY, () => presentNamedCard(foldWords));
+    let detailsWords: string = DETAILS_WORDS.barClosed;
+    if (drawn.detailsOpenedAt !== null) detailsWords = DETAILS_WORDS.barOpen;
+    else if (drawn.areDetailsAhead) detailsWords = DETAILS_WORDS.barAhead;
+    register.add(DETAILS_CARD_KEY, () => presentNamedCard(detailsWords));
     panelDrawing.regions.title = panelDrawing.renderInPlace(
         panelDrawing.regions.title,
         PANEL_REGION.header,
@@ -2891,10 +2906,32 @@ function renderFold(
             // so the other order would wipe them.
             bar.textContent = `${GRIP_MARK}${PANEL_WORDS.title}`;
             setGripMark(bar, PANEL_WINDOW.meter);
-            // First of the controls, so the three a reader already knew keep their places: the save
+            // First of the controls, so the four a reader already knew keep their places: the save
             // comes and goes, and a control standing after it would walk along the bar with it.
+            // It stands always, so a reader learns it is there before a fight ends, and states a
+            // mark only where a press opens something.
+            {
+                const isOffered = drawn.detailsOpenedAt !== null;
+                const detailsControl = renderText(
+                    document,
+                    "span",
+                    `${CLASS.control} ${CLASS.controlLead} ${
+                        composeBarIconClass(BAR_ICON.details)
+                    }` +
+                        (isOffered ? ` ${CLASS.controlDetails}` : ""),
+                    DETAILS_BAR_MARK,
+                );
+                detailsControl.setAttribute(CARD_ATTRIBUTE, DETAILS_CARD_KEY);
+                if (drawn.detailsOpenedAt !== null) {
+                    detailsControl.setAttribute(
+                        PANEL_MARK.detailsOpen,
+                        `${drawn.detailsOpenedAt}`,
+                    );
+                }
+                bar.append(detailsControl);
+            }
             bar.append(renderBarControl(document, {
-                className: `${CLASS.control} ${CLASS.controlLead}`,
+                className: CLASS.control,
                 icon: BAR_ICON.options,
                 mark: OPTIONS_MARK,
                 attribute: PANEL_MARK.options,

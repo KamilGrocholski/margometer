@@ -81,3 +81,36 @@ test("the window closes on its control, and on the other button inside it", asyn
     await expect(panel.at(".list .row[data-fight]"), "and leaves the shelf where it was")
         .not.toHaveCount(0);
 });
+
+test.describe("the chart on the panel's bar", () => {
+    /** Enough of the recording for the fight to be under way and nowhere near its end. */
+    const FED_THROUGH = 5;
+    const CHART = ".MargoMeter-titlebar .titlebar-button-details";
+    const CARD_OPEN = ".MargoMeter-card:not(.card-hidden)";
+    /** What the chart says on its card while the fight goes on, and once it can open it. */
+    const AHEAD = "Szczegóły walki otworzą się, gdy walka się skończy";
+    const OFFERED = "Szczegóły tej walki: tura po turze, umiejętności, efekty i odnowienia";
+    test.use({ fedThrough: FED_THROUGH });
+
+    test("stands from the fight's start, and opens its details once it has ended", async ({ panel }) => {
+        const chart = panel.at(CHART);
+        await expect(chart, "the chart stands while the fight goes on").toBeVisible();
+        await expect(chart, "stating no fight to open").not.toHaveAttribute("data-details");
+        await chart.hover();
+        await expect(panel.at(CARD_OPEN), "and says it waits for the end").toContainText(AHEAD);
+        await chart.click();
+        await expect(panel.at(WINDOW), "a press on it opens nothing").toBeHidden();
+
+        await panel.feed(await panel.remaining());
+        await expect(chart, "the fight over and kept, it states the fight").toHaveAttribute(
+            "data-details",
+        );
+        await panel.at(".MargoMeter-titlebar").hover({ position: { x: 4, y: 4 } });
+        await chart.hover();
+        await expect(panel.at(CARD_OPEN), "and says what it opens").toContainText(OFFERED);
+        await chart.click();
+        await expect(panel.at(WINDOW), "a press opens the details, no shelf needed").toBeVisible();
+        await expect(panel.at(".list .row[data-fight]"), "and the shelf stays shut").toHaveCount(0);
+        await panel.expectHonest("the details opened from the bar");
+    });
+});
