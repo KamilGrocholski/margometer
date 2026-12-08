@@ -19,6 +19,8 @@
 ## In Progress
 - [ ] Data: !!!IMPORTANT!!! Get more combat data — higher levels, more enemies, and 10vs10 player vs. player fights (I really need this for further development, now I only know 1-93lvl)
 - [ ] Feat: Add fight action history per character, per team, per selection, and global.
+- [ ] Feat: Add turn by turn analyzer - a separate panel
+- [ ] Feat: Add cooldowns tracker for each player - a window on hover
 
 ## Up Next
 - [ ] Refactor: Is the Intent an ok way? Reading an intent might be complicated later.
