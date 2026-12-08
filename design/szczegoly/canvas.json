@@ -1,0 +1,457 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T16:30:00Z"
+ },
+ "title": "Szczegóły walki",
+ "launch": {
+  "view": "canvas",
+  "page": "okno"
+ },
+ "pages": [
+  {
+   "id": "okno",
+   "name": "Okno i wejście"
+  },
+  {
+   "id": "umiejetnosci",
+   "name": "Umiejętności"
+  },
+  {
+   "id": "efekty",
+   "name": "Efekty"
+  },
+  {
+   "id": "cooldowny",
+   "name": "Cooldowny"
+  },
+  {
+   "id": "tury",
+   "name": "Tury"
+  },
+  {
+   "id": "postac",
+   "name": "Postać"
+  },
+  {
+   "id": "silnik",
+   "name": "Silnik"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "okno",
+   "title": "Main — okno szczegółów: 6 zakładek i Inspektor (Hildur)",
+   "is_interactive": true
+  },
+  "Teraz.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 700,
+   "h": 470,
+   "page": "okno",
+   "title": "Teraz — panel 0.24.0, okna szczegółów brak"
+  },
+  "Wejscie-A.dc.html": {
+   "x": 2220,
+   "y": 0,
+   "w": 700,
+   "h": 470,
+   "page": "okno",
+   "title": "Wejście A · Szczegóły przy każdej walce na półce",
+   "is_interactive": true
+  },
+  "Wejscie-B.dc.html": {
+   "x": 1440,
+   "y": 590,
+   "w": 700,
+   "h": 470,
+   "page": "okno",
+   "title": "Wejście B · w dymku linii walki",
+   "is_interactive": true
+  },
+  "Wejscie-C.dc.html": {
+   "x": 2220,
+   "y": 590,
+   "w": 700,
+   "h": 470,
+   "page": "okno",
+   "title": "Wejście C · Szczegóły postaci na karcie wiersza",
+   "is_interactive": true
+  },
+  "Umiejetnosci-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "umiejetnosci",
+   "title": "Umiejętności A · kto czego użył, na osi (Hildur, Podwójny dech rozwinięty)",
+   "is_interactive": true
+  },
+  "Umiejetnosci-B.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "umiejetnosci",
+   "title": "Umiejętności B · macierz: kto czego nie użył (Amaimon)",
+   "is_interactive": true
+  },
+  "Umiejetnosci-C.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "umiejetnosci",
+   "title": "Umiejętności C · jedna umiejętność i przerwy (Amaimon, Podwójny dech)",
+   "is_interactive": true
+  },
+  "Efekty-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "efekty",
+   "title": "Efekty A · pasy na postaciach (Hildur)",
+   "is_interactive": true
+  },
+  "Efekty-B.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "efekty",
+   "title": "Efekty B · przyspieszenie na drużynie (Hildur)",
+   "is_interactive": true
+  },
+  "Efekty-C.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "efekty",
+   "title": "Efekty C · luki od najdłuższej (Amaimon)",
+   "is_interactive": true
+  },
+  "Cooldowny-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "cooldowny",
+   "title": "Cooldowny A · tor postaci czytelnika, gra potwierdza (Amaimon)",
+   "is_interactive": true
+  },
+  "Cooldowny-B.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "cooldowny",
+   "title": "Cooldowny B · tabela odnowień (Amaimon)",
+   "is_interactive": true
+  },
+  "Cooldowny-C.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "cooldowny",
+   "title": "Cooldowny C · drużyna w jednej turze (Hildur, #150)",
+   "is_interactive": true
+  },
+  "Cooldowny-D.dc.html": {
+   "x": 4320,
+   "y": 0,
+   "w": 700,
+   "h": 470,
+   "page": "cooldowny",
+   "title": "Cooldowny D · karta odnowień po najechaniu na wiersz panelu (Amaimon)",
+   "is_interactive": true
+  },
+  "Tury-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "tury",
+   "title": "Tury A · dziennik tura po turze (Hildur, #120)",
+   "is_interactive": true
+  },
+  "Tury-B.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "tury",
+   "title": "Tury B · siatka postać × jej tura (Amaimon)",
+   "is_interactive": true
+  },
+  "Postac.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "postac",
+   "title": "Postać · jedna osoba na jej osi tur (Hildur, Gracz 2)",
+   "is_interactive": true
+  },
+  "Szczegoly.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "silnik",
+   "title": "Silnik — wszystko w Tweaks: zakładka × wariant × walka",
+   "is_interactive": true
+  },
+  "Panel.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 700,
+   "h": 470,
+   "page": "silnik",
+   "title": "Silnik panelu — wariant teraz / a / b / c / d",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Teraz.dc.html",
+  "Wejscie-A.dc.html",
+  "Wejscie-B.dc.html",
+  "Wejscie-C.dc.html",
+  "Umiejetnosci-A.dc.html",
+  "Umiejetnosci-B.dc.html",
+  "Umiejetnosci-C.dc.html",
+  "Efekty-A.dc.html",
+  "Efekty-B.dc.html",
+  "Efekty-C.dc.html",
+  "Cooldowny-A.dc.html",
+  "Cooldowny-B.dc.html",
+  "Cooldowny-C.dc.html",
+  "Cooldowny-D.dc.html",
+  "Tury-A.dc.html",
+  "Tury-B.dc.html",
+  "Postac.dc.html",
+  "Szczegoly.dc.html",
+  "Panel.dc.html"
+ ],
+ "notes": {
+  "oknoTitle": {
+   "kind": "title1",
+   "page": "okno",
+   "x": 0,
+   "y": -420,
+   "maxW": 2920,
+   "text": "Szczegóły walki — okno nad grą, otwierane z panelu"
+  },
+  "oknoHow": {
+   "page": "okno",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 900,
+   "maxH": 230,
+   "text": "Main jest klikalny. Sześć zakładek: Przegląd, Umiejętności, Efekty, Cooldowny, Tury i Postać. Warianty stoją pod zakładkami, a Inspektor po prawej. Najechanie stawia linię tury na każdym wykresie, a kliknięcie przypina turę i otwiera ją w Inspektorze. Klik w ◆, pas albo wiersz pokazuje w Inspektorze wszystko o nim: co to było, ile trwało, co stało obok i kto w tym czasie miał gotową umiejętność, która by to dała. Przełącznik Wszyscy / My / Oni filtruje każdą zakładkę. Wejścia A, B i C: żadne nie idzie na pasek, bo szerokość panelu wynika z wierszy (ADR 0055)."
+  },
+  "oknoFacts": {
+   "page": "okno",
+   "fill": "blue",
+   "x": 960,
+   "y": -300,
+   "w": 900,
+   "maxH": 230,
+   "text": "Liczby pochodzą z sondy puszczonej przez łańcuch src/ 2026-12-08: replayRecordedSteps, lookupTurnOpener dla tur, carriedStatuses dla maski i sumy rdzenia. Asercje przeszły na trzech walkach: tury każdej postaci = turnsByCombatantId, a liczba użyć = cięcie skills rdzenia. Odnowienie to wartość cooldown=N z tabeli umiejętności gry (cache, 2026-12-08); umiejętność jest znów gotowa N + 1 tur po użyciu. Postaci czytelnika gra sama podaje odnowienia w polu cooldowns migawki (22 z 37 nagrań). W walce z Amaimonem 85 z 85 tych odczytów zgadza się z wyliczeniem."
+  },
+  "oknoOpen": {
+   "page": "okno",
+   "fill": "orange",
+   "x": 1920,
+   "y": -300,
+   "w": 900,
+   "maxH": 230,
+   "text": "Otwarte. (1) Hildur 08-06: Gracz 2 użył Podwójnego dechu po 6 swoich turach (15 → 21), a według tabeli najwcześniej mógł po 7. To jedyny rozjazd: może zegar tur, może coś skraca odnowienie. (2) Odnowienie Ogłuszającego ciosu zależy od poziomu (1–2), a ogłoszenie poziomu nie podaje, stąd pas przerywany. (3) Powiązanie efektu z umiejętnością biorę z kluczy tabeli: aura-sa_per → przyspieszenie u swoich, allslow_per → spowolnienie u przeciwnika, poisonbon → zatrucie, adddmg_fire → podpalenie. Trzeba to sprawdzić na nagraniach. (4) Rdzeń dziś nie zapisuje tury przy zdarzeniu ani odnowień, więc to byłby nowy krok w core."
+  },
+  "oknoNo": {
+   "page": "okno",
+   "fill": "red",
+   "x": 2880,
+   "y": -300,
+   "w": 880,
+   "maxH": 230,
+   "text": "Odmowy. (1) Nic na turę walki: żadnej średniej, żadnego % pokrycia, żadnej łącznej liczby tur (CONTEXT.md „Turn”). Wszystko liczy się w turach każdej postaci osobno. (2) Aura nie dostaje pasa na noszących (develop ADR 0108). Pas stoi tylko tam, gdzie efekt pokazała maska. (3) Bez sekund, bo plik nie zapisuje czasu. (4) „Nie użyła” znaczy „nie widziano w tej walce” i pada tylko przy tej samej profesji i stronie. (5) Kolor nigdy nie stoi sam: jest też ◆, kreskowanie, przerywana ramka albo ✕. (6) Status bez naszego słowa stoi jako klucz w nawiasie."
+  },
+  "umiejetnosciTitle": {
+   "kind": "title1",
+   "page": "umiejetnosci",
+   "x": 0,
+   "y": -420,
+   "maxW": 4240,
+   "text": "Umiejętności — kto czego używał, a kto nie"
+  },
+  "umHow": {
+   "page": "umiejetnosci",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "A: wiersz = umiejętność, a ◆ ma kolor profesji tej, która użyła. Klik w nazwę rozwija wiersz na postaci: odnowienie, gotowa-nieużyta, użycia, a pod nimi te z tej samej profesji, które jej nie użyły. B: macierz osobno dla każdej profesji i strony. Kreskowane pole znaczy, że ktoś z tej profesji użył, a ta postać nie. C: jedna umiejętność u wszystkich, z histogramem przerw między użyciami i kreską w miejscu, gdzie najwcześniej wraca z odnowienia."
+  },
+  "umFacts": {
+   "page": "umiejetnosci",
+   "fill": "blue",
+   "x": 1440,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Użycie to tura otwarta ogłoszeniem umiejętności (lookupTurnOpener). Ich liczba per postać i umiejętność równa się cięciu skills rdzenia. Przerwa to różnica numerów jej własnych tur. Umiejętność bez numeru w ogłoszeniu (potwory) nie ma odnowienia z tabeli."
+  },
+  "umOpen": {
+   "page": "umiejetnosci",
+   "fill": "orange",
+   "x": 2880,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Otwarte. „Nie użyła” znaczy: nie widziano w tej walce. Dodatek nie wie, czy postać ma tę umiejętność w ogóle; tego gra nie mówi. Dlatego porównanie jest tylko w obrębie tej samej profesji i strony."
+  },
+  "efektyTitle": {
+   "kind": "title1",
+   "page": "efekty",
+   "x": 0,
+   "y": -420,
+   "maxW": 4240,
+   "text": "Efekty — ile trwały i gdzie ich nie było"
+  },
+  "efHow": {
+   "page": "efekty",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "A: pod każdą postacią wiersz na każdy status z maski, na globalnej osi tur. Pas sięga od jej tury do jej następnej. B: jeden efekt na całej drużynie. Na górze „ilu nosiło” (liczba osób, nie procent), pod nim rzuty umiejętności, która go daje, a dalej każda postać. C: luki od najdłuższej, z informacją, czy ktoś miał w tym czasie gotową umiejętność, która by go dała. Klik w lukę pokazuje w Inspektorze, kto i przez ile swoich tur."
+  },
+  "efFacts": {
+   "page": "efekty",
+   "fill": "blue",
+   "x": 1440,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Maska przychodzi raz na wywołanie gry. Zmiana w środku wywołania, które obejmuje kilka jej tur, daje pas niepewny (przerywany). Luka to tury bez efektu między dwoma odcinkami z nim i liczy się tylko tam, gdzie strona noszącej go chciała: przyspieszenie na każdym, osłabienia na przeciwniku czytelnika. Spowolnienie, które zeszło z naszych, to ulga, a nie luka."
+  },
+  "efNo": {
+   "page": "efekty",
+   "fill": "red",
+   "x": 2880,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Odmowy. Bez % czasu pod efektem i bez łącznej liczby tur. Rzut aury nie rysuje pasa na noszących, bo długość aury liczy się w turach rzucającej (docs/auras-standing.md)."
+  },
+  "cooldownyTitle": {
+   "kind": "title1",
+   "page": "cooldowny",
+   "x": 0,
+   "y": -420,
+   "maxW": 5020,
+   "text": "Cooldowny — odnowienia z tabeli gry, w turach każdej postaci"
+  },
+  "cdHow": {
+   "page": "cooldowny",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "A: tor jednej postaci na jej własnej osi tur. Wiersz = jej umiejętność: ◆ użycie, pełny pas = odnowienie (liczba to tury), kreskowany pomarańczowy = gotowa, ale nieużyta. Dla czytelnika jest wiersz zielonych kropek z tym, co gra sama podała. B: tabela wszystkich od najdłużej czekających. C: stan całej drużyny w wybranej turze walki (gotowa / za N / użyta), przestawiany paskiem albo kliknięciem w dowolny wykres. D: ten sam stan jako karta po najechaniu na wiersz panelu, pod TODO „cooldowns tracker — a window on hover”."
+  },
+  "cdFacts": {
+   "page": "cooldowny",
+   "fill": "blue",
+   "x": 1440,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Odnowienie to cooldown=N z opublikowanej tabeli, na poziom umiejętności. Frozen trzyma tylko długości po @, więc wartość czyta tools/skill-table.ts z cache. Model: po użyciu w jej turze u umiejętność jest gotowa w turze u + N + 1. Gra potwierdza ten model dla czytelnika: 85 z 85 odczytów pola cooldowns w walce z Amaimonem, dla Podwójnego dechu (6) i Podwójnego trafienia (3)."
+  },
+  "cdOpen": {
+   "page": "cooldowny",
+   "fill": "orange",
+   "x": 2880,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Otwarte. (1) Dla każdej postaci poza czytelnikiem tor jest wyliczony, nie odczytany. Rozjazd w Hildur (Gracz 2, przerwa 6 przy odnowieniu 6) pokazuje, że wyliczenie może się mylić. (2) Gdy odnowienie zależy od poziomu, a poziomu nie znamy, jest przedział i przerywany pas. (3) Licznik na żywo (D) potrzebowałby odnowień w rdzeniu i w karcie, a dziś nie ma ich ani tu, ani tu."
+  },
+  "turyTitle": {
+   "kind": "title1",
+   "page": "tury",
+   "x": 0,
+   "y": -420,
+   "maxW": 2800,
+   "text": "Tury — każda złapana tura"
+  },
+  "tuHow": {
+   "page": "tury",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "A: pasek całej walki (kreska na turę w kolorze profesji), skoki do następnej utraconej, zgonu i tury wybranej postaci, a pod spodem dziennik 18 tur wokół wybranej. B: siatka postać × jej n-ta tura, gdzie kolumna to tura tej postaci, nie tura walki. Klik w dowolną turę otwiera ją w Inspektorze: co zrobiła, komu, życie po, co na niej stało i stan jej odnowień."
+  },
+  "tuNo": {
+   "page": "tury",
+   "fill": "red",
+   "x": 1440,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "#N tylko porządkuje oś: to kolejność tur w zapisie, a nie licznik tur walki. Widoki tur wbudowane w panel zostały 12.10 dwa razy cofnięte. Tutaj tura żyje tylko w osobnym oknie."
+  },
+  "postacTitle": {
+   "kind": "title1",
+   "page": "postac",
+   "x": 0,
+   "y": -420,
+   "maxW": 1360,
+   "text": "Postać — jedna osoba, cała walka"
+  },
+  "poHow": {
+   "page": "postac",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Kafle (tury, użycia, zadane i leczenie z rdzenia, ile tur czekały gotowe umiejętności, statusy), a pod nimi jej walka na jej osi tur: życie %, tury, każda umiejętność z torem odnowienia i każdy status z lukami. Chipy zmieniają postać."
+  },
+  "silnikTitle": {
+   "kind": "title1",
+   "page": "silnik",
+   "x": 0,
+   "y": -420,
+   "maxW": 2140,
+   "text": "Silnik — jeden plik, wszystkie arkusze go osadzają"
+  },
+  "siHow": {
+   "page": "silnik",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Tweaks: tab, variant, fight, who (indeks postaci), skill, bit, turn, insp (turn / gap / skill). Dane to measured.json wgrany do płótna; liczy je design/szczegoly/measure.ts w repo (uruchamiany ręcznie, nadpisuje odczyt). Poprawka w silniku działa od razu na każdym arkuszu."
+  }
+ },
+ "designSystems": []
+}

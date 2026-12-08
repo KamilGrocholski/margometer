@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Teraz — panel 0.24.0 bez okna</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#2a2f26}
+</style>
+</helmet>
+<div style="width:700px;height:470px;font-family:system-ui,sans-serif;color:#e3e7ea">
+<dc-import name="Panel" variant="teraz" fight="{{fight}}" hint-size="700px,470px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fight":{"editor":"enum","default":"hildur","options":["hildur","amaimon","pvp"]},"$preview":{"width":700,"height":470}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { fight: this.props.fight ?? 'hildur' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Panel — wejście do szczegółów</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#2a2f26}
+.pm button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.ico{width:24px;height:24px;border-radius:8px;background:#232b33;display:flex;align-items:center;justify-content:center;flex:none}
+.rw{position:relative;display:flex;align-items:center;height:27px;padding:0 7px;gap:6px;width:100%}
+.rw:hover{background:#1b232a}
+.go{display:inline-flex;align-items:center;gap:6px;background:#1d3a55;color:#cfe6ff;border-radius:3px;padding:0 10px;line-height:24px;white-space:nowrap}
+.go:hover{background:#24507a}
+</style>
+</helmet>
+<div class="pm" style="width:700px;height:470px;position:relative;font-family:system-ui,sans-serif;font-size:13px;line-height:18px;color:#e3e7ea;background:repeating-linear-gradient(45deg,#2a2f26 0 14px,#2d3229 14px 28px)">
+<div style="position:absolute;left:16px;top:16px;width:306px;background:#0f161d;border:1px solid #232b33;border-radius:8px;overflow:hidden">
+<div style="background:#171e25;height:32px;display:flex;align-items:center;gap:6px;padding:0 4px 0 9px;border-bottom:1px solid #232b33;color:#979fa8">
+<span style="color:#e3e7ea;font-weight:600;flex:1">MargoMeter</span>
+<sc-if value="{{showBarButton}}" hint-placeholder-val="{{ false }}"><button class="ico" aria-label="Szczegóły walki" style="background:#1d3a55"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10V6M6 10V2M10 10V7" stroke="#cfe6ff" stroke-width="1.8" stroke-linecap="round"></path></svg></button></sc-if>
+<button class="ico" aria-label="Opcje"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.2" stroke="#979fa8" stroke-width="1.4" fill="none"></circle><path d="M6 1v1.6M6 9.4V11M1 6h1.6M9.4 6H11" stroke="#979fa8" stroke-width="1.4"></path></svg></button>
+<button class="ico" aria-label="Zwiń"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8" stroke="#979fa8" stroke-width="1.6"></path></svg></button>
+</div>
+<sc-if value="{{isShelf}}" hint-placeholder-val="{{ false }}">
+<div style="padding:5px 7px;color:#979fa8;font-size:12px;border-bottom:1px solid #1b232a">Zapisane walki</div>
+<sc-for list="{{shelf}}" as="f" hint-placeholder-count="3">
+<div class="rw" style="height:auto;min-height:44px;padding:4px 7px;border-bottom:1px solid #1b232a">
+<div style="flex:1;min-width:0"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{f.name}}</div><div style="color:#979fa8;font-size:12px">{{f.sub}}</div></div>
+<button class="go" aria-label="Szczegóły walki">Szczegóły</button>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{isMeter}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:6px;padding:5px 7px;border-bottom:1px solid #1b232a">
+<button style="font-weight:600">Zadane ▾</button>
+<span style="flex:1"></span>
+<button style="{{lineStyle}}">{{fightLine}}</button>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<div class="rw" style="{{r.rowStyle}}">
+<span style="{{r.barStyle}}"></span>
+<span style="position:relative;width:3px;height:14px;border-radius:1px;flex:none;{{r.cap}}"></span>
+<span style="position:relative;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</span>
+<span style="position:relative;font-weight:600;font-variant-numeric:tabular-nums">{{r.value}}</span>
+</div>
+</sc-for>
+</sc-if>
+</div>
+<sc-if value="{{hasCard}}" hint-placeholder-val="{{ false }}">
+<div style="{{cardStyle}}">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="width:3px;height:14px;border-radius:1px;{{card.cap}}"></span><span style="font-weight:600">{{card.title}}</span><span style="color:#979fa8;font-size:12px;margin-left:auto">{{card.sub}}</span></div>
+<sc-for list="{{card.lines}}" as="l" hint-placeholder-count="3"><div style="display:flex;gap:10px;padding:3px 0;border-top:1px solid #1b232a;font-size:12px"><span style="flex:1;min-width:0;color:#c3c9cf">{{l.k}}</span><span style="{{l.style}}">{{l.v}}</span></div></sc-for>
+<sc-if value="{{card.hasGo}}" hint-placeholder-val="{{ false }}"><button class="go" style="margin-top:8px">{{card.go}}</button></sc-if>
+<p style="margin:6px 0 0;color:#979fa8;font-size:11px">{{card.note}}</p>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","default":"teraz","options":["teraz","a","b","c","d"]},"fight":{"editor":"enum","default":"hildur","options":["hildur","amaimon","pvp"]},"$preview":{"width":700,"height":470}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fights: null };
+  }
+
+  componentDidMount() {
+    fetch('/_blob/6ed10d11d2c8d20ed992497ddaa84436')
+      .then((response) => response.json())
+      .then((fights) => this.setState({ fights }))
+      .catch(() => this.setState({ fights: null }));
+  }
+
+  renderVals() {
+    const variant = this.props.variant || 'teraz';
+    const fightKey = this.props.fight || 'hildur';
+    const fights = this.state.fights;
+    const base = { isShelf: variant === 'a', isMeter: variant !== 'a', showBarButton: false, rows: [], shelf: [], fightLine: '', lineStyle: '', hasCard: false, card: { lines: [] }, cardStyle: '' };
+    if (!fights || !fights[fightKey]) return base;
+    const F = fights[fightKey];
+    const HUE = { m: '#157cd0', h: '#3f8e2b', p: '#bb4a7f', t: '#9d6f00', b: '#008e71', w: '#c2502b' };
+    const fmt = (n) => { const s = String(Math.round(n)); let o = ''; for (let i = 0; i < s.length; i++) { if (i && (s.length - i) % 3 === 0) o += ' '; o += s[i]; } return o; };
+    const people = F.combatants.slice().sort((a, b) => b.dealt - a.dealt);
+    const top = Math.max(1, people[0].dealt);
+    const hoverId = (() => {
+      let best = people.find((p) => F.stated && F.stated.some((s) => s[1] === p.id));
+      if (!best) best = people.find((p) => p.side === F.readerSide && p.skills.some((s) => s.cooldown));
+      return best ? best.id : people[0].id;
+    })();
+    const enemy = F.combatants.filter((c) => c.side !== F.readerSide).map((c) => c.name)[0] || 'walka';
+    base.fightLine = enemy.split(' ')[0] + ' · ' + F.combatants.length;
+    base.lineStyle = 'color:#979fa8;' + (variant === 'b' ? 'color:#e3e7ea;box-shadow:inset 0 0 0 1px #838a93;border-radius:3px;padding:0 6px' : '');
+    base.rows = people.slice(0, 11).map((p) => ({
+      name: p.name, value: fmt(p.dealt), cap: 'background:' + (HUE[p.letter] || '#9299a0'),
+      barStyle: 'position:absolute;left:0;top:2px;bottom:2px;width:' + ((p.dealt / top) * 100).toFixed(1) + '%;background:' + (HUE[p.letter] || '#9299a0') + ';opacity:.28',
+      rowStyle: (variant === 'c' || variant === 'd') && p.id === hoverId ? 'background:#1b232a;box-shadow:inset 0 0 0 1px #838a93' : '',
+    }));
+    base.shelf = [
+      { name: 'Grupa vs Hildur', sub: '2026-08-06 · 11 postaci · wygrana' },
+      { name: 'Grupa vs Amaimon', sub: '2026-09-21 · 11 postaci · wygrana' },
+      { name: 'Tancerz vs wojownik', sub: '2026-08-12 · PvP · przegrana' },
+    ];
+    const hovered = F.combatants.find((c) => c.id === hoverId);
+    const hoveredRow = people.findIndex((p) => p.id === hoverId);
+    const cardTop = 16 + 33 + 28 + hoveredRow * 27;
+    const cardBase = 'position:absolute;left:338px;width:296px;background:#171e25;border:1px solid #232b33;border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px rgb(0 0 0/45%);top:';
+    if (variant === 'b') {
+      base.hasCard = true;
+      base.cardStyle = cardBase + '50px';
+      base.card = { title: F.label, sub: '', cap: 'background:#5d656d', lines: [{ k: 'Postaci', v: String(F.combatants.length), style: '' }, { k: 'Padli', v: String(F.combatants.filter((c) => c.deathSeq != null).length), style: '' }], hasGo: true, go: 'Szczegóły walki', note: 'Dymek linii walki: jedno wejście do okna dla walki, na której stoi panel.' };
+    }
+    if (variant === 'c') {
+      base.hasCard = true;
+      base.cardStyle = cardBase + Math.min(300, cardTop) + 'px';
+      base.card = { title: hovered.name, sub: hovered.prof || '', cap: 'background:' + (HUE[hovered.letter] || '#9299a0'), lines: [{ k: 'Zadane', v: fmt(hovered.dealt), style: 'font-weight:600' }, { k: 'Jej tury', v: String(hovered.turns), style: '' }, { k: 'Użycia umiejętności', v: String(hovered.skills.reduce((n, s) => n + s.own.length, 0)), style: '' }], hasGo: true, go: 'Szczegóły postaci', note: 'Karta wiersza: okno otwiera się od razu na zakładce Postać.' };
+    }
+    if (variant === 'd') {
+      // Cooldowns at the hovered character's last turn: the table's value, ready again N + 1 own turns on.
+      const k = hovered.turns;
+      const lines = hovered.skills.filter((s) => s.cooldown).map((s) => {
+        const used = s.own.filter((u) => u <= k);
+        const last = used.length ? used[used.length - 1] : null;
+        const back = last == null ? 1 : last + s.cooldown[1] + 1;
+        const left = back - k;
+        return left <= 1 ? { k: s.name, v: last == null ? 'gotowa · nieużyta' : 'gotowa od jej tury ' + back, style: 'color:#ffd27a' } : { k: s.name, v: 'za ' + left + (left % 10 >= 2 && left % 10 <= 4 && (left % 100 < 12 || left % 100 > 14) ? ' jej tury' : ' jej tur'), style: 'color:#e3e7ea;font-weight:600' };
+      });
+      base.hasCard = true;
+      base.cardStyle = cardBase + Math.min(300, cardTop) + 'px';
+      base.card = { title: hovered.name + ' · odnowienia', sub: 'po jej turze ' + k, cap: 'background:' + (HUE[hovered.letter] || '#9299a0'), lines: lines.length ? lines : [{ k: 'brak umiejętności z odnowieniem', v: '', style: '' }], hasGo: true, go: 'Tor odnowień', note: F.stated && F.stated.some((s) => s[1] === hovered.id) ? 'To czytelnik: gra sama podaje jego odnowienia, a wyliczenie z tabeli się z nimi zgadza.' : 'Wyliczone z tabeli gry i użyć; gra podaje odnowienia tylko czytelnika.' };
+    }
+    return base;
+  }
+}
+</script>
+</body>
+</html>

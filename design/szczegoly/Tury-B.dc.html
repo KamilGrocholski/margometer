@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Tury B — siatka postać × jej tura</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#11161b}
+</style>
+</helmet>
+<div style="width:1360px;height:980px;background:#11161b;font-family:system-ui,sans-serif;color:#e3e7ea">
+<dc-import name="Szczegoly" tab="tury" variant="b" fight="{{fight}}"  hint-size="1360px,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fight":{"editor":"enum","default":"amaimon","options":["hildur","amaimon","pvp"]},"$preview":{"width":1360,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { fight: this.props.fight ?? 'amaimon' };
+  }
+}
+</script>
+</body>
+</html>

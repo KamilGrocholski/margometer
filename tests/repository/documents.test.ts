@@ -51,6 +51,7 @@ const SKILL_DESCRIPTION_OPENER = "description: ";
 const STRUCTURE_DEPTH_BY_ROOT: ReadonlyMap<string, number> = new Map([
     ["tests", 2],
     ["captures", 1],
+    ["design", 2],
     ["screenshots", 1],
 ]);
 

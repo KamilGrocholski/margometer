@@ -108,6 +108,9 @@
             // change (`frozen/AGENTS.md`).
             "frozen/protocol-keys.ts",
             "frozen/help-phrases.ts",
+            // A design round's canvas writes its sheets and layout itself, and its `measure.ts`
+            // writes `measured.json`: formatting them is a fight the next save wins.
+            "design/",
             // Fights nobody fought, and output nobody hand-writes.
             "fabricated/",
             "dist/",

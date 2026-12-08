@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Szczegóły walki — silnik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#11161b}
+.sz{font-family:system-ui,sans-serif;color:#e3e7ea;font-size:13px;line-height:18px;box-sizing:border-box;background:#11161b}
+.sz *{box-sizing:border-box}
+.sz button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.win{background:#0f161d;border:1px solid #232b33;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.tb{background:#171e25;height:32px;display:flex;align-items:center;padding:0 4px 0 12px;gap:8px;color:#979fa8;border-bottom:1px solid #232b33;flex:none}
+.tab{padding:0 12px;color:#979fa8;border-bottom:2px solid transparent;min-height:34px}
+.tab:hover,.vb:hover,.s:hover{color:#e3e7ea}
+.tab.on{color:#e3e7ea;border-bottom-color:#e3e7ea;font-weight:600}
+.vb{padding:0 10px;color:#979fa8;border-radius:3px;line-height:24px}
+.vb.on{color:#e3e7ea;background:#1b232a;box-shadow:inset 0 0 0 1px #5d656d}
+.s{padding:0 8px;color:#979fa8;border-radius:3px;line-height:24px}
+.s.on{color:#e3e7ea;background:#1b232a}
+.blk{background:#171e25;border:1px solid #232b33;border-radius:8px;padding:10px 12px 12px;flex:none}
+.cap{display:inline-block;width:3px;height:14px;border-radius:1px;flex:none}
+.ch{position:relative}
+.ch .rl{position:absolute;left:0;display:flex;align-items:center;gap:6px;padding:0 6px;border-radius:3px;white-space:nowrap;overflow:hidden;font-size:12px}
+.ch .rl:hover{background:#1b232a}
+.rl.on{background:#1b232a;box-shadow:inset 0 0 0 1px #838a93}
+.rl.head{font-weight:600;font-size:13px}
+.rl.none{color:#979fa8;font-style:italic}
+.rl .rs{color:#979fa8;margin-left:auto;font-variant-numeric:tabular-nums}
+.bd{position:absolute;border-radius:2px;font-size:11px;line-height:12px;text-align:center;overflow:hidden;white-space:nowrap;color:#0d1319;font-weight:600;z-index:1}
+.bd:hover{outline:1px solid #e3e7ea;z-index:3}
+.bd.on{outline:2px solid #e3e7ea;z-index:3}
+.bd.unc{background:repeating-linear-gradient(90deg,rgb(227 231 234/18%) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px #838a93;color:#e3e7ea}
+.bd.gap{background:repeating-linear-gradient(135deg,#ff8685 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px #ff8685;color:#ffd0cf}
+.bd.idle{background:repeating-linear-gradient(135deg,#ed9c00 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px #ed9c00;color:#ffd27a}
+.bd.cdx{box-shadow:inset 0 0 0 1px currentColor;background:none!important;color:#c3c9cf;border:1px dashed #838a93}
+.bd.lost{background:repeating-linear-gradient(135deg,#c3c9cf 0 1px,transparent 1px 3px)!important;box-shadow:inset 0 0 0 1px #979fa8}
+.mk{position:absolute;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);border-radius:1px;box-shadow:0 0 0 2px #171e25;z-index:2}
+.mk:hover,.mk.on{box-shadow:0 0 0 2px #e3e7ea}
+.mk.dot{border-radius:50%;width:6px;height:6px;transform:translate(-50%,-50%)}
+.mk.x{transform:translate(-50%,-50%);background:none!important;width:11px;height:11px;box-shadow:none}
+.mk.x::before,.mk.x::after{content:"";position:absolute;left:4.5px;top:-1px;width:2px;height:13px;background:#e3e7ea;border-radius:1px}
+.mk.x::before{transform:rotate(45deg)}
+.mk.x::after{transform:rotate(-45deg)}
+.mk.tick{width:2px;height:7px;transform:translate(-50%,0);border-radius:1px;box-shadow:none}
+.hov{position:absolute;cursor:crosshair;z-index:0}
+.xl{position:absolute;color:#979fa8;font-size:11px;line-height:14px;transform:translateX(-50%);white-space:nowrap}
+.gl{position:absolute;width:1px;background:#1b232a}
+.rule{position:absolute;width:1px;background:#e3e7ea;opacity:.6;pointer-events:none;z-index:4}
+.pin{position:absolute;width:2px;background:#6bb5ff;pointer-events:none;z-index:4}
+.tt{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+.tt th{color:#979fa8;font-size:11px;font-weight:400;text-align:right;padding:4px 6px;border-bottom:1px solid #232b33;white-space:nowrap}
+.tt th:first-child{text-align:left}
+.tt td{padding:0;border-bottom:1px solid #1b232a;text-align:right;white-space:nowrap}
+.tt td:first-child{text-align:left}
+.cb{display:block;width:100%;padding:3px 6px;text-align:inherit!important;min-height:28px}
+.cb:hover{background:#1b232a}
+.cb .su{display:block;color:#979fa8;font-size:11px;line-height:13px}
+.cb.np{cursor:default}
+.cb.np:hover{background:none}
+.cb.miss{background:repeating-linear-gradient(135deg,rgb(255 134 133/14%) 0 1px,transparent 1px 5px);color:#ffb3b2}
+.cb.na{color:#5d656d}
+.cb.rdy{box-shadow:inset 0 0 0 1px #ed9c00;color:#ffd27a}
+.cb.wait{background:#232b33}
+.cb.used{background:#1d3a55;color:#cfe6ff}
+.lr{display:flex;align-items:center;gap:10px;width:100%;padding:4px 8px;border-radius:3px;min-height:30px;background:#0f161d}
+.lr:hover{background:#1b232a}
+.lr.on{background:#1b232a;box-shadow:inset 0 0 0 1px #838a93}
+.lr .lw{flex:none;width:150px;display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden}
+.lr .lt{flex:1;min-width:0;color:#c3c9cf}
+.lr .la{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;line-height:16px;padding:0 5px;border-radius:3px;background:#232b33;color:#c3c9cf;white-space:nowrap;margin-left:6px}
+.tag.warn{background:#3a2f12;color:#ffd27a}
+.tag.bad{background:#3a1d1d;color:#ffb3a8}
+.tag.ok{background:#12332a;color:#7fd9a8}
+.tag.key{background:none;box-shadow:inset 0 0 0 1px #5d656d;font-family:ui-monospace,monospace}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#0f161d;border-radius:3px;padding:0 8px;line-height:24px;font-size:12px;color:#c3c9cf}
+.chip:hover{color:#e3e7ea;background:#1b232a}
+.chip.on{color:#e3e7ea;background:#1b232a;box-shadow:inset 0 0 0 1px #838a93}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px;flex:none}
+.tile{background:#0f161d;border:1px solid #232b33;border-radius:6px;padding:8px 10px}
+.irow{display:flex;align-items:center;gap:8px;width:100%;padding:3px 6px;border-radius:3px;min-height:26px;font-size:12px}
+.irow:hover{background:#1b232a}
+.irow.np{cursor:default}
+.irow.np:hover{background:none}
+.lnk{background:#1b232a!important;border-radius:3px;color:#6bb5ff!important;padding:0 10px!important;line-height:26px}
+.lnk:hover{background:#232b33!important}
+.ar{min-width:28px;height:26px;border-radius:3px;background:#1b232a!important;text-align:center!important}
+</style>
+</helmet>
+<div class="sz" style="{{rootStyle}}">
+<sc-if value="{{isWaiting}}" hint-placeholder-val="{{ false }}">
+<div style="padding:40px;color:#979fa8">{{waitText}}</div>
+</sc-if>
+<sc-if value="{{isReady}}" hint-placeholder-val="{{ true }}">
+<div class="win" style="{{winStyle}}">
+<div class="tb">
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex:none"><path d="M2 12V6M6 12V2M10 12V8" stroke="#979fa8" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+<span style="color:#e3e7ea;font-weight:600">Szczegóły walki</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{fightLabel}}</span>
+<button aria-label="Zamknij okno szczegółów" style="width:24px;height:24px;border-radius:6px;background:#232b33;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8" stroke="#c3c9cf" stroke-width="1.6"></path></svg></button>
+</div>
+<div style="display:flex;align-items:flex-end;gap:2px;padding:0 12px;border-bottom:1px solid #232b33;flex:none">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+<span style="flex:1"></span>
+<span style="color:#979fa8;font-size:12px;padding-bottom:8px">Pokaż:</span>
+<sc-for list="{{sides}}" as="s" hint-placeholder-count="3"><button class="{{s.cls}}" style="margin-bottom:5px" onClick="{{s.pick}}">{{s.label}}</button></sc-for>
+</div>
+<div style="display:flex;flex:1;min-height:0">
+<main style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:10px 14px 14px;overflow:auto">
+<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;flex:none">
+<sc-for list="{{variants}}" as="v" hint-placeholder-count="3"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for>
+</div>
+<div style="background:#171e25;border:1px solid #232b33;border-radius:3px;padding:4px 10px;min-height:28px;display:flex;align-items:center;gap:10px;flex:none;color:#c3c9cf;white-space:nowrap;overflow:hidden">
+<span style="color:#979fa8">{{readoutLead}}</span><span style="overflow:hidden;text-overflow:ellipsis">{{readout}}</span>
+</div>
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="2">
+<section class="blk">
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap">
+<span style="font-weight:600">{{b.title}}</span><span style="color:#979fa8;font-size:12px">{{b.sub}}</span>
+</div>
+<sc-if value="{{b.hasChips}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">
+<sc-for list="{{b.chips}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" onClick="{{c.pick}}"><i class="cap" style="{{c.capStyle}}"></i>{{c.t}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{b.hasTiles}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:4px">
+<sc-for list="{{b.tiles}}" as="t" hint-placeholder-count="6"><div class="tile"><div style="color:#979fa8;font-size:12px">{{t.l}}</div><div style="font-size:18px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums">{{t.v}}</div><div style="color:#979fa8;font-size:11px">{{t.s}}</div></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{b.hasChart}}" hint-placeholder-val="{{ false }}">
+<div class="ch" style="{{b.chart.boxStyle}}">
+<sc-for list="{{b.chart.grid}}" as="g" hint-placeholder-count="0"><span class="gl" style="{{g.style}}"></span></sc-for>
+<div class="hov" style="{{b.chart.hovStyle}}" onMouseMove="{{b.chart.move}}" onMouseLeave="{{b.chart.leave}}" onClick="{{b.chart.click}}"></div>
+<sc-for list="{{b.chart.rows}}" as="r" hint-placeholder-count="0"><button class="{{r.cls}}" style="{{r.style}}" onClick="{{r.pick}}"><i class="cap" style="{{r.capStyle}}"></i><span style="overflow:hidden;text-overflow:ellipsis">{{r.label}}</span><span class="rs">{{r.sub}}</span></button></sc-for>
+<svg style="{{b.chart.svgStyle}}" aria-hidden="true"><sc-for list="{{b.chart.paths}}" as="p" hint-placeholder-count="0"><path d="{{p.d}}" style="{{p.style}}"></path></sc-for></svg>
+<sc-for list="{{b.chart.bands}}" as="x" hint-placeholder-count="0"><button class="{{x.cls}}" style="{{x.style}}" onClick="{{x.pick}}" aria-label="{{x.aria}}" title="{{x.aria}}">{{x.t}}</button></sc-for>
+<sc-for list="{{b.chart.marks}}" as="m" hint-placeholder-count="0"><button class="{{m.cls}}" style="{{m.style}}" onClick="{{m.pick}}" aria-label="{{m.aria}}" title="{{m.aria}}"></button></sc-for>
+<sc-for list="{{b.chart.xlabs}}" as="l" hint-placeholder-count="0"><span class="xl" style="{{l.style}}">{{l.t}}</span></sc-for>
+<sc-if value="{{b.chart.hasRule}}" hint-placeholder-val="{{ false }}"><span class="rule" style="{{b.chart.ruleStyle}}"></span></sc-if>
+<sc-if value="{{b.chart.hasPin}}" hint-placeholder-val="{{ false }}"><span class="pin" style="{{b.chart.pinStyle}}"></span></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{b.hasTable}}" hint-placeholder-val="{{ false }}">
+<div style="{{b.table.boxStyle}}">
+<table class="tt"><thead><tr><sc-for list="{{b.table.cols}}" as="c" hint-placeholder-count="4"><th style="{{c.style}}">{{c.t}}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{b.table.rows}}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><td><button class="{{c.cls}}" style="{{c.style}}" onClick="{{c.pick}}">{{c.t}}<span class="su">{{c.s}}</span></button></td></sc-for></tr></sc-for></tbody></table>
+</div>
+</sc-if>
+<sc-if value="{{b.hasList}}" hint-placeholder-val="{{ false }}">
+<div style="{{b.list.boxStyle}}">
+<sc-for list="{{b.list.rows}}" as="r" hint-placeholder-count="3"><button class="{{r.cls}}" onClick="{{r.pick}}"><span class="lw"><i class="cap" style="{{r.capStyle}}"></i><span style="overflow:hidden;text-overflow:ellipsis">{{r.who}}</span></span><span class="lt">{{r.text}}<sc-for list="{{r.tags}}" as="g" hint-placeholder-count="0"><span class="{{g.cls}}">{{g.t}}</span></sc-for></span><span class="la">{{r.am}}</span></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{b.hasLegend}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;color:#c3c9cf;font-size:12px">
+<sc-for list="{{b.legend}}" as="l" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:6px"><i class="{{l.cls}}" style="{{l.style}}"></i>{{l.t}}</span></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{b.hasNote}}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0;color:#979fa8;font-size:12px">{{b.note}}</p></sc-if>
+</section>
+</sc-for>
+</main>
+<aside style="width:330px;flex:none;border-left:1px solid #232b33;background:#131a20;display:flex;flex-direction:column;overflow:auto;padding:12px 14px;gap:10px">
+<div style="display:flex;align-items:center;gap:8px">
+<span style="font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#979fa8">Inspektor</span>
+<span style="font-size:11px;color:#979fa8;margin-left:auto">{{insp.kind}}</span>
+</div>
+<div style="display:flex;align-items:flex-start;gap:8px">
+<i class="cap" style="{{insp.capStyle}};height:34px;width:4px"></i>
+<div style="min-width:0"><div style="font-size:16px;line-height:22px;font-weight:600">{{insp.title}}</div><div style="color:#979fa8;font-size:12px">{{insp.sub}}</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{insp.facts}}" as="f" hint-placeholder-count="4"><div style="display:flex;gap:10px;padding:3px 0;border-bottom:1px solid #1b232a;font-size:12px"><span style="color:#979fa8;flex:none;width:130px">{{f.k}}</span><span style="font-variant-numeric:tabular-nums">{{f.v}}</span></div></sc-for>
+</div>
+<sc-for list="{{insp.sections}}" as="s" hint-placeholder-count="1">
+<div>
+<div style="color:#979fa8;font-size:12px;margin:4px 0 4px">{{s.h}}</div>
+<sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3"><button class="{{r.cls}}" onClick="{{r.pick}}"><i class="cap" style="{{r.capStyle}}"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.t}}</span><span style="color:#c3c9cf;font-variant-numeric:tabular-nums;white-space:nowrap">{{r.v}}</span></button></sc-for>
+</div>
+</sc-for>
+<sc-if value="{{insp.hasNote}}" hint-placeholder-val="{{ false }}"><p style="margin:0;color:#979fa8;font-size:12px">{{insp.note}}</p></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{insp.actions}}" as="a" hint-placeholder-count="1"><button class="lnk" onClick="{{a.pick}}">{{a.t}}</button></sc-for>
+</div>
+</aside>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","default":"przeglad","options":["przeglad","umiejetnosci","efekty","cooldowny","tury","postac"]},"variant":{"editor":"enum","default":"a","options":["a","b","c"]},"fight":{"editor":"enum","default":"hildur","options":["hildur","amaimon","pvp"]},"who":{"editor":"int","default":-1},"skill":{"editor":"text","default":""},"bit":{"editor":"text","default":""},"turn":{"editor":"int","default":-1},"insp":{"editor":"text","default":""},"width":{"editor":"int","default":1360},"height":{"editor":"int","default":980},"$preview":{"width":1360,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fights: null, failed: false, tab: null, variant: null, side: 'all', sel: null, skill: null, bit: null, cur: null, ht: null, insp: null };
+    this.cache = {};
+  }
+
+  componentDidMount() {
+    fetch('/_blob/6ed10d11d2c8d20ed992497ddaa84436')
+      .then((response) => response.json())
+      .then((fights) => this.setState({ fights }))
+      .catch(() => this.setState({ failed: true }));
+  }
+
+  derive(F, key) {
+    if (this.cache[key]) return this.cache[key];
+    const HUE = { m: '#157cd0', h: '#3f8e2b', p: '#bb4a7f', t: '#9d6f00', b: '#008e71', w: '#c2502b' };
+    const people = F.combatants.map((c, i) => ({ ...c, i, ours: c.side === F.readerSide, hue: HUE[c.letter] || '#9299a0' }));
+    const idx = {};
+    people.forEach((p) => { idx[p.id] = p.i; });
+    const N = F.turns.length;
+    const turns = F.turns.map((r) => ({ seq: r[0], who: idx[r[1]], own: r[2], kind: r[3], skill: r[4], target: r[5] == null ? null : idx[r[5]], dmg: r[6], heal: r[7], step: r[8], hits: r[9] }));
+    const seqOf = people.map(() => []);
+    turns.forEach((T) => { if (T.who != null) seqOf[T.who][T.own - 1] = T.seq; });
+    const ownAt = people.map((p) => {
+      const arr = new Array(N).fill(0);
+      let k = 0;
+      for (let s = 0; s < N; s++) { if (turns[s].who === p.i) k = turns[s].own; arr[s] = k; }
+      return arr;
+    });
+    const hpAt = (s, i) => {
+      const row = F.hp[s];
+      if (!row) return null;
+      const v = row[people[i].id];
+      return v == null ? null : v;
+    };
+    const LINK = { speed_up: { ids: [89], same: true }, swow_down: { ids: [123], same: false }, poisoned: { ids: [232, 82], same: false }, fire: { ids: [26, 21], same: false } };
+    // A gap matters where the bearer's side wanted the status: a buff on anyone, a debuff on the side facing the reader.
+    const wanted = (bit, p) => bit === 'speed_up' ? true : p.side !== F.readerSide;
+    // Statuses, per own turn of the bearer: 2 stood, 1 changed inside one payload, 0 did not.
+    const status = people.map((p) => {
+      const out = {};
+      const raw = F.statuses[p.id] || {};
+      Object.keys(raw).forEach((bit) => {
+        const vals = raw[bit].split('').map(Number);
+        const runs = [];
+        let start = 0;
+        for (let k = 1; k <= vals.length; k++) {
+          if (k === vals.length || vals[k] !== vals[start]) { runs.push({ v: vals[start], from: start + 1, to: k }); start = k; }
+        }
+        const gaps = [];
+        runs.forEach((r, j) => {
+          if (r.v !== 0) return;
+          if (j === 0 || j === runs.length - 1) return;
+          if (!wanted(bit, p)) return;
+          gaps.push({ who: p.i, bit, from: r.from, to: r.to, len: r.to - r.from + 1 });
+        });
+        out[bit] = { vals, runs, gaps, on: vals.filter((v) => v === 2).length, unc: vals.filter((v) => v === 1).length };
+      });
+      return out;
+    });
+    // Cooldowns: the published table's value, in the caster's own turns; ready again N + 1 turns on.
+    const stated = people.map(() => null);
+    (F.stated || []).forEach((row) => {
+      const i = idx[row[1]];
+      if (i == null) return;
+      if (!stated[i]) stated[i] = [];
+      stated[i].push({ step: row[0], own: row[2], left: row[3] });
+    });
+    const skills = people.map((p) => p.skills.map((s) => {
+      const T = p.turns;
+      const cd = s.cooldown ? { lo: s.cooldown[0], hi: s.cooldown[1] } : null;
+      const segs = [];
+      let idle = 0;
+      let idleLongest = 0;
+      const gapsUse = s.own.slice(1).map((u, k) => u - s.own[k]);
+      if (cd) {
+        let readyFrom = 1;
+        s.own.forEach((u, k) => {
+          if (u > readyFrom) { segs.push({ kind: k === 0 ? 'idle0' : 'idle', from: readyFrom, to: u - 1 }); idle += u - readyFrom; idleLongest = Math.max(idleLongest, u - readyFrom); }
+          segs.push({ kind: 'use', from: u, to: u, k });
+          if (u + 1 <= Math.min(u + cd.lo, T)) segs.push({ kind: 'cd', from: u + 1, to: Math.min(u + cd.lo, T), k });
+          if (cd.hi > cd.lo && u + cd.lo + 1 <= T) segs.push({ kind: 'cdx', from: u + cd.lo + 1, to: Math.min(u + cd.hi, T), k });
+          readyFrom = Math.max(readyFrom, u + cd.hi + 1);
+        });
+        if (readyFrom <= T) { segs.push({ kind: 'idleEnd', from: readyFrom, to: T }); idle += T - readyFrom + 1; idleLongest = Math.max(idleLongest, T - readyFrom + 1); }
+      } else {
+        s.own.forEach((u, k) => segs.push({ kind: 'use', from: u, to: u, k }));
+      }
+      let agree = 0;
+      let checked = 0;
+      if (cd && stated[p.i] && s.id != null) {
+        stated[p.i].forEach((st) => {
+          const pair = st.left.find((x) => x[0] === s.id);
+          const used = s.own.filter((u) => u <= st.own);
+          const model = used.length ? Math.max(0, cd.lo - (st.own - used[used.length - 1])) : 0;
+          const said = pair ? pair[1] : 0;
+          checked++;
+          if (model === said) agree++;
+        });
+      }
+      return { ...s, who: p.i, cd, segs, idle, idleLongest, gapsUse, agree, checked };
+    }));
+    const allGaps = [];
+    status.forEach((st) => Object.keys(st).forEach((bit) => st[bit].gaps.forEach((g) => allGaps.push(g))));
+    allGaps.sort((a, b) => b.len - a.len);
+    this.cache[key] = { F, N, people, idx, turns, seqOf, ownAt, hpAt, status, skills, stated, LINK, allGaps };
+    return this.cache[key];
+  }
+
+  renderVals() {
+    const props = this.props;
+    const st = this.state;
+    const W = parseInt(props.width, 10) || 1360;
+    const H = parseInt(props.height, 10) || 980;
+    if (!st.fights) {
+      return { rootStyle: 'width:' + W + 'px;height:' + H + 'px', isWaiting: true, isReady: false, waitText: st.failed ? 'Nie udało się wczytać danych walk.' : 'Wczytuję walkę…' };
+    }
+    const fightKey = st.fights[props.fight] ? props.fight : 'hildur';
+    const D = this.derive(st.fights[fightKey], fightKey);
+    const { F, N, people, turns, seqOf, ownAt, hpAt, status, skills, LINK } = D;
+    const set = (patch) => this.setState(patch);
+
+    // Words and numbers.
+    const fmt = (n) => {
+      const s = String(Math.round(Math.abs(n)));
+      let out = '';
+      for (let i = 0; i < s.length; i++) { if (i && (s.length - i) % 3 === 0) out += ' '; out += s[i]; }
+      return (n < 0 ? '−' : '') + out;
+    };
+    const turnsWord = (n) => {
+      if (n === 1) return '1 tura';
+      const t = n % 10;
+      const h = n % 100;
+      if (t >= 2 && t <= 4 && (h < 12 || h > 14)) return n + ' tury';
+      return n + ' tur';
+    };
+    const usesWord = (n) => {
+      if (n === 1) return '1 użycie';
+      const t = n % 10;
+      const h = n % 100;
+      if (t >= 2 && t <= 4 && (h < 12 || h > 14)) return n + ' użycia';
+      return n + ' użyć';
+    };
+    const STATUS = {
+      speed_up: { w: 'przyspieszenie', c: '#0095b9' }, swow_down: { w: 'spowolnienie', c: '#753fbb' },
+      poisoned: { w: 'zatrucie', c: '#d26100' }, fire: { w: 'podpalenie', c: '#d26100' }, shock: { w: 'porażenie', c: '#d26100' },
+      wound: { w: 'głęboka rana', c: '#d26100' }, deep_wound: { w: null, c: '#d26100' }, critical_deep_wound: { w: null, c: '#d26100' }, frostbite: { w: null, c: '#d26100' },
+    };
+    const bitWord = (bit) => (STATUS[bit] && STATUS[bit].w) || '[' + bit + ']';
+    const bitColor = (bit) => (STATUS[bit] && STATUS[bit].c) || '#9299a0';
+    const nameOf = (i) => i == null ? 'nikt' : people[i].name;
+    const capStyle = (i) => 'background:' + (i == null ? '#5d656d' : people[i].hue);
+    const seqLabel = (s) => '#' + (s + 1);
+    const KIND = { umiejetnosc: 'umiejętność', cios: 'zwykły cios', krok: 'krok', utracona: 'tura utracona' };
+    const turnText = (T) => {
+      let what = T.kind === 'umiejetnosc' ? '„' + T.skill + '”' : KIND[T.kind] || T.kind;
+      if (T.target != null && T.target !== T.who) what += ' → ' + nameOf(T.target);
+      if (T.dmg > 0) what += ' · ' + fmt(T.dmg);
+      return what;
+    };
+
+    // Shared choices: tab, view, side, person, skill, status, turn.
+    const tab = st.tab || props.tab || 'przeglad';
+    const VARIANTS = {
+      przeglad: [['a', 'Przebieg i to, co rzuca się w oczy']],
+      umiejetnosci: [['a', 'A · Kto czego użył, na osi'], ['b', 'B · Macierz: kto czego nie użył'], ['c', 'C · Jedna umiejętność']],
+      efekty: [['a', 'A · Pasy na postaciach'], ['b', 'B · Jeden efekt na drużynie'], ['c', 'C · Luki od najdłuższej']],
+      cooldowny: [['a', 'A · Tor postaci'], ['b', 'B · Tabela odnowień'], ['c', 'C · Drużyna w jednej turze']],
+      tury: [['a', 'A · Dziennik tura po turze'], ['b', 'B · Siatka postać × jej tura']],
+      postac: [['a', 'Jedna postać, cała walka']],
+    };
+    const variantAsked = st.variant || props.variant || 'a';
+    const variant = VARIANTS[tab].some((v) => v[0] === variantAsked) ? variantAsked : 'a';
+    const side = st.side;
+    const visible = people.filter((p) => side === 'all' || (side === 'ours' && p.ours) || (side === 'theirs' && !p.ours)).map((p) => p.i);
+    const propWho = parseInt(props.who, 10);
+    const defaultSel = (() => {
+      let best = null;
+      let bestScore = -1;
+      people.forEach((p) => {
+        if (!p.ours) return;
+        const score = skills[p.i].filter((s) => s.cd).length * 100 + (D.stated[p.i] ? 1000 : 0) + p.turns;
+        if (score > bestScore) { best = p.i; bestScore = score; }
+      });
+      return best == null ? 0 : best;
+    })();
+    const sel = st.sel != null ? st.sel : (propWho >= 0 && propWho < people.length ? propWho : null);
+    const focus = sel != null ? sel : defaultSel;
+    const allSkillNames = [];
+    people.forEach((p) => skills[p.i].forEach((s) => { if (allSkillNames.indexOf(s.name) < 0) allSkillNames.push(s.name); }));
+    const skillName = st.skill || (props.skill && allSkillNames.indexOf(props.skill) >= 0 ? props.skill : null);
+    const bitsInFight = [];
+    status.forEach((stp) => Object.keys(stp).forEach((b) => { if (bitsInFight.indexOf(b) < 0) bitsInFight.push(b); }));
+    const bit = st.bit || (props.bit && bitsInFight.indexOf(props.bit) >= 0 ? props.bit : (bitsInFight.indexOf('speed_up') >= 0 ? 'speed_up' : bitsInFight[0]));
+    const propTurn = parseInt(props.turn, 10);
+    const cur = st.cur != null ? st.cur : (propTurn >= 0 && propTurn < N ? propTurn : null);
+    const ht = st.ht;
+
+    const pickPerson = (i) => () => set({ sel: i, insp: { kind: 'person', i } });
+    const pickTurn = (s) => () => set({ cur: s, insp: { kind: 'turn', s } });
+    const pickUse = (i, name, k) => () => set({ sel: i, skill: name, insp: { kind: 'use', i, name, k } });
+    const pickSeg = (i, name, j) => () => set({ sel: i, skill: name, insp: { kind: 'seg', i, name, j } });
+    const pickRun = (i, b, j) => () => set({ sel: i, bit: b, insp: { kind: 'run', i, bit: b, j } });
+    const pickGap = (g) => () => set({ sel: g.who, bit: g.bit, insp: { kind: 'gap', i: g.who, bit: g.bit, from: g.from } });
+    const pickSkill = (name) => () => set({ skill: name, insp: { kind: 'skill', name } });
+    const goTab = (t, v, patch) => () => set(Object.assign({ tab: t, variant: v || null }, patch || {}));
+    const skillOf = (i, name) => skills[i].find((s) => s.name === name) || null;
+
+    // Lanes: one builder for every chart. Global axis = every turn of the fight in its order.
+    const CW = W - 330 - 28 - 26;
+    const newChart = (n, o) => {
+      const labW = (o && o.labW) || 170;
+      const valW = o && o.valW != null ? o.valW : 64;
+      const plotW = CW - labW - valW;
+      const c = { n, labW, valW, plotW, y: 0, rows: [], bands: [], marks: [], paths: [], grid: [], xlabs: [], own: o && o.own };
+      c.X0 = (s) => labW + (s * plotW) / n;
+      c.X = (s) => labW + ((s + 0.5) * plotW) / n;
+      return c;
+    };
+    const addRow = (c, r) => {
+      const h = r.h || 22;
+      const y = c.y;
+      c.rows.push({ cls: 'rl ' + (r.cls || ''), style: 'top:' + y + 'px;height:' + h + 'px;width:' + (c.labW - 8) + 'px' + (r.indent ? ';padding-left:' + (6 + r.indent) + 'px' : ''), capStyle: r.capStyle || 'background:transparent', label: r.label, sub: r.sub || '', pick: r.pick });
+      c.y += h + (r.gap != null ? r.gap : 3);
+      return { y, h };
+    };
+    const addBand = (c, y, h, x0, x1, cls, style, pick, aria, t) => {
+      const w = Math.max(2, x1 - x0);
+      c.bands.push({ cls: 'bd ' + (cls || ''), style: 'left:' + x0.toFixed(1) + 'px;top:' + y + 'px;width:' + w.toFixed(1) + 'px;height:' + h + 'px;' + (style || ''), pick, aria: aria || '', t: w > 16 && t != null ? String(t) : '' });
+    };
+    const addMark = (c, x, y, cls, color, pick, aria) => {
+      c.marks.push({ cls: 'mk ' + (cls || ''), style: 'left:' + x.toFixed(1) + 'px;top:' + y + 'px;background:' + color, pick, aria: aria || '' });
+    };
+    // A person's own turns a..b as a stretch of the global axis: from their turn a up to their next.
+    const ownSpan = (c, i, a, b) => {
+      const s0 = seqOf[i][a - 1];
+      const s1 = seqOf[i][b] != null ? seqOf[i][b] : N;
+      return [c.X0(s0), c.X0(s1)];
+    };
+    const finish = (c, hover) => {
+      const H2 = c.y + 18;
+      const top = 0;
+      const ticks = [];
+      const step = c.n > 200 ? 50 : c.n > 80 ? 20 : c.n > 30 ? 10 : 5;
+      for (let t = step; t <= c.n; t += step) ticks.push(t);
+      ticks.forEach((t) => {
+        const x = c.own ? c.X(t - 1) : c.X0(t);
+        c.xlabs.push({ t: (c.own ? 'tura ' : '#') + t, style: 'left:' + x.toFixed(1) + 'px;top:' + (H2 - 15) + 'px' });
+        c.grid.push({ style: 'left:' + x.toFixed(1) + 'px;top:' + top + 'px;height:' + (H2 - 18) + 'px' });
+      });
+      const out = {
+        boxStyle: 'width:' + CW + 'px;height:' + H2 + 'px', svgStyle: 'position:absolute;left:0;top:0;width:' + CW + 'px;height:' + H2 + 'px;pointer-events:none;z-index:1',
+        rows: c.rows, bands: c.bands, marks: c.marks, paths: c.paths, grid: c.grid, xlabs: c.xlabs,
+        hovStyle: 'left:' + c.labW + 'px;top:0;width:' + c.plotW + 'px;height:' + (H2 - 18) + 'px',
+        hasRule: false, ruleStyle: '', hasPin: false, pinStyle: '',
+      };
+      const toIndex = (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const f = (e.clientX - r.left) / r.width;
+        return Math.max(0, Math.min(c.n - 1, Math.floor(f * c.n)));
+      };
+      const toSeq = hover && hover.toSeq ? hover.toSeq : (k) => k;
+      out.move = (e) => { const s = toSeq(toIndex(e)); if (s !== this.state.ht) this.setState({ ht: s }); };
+      out.leave = () => this.setState({ ht: null });
+      out.click = (e) => { const s = toSeq(toIndex(e)); if (s != null) this.setState({ cur: s, insp: { kind: 'turn', s } }); };
+      if (!c.own) {
+        if (ht != null) { out.hasRule = true; out.ruleStyle = 'left:' + c.X(ht).toFixed(1) + 'px;top:0;height:' + (H2 - 18) + 'px'; }
+        if (cur != null) { out.hasPin = true; out.pinStyle = 'left:' + (c.X(cur) - 1).toFixed(1) + 'px;top:0;height:' + (H2 - 18) + 'px'; }
+      } else if (hover && hover.fromSeq) {
+        const kh = ht != null ? hover.fromSeq(ht) : null;
+        const kc = cur != null ? hover.fromSeq(cur) : null;
+        if (kh != null) { out.hasRule = true; out.ruleStyle = 'left:' + c.X(kh).toFixed(1) + 'px;top:0;height:' + (H2 - 18) + 'px'; }
+        if (kc != null) { out.hasPin = true; out.pinStyle = 'left:' + (c.X(kc) - 1).toFixed(1) + 'px;top:0;height:' + (H2 - 18) + 'px'; }
+      }
+      return out;
+    };
+    const lifePath = (c, i, y, h, xOf) => {
+      let d = '';
+      let area = '';
+      let started = false;
+      for (let s = 0; s < N; s++) {
+        const v = hpAt(s, i);
+        if (v == null) continue;
+        const x = xOf(s);
+        const yy = y + h - (v / 100) * h;
+        if (!started) { d = 'M' + x.toFixed(1) + ' ' + yy.toFixed(1); area = 'M' + x.toFixed(1) + ' ' + (y + h) + ' L' + x.toFixed(1) + ' ' + yy.toFixed(1); started = true; } else { d += ' H' + x.toFixed(1) + ' V' + yy.toFixed(1); area += ' H' + x.toFixed(1) + ' V' + yy.toFixed(1); }
+      }
+      if (!started) return;
+      const xe = xOf(N - 1);
+      d += ' H' + xe.toFixed(1);
+      area += ' H' + xe.toFixed(1) + ' V' + (y + h) + ' Z';
+      c.paths.push({ d: area, style: 'fill:' + people[i].hue + ';fill-opacity:.22;stroke:none' });
+      c.paths.push({ d, style: 'fill:none;stroke:' + people[i].hue + ';stroke-width:1.5' });
+    };
+    const deathMark = (c, i, y) => {
+      const p = people[i];
+      if (p.deathSeq == null) return;
+      addMark(c, c.X(p.deathSeq), y, 'x', 'transparent', pickTurn(p.deathSeq), nameOf(i) + ' pada w ' + seqLabel(p.deathSeq));
+    };
+    // Cooldown state of one skill at a person's own turn k.
+    const cdStateAt = (s, k) => {
+      if (!s.cd) return null;
+      if (k <= 0) return { t: 'jeszcze bez tury', cls: 'cb np na' };
+      const seg = s.segs.find((g) => g.from <= k && k <= g.to);
+      if (!seg) return { t: '—', cls: 'cb np na' };
+      if (seg.kind === 'use') return { t: 'użyta', cls: 'cb used', seg };
+      if (seg.kind === 'cd') { const left = s.own[seg.k] + s.cd.lo - k; return { t: 'za ' + (left + 1), s: 'odnawia się', cls: 'cb wait', seg }; }
+      if (seg.kind === 'cdx') return { t: 'może', s: 'zależy od poziomu', cls: 'cb wait', seg };
+      return { t: 'gotowa', s: 'od jej tury ' + seg.from, cls: 'cb rdy', seg };
+    };
+    const segWord = { use: 'użycie', cd: 'w odnowieniu', cdx: 'odnowienie zależne od poziomu', idle0: 'gotowa od startu, nieużyta', idle: 'gotowa, nieużyta', idleEnd: 'gotowa do końca, nieużyta' };
+    // Lanes of one skill of one person: cooldown, ready-and-idle, uses.
+    const drawSkillLane = (c, i, s, y, h, xSpan, xAt) => {
+      s.segs.forEach((g, j) => {
+        if (g.kind === 'use') return;
+        const [x0, x1] = xSpan(g.from, g.to);
+        const len = g.to - g.from + 1;
+        if (g.kind === 'cd') addBand(c, y + 3, h - 6, x0, x1, '', 'background:' + people[i].hue + ';opacity:.75', pickSeg(i, s.name, j), s.name + ': w odnowieniu ' + turnsWord(len), len);
+        else if (g.kind === 'cdx') addBand(c, y + 3, h - 6, x0, x1, 'cdx', '', pickSeg(i, s.name, j), s.name + ': odnowienie zależne od poziomu', '?');
+        else addBand(c, y + 3, h - 6, x0, x1, 'idle', '', pickSeg(i, s.name, j), s.name + ': ' + segWord[g.kind] + ' przez ' + turnsWord(len), len);
+      });
+      s.own.forEach((u, k) => addMark(c, xAt(u), y + h / 2, '', '#e3e7ea', pickUse(i, s.name, k), s.name + ': użycie ' + (k + 1) + ', jej tura ' + u));
+    };
+
+    // The inspector: everything known about what was picked.
+    const inspector = (() => {
+      const I = st.insp || (props.insp === 'turn' && cur != null ? { kind: 'turn', s: cur } : null) || (props.insp === 'gap' && D.allGaps.length ? { kind: 'gap', i: D.allGaps[0].who, bit: D.allGaps[0].bit, from: D.allGaps[0].from } : null) || (props.insp === 'skill' && skillName ? { kind: 'skill', name: skillName } : null) || { kind: 'person', i: focus };
+      const out = { kind: '', title: '', sub: '', capStyle: 'background:#5d656d', facts: [], sections: [], actions: [], hasNote: false, note: '' };
+      const row = (t, v, pick, i) => ({ t, v: v == null ? '' : String(v), pick, cls: pick ? 'irow' : 'irow np', capStyle: i == null ? 'background:transparent' : capStyle(i) });
+      const linkedHolders = (b, s0, s1, bearer) => {
+        const L = LINK[b];
+        const rows = [];
+        people.forEach((p) => skills[p.i].forEach((s) => {
+          if (!L || s.id == null || L.ids.indexOf(s.id) < 0) return;
+          if ((p.side === people[bearer].side) !== L.same) return;
+          const k0 = Math.max(1, ownAt[p.i][s0]);
+          const k1 = ownAt[p.i][Math.min(N - 1, s1)];
+          let ready = 0;
+          let used = [];
+          for (let k = k0; k <= k1; k++) {
+            const stt = cdStateAt(s, k);
+            if (stt && stt.t === 'gotowa') ready++;
+            if (s.own.indexOf(k) >= 0) used.push(k);
+          }
+          let v = used.length ? 'użyła w jej turze ' + used.join(', ') : 'nie użyła w tym czasie';
+          if (s.cd) v = used.length ? 'użyła w jej turze ' + used.join(', ') : (ready ? 'gotowa przez ' + turnsWord(ready) + ', nieużyta' : 'w odnowieniu');
+          rows.push(row(p.name + ' · ' + s.name, v, pickUse(p.i, s.name, Math.max(0, s.own.findIndex((u) => u >= k0))), p.i));
+        }));
+        return rows;
+      };
+      if (I.kind === 'turn') {
+        const T = turns[I.s];
+        out.kind = 'tura';
+        out.title = seqLabel(I.s) + ' · ' + nameOf(T.who);
+        out.sub = 'jej tura ' + T.own + ' · wywołanie gry ' + (T.step + 1);
+        out.capStyle = capStyle(T.who);
+        out.facts.push({ k: 'Co zrobiła', v: T.kind === 'umiejetnosc' ? '„' + T.skill + '”' : KIND[T.kind] });
+        if (T.target != null) out.facts.push({ k: 'Cel', v: nameOf(T.target) });
+        out.facts.push({ k: 'Obrażenia jej ciosów', v: T.dmg ? fmt(T.dmg) : '—' });
+        out.facts.push({ k: 'Odzyskane życie (ktokolwiek)', v: T.heal ? fmt(T.heal) : '—' });
+        const hv = hpAt(I.s, T.who);
+        if (hv != null) out.facts.push({ k: 'Jej życie po turze', v: hv + '%' });
+        if (T.target != null && hpAt(I.s, T.target) != null) out.facts.push({ k: 'Życie celu po turze', v: hpAt(I.s, T.target) + '%' });
+        if (T.who != null) {
+          const on = Object.keys(status[T.who]).filter((b) => status[T.who][b].vals[T.own - 1] > 0).map((b) => row(bitWord(b), status[T.who][b].vals[T.own - 1] === 2 ? 'stał' : 'zmienił się w tym wywołaniu', pickRun(T.who, b, status[T.who][b].runs.findIndex((r) => r.from <= T.own && T.own <= r.to)), null));
+          out.sections.push({ h: 'Na niej w tej turze', rows: on.length ? on : [row('nic, co maska pokazuje', '', null, null)] });
+          const cds = skills[T.who].filter((s) => s.cd).map((s) => { const c = cdStateAt(s, T.own); return row(s.name, c.t + (c.s ? ' · ' + c.s : ''), pickSkill(s.name), null); });
+          if (cds.length) out.sections.push({ h: 'Jej odnowienia w tej turze', rows: cds });
+          out.actions.push({ t: 'Jej tor odnowień', pick: goTab('cooldowny', 'a', { sel: T.who }) });
+        }
+        out.actions.push({ t: 'Pokaż w dzienniku', pick: goTab('tury', 'a', { cur: I.s }) });
+        return out;
+      }
+      if (I.kind === 'use' || I.kind === 'seg' || I.kind === 'skillOf') {
+        const s = skillOf(I.i, I.name);
+        if (!s) return out;
+        const p = people[I.i];
+        out.capStyle = capStyle(I.i);
+        if (I.kind === 'use') {
+          const u = s.own[I.k];
+          out.kind = 'użycie umiejętności';
+          out.title = s.name;
+          out.sub = p.name + ' · użycie ' + (I.k + 1) + ' z ' + s.own.length + ' · jej tura ' + u + ' (' + seqLabel(s.seq[I.k]) + ')';
+          const T = turns[s.seq[I.k]];
+          if (T.target != null) out.facts.push({ k: 'Cel', v: nameOf(T.target) });
+          out.facts.push({ k: 'Obrażenia jej ciosów', v: T.dmg ? fmt(T.dmg) : '—' });
+          out.facts.push({ k: 'Od poprzedniego użycia', v: I.k ? turnsWord(u - s.own[I.k - 1]) + ' jej' : 'pierwsze w walce' });
+          if (s.cd) {
+            const before = s.segs.filter((g) => g.to === u - 1 && (g.kind === 'idle' || g.kind === 'idle0'));
+            out.facts.push({ k: 'Odnowienie (tabela)', v: s.cd.lo === s.cd.hi ? turnsWord(s.cd.lo) : s.cd.lo + '–' + s.cd.hi + ' tur, zależnie od poziomu' });
+            out.facts.push({ k: 'Czekała gotowa', v: before.length ? turnsWord(before[0].to - before[0].from + 1) + ' przed tym użyciem' : 'nie — użyta, gdy tylko wróciła' });
+            out.facts.push({ k: 'Znów gotowa', v: 'w jej turze ' + (u + s.cd.hi + 1) });
+          } else out.facts.push({ k: 'Odnowienie (tabela)', v: s.id == null ? 'umiejętność bez numeru w ogłoszeniu' : 'tabela nie podaje' });
+          if (s.aura) out.facts.push({ k: 'Działa (tabela)', v: turnsWord(s.aura) + ' rzucającej' });
+        } else {
+          const g = s.segs[I.j];
+          out.kind = 'okno odnowienia';
+          out.title = s.name + ': ' + segWord[g.kind];
+          out.sub = p.name + ' · jej tury ' + g.from + '–' + g.to + ' (' + seqLabel(seqOf[I.i][g.from - 1]) + '–' + seqLabel(seqOf[I.i][g.to - 1]) + ')';
+          out.facts.push({ k: 'Długość', v: turnsWord(g.to - g.from + 1) + ' jej' });
+          out.facts.push({ k: 'Odnowienie (tabela)', v: s.cd.lo === s.cd.hi ? turnsWord(s.cd.lo) : s.cd.lo + '–' + s.cd.hi + ' tur' });
+          if (g.kind === 'idle' || g.kind === 'idle0' || g.kind === 'idleEnd') {
+            const did = [];
+            for (let k = g.from; k <= g.to; k++) { const T = turns[seqOf[I.i][k - 1]]; did.push(row('jej tura ' + k + ' · ' + (T.kind === 'umiejetnosc' ? '„' + T.skill + '”' : KIND[T.kind]), seqLabel(T.seq), pickTurn(T.seq), null)); }
+            out.sections.push({ h: 'Co robiła, gdy ta czekała gotowa', rows: did.slice(0, 12) });
+            if (did.length > 12) out.hasNote = true;
+            out.note = did.length > 12 ? 'i ' + (did.length - 12) + ' dalszych tur' : '';
+          }
+        }
+        if (D.stated[I.i] && s.cd) { out.facts.push({ k: 'Gra potwierdza', v: s.agree + ' z ' + s.checked + ' odczytów' }); }
+        out.sections.push({ h: 'Wszystkie jej użycia', rows: s.own.map((u, k) => row('użycie ' + (k + 1) + ' · jej tura ' + u, seqLabel(s.seq[k]), pickUse(I.i, s.name, k), null)) });
+        out.actions.push({ t: 'Jej tor odnowień', pick: goTab('cooldowny', 'a', { sel: I.i }) });
+        out.actions.push({ t: 'Ta umiejętność u wszystkich', pick: goTab('umiejetnosci', 'c', { skill: s.name }) });
+        return out;
+      }
+      if (I.kind === 'run' || I.kind === 'gap') {
+        const stp = status[I.i][I.bit];
+        if (!stp) return out;
+        const r = I.kind === 'run' ? stp.runs[I.j] : stp.runs.find((x) => x.from === I.from);
+        if (!r) return out;
+        const s0 = seqOf[I.i][r.from - 1];
+        const s1 = seqOf[I.i][r.to - 1];
+        out.capStyle = 'background:' + bitColor(I.bit);
+        out.kind = r.v === 0 ? 'luka w efekcie' : 'efekt na postaci';
+        out.title = (r.v === 0 ? 'Bez: ' : '') + bitWord(I.bit);
+        out.sub = nameOf(I.i) + ' · jej tury ' + r.from + '–' + r.to + ' (' + seqLabel(s0) + '–' + seqLabel(s1) + ')';
+        out.facts.push({ k: r.v === 0 ? 'Bez efektu' : 'Stał', v: turnsWord(r.to - r.from + 1) + ' jej' });
+        out.facts.push({ k: 'Pewność brzegów', v: r.v === 1 ? 'zmienił się w środku wywołania' : 'odczyt przed i po' });
+        out.facts.push({ k: 'Cały czas na niej', v: turnsWord(stp.on) + ' z ' + people[I.i].turns + (stp.unc ? ', +' + stp.unc + ' niepewnych' : '') });
+        if (LINK[I.bit]) {
+          const holders = linkedHolders(I.bit, s0, s1, I.i);
+          out.sections.push({ h: r.v === 0 ? 'W tym czasie, kto mógł go dać' : 'W tym czasie, kto go daje', rows: holders.length ? holders : [row('nikt w tej walce tego nie używał', '', null, null)] });
+        }
+        const same = people.filter((p) => p.side === people[I.i].side && p.i !== I.i).map((p) => {
+          const k0 = ownAt[p.i][s0];
+          const k1 = ownAt[p.i][s1];
+          const sp = status[p.i][I.bit];
+          if (!sp) return row(p.name, 'ani razu w walce', pickPerson(p.i), p.i);
+          let on = 0;
+          for (let k = Math.max(1, k0); k <= k1; k++) if (sp.vals[k - 1] === 2) on++;
+          return row(p.name, on + ' z ' + Math.max(0, k1 - Math.max(1, k0) + 1) + ' swoich tur', pickPerson(p.i), p.i);
+        });
+        out.sections.push({ h: 'Reszta jej strony w tym czasie', rows: same.length ? same : [row('jest sama na swojej stronie', '', null, null)] });
+        out.actions.push({ t: 'Ten efekt na drużynie', pick: goTab('efekty', 'b', { bit: I.bit }) });
+        return out;
+      }
+      if (I.kind === 'skill') {
+        const users = people.filter((p) => skillOf(p.i, I.name));
+        out.kind = 'umiejętność';
+        out.title = I.name;
+        const first = users.length ? skillOf(users[0].i, I.name) : null;
+        out.sub = users.length + ' ' + (users.length === 1 ? 'postać jej używała' : 'postaci jej używały');
+        if (first) {
+          out.facts.push({ k: 'Odnowienie (tabela)', v: first.cd ? (first.cd.lo === first.cd.hi ? turnsWord(first.cd.lo) : first.cd.lo + '–' + first.cd.hi + ' tur') : 'tabela nie podaje' });
+          if (first.aura) out.facts.push({ k: 'Działa (tabela)', v: turnsWord(first.aura) + ' rzucającej' });
+          out.capStyle = capStyle(users[0].i);
+        }
+        out.sections.push({ h: 'Kto używał', rows: users.map((p) => { const s = skillOf(p.i, I.name); return row(p.name, usesWord(s.own.length) + (s.cd ? ' · gotowa, nieużyta ' + turnsWord(s.idle) : ''), pickUse(p.i, I.name, 0), p.i); }) });
+        const letters = users.map((p) => p.letter);
+        const sides = users.map((p) => p.side);
+        const never = people.filter((p) => !skillOf(p.i, I.name) && letters.indexOf(p.letter) >= 0 && sides.indexOf(p.side) >= 0);
+        out.sections.push({ h: 'Ta sama profesja, nie użyła ani razu', rows: never.length ? never.map((p) => row(p.name, 'nie widziano w tej walce', pickPerson(p.i), p.i)) : [row('nikt', '', null, null)] });
+        out.actions.push({ t: 'Pokaż na osi', pick: goTab('umiejetnosci', 'c', { skill: I.name }) });
+        return out;
+      }
+      const i = I.i != null ? I.i : focus;
+      const p = people[i];
+      out.kind = 'postać';
+      out.title = p.name;
+      out.sub = (p.prof || 'bez profesji') + (p.level ? ' · poziom ' + p.level : '') + ' · ' + (p.ours ? 'My' : 'Oni');
+      out.capStyle = capStyle(i);
+      out.facts.push({ k: 'Jej tury', v: p.turns + ' (utraconych ' + turns.filter((T) => T.who === i && T.kind === 'utracona').length + ')' });
+      out.facts.push({ k: 'Zadane (rdzeń)', v: fmt(p.dealt) });
+      out.facts.push({ k: 'Otrzymane (rdzeń)', v: fmt(p.taken) });
+      out.facts.push({ k: 'Leczenie oddane (rdzeń)', v: fmt(p.given) });
+      out.facts.push({ k: 'Padła', v: p.deathSeq == null ? 'nie' : 'w ' + seqLabel(p.deathSeq) });
+      out.sections.push({ h: 'Jej umiejętności', rows: skills[i].map((s) => row(s.name, usesWord(s.own.length) + (s.cd ? ' · czekała ' + turnsWord(s.idle) : ''), pickUse(i, s.name, 0), null)) });
+      const sts = Object.keys(status[i]).map((b) => row(bitWord(b), status[i][b].on + ' z ' + p.turns + ' jej tur' + (status[i][b].gaps.length ? ' · luk ' + status[i][b].gaps.length : ''), pickRun(i, b, status[i][b].runs.findIndex((r) => r.v > 0)), null));
+      if (sts.length) out.sections.push({ h: 'Na niej stało (maska statusów)', rows: sts });
+      out.actions.push({ t: 'Otwórz postać', pick: goTab('postac', 'a', { sel: i }) });
+      out.hasNote = !st.insp;
+      out.note = 'Kliknij dowolny punkt wykresu, pas, ◆ albo wiersz — tu pojawi się wszystko, co o nim wiadomo.';
+      return out;
+    })();
+
+    // Readout of the turn under the pointer or pinned.
+    const at = ht != null ? ht : cur;
+    const readoutLead = at == null ? 'Najedź na wykres' : seqLabel(at) + (ht == null ? ' · przypięta' : '');
+    const readout = at == null ? 'linia pokaże turę na każdym wykresie, klik ją przypina i otwiera w Inspektorze' : nameOf(turns[at].who) + ' · jej tura ' + turns[at].own + ' · ' + turnText(turns[at]);
+
+    const blocks = [];
+    const block = (b) => { blocks.push(Object.assign({ title: '', sub: '', hasChips: false, hasTiles: false, hasChart: false, hasTable: false, hasList: false, hasLegend: false, hasNote: false, chips: [], tiles: [], legend: [], note: '', chart: null, table: null, list: null }, b)); };
+    const personChips = (filter, current, pick) => people.filter((p) => visible.indexOf(p.i) >= 0 && (!filter || filter(p))).map((p) => ({ t: p.name, capStyle: capStyle(p.i), cls: 'chip' + (p.i === current ? ' on' : ''), pick: pick ? pick(p.i) : () => set({ sel: p.i }) }));
+    const legendCd = [
+      { t: 'użycie', cls: 'sw', style: 'background:#e3e7ea;width:9px;height:9px;transform:rotate(45deg)' },
+      { t: 'w odnowieniu (liczba = tury)', cls: 'sw', style: 'background:#9d6f00;opacity:.75' },
+      { t: 'gotowa, nieużyta', cls: 'sw', style: 'background:repeating-linear-gradient(135deg,#ed9c00 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px #ed9c00' },
+      { t: 'zależy od poziomu umiejętności', cls: 'sw', style: 'border:1px dashed #838a93' },
+    ];
+    const legendStatus = [
+      { t: 'stał', cls: 'sw', style: 'background:#0095b9' },
+      { t: 'zmienił się w środku wywołania', cls: 'sw', style: 'background:repeating-linear-gradient(90deg,rgb(227 231 234/30%) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px #838a93' },
+      { t: 'luka: był przed i po, tu nie', cls: 'sw', style: 'background:repeating-linear-gradient(135deg,#ff8685 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px #ff8685' },
+    ];
+    const drawStatusLane = (c, i, b, y, h) => {
+      const stp = status[i][b];
+      stp.runs.forEach((r, j) => {
+        const [x0, x1] = ownSpan(c, i, r.from, r.to);
+        const len = r.to - r.from + 1;
+        if (r.v === 2) addBand(c, y, h, x0, x1, '', 'background:' + bitColor(b), pickRun(i, b, j), bitWord(b) + ': stał ' + turnsWord(len), len);
+        else if (r.v === 1) addBand(c, y, h, x0, x1, 'unc', '', pickRun(i, b, j), bitWord(b) + ': niepewne ' + turnsWord(len), '');
+        else if (stp.gaps.some((g) => g.from === r.from)) addBand(c, y, h, x0, x1, 'gap', '', pickGap({ who: i, bit: b, from: r.from }), 'luka: bez ' + bitWord(b) + ' przez ' + turnsWord(len), len);
+      });
+    };
+    const peopleVisible = visible.map((i) => people[i]);
+
+    if (tab === 'przeglad') {
+      const gapsOurs = D.allGaps.filter((g) => visible.indexOf(g.who) >= 0);
+      const gapsLinked = gapsOurs.filter((g) => LINK[g.bit]).concat(gapsOurs.filter((g) => !LINK[g.bit]));
+      const idleAll = [];
+      peopleVisible.forEach((p) => skills[p.i].forEach((s) => { if (s.cd && s.idle) idleAll.push(s); }));
+      idleAll.sort((a, b) => b.idleLongest - a.idleLongest);
+      const nonUsers = [];
+      allSkillNames.forEach((name) => {
+        const users = people.filter((p) => skillOf(p.i, name));
+        const never = people.filter((p) => visible.indexOf(p.i) >= 0 && !skillOf(p.i, name) && users.some((u) => u.letter === p.letter && u.side === p.side));
+        never.forEach((p) => nonUsers.push({ p, name, users }));
+      });
+      block({ title: 'Walka w liczbach', sub: 'każda liczba to postać albo jej tury — nic na turę walki', hasTiles: true, tiles: [
+        { l: 'Postaci', v: String(peopleVisible.length), s: 'My ' + people.filter((p) => p.ours).length + ' · Oni ' + people.filter((p) => !p.ours).length },
+        { l: 'Użycia umiejętności', v: fmt(turns.filter((T) => T.kind === 'umiejetnosc' && visible.indexOf(T.who) >= 0).length), s: allSkillNames.length + ' różnych' },
+        { l: 'Luki w efektach', v: String(gapsOurs.length), s: gapsOurs.length ? 'najdłuższa: ' + turnsWord(gapsOurs[0].len) : 'brak' },
+        { l: 'Czekały gotowe', v: String(idleAll.length), s: 'umiejętności z odnowieniem' },
+        { l: 'Nie użyła ani razu', v: String(nonUsers.length), s: 'przy tej samej profesji' },
+        { l: 'Padli', v: String(peopleVisible.filter((p) => p.deathSeq != null).length), s: peopleVisible.filter((p) => p.deathSeq != null).map((p) => p.name).join(', ') || 'nikt' },
+      ] });
+      const c = newChart(N, {});
+      peopleVisible.forEach((p) => {
+        const { y, h } = addRow(c, { label: p.name, sub: p.turns + ' tur', capStyle: capStyle(p.i), pick: pickPerson(p.i), h: 30, cls: p.i === sel ? 'on' : '' });
+        lifePath(c, p.i, y + 2, h - 8, (s) => c.X(s));
+        seqOf[p.i].forEach((s) => { if (turns[s].kind === 'utracona') addBand(c, y + h - 5, 5, c.X0(s), c.X0(s + 1), 'lost', '', pickTurn(s), 'tura utracona ' + seqLabel(s)); else addMark(c, c.X(s), y + h - 5, 'tick', p.hue, pickTurn(s), seqLabel(s)); });
+        skills[p.i].forEach((s) => s.seq.forEach((sq, k) => addMark(c, c.X(sq), y + 7, '', '#e3e7ea', pickUse(p.i, s.name, k), s.name + ' ' + seqLabel(sq))));
+        deathMark(c, p.i, y + h / 2);
+      });
+      block({ title: 'Przebieg', sub: 'pole = życie %, ◆ = użycie umiejętności, kreska = jej tura, ✕ = zgon', hasChart: true, chart: finish(c) });
+      const finds = [];
+      gapsLinked.slice(0, 4).forEach((g) => {
+        const holders = [];
+        if (LINK[g.bit]) people.forEach((p) => skills[p.i].forEach((s) => { if (s.id != null && LINK[g.bit].ids.indexOf(s.id) >= 0 && (p.side === people[g.who].side) === LINK[g.bit].same) holders.push(s); }));
+        finds.push({ cls: 'lr', who: nameOf(g.who), capStyle: capStyle(g.who), text: 'bez: ' + bitWord(g.bit) + ' · jej tury ' + g.from + '–' + (g.to), am: turnsWord(g.len), pick: pickGap(g), tags: holders.length ? [{ t: 'mogło dać: ' + holders.map((s) => people[s.who].name).filter((n, k, a) => a.indexOf(n) === k).length + ' postaci', cls: 'tag warn' }] : [] });
+      });
+      idleAll.slice(0, 4).forEach((s) => {
+        const g = s.segs.reduce((best, x) => ((x.kind.indexOf('idle') === 0 && (!best || x.to - x.from > best.to - best.from)) ? x : best), null);
+        finds.push({ cls: 'lr', who: nameOf(s.who), capStyle: capStyle(s.who), text: '„' + s.name + '” czekała gotowa, nieużyta · jej tury ' + g.from + '–' + g.to, am: turnsWord(s.idleLongest), pick: pickSeg(s.who, s.name, s.segs.indexOf(g)), tags: [{ t: 'odnowienie ' + (s.cd.lo === s.cd.hi ? s.cd.lo : s.cd.lo + '–' + s.cd.hi), cls: 'tag' }] });
+      });
+      nonUsers.slice(0, 4).forEach((n) => finds.push({ cls: 'lr', who: n.p.name, capStyle: capStyle(n.p.i), text: 'ani razu „' + n.name + '”', am: '', pick: pickSkill(n.name), tags: [{ t: 'używali: ' + n.users.map((u) => u.name).join(', '), cls: 'tag' }] }));
+      block({ title: 'Co rzuca się w oczy', sub: 'najdłuższe luki w efektach, najdłużej czekające umiejętności, kto czego nie użył', hasList: true, list: { boxStyle: 'display:flex;flex-direction:column;gap:2px', rows: finds } });
+    }
+
+    if (tab === 'umiejetnosci' && variant === 'a') {
+      const c = newChart(N, {});
+      allSkillNames.forEach((name) => {
+        const users = people.filter((p) => visible.indexOf(p.i) >= 0 && skillOf(p.i, name));
+        if (!users.length) return;
+        const first = skillOf(users[0].i, name);
+        const open = skillName === name;
+        const { y, h } = addRow(c, { label: name, sub: first.cd ? 'odnowienie ' + (first.cd.lo === first.cd.hi ? first.cd.lo : first.cd.lo + '–' + first.cd.hi) : '', capStyle: 'background:transparent', pick: () => set({ skill: open ? null : name, insp: { kind: 'skill', name } }), h: 22, cls: 'head' + (open ? ' on' : '') });
+        if (!open) {
+          users.forEach((p) => skillOf(p.i, name).seq.forEach((sq, k) => addMark(c, c.X(sq), y + h / 2, '', p.hue, pickUse(p.i, name, k), p.name + ': ' + name + ' ' + seqLabel(sq))));
+          return;
+        }
+        users.forEach((p) => {
+          const s = skillOf(p.i, name);
+          const r = addRow(c, { label: p.name, sub: usesWord(s.own.length), capStyle: capStyle(p.i), pick: pickPerson(p.i), h: 20, indent: 10 });
+          drawSkillLane(c, p.i, s, r.y, r.h, (a, b) => ownSpan(c, p.i, a, b), (u) => c.X(seqOf[p.i][u - 1]));
+        });
+        people.filter((p) => visible.indexOf(p.i) >= 0 && !skillOf(p.i, name) && users.some((u) => u.letter === p.letter && u.side === p.side)).forEach((p) => {
+          const r = addRow(c, { label: p.name, sub: 'nie użyła', capStyle: capStyle(p.i), pick: pickPerson(p.i), h: 20, indent: 10, cls: 'none' });
+          addBand(c, r.y + 8, 4, c.X0(0), c.X0(N), '', 'background:#232b33', pickSkill(name), p.name + ': ani razu ' + name);
+        });
+      });
+      block({ title: 'Kto czego użył', sub: 'wiersz = umiejętność, ◆ w kolorze profesji tego, kto użył; klik w nazwę rozwija ją na postaci, z tymi, które jej nie użyły', hasChart: true, chart: finish(c), hasLegend: true, legend: legendCd });
+    }
+
+    if (tab === 'umiejetnosci' && variant === 'b') {
+      const groups = {};
+      peopleVisible.forEach((p) => { const g = p.ours + ':' + (p.letter || '?'); if (!groups[g]) groups[g] = []; groups[g].push(p); });
+      Object.keys(groups).forEach((g) => {
+        const members = groups[g];
+        const names = [];
+        members.forEach((p) => skills[p.i].forEach((s) => { if (names.indexOf(s.name) < 0) names.push(s.name); }));
+        if (!names.length) return;
+        const cols = [{ t: 'Postać', style: '' }].concat(names.map((n) => ({ t: n, style: '' })));
+        const rows = members.map((p) => ({ cells: [{ t: p.name, s: p.turns + ' jej tur', cls: 'cb', style: 'border-left:3px solid ' + p.hue, pick: pickPerson(p.i) }].concat(names.map((n) => {
+          const s = skillOf(p.i, n);
+          if (!s) return { t: '0', s: members.length > 1 ? 'nie użyła' : '', cls: members.length > 1 ? 'cb miss' : 'cb np na', style: '', pick: pickSkill(n) };
+          const gp = s.gapsUse.length ? 'przerwy ' + Math.min.apply(null, s.gapsUse) + '–' + Math.max.apply(null, s.gapsUse) : 'jedno użycie';
+          return { t: String(s.own.length), s: 'pierwsza w jej ' + s.own[0] + ' · ' + gp, cls: 'cb', style: '', pick: pickUse(p.i, n, 0) };
+        })) }));
+        block({ title: (members[0].prof || 'Bez profesji') + ' · ' + (members[0].ours ? 'My' : 'Oni'), sub: members.length > 1 ? members.length + ' postaci tej profesji — kreskowane: ktoś z nich użył, ta nie' : 'jedna postać tej profesji', hasTable: true, table: { boxStyle: 'overflow-x:auto', cols, rows } });
+      });
+    }
+
+    if (tab === 'umiejetnosci' && variant === 'c') {
+      const name = skillName || (skills[focus].find((s) => s.cd) || skills[focus][0] || { name: allSkillNames[0] }).name;
+      const chips = allSkillNames.filter((n) => people.some((p) => visible.indexOf(p.i) >= 0 && skillOf(p.i, n))).map((n) => ({ t: n, capStyle: 'background:transparent', cls: 'chip' + (n === name ? ' on' : ''), pick: () => set({ skill: n, insp: { kind: 'skill', name: n } }) }));
+      const users = people.filter((p) => skillOf(p.i, name));
+      const never = people.filter((p) => visible.indexOf(p.i) >= 0 && !skillOf(p.i, name) && users.some((u) => u.letter === p.letter && u.side === p.side));
+      const c = newChart(N, {});
+      users.filter((p) => visible.indexOf(p.i) >= 0).forEach((p) => {
+        const s = skillOf(p.i, name);
+        const r = addRow(c, { label: p.name, sub: usesWord(s.own.length), capStyle: capStyle(p.i), pick: pickPerson(p.i), h: 24 });
+        drawSkillLane(c, p.i, s, r.y, r.h, (a, b) => ownSpan(c, p.i, a, b), (u) => c.X(seqOf[p.i][u - 1]));
+      });
+      never.forEach((p) => {
+        const r = addRow(c, { label: p.name, sub: 'nie użyła', capStyle: capStyle(p.i), pick: pickPerson(p.i), h: 24, cls: 'none' });
+        addBand(c, r.y + 10, 4, c.X0(0), c.X0(N), '', 'background:#232b33', pickPerson(p.i), p.name + ': ani razu');
+      });
+      block({ title: name, sub: 'wszyscy, którzy jej używali, i ci z tej samej profesji, którzy nie', hasChips: true, chips, hasChart: true, chart: finish(c), hasLegend: true, legend: legendCd });
+      // Histogram of gaps between uses, in the caster's own turns.
+      const gaps = [];
+      users.forEach((p) => skillOf(p.i, name).gapsUse.forEach((g) => gaps.push(g)));
+      const first = users.length ? skillOf(users[0].i, name) : null;
+      if (gaps.length) {
+        const maxG = Math.max.apply(null, gaps);
+        const hc = newChart(maxG, { labW: 170, valW: 64, own: true });
+        const counts = new Array(maxG).fill(0);
+        gaps.forEach((g) => { counts[g - 1]++; });
+        const top = Math.max.apply(null, counts);
+        const rowH = 90;
+        const r = addRow(hc, { label: 'przerwy między użyciami', sub: gaps.length + '', h: rowH });
+        counts.forEach((n, k) => { if (n) addBand(hc, r.y + rowH - (n / top) * rowH, (n / top) * rowH, hc.X0(k) + 2, hc.X0(k + 1) - 2, '', 'background:#6bb5ff', pickSkill(name), n + '× przerwa ' + turnsWord(k + 1), n); });
+        if (first && first.cd && first.cd.hi + 1 <= maxG) addBand(hc, r.y, rowH, hc.X0(first.cd.hi) - 1, hc.X0(first.cd.hi) + 1, '', 'background:#ed9c00', null, 'najwcześniej możliwe: ' + turnsWord(first.cd.hi + 1));
+        const out = finish(hc);
+        out.xlabs = counts.map((n, k) => ({ t: String(k + 1), style: 'left:' + hc.X(k).toFixed(1) + 'px;top:' + (hc.y + 1) + 'px' }));
+        out.grid = [];
+        block({ title: 'Przerwy między użyciami', sub: 'w turach rzucającej; pomarańczowa kreska = najwcześniej, gdy wraca z odnowienia (' + (first && first.cd ? turnsWord(first.cd.hi + 1) : 'tabela nie podaje odnowienia') + ')', hasChart: true, chart: out });
+      }
+    }
+
+    if (tab === 'efekty' && variant === 'a') {
+      const c = newChart(N, {});
+      peopleVisible.forEach((p) => {
+        const bits = Object.keys(status[p.i]);
+        addRow(c, { label: p.name, sub: p.turns + ' tur', capStyle: capStyle(p.i), pick: pickPerson(p.i), h: 18, cls: 'head' + (p.i === sel ? ' on' : ''), gap: 1 });
+        if (!bits.length) { addRow(c, { label: 'nic w masce', h: 14, indent: 10, cls: 'none' }); return; }
+        bits.forEach((b) => {
+          const stp = status[p.i][b];
+          const r = addRow(c, { label: bitWord(b), sub: stp.on + '/' + p.turns + (stp.gaps.length ? ' · luk ' + stp.gaps.length : ''), capStyle: 'background:' + bitColor(b), pick: pickRun(p.i, b, Math.max(0, stp.runs.findIndex((x) => x.v > 0))), h: 16, indent: 10, gap: 2 });
+          drawStatusLane(c, p.i, b, r.y + 2, r.h - 4);
+        });
+      });
+      block({ title: 'Co na kim stało', sub: 'maska statusów po każdym wywołaniu, w turach noszącej; liczba = jej tury ze statusem / wszystkie jej tury', hasChart: true, chart: finish(c), hasLegend: true, legend: legendStatus, hasNote: true, note: 'Aura nie dostaje pasa na noszących: jej długość liczy się w turach rzucającej (develop ADR 0108). Pas to tylko to, co maska pokazała.' });
+    }
+
+    if (tab === 'efekty' && variant === 'b') {
+      const chips = bitsInFight.map((b) => ({ t: bitWord(b), capStyle: 'background:' + bitColor(b), cls: 'chip' + (b === bit ? ' on' : ''), pick: () => set({ bit: b }) }));
+      const bearers = people.filter((p) => status[p.i][bit]);
+      const sides = bearers.map((p) => p.side);
+      const team = peopleVisible.filter((p) => sides.indexOf(p.side) >= 0);
+      const c = newChart(N, {});
+      // How many of the team carried it, moment by moment: a count of people, not a rate.
+      const r0 = addRow(c, { label: 'ilu nosiło', sub: 'z ' + team.length, h: 40 });
+      let d = '';
+      for (let s = 0; s < N; s++) {
+        let n = 0;
+        team.forEach((p) => { const k = ownAt[p.i][s]; if (k > 0 && status[p.i][bit] && status[p.i][bit].vals[k - 1] === 2) n++; });
+        const yv = r0.y + r0.h - (n / Math.max(1, team.length)) * r0.h;
+        d += (s ? ' H' + c.X0(s).toFixed(1) + ' V' : 'M' + c.X0(0).toFixed(1) + ' ') + yv.toFixed(1);
+      }
+      d += ' H' + c.X0(N).toFixed(1);
+      c.paths.push({ d: d + ' V' + (r0.y + r0.h) + ' H' + c.X0(0).toFixed(1) + ' Z', style: 'fill:' + bitColor(bit) + ';fill-opacity:.35;stroke:none' });
+      c.paths.push({ d, style: 'fill:none;stroke:' + bitColor(bit) + ';stroke-width:1.5' });
+      const L = LINK[bit];
+      const casters = [];
+      if (L) people.forEach((p) => skills[p.i].forEach((s) => { if (s.id != null && L.ids.indexOf(s.id) >= 0 && team.some((t) => (t.side === p.side) === L.same)) casters.push(s); }));
+      if (casters.length) {
+        const rc = addRow(c, { label: 'rzuty: ' + casters.map((s) => s.name).filter((n, k, a) => a.indexOf(n) === k).join(', '), h: 20 });
+        casters.forEach((s) => s.seq.forEach((sq, k) => addMark(c, c.X(sq), rc.y + rc.h / 2, '', people[s.who].hue, pickUse(s.who, s.name, k), people[s.who].name + ': ' + s.name + ' ' + seqLabel(sq))));
+      }
+      team.forEach((p) => {
+        const r = addRow(c, { label: p.name, sub: status[p.i][bit] ? status[p.i][bit].on + '/' + p.turns : 'ani razu', capStyle: capStyle(p.i), pick: pickPerson(p.i), h: 18, cls: status[p.i][bit] ? '' : 'none' });
+        if (status[p.i][bit]) drawStatusLane(c, p.i, bit, r.y + 2, r.h - 4);
+        else addBand(c, r.y + 7, 4, c.X0(0), c.X0(N), '', 'background:#232b33', pickPerson(p.i), p.name + ': ani razu');
+        deathMark(c, p.i, r.y + r.h / 2);
+      });
+      block({ title: bitWord(bit) + ' na drużynie', sub: casters.length ? '◆ = rzut umiejętności, która go daje (z kluczy tabeli); kreskowane = luka' : 'żadna umiejętność w tej walce nie jest z nim powiązana', hasChips: true, chips, hasChart: true, chart: finish(c), hasLegend: true, legend: legendStatus });
+    }
+
+    if (tab === 'efekty' && variant === 'c') {
+      const rows = D.allGaps.filter((g) => visible.indexOf(g.who) >= 0).map((g) => {
+        const s0 = seqOf[g.who][g.from - 1];
+        const s1 = seqOf[g.who][g.to - 1];
+        const tags = [];
+        if (LINK[g.bit]) {
+          let ready = 0;
+          people.forEach((p) => skills[p.i].forEach((s) => {
+            if (s.id == null || LINK[g.bit].ids.indexOf(s.id) < 0 || !s.cd) return;
+            if ((p.side === people[g.who].side) !== LINK[g.bit].same) return;
+            for (let k = Math.max(1, ownAt[p.i][s0]); k <= ownAt[p.i][s1]; k++) { const x = cdStateAt(s, k); if (x && x.t === 'gotowa') { ready++; break; } }
+          }));
+          tags.push({ t: ready ? 'gotowe u ' + ready + ' postaci' : 'nikt nie miał gotowego', cls: ready ? 'tag warn' : 'tag' });
+        }
+        const isOn = st.insp && st.insp.kind === 'gap' && st.insp.i === g.who && st.insp.from === g.from && st.insp.bit === g.bit;
+        return { cls: 'lr' + (isOn ? ' on' : ''), who: nameOf(g.who), capStyle: capStyle(g.who), text: 'bez: ' + bitWord(g.bit) + ' · jej tury ' + g.from + '–' + g.to + ' · ' + seqLabel(s0) + '–' + seqLabel(s1), am: turnsWord(g.len), pick: pickGap(g), tags };
+      });
+      block({ title: 'Luki od najdłuższej', sub: 'efekt był na postaci przed i po, a w tych jej turach nie; tylko tam, gdzie jej strona go chciała (przyspieszenie na swoich, osłabienia na przeciwniku)', hasList: true, list: { boxStyle: 'display:flex;flex-direction:column;gap:2px', rows: rows.length ? rows : [{ cls: 'lr', who: '—', capStyle: '', text: 'żadnej luki w tej walce', am: '', tags: [] }] } });
+    }
+
+    if (tab === 'cooldowny' && variant === 'a') {
+      const p = people[focus];
+      const chips = personChips((x) => skills[x.i].length > 0, focus, (i) => () => set({ sel: i }));
+      const c = newChart(p.turns, { own: true, valW: 70 });
+      const xSpan = (a, b) => [c.X0(a - 1), c.X0(b)];
+      const rl = addRow(c, { label: 'życie %', h: 26 });
+      lifePath(c, focus, rl.y, rl.h - 2, (s) => c.X0(Math.max(0, ownAt[focus][s] - 1)) + 0.5);
+      const rt = addRow(c, { label: 'jej tury', h: 14 });
+      for (let k = 1; k <= p.turns; k++) {
+        const T = turns[seqOf[focus][k - 1]];
+        addBand(c, rt.y + 2, 10, c.X0(k - 1) + 1, c.X0(k) - 1, T.kind === 'utracona' ? 'lost' : '', T.kind === 'umiejetnosc' ? 'background:' + p.hue : T.kind === 'utracona' ? '' : 'background:#3a434c', pickTurn(T.seq), 'jej tura ' + k + ': ' + turnText(T));
+      }
+      skills[focus].forEach((s) => {
+        const r = addRow(c, { label: s.name, sub: s.cd ? 'odn. ' + (s.cd.lo === s.cd.hi ? s.cd.lo : s.cd.lo + '–' + s.cd.hi) : 'bez odn.', capStyle: 'background:transparent', pick: pickSkill(s.name), h: 24, cls: s.cd ? '' : 'none' });
+        drawSkillLane(c, focus, s, r.y, r.h, xSpan, (u) => c.X(u - 1));
+      });
+      if (D.stated[focus]) {
+        const r = addRow(c, { label: 'gra podaje odnowienia', sub: '', h: 14 });
+        D.stated[focus].forEach((x) => { if (x.own > 0) addMark(c, c.X(x.own - 1), r.y + 7, 'dot', '#7fd9a8', null, 'wywołanie ' + (x.step + 1) + ': ' + x.left.map((l) => l[1]).join(', ')); });
+      }
+      const out = finish(c, { toSeq: (k) => seqOf[focus][k], fromSeq: (s) => ownAt[focus][s] ? ownAt[focus][s] - 1 : null });
+      const agree = skills[focus].filter((s) => s.checked).map((s) => s.name + ' ' + s.agree + '/' + s.checked).join(' · ');
+      block({ title: p.name + ' — tor odnowień', sub: 'oś to jej własne tury; odnowienie z tabeli gry, gotowa znów N + 1 jej tur po użyciu', hasChips: true, chips, hasChart: true, chart: out, hasLegend: true, legend: legendCd.concat(D.stated[focus] ? [{ t: 'gra sama podała stan odnowień', cls: 'sw', style: 'background:#7fd9a8;width:6px;height:6px;border-radius:50%' }] : []), hasNote: true, note: D.stated[focus] ? 'Gra podaje odnowienia tylko dla postaci czytelnika. Tu zgadzają się z wyliczonymi: ' + agree + '.' : 'Ta postać nie jest czytelnikiem, więc gra nie podaje jej odnowień; tor jest wyliczony z tabeli i jej użyć.' });
+    }
+
+    if (tab === 'cooldowny' && variant === 'b') {
+      const rows = [];
+      peopleVisible.forEach((p) => skills[p.i].forEach((s) => { if (s.cd) rows.push(s); }));
+      rows.sort((a, b) => b.idle - a.idle);
+      const cols = ['Postać · umiejętność', 'Odnowienie', 'Użycia', 'Pierwsze', 'Przerwy', 'Gotowa, nieużyta', 'Najdłużej czekała', 'Gra potwierdza'].map((t) => ({ t, style: '' }));
+      const trs = rows.map((s) => {
+        const longest = s.segs.reduce((best, g) => (g.kind.indexOf('idle') === 0 && (!best || g.to - g.from > best.to - best.from)) ? g : best, null);
+        return { cells: [
+          { t: people[s.who].name + ' · ' + s.name, s: people[s.who].prof || '', cls: 'cb', style: 'border-left:3px solid ' + people[s.who].hue, pick: pickUse(s.who, s.name, 0) },
+          { t: s.cd.lo === s.cd.hi ? String(s.cd.lo) : s.cd.lo + '–' + s.cd.hi, s: 'tur (tabela)', cls: 'cb np', style: '' },
+          { t: String(s.own.length), s: 'z ' + people[s.who].turns + ' jej tur', cls: 'cb np', style: '' },
+          { t: 'tura ' + s.own[0], s: s.own[0] > 1 ? 'czekała od startu' : 'od razu', cls: 'cb', style: '', pick: pickUse(s.who, s.name, 0) },
+          { t: s.gapsUse.length ? Math.min.apply(null, s.gapsUse) + '–' + Math.max.apply(null, s.gapsUse) : '—', s: s.gapsUse.length ? 'najwcześniej ' + (s.cd.hi + 1) : '', cls: 'cb np', style: '' },
+          { t: turnsWord(s.idle), s: 'suma okien', cls: s.idle ? 'cb rdy' : 'cb np', style: '', pick: longest ? pickSeg(s.who, s.name, s.segs.indexOf(longest)) : null },
+          { t: longest ? turnsWord(longest.to - longest.from + 1) : '—', s: longest ? 'jej tury ' + longest.from + '–' + longest.to : '', cls: longest ? 'cb' : 'cb np', style: '', pick: longest ? pickSeg(s.who, s.name, s.segs.indexOf(longest)) : null },
+          { t: s.checked ? s.agree + '/' + s.checked : '—', s: s.checked ? 'odczytów' : 'nie czytelnik', cls: 'cb np' + (s.checked ? '' : ' na'), style: '' },
+        ] };
+      });
+      block({ title: 'Odnowienia — wszyscy, od najdłużej czekających', sub: 'tylko umiejętności, którym tabela gry podaje odnowienie; tury to tury tej postaci', hasTable: true, table: { boxStyle: 'overflow-x:auto', cols, rows: trs } });
+      const without = [];
+      peopleVisible.forEach((p) => skills[p.i].forEach((s) => { if (!s.cd) without.push(p.name + ' · ' + s.name); }));
+      block({ title: 'Bez odnowienia w tabeli', sub: without.length + ' umiejętności — ograniczone czym innym (mana, energia) albo bez numeru w ogłoszeniu', hasNote: true, note: without.join(' · ') });
+    }
+
+    if (tab === 'cooldowny' && variant === 'c') {
+      const s0 = cur != null ? cur : Math.min(N - 1, Math.floor(N / 2));
+      const go = (s) => () => set({ cur: Math.max(0, Math.min(N - 1, s)), insp: { kind: 'turn', s: Math.max(0, Math.min(N - 1, s)) } });
+      const strip = newChart(N, { labW: 0, valW: 0 });
+      const rr = addRow(strip, { label: '', h: 22 });
+      turns.forEach((T) => addBand(strip, rr.y + (T.kind === 'utracona' ? 8 : 2), T.kind === 'utracona' ? 8 : 18, strip.X0(T.seq), strip.X0(T.seq + 1) - 0.5, T.kind === 'utracona' ? 'lost' : '', T.kind === 'utracona' ? '' : 'background:' + (T.who != null ? people[T.who].hue : '#3a434c') + ';opacity:' + (T.kind === 'umiejetnosc' ? 1 : 0.4), null, ''));
+      strip.rows = [];
+      const sOut = finish(strip);
+      sOut.hasPin = true;
+      sOut.pinStyle = 'left:' + (strip.X(s0) - 1).toFixed(1) + 'px;top:0;height:' + (strip.y + 0) + 'px';
+      const team = peopleVisible.filter((p) => skills[p.i].some((s) => s.cd));
+      const names = [];
+      team.forEach((p) => skills[p.i].forEach((s) => { if (s.cd && names.indexOf(s.name) < 0) names.push(s.name); }));
+      const cols = [{ t: 'Postać', style: '' }, { t: 'Jej tura', style: '' }].concat(names.map((n) => ({ t: n, style: '' })));
+      const rows = team.map((p) => {
+        const k = ownAt[p.i][s0];
+        return { cells: [{ t: p.name, s: p.prof || '', cls: 'cb', style: 'border-left:3px solid ' + p.hue, pick: pickPerson(p.i) }, { t: k ? String(k) : '—', s: k ? 'z ' + p.turns : 'jeszcze nie', cls: 'cb np', style: '' }].concat(names.map((n) => {
+          const s = skillOf(p.i, n);
+          if (!s || !s.cd) return { t: '', s: '', cls: 'cb np na', style: '' };
+          const x = cdStateAt(s, k);
+          return { t: x.t, s: x.s || '', cls: x.cls, style: '', pick: x.seg ? pickSeg(p.i, n, s.segs.indexOf(x.seg)) : null };
+        })) };
+      });
+      block({ title: 'Stan odnowień w ' + seqLabel(s0), sub: nameOf(turns[s0].who) + ' · ' + turnText(turns[s0]) + ' — klik w pasek albo w dowolny wykres przestawia turę', hasChart: true, chart: sOut, hasChips: true, chips: [
+        { t: '|‹', capStyle: 'display:none', cls: 'chip', pick: go(0) }, { t: '‹ −10', capStyle: 'display:none', cls: 'chip', pick: go(s0 - 10) }, { t: '‹', capStyle: 'display:none', cls: 'chip', pick: go(s0 - 1) },
+        { t: '›', capStyle: 'display:none', cls: 'chip', pick: go(s0 + 1) }, { t: '+10 ›', capStyle: 'display:none', cls: 'chip', pick: go(s0 + 10) }, { t: '›|', capStyle: 'display:none', cls: 'chip', pick: go(N - 1) },
+      ], hasTable: true, table: { boxStyle: 'overflow-x:auto;margin-top:10px', cols, rows } });
+      block({ title: 'Jak czytać', hasLegend: true, legend: [
+        { t: 'gotowa — można użyć', cls: 'sw', style: 'box-shadow:inset 0 0 0 1px #ed9c00' }, { t: 'za N — tyle jej tur do powrotu', cls: 'sw', style: 'background:#232b33' }, { t: 'użyta w tej turze', cls: 'sw', style: 'background:#1d3a55' },
+      ], hasNote: true, note: 'Stan liczony w turach każdej postaci osobno: „za 3” to trzy jej tury, nie trzy tury walki.' });
+    }
+
+    if (tab === 'tury' && variant === 'a') {
+      const s0 = cur != null ? cur : 0;
+      const go = (s) => () => { const v = Math.max(0, Math.min(N - 1, s)); set({ cur: v, insp: { kind: 'turn', s: v } }); };
+      const next = (test) => { for (let s = s0 + 1; s < N; s++) if (test(turns[s])) return s; return null; };
+      const jump = (t, s) => ({ t: t + (s == null ? ' — brak' : ' → ' + seqLabel(s)), capStyle: 'display:none', cls: 'chip', pick: s == null ? null : go(s) });
+      const strip = newChart(N, { labW: 0, valW: 0 });
+      const rr = addRow(strip, { label: '', h: 26 });
+      turns.forEach((T) => addBand(strip, rr.y + (T.kind === 'utracona' ? 10 : 2), T.kind === 'utracona' ? 10 : 22, strip.X0(T.seq), strip.X0(T.seq + 1) - 0.5, T.kind === 'utracona' ? 'lost' : '', T.kind === 'utracona' ? '' : 'background:' + (T.who != null ? people[T.who].hue : '#3a434c') + ';opacity:' + (sel == null || T.who === sel ? (T.kind === 'umiejetnosc' ? 1 : 0.45) : 0.15), go(T.seq), seqLabel(T.seq) + ' ' + nameOf(T.who)));
+      strip.rows = [];
+      const sOut = finish(strip);
+      sOut.hasPin = true;
+      sOut.pinStyle = 'left:' + (strip.X(s0) - 1).toFixed(1) + 'px;top:0;height:' + strip.y + 'px';
+      block({ title: 'Cała walka, tura po turze', sub: 'kreska = jedna tura w kolorze profesji tej, która ją otworzyła; pełna = umiejętność, blada = cios, kreskowana = utracona', hasChips: true, chips: [
+        { t: '|‹', capStyle: 'display:none', cls: 'chip', pick: go(0) }, { t: '‹', capStyle: 'display:none', cls: 'chip', pick: go(s0 - 1) }, { t: '›', capStyle: 'display:none', cls: 'chip', pick: go(s0 + 1) }, { t: '›|', capStyle: 'display:none', cls: 'chip', pick: go(N - 1) },
+        jump('następna utracona', next((T) => T.kind === 'utracona')), jump('następny zgon', next((T) => people.some((p) => p.deathSeq === T.seq))),
+        jump(sel != null ? 'następna tura: ' + nameOf(sel) : 'następna umiejętność', next((T) => sel != null ? T.who === sel : T.kind === 'umiejetnosc')),
+      ], hasChart: true, chart: sOut });
+      const lo = Math.max(0, s0 - 6);
+      const rows = turns.slice(lo, Math.min(N, lo + 18)).filter((T) => T.who == null || visible.indexOf(T.who) >= 0).map((T) => ({
+        cls: 'lr' + (T.seq === s0 ? ' on' : ''), who: seqLabel(T.seq) + ' ' + nameOf(T.who), capStyle: capStyle(T.who), pick: go(T.seq),
+        text: 'jej tura ' + T.own + ' · ' + turnText(T), am: T.dmg ? fmt(T.dmg) : '',
+        tags: (T.kind === 'utracona' ? [{ t: 'utracona', cls: 'tag' }] : []).concat(people.filter((p) => p.deathSeq === T.seq).map((p) => ({ t: '✕ ' + p.name, cls: 'tag bad' }))),
+      }));
+      block({ title: 'Dziennik', sub: 'okno 18 tur wokół wybranej; klik otwiera turę w Inspektorze', hasList: true, list: { boxStyle: 'display:flex;flex-direction:column;gap:2px', rows } });
+    }
+
+    if (tab === 'tury' && variant === 'b') {
+      const maxT = Math.max.apply(null, peopleVisible.map((p) => p.turns));
+      const c = newChart(maxT, { own: true });
+      peopleVisible.forEach((p) => {
+        const r = addRow(c, { label: p.name, sub: p.turns + ' tur', capStyle: capStyle(p.i), pick: pickPerson(p.i), h: 22, cls: p.i === sel ? 'on' : '' });
+        for (let k = 1; k <= p.turns; k++) {
+          const T = turns[seqOf[p.i][k - 1]];
+          const on = cur === T.seq;
+          addBand(c, r.y + 2, r.h - 4, c.X0(k - 1) + 1, c.X0(k) - 1, (T.kind === 'utracona' ? 'lost' : '') + (on ? ' on' : ''), T.kind === 'umiejetnosc' ? 'background:' + p.hue : T.kind === 'utracona' ? '' : 'background:#3a434c', pickTurn(T.seq), 'jej tura ' + k + ' (' + seqLabel(T.seq) + '): ' + turnText(T));
+        }
+        if (p.deathSeq != null) addMark(c, c.X(p.turns - 1) + 10, r.y + r.h / 2, 'x', 'transparent', pickTurn(p.deathSeq), p.name + ' pada');
+      });
+      block({ title: 'Postać × jej tura', sub: 'kolumna = n-ta tura tej postaci, nie tura walki; pełne pole = umiejętność, szare = cios lub krok, kreskowane = utracona', hasChart: true, chart: finish(c), hasLegend: true, legend: [
+        { t: 'umiejętność', cls: 'sw', style: 'background:#9d6f00' }, { t: 'cios albo krok', cls: 'sw', style: 'background:#3a434c' }, { t: 'utracona', cls: 'sw', style: 'background:repeating-linear-gradient(135deg,#c3c9cf 0 1px,transparent 1px 3px);box-shadow:inset 0 0 0 1px #979fa8' },
+      ] });
+    }
+
+    if (tab === 'postac') {
+      const p = people[focus];
+      const chips = personChips(null, focus, (i) => () => set({ sel: i, insp: { kind: 'person', i } }));
+      const lost = turns.filter((T) => T.who === focus && T.kind === 'utracona').length;
+      const usesN = skills[focus].reduce((n, s) => n + s.own.length, 0);
+      const idle = skills[focus].reduce((n, s) => n + s.idle, 0);
+      block({ title: p.name + ' · ' + (p.prof || 'bez profesji') + (p.level ? ' · poziom ' + p.level : ''), sub: (p.ours ? 'My' : 'Oni') + (p.deathSeq != null ? ' · pada w ' + seqLabel(p.deathSeq) : ''), hasChips: true, chips, hasTiles: true, tiles: [
+        { l: 'Jej tury', v: String(p.turns), s: 'utraconych ' + lost },
+        { l: 'Użycia umiejętności', v: String(usesN), s: skills[focus].length + ' różnych' },
+        { l: 'Zadane', v: fmt(p.dealt), s: 'rdzeń, cała walka' },
+        { l: 'Leczenie oddane', v: fmt(p.given), s: 'rdzeń, cała walka' },
+        { l: 'Gotowe, nieużyte', v: turnsWord(idle), s: 'suma okien odnowień' },
+        { l: 'Statusy na niej', v: String(Object.keys(status[focus]).length), s: Object.keys(status[focus]).map(bitWord).join(', ') || 'żadnych' },
+      ] });
+      const c = newChart(p.turns, { own: true });
+      const xSpan = (a, b) => [c.X0(a - 1), c.X0(b)];
+      const rl = addRow(c, { label: 'życie %', h: 34 });
+      lifePath(c, focus, rl.y, rl.h - 2, (s) => c.X0(Math.max(0, ownAt[focus][s] - 1)) + 0.5);
+      const rt = addRow(c, { label: 'jej tury', h: 14 });
+      for (let k = 1; k <= p.turns; k++) {
+        const T = turns[seqOf[focus][k - 1]];
+        addBand(c, rt.y + 2, 10, c.X0(k - 1) + 1, c.X0(k) - 1, T.kind === 'utracona' ? 'lost' : '', T.kind === 'umiejetnosc' ? 'background:' + p.hue : T.kind === 'utracona' ? '' : 'background:#3a434c', pickTurn(T.seq), 'jej tura ' + k + ': ' + turnText(T));
+      }
+      skills[focus].forEach((s) => {
+        const r = addRow(c, { label: s.name, sub: usesWord(s.own.length), h: 22, pick: pickSkill(s.name) });
+        drawSkillLane(c, focus, s, r.y, r.h, xSpan, (u) => c.X(u - 1));
+      });
+      Object.keys(status[focus]).forEach((b) => {
+        const r = addRow(c, { label: bitWord(b), sub: status[focus][b].on + '/' + p.turns, capStyle: 'background:' + bitColor(b), h: 14, pick: pickRun(focus, b, Math.max(0, status[focus][b].runs.findIndex((x) => x.v > 0))) });
+        const stp = status[focus][b];
+        stp.runs.forEach((run, j) => {
+          const [x0, x1] = xSpan(run.from, run.to);
+          if (run.v === 2) addBand(c, r.y + 2, r.h - 4, x0, x1, '', 'background:' + bitColor(b), pickRun(focus, b, j), bitWord(b));
+          else if (run.v === 1) addBand(c, r.y + 2, r.h - 4, x0, x1, 'unc', '', pickRun(focus, b, j), bitWord(b) + ' niepewne');
+          else if (stp.gaps.some((g) => g.from === run.from)) addBand(c, r.y + 2, r.h - 4, x0, x1, 'gap', '', pickGap({ who: focus, bit: b, from: run.from }), 'luka');
+        });
+      });
+      block({ title: 'Jej walka na jej osi tur', sub: 'życie, tury, każda umiejętność z odnowieniem i każdy status — wszystko klikalne', hasChart: true, chart: finish(c, { toSeq: (k) => seqOf[focus][k], fromSeq: (s) => ownAt[focus][s] ? ownAt[focus][s] - 1 : null }), hasLegend: true, legend: legendCd.concat(legendStatus) });
+    }
+
+    const tabNames = [['przeglad', 'Przegląd'], ['umiejetnosci', 'Umiejętności'], ['efekty', 'Efekty'], ['cooldowny', 'Cooldowny'], ['tury', 'Tury'], ['postac', 'Postać']];
+    return {
+      rootStyle: 'width:' + W + 'px;height:' + H + 'px',
+      winStyle: 'width:' + W + 'px;height:' + H + 'px',
+      isWaiting: false, isReady: true, waitText: '',
+      fightLabel: F.label,
+      tabs: tabNames.map((t) => ({ label: t[1], cls: 'tab' + (t[0] === tab ? ' on' : ''), pick: () => set({ tab: t[0], variant: null }) })),
+      sides: [['all', 'Wszyscy'], ['ours', 'My'], ['theirs', 'Oni']].map((s) => ({ label: s[1], cls: 's' + (s[0] === side ? ' on' : ''), pick: () => set({ side: s[0] }) })),
+      variants: VARIANTS[tab].map((v) => ({ label: v[1], cls: 'vb' + (v[0] === variant ? ' on' : ''), pick: () => set({ variant: v[0] }) })),
+      readoutLead, readout, blocks, insp: inspector,
+    };
+  }
+}
+</script>
+</body>
+</html>

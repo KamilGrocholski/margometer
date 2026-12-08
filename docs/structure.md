@@ -1,10 +1,10 @@
 # Structure
 
-The tree, one row per file, and one per directory under `tests/`, `captures/` and `screenshots/`.
-What a file is for is its own docblock's to say (**C4**); a row here is the way to it, and a file
-joins it in the commit that creates the file. The rules every change binds to are `AGENTS.md`'s, and
-this map stands apart from them because a session reads the rules every time and the map only when a
-file comes or goes (ADR 0010).
+The tree, one row per file, and one per directory under `tests/`, `captures/`, `design/` and
+`screenshots/`. What a file is for is its own docblock's to say (**C4**); a row here is the way to
+it, and a file joins it in the commit that creates the file. The rules every change binds to are
+`AGENTS.md`'s, and this map stands apart from them because a session reads the rules every time and
+the map only when a file comes or goes (ADR 0010).
 
 | Path                   | For                                                                                             |
 | ---------------------- | ----------------------------------------------------------------------------------------------- |
@@ -278,6 +278,10 @@ file comes or goes (ADR 0010).
 | Path        | For                                                                                                   |
 | ----------- | ----------------------------------------------------------------------------------------------------- |
 | `captures/` | the recordings: raw protocol from real fights, evidence rather than test data, changed only by intake |
+
+| Path                | For                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------- |
+| `design/szczegoly/` | a design round: the fight details window, its canvas's sheets and the figures they draw |
 
 | Path           | For                                                                                                  |
 | -------------- | ---------------------------------------------------------------------------------------------------- |
