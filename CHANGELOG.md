@@ -34,7 +34,7 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 > wszystko może się zmienić w każdej chwili. Do czasu `1.0.0` czytaj wpisy oznaczone **Zmiana**
 > przed aktualizacją.
 
-## [Niewydane]
+## [0.25.0] — 2026-12-08
 
 - **Nowość** — Zakończona walka otwiera się żółtą ikoną wykresu na pasku panelu albo przyciskiem
   „Szczegóły” na półce, w osobnym oknie nad grą: przebieg tura po turze, kto czego użył, co na kim

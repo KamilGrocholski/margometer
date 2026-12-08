@@ -1,8 +1,8 @@
 {
-    "commit": "92773c7a522ef9ba7a78dc512ddb7128ca5b2836",
-    "version": "0.24.0-dev",
+    "commit": "cb5edcfae69b6e8f2694f1a04e313c949bc2b282",
+    "version": "0.25.0",
     "fight": "2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0",
-    "takenAt": "2026-12-08T19:56:47.160Z",
+    "takenAt": "2026-12-08T20:10:32.995Z",
     "shots": [
         {
             "name": "panel-ranking.png",
