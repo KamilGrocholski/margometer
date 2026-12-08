@@ -7897,7 +7897,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `boundaries` — `tests/tools/turn-count.test.ts`
 - `bounded` — `tests/core/granted-blow-rule.test.ts`, `tests/tools/turn-count.test.ts`
 - `bounds` — `tests/ui/panel-drag.test.ts`
-- `box` — in 9 files: `tests/`
+- `box` — in 10 files: `tests/`
 - `boxes` — `tests/e2e/panel-camera.ts`, `tests/e2e/panel-marks.spec.ts`
 - `breach` — `tests/repository/purity.test.ts`
 - `breaches` — `tests/repository/event-entries.test.ts`, `tests/repository/purity.test.ts`
@@ -7941,8 +7941,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `captcha` — `tests/e2e/panel-layer.spec.ts`
 - `capture` — `tests/runtime/live-fight.test.ts`
 - `capturedStamp` — `tests/runtime/margometer-runtime.test.ts`
-- `card` — in 14 files: `tests/`
-- `cards` — `tests/e2e/panel-camera.ts`
+- `card` — in 13 files: `tests/`
 - `carried` — in 14 files: `tests/`
 - `carrier` — `tests/ui/panel-element.test.ts`
 - `carrierNotes` — `tests/ui/panel-element.test.ts`
@@ -8140,7 +8139,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `destroyed` — `tests/ui/blow-vocabulary.test.ts`
 - `detail` — `tests/ports/browser-console.test.ts`, `tests/runtime/margonem-engine-search.test.ts`,
   `tests/simulation.ts`
-- `details` — `tests/ui/panel-details.test.ts`
+- `details` — `tests/tools/panel-shots.test.ts`, `tests/ui/panel-details.test.ts`
 - `develop` — `tests/repository/cited-paths.test.ts`, `tests/ui/panel-look.test.ts`
 - `developKept` — `tests/ui/panel-look.test.ts`
 - `developRules` — `tests/ui/panel-look.test.ts`
@@ -8818,9 +8817,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `opacityByClass` — `tests/ui/panel-look.test.ts`
 - `opaqueDepth` — `tests/repository/browser-support.test.ts`
 - `open` — in 6 files: `tests/`
-- `opened` — in 27 files: `tests/`
+- `opened` — in 28 files: `tests/`
 - `openedAt` — `tests/runtime/margometer-runtime.test.ts`, `tests/runtime/shelf-keeper.test.ts`,
   `tests/ui/panel-element.test.ts`
+- `openedClass` — `tests/e2e/panel-camera.ts`
 - `openedPart` — `tests/ui/level-drawn.test.ts`, `tests/ui/share-column.test.ts`
 - `openedShelf` — `tests/runtime/shelf.test.ts`
 - `opener` — in 10 files: `tests/`
@@ -10735,7 +10735,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `calls` — in 5 files: `tests/`
 - `candidate` — in 6 files: `tests/`
 - `card` — `tests/ui/card-window.test.ts`
-- `cardClass` — `tests/e2e/panel-camera.ts`
 - `caseKey` — `tests/tools/drill-report.test.ts`
 - `cast` — `tests/repository/captured-fight-register.test.ts`
 - `castIndex` — `tests/core/carried-figure.test.ts`
@@ -11026,6 +11025,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `open` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-words.test.ts`
 - `opened` — `tests/ui/panel-content.test.ts`
 - `openedAt` — in 6 files: `tests/`
+- `openedClasses` — `tests/e2e/panel-camera.ts`
 - `opener` — in 6 files: `tests/`
 - `openerTally` — `tests/tools/turn-reading.test.ts`
 - `opening` — `tests/markdown-document.ts`
@@ -17092,6 +17092,7 @@ suite's material.
 - `project/browser-lib.lock`
 - `screenshots/panel-card.png`
 - `screenshots/panel-deep.png`
+- `screenshots/panel-details.png`
 - `screenshots/panel-half-named.png`
 - `screenshots/panel-opened.png`
 - `screenshots/panel-ranking.png`

@@ -5,6 +5,14 @@
 A damage meter for [Margonem](https://www.margonem.pl/) — live fight statistics in a panel over the
 game. SKADA or Details!, for Margonem.
 
+## See it live
+
+**[kamilgrocholski.github.io/margometer][preview]** replays a recorded fight in your browser, with
+no game behind it, and opens with the install: what you need first, the button, and the version
+behind it.
+
+[preview]: https://kamilgrocholski.github.io/margometer/
+
 <table>
 <tr>
 <td valign="top" align="center">
@@ -37,6 +45,13 @@ alt="The combatant's card open beside the panel">
 <br><sub><b>The card</b></sub>
 </td>
 </tr>
+<tr>
+<td colspan="2" align="center">
+<img src="screenshots/panel-details.png" width="800"
+alt="The details window of a fight that ended, over the game: the fight turn by turn">
+<br><sub><b>Fight details</b></sub>
+</td>
+</tr>
 </table>
 
 ## Install
@@ -57,11 +72,3 @@ An installed copy checks for a newer version on its own.
 [latest]: https://github.com/KamilGrocholski/margometer/releases/latest
 [tampermonkey]: https://www.tampermonkey.net/
 [violentmonkey]: https://violentmonkey.github.io/
-
-## See it live
-
-**[kamilgrocholski.github.io/margometer][preview]** replays a recorded fight in your browser, with
-no game behind it, and opens with the install: what you need first, the button, and the version
-behind it.
-
-[preview]: https://kamilgrocholski.github.io/margometer/

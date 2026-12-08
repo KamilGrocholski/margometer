@@ -88,8 +88,10 @@ export const UNDERWAY_ENTRY = 78;
 /**
  * Wide enough that a card opens beside the panel rather than over it: a card takes whichever side
  * has room (`src/ui/panel-drag.ts`), and a window holding the panel alone flips it onto the figures.
+ * Tall enough that the details window stands at its own height, which the page's less the inset
+ * would otherwise cut (`src/ui/panel-look.ts`).
  */
-const VIEWPORT = { width: 1280, height: 900 };
+const VIEWPORT = { width: 1280, height: 920 };
 /**
  * Strips are addressed by position, never by their Polish label (L2): two nouns, then two
  * directions (`src/ui/panel-screen.ts`), so the fourth is damage taken.
@@ -120,11 +122,17 @@ export function composePanelShots(): PanelShot[] {
             // A person's row and not the first mark wearing a card: the fight's line wears one too.
             steps: [taken, { doesHover: true, mark: PANEL_MARK.row, at: 0 }],
         },
-        // The one picture of a fight that ended: a fight is kept where it reaches its end.
+        // The pictures of a fight that ended: a fight is kept where it reaches its end.
         {
             name: "panel-shelf.png",
             moment: SHOT_MOMENT.over,
             steps: [{ doesHover: false, mark: PANEL_MARK.shelf, at: 0 }],
+        },
+        {
+            // The bar's chart, the one mark of its kind while the shelf stays shut.
+            name: "panel-details.png",
+            moment: SHOT_MOMENT.over,
+            steps: [{ doesHover: false, mark: PANEL_MARK.detailsOpen, at: 0 }],
         },
     ];
     assert(shots.length <= SHOTS_MAXIMUM, "a set stays inside its bound");
@@ -299,7 +307,7 @@ export async function writeShot(
 ): Promise<void> {
     const served = { html, scriptName: USERSCRIPT_NAME, script: bundle, viewport: VIEWPORT };
     const page = await openPanelPage(browser, served, shot.steps);
-    const boxes = await readPanelBoxes(page, CLASS.helper, CLASS.card);
+    const boxes = await readPanelBoxes(page, CLASS.helper, [CLASS.card, CLASS.details]);
     if (boxes === null) {
         await closePanelPage(page);
         throw new PanelShotError(`${shot.name}: a window stands nowhere on the page`);
@@ -308,8 +316,8 @@ export async function writeShot(
 }
 
 /**
- * The frame: from the leftmost window or card to the right edge, from the top to the lowest, with
- * the sheet's inset as air. ⚠️ **A panel that did not reach the corner is refused here**, the one
+ * The frame: from the leftmost window, card or details window to the right edge, from the top to
+ * the lowest, with the sheet's inset as air. ⚠️ **A panel that did not reach the corner is refused here**, the one
  * failure a picture hides: a set taken off a panel standing where it opened looks finished too.
  */
 export function composeShotClip(boxes: readonly PanelBox[], viewportWidth: number): PanelBox {

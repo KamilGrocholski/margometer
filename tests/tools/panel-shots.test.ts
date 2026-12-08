@@ -142,13 +142,27 @@ Deno.test("a moment is where in the fight the picture is taken", () => {
     assertStrictEquals(lookupShotEntry(SHOT_MOMENT.over, 99), 99, "the end of the fight");
 });
 
-Deno.test("the set is taken at both moments, and the shelf at only the end", () => {
+Deno.test("the set is taken at both moments, and the shelf and the details at only the end", () => {
     const shots = composePanelShots();
     assert(shots.every((shot) => shot.name.endsWith(".png")), "every picture is named as one");
     const underway = shots.filter((shot) => shot.moment === SHOT_MOMENT.underway);
-    assertStrictEquals(underway.length, shots.length - 1, "every picture but one is of it going");
+    assertStrictEquals(underway.length, shots.length - 2, "every picture but two is of it going");
     const over = shots.filter((shot) => shot.moment === SHOT_MOMENT.over).map((shot) => shot.name);
-    assertEquals(over, ["panel-shelf.png"], "and that one is the shelf, kept where a fight ends");
+    assertEquals(
+        over,
+        ["panel-shelf.png", "panel-details.png"],
+        "and those are what a fight kept where it ends opens: its shelf, and its details",
+    );
+});
+
+Deno.test("the details are photographed opened, by the one press that opens them", () => {
+    const details = composePanelShots().find((shot) => shot.name === "panel-details.png");
+    assertExists(details, "the set has a picture of the details window");
+    assertEquals(
+        details.steps,
+        [{ doesHover: false, mark: PANEL_MARK.detailsOpen, at: 0 }],
+        "the bar's chart, with the shelf shut so that no row's mark comes first",
+    );
 });
 
 Deno.test("the card is photographed over a person's row, never over the fight's line", () => {
@@ -181,6 +195,12 @@ Deno.test("a frame holds the windows and their card, from the leftmost to the co
     const withCard = composeShotClip([panel, standing, card], VIEWPORT_WIDTH);
     assertStrictEquals(withCard.x, card.x - PLACE.insetPixels, "the card widens the frame");
     assertStrictEquals(withCard.height, 640 + PLACE.insetPixels, "and deepens it");
+    const details = { x: PLACE.insetPixels, y: PLACE.insetPixels, width: 1264, height: 904 };
+    assertEquals(
+        composeShotClip([panel, standing, details], VIEWPORT_WIDTH),
+        { x: 0, y: 0, width: VIEWPORT_WIDTH, height: PLACE.insetPixels + 904 + PLACE.insetPixels },
+        "the details window takes the frame from edge to edge",
+    );
 });
 
 Deno.test("a panel that never reached its corner is refused, not photographed", () => {

@@ -79,21 +79,24 @@ async function routePanelPage(page: Page, served: PanelServed): Promise<void> {
 }
 
 /**
- * The panel, then the window beside it, then the card where one is open and has a width. Null where
- * either window stands nowhere, which a picture would otherwise hide.
+ * The panel, then the window beside it, then each opened window — a card, the details window — where
+ * one is open and has a width. Null where either window stands nowhere, which a picture would
+ * otherwise hide.
  */
 export async function readPanelBoxes(
     page: Page,
     helperClass: string,
-    cardClass: string,
+    openedClasses: readonly string[],
 ): Promise<PanelBox[] | null> {
     const panel = await page.locator(HOST_SELECTOR).boundingBox();
     const standing = await page.locator(`${HOST_SELECTOR} .${helperClass}`).boundingBox();
     if (panel === null || standing === null) return null;
-    const cards = page.locator(`${HOST_SELECTOR} .${cardClass}`);
-    const card = await cards.count() === 0 ? null : await cards.first().boundingBox();
     const boxes = [panel, standing];
-    if (card !== null && card.width > 0) boxes.push(card);
+    for (const openedClass of openedClasses) {
+        const opened = page.locator(`${HOST_SELECTOR} .${openedClass}`);
+        const box = await opened.count() === 0 ? null : await opened.first().boundingBox();
+        if (box !== null && box.width > 0) boxes.push(box);
+    }
     return boxes;
 }
 

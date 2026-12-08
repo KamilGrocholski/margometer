@@ -5,6 +5,13 @@
 Licznik obrażeń do [Margonem](https://www.margonem.pl/) — statystyki walki na żywo, w panelu nad
 grą. SKADA albo Details!, dla Margonem.
 
+## Zobacz na żywo
+
+**[kamilgrocholski.github.io/margometer][preview]** odtwarza nagraną walkę w przeglądarce, bez gry,
+i otwiera się instalacją: co trzeba mieć, przycisk i wersja za nim.
+
+[preview]: https://kamilgrocholski.github.io/margometer/
+
 <table>
 <tr>
 <td valign="top" align="center">
@@ -37,6 +44,13 @@ alt="Karta postaci otwarta obok panelu">
 <br><sub><b>Karta postaci</b></sub>
 </td>
 </tr>
+<tr>
+<td colspan="2" align="center">
+<img src="screenshots/panel-details.png" width="800"
+alt="Okno szczegółów zakończonej walki nad grą: przebieg tura po turze">
+<br><sub><b>Szczegóły walki</b></sub>
+</td>
+</tr>
 </table>
 
 ## Instalacja
@@ -56,10 +70,3 @@ Zainstalowana kopia sama sprawdza, czy jest nowsza wersja.
 [latest]: https://github.com/KamilGrocholski/margometer/releases/latest
 [tampermonkey]: https://www.tampermonkey.net/
 [violentmonkey]: https://violentmonkey.github.io/
-
-## Zobacz na żywo
-
-**[kamilgrocholski.github.io/margometer][preview]** odtwarza nagraną walkę w przeglądarce, bez gry,
-i otwiera się instalacją: co trzeba mieć, przycisk i wersja za nim.
-
-[preview]: https://kamilgrocholski.github.io/margometer/
