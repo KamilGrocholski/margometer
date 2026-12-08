@@ -9,6 +9,7 @@ import { assert } from "@std/assert/assert";
 import * as errors from "#/libs/errors.ts";
 import type { DecoderTables } from "#/src/core/fight-decoder.ts";
 import { composeFightView, type SessionOptions } from "#/src/core/fight-session.ts";
+import type { FightTurnTables } from "#/src/core/fight-turns.ts";
 import type { KeyValueStore, StoreUnavailable } from "#/src/ports/browser-store.ts";
 import {
     MargonemEngineAlreadyWrapped,
@@ -42,7 +43,7 @@ import type { RuntimeFailure } from "./failure-fate.ts";
 import { writeLiveCallsFile, writeShownFightFile } from "./fight-handover.ts";
 import { lookupShownFight } from "./fight-state.ts";
 import { initLiveFight, type LiveFight } from "./live-fight.ts";
-import { renderFrame } from "./panel-frame.ts";
+import { type DetailsMemo, renderFrame } from "./panel-frame.ts";
 import {
     deleteWindowSize,
     readStorageChoice,
@@ -70,7 +71,8 @@ import type { PanelDocument, PanelElement } from "#/src/ui/panel-document.ts";
 import type { PanelPlacement, PanelViewport } from "#/src/ui/panel-drag.ts";
 import { initPanelView, type PanelView } from "#/src/ui/panel-element.ts";
 import { PANEL_INTENT, type PanelIntent } from "#/src/ui/panel-intent.ts";
-import { createScreenState, type ScreenState } from "#/src/ui/panel-screen.ts";
+import { DETAILS_TAB, INSPECTED } from "#/src/ui/panel-details.ts";
+import { createScreenState, type ScreenState, SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
 import { ROWS_BESIDE_THE_STATUSES, type TranslateLabel } from "#/src/ui/panel-words.ts";
 import { GestureDropped, RegionUndrawn } from "#/src/ui/view-failure.ts";
 
@@ -100,6 +102,7 @@ export interface RuntimePorts {
 export interface RuntimeTables {
     decoder: DecoderTables;
     tooltip: TooltipTables;
+    details: FightTurnTables;
 }
 
 export interface RuntimeOptions {
@@ -133,6 +136,7 @@ interface RuntimeState {
     hasFrameRefused: boolean;
     isMounted: boolean;
     isStoodDown: boolean;
+    detailsMemo: DetailsMemo;
 }
 
 /** How a search ends, and the one thing it says on the way. Each is said once. */
@@ -291,6 +295,7 @@ export function initRuntime(ports: RuntimePorts, options: RuntimeOptions): Runti
             hasFrameRefused: false,
             isMounted: false,
             isStoodDown: false,
+            detailsMemo: { choice: null, fightState: null, drawn: null },
         };
         builtState = state;
         state.search = initMargonemEngineSearch({
@@ -444,6 +449,8 @@ function onFrame(state: RuntimeState): void {
         tables: state.options.tables.tooltip,
         translate: state.translate,
         world: state.ports.surroundings.readWorld(),
+        detailsTables: state.options.tables.details,
+        detailsMemo: state.detailsMemo,
     });
     assert(!state.isStale, "a frame asks for no second frame of its own");
     if (state.isMounted) return;
@@ -499,6 +506,16 @@ function onRuntimeIntent(state: RuntimeState, intent: PanelIntent): void {
         // A row released after a fight ending pushed it off the shelf moves nothing, as a pin on
         // it does: the frame that fight asked for already shows the shelf as it is.
         case PANEL_INTENT.showKept: {
+            const openedAt = intent.openedAt;
+            if (!state.keeper.getFights().some((keptFight) => keptFight.openedAt === openedAt)) {
+                shouldDraw = false;
+                break;
+            }
+            shouldDraw = executeScreenIntent(state.screen, intent);
+            break;
+        }
+        // The same for the details window: a fight pushed off the shelf has nothing to open.
+        case PANEL_INTENT.openDetails: {
             const openedAt = intent.openedAt;
             if (!state.keeper.getFights().some((keptFight) => keptFight.openedAt === openedAt)) {
                 shouldDraw = false;
@@ -912,10 +929,73 @@ export function executeScreenIntent(screen: ScreenState, intent: PanelIntent): b
             case PANEL_INTENT.pin:
                 hasMoved = false;
                 break;
+            case PANEL_INTENT.openDetails:
+                assert(Number.isSafeInteger(intent.openedAt), "a fight is opened by a moment");
+                screen.details = {
+                    openedAt: intent.openedAt,
+                    tab: DETAILS_TAB.overview,
+                    side: SIDE_CHOICE.everyone,
+                    turnIndex: null,
+                    inspected: null,
+                    combatantId: null,
+                    skillName: null,
+                };
+                hasMoved = true;
+                break;
+            case PANEL_INTENT.closeDetails:
+                hasMoved = screen.details !== null;
+                screen.details = null;
+                break;
+            default:
+                hasMoved = executeDetailsIntent(screen, intent);
+                break;
         }
     }
     verifyScreenState(screen);
     return hasMoved;
+}
+
+/**
+ * A choice made inside the details window, which moves nothing where no window stands: a release
+ * landing after the window closed under it.
+ */
+function executeDetailsIntent(screen: ScreenState, intent: PanelIntent): boolean {
+    const details = screen.details;
+    if (details === null) return false;
+    switch (intent.kind) {
+        case PANEL_INTENT.detailsTab:
+            screen.details = { ...details, tab: intent.tab };
+            return true;
+        case PANEL_INTENT.detailsSide:
+            screen.details = { ...details, side: intent.side };
+            return true;
+        case PANEL_INTENT.pinTurn:
+            assert(intent.turnIndex >= 0, "a turn is pinned by its place in the record, from none");
+            screen.details = { ...details, turnIndex: intent.turnIndex, inspected: null };
+            return true;
+        case PANEL_INTENT.choosePerson: {
+            // A person's own tabs keep their tab; from any other, the person's tab is where they are.
+            const isOwnTab = details.tab === DETAILS_TAB.cooldowns ||
+                details.tab === DETAILS_TAB.person;
+            screen.details = {
+                ...details,
+                tab: isOwnTab ? details.tab : DETAILS_TAB.person,
+                combatantId: intent.combatantId,
+                inspected: { kind: INSPECTED.person, combatantId: intent.combatantId },
+            };
+            return true;
+        }
+        case PANEL_INTENT.inspect: {
+            const inspected = intent.inspected;
+            const skillName = inspected.kind === INSPECTED.skill
+                ? inspected.skillName
+                : details.skillName;
+            screen.details = { ...details, inspected, skillName };
+            return true;
+        }
+        default:
+            assert(false, "every intent outside the window is the screen's own");
+    }
 }
 
 /**

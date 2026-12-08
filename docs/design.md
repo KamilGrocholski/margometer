@@ -910,6 +910,7 @@ export function presentHelper(
 ): HelperContent;
 // and presentOpenedLevel, presentPairLevel, presentPartLevel, presentUnnamedLevel…, presentCard
 // beside them
+export function presentDetails(fight: DetailsFight, choice: DetailsChoice): DetailsContent;
 
 export function initPanelView(document: PanelDocument, options: PanelViewOptions): PanelView;
 export interface PanelViewOptions {
@@ -927,6 +928,8 @@ export interface PanelView {
     render(shown: ShownScreen): RenderReport;
     renderWaiting(waiting: WaitingContent): RenderReport;
     renderHelper(helper: HelperContent | HelperAbsence, isCollapsed: boolean): RenderReport;
+    /** The details window of a kept fight, or none drawn (ADR 0058). */
+    renderDetails(details: DetailsContent | DetailsAbsence | null): RenderReport;
 }
 /** A region that could not draw stands undrawn in place. */
 export interface RenderReport {
@@ -957,7 +960,14 @@ export type PanelIntent =
     | { kind: "options" }
     | { kind: "show-kept"; openedAt: number }
     | { kind: "show-live" }
-    | { kind: "pin"; openedAt: number };
+    | { kind: "pin"; openedAt: number }
+    | { kind: "open-details"; openedAt: number }
+    | { kind: "close-details" }
+    | { kind: "details-tab"; tab: DetailsTab }
+    | { kind: "details-side"; side: PanelSideChoice }
+    | { kind: "pin-turn"; turnIndex: number }
+    | { kind: "choose-person"; combatantId: number }
+    | { kind: "inspect"; inspected: Inspected };
 ```
 
 The intents carry `develop`'s presses, its two folds as one `fold` naming the window, and add what
@@ -1064,14 +1074,17 @@ listener ─ reads a PanelIntent off data-* (isOneOf; unknown → GestureDropped
 ```
 1. replayAuraStandings → presentTooltipRows → tooltip.writeRows → a failure → a "region" defect
 2. replayAuraStandings → presentHelper → renderHelper → undrawn → "region" defects
-3. the ledger as it stands → the panel's defects, drawn this frame
-4. tallyFightFigures → verifyFightFigures → presentScreen → render → undrawn → "region" defects
+3. a details window open → replayFightTurns → verifyFightTurns → presentDetails → renderDetails,
+   again only where the choice or the kept fight changed; a broken invariant → a "reading" defect
+   and the window saying it could not be read
+4. the ledger as it stands → the panel's defects, drawn this frame
+5. tallyFightFigures → verifyFightFigures → presentScreen → render → undrawn → "region" defects
    nothing to stand on → renderWaiting; a broken invariant → a "reading" defect, unread
    a kept fight stood on that no longer reads → renderWaiting, saying so, and when and where
    a kept fight stood on → the live fight tallied for its shelf row alone, under its own guard:
    a broken invariant → a "reading" defect and no live row, the kept fight drawn
-5. Caught in any step → that step's defect; the rest of the frame goes on
-6. the first frame mounts the panel
+6. Caught in any step → that step's defect; the rest of the frame goes on
+7. the first frame mounts the panel
 ```
 
 How many calls fall into one frame the recordings do not say, because they carry no time. What is

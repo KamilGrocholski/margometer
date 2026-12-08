@@ -154,8 +154,8 @@ Deno.test("the panel goes into a shadow root, under a name of ours", () => {
     assertStrictEquals(host.children.length, 0, "nothing is put beside the root");
     assertStrictEquals(
         host.shadow.length,
-        5,
-        "the look, the bar, the panel, the detail, and the window beside it",
+        6,
+        "the look, the bar, the panel, the detail, the window beside it and the details window",
     );
 });
 
@@ -1685,7 +1685,7 @@ Deno.test("a region that cannot be drawn is replaced by itself, and the rest sta
         [formatUndrawn("list")],
         "and the region that failed says so in its own place, naming itself",
     );
-    assertStrictEquals(host.shadow?.length, 5, "while both windows keep their shape");
+    assertStrictEquals(host.shadow?.length, 6, "while every window keeps its shape");
     const bar = getElementsWithin(host).find((drawn) => drawn.className === "MargoMeter-titlebar");
     assert(
         bar?.textContent.endsWith(PANEL_WORDS.title),

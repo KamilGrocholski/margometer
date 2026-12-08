@@ -9,6 +9,7 @@
 import type { VocabularyWord } from "#/libs/vocabulary.ts";
 import type { TypeStep, WindowSizes } from "./panel-choice.ts";
 import type { OpenedPart, PanelUnnamedEnd } from "./panel-content.ts";
+import type { DetailsChoice } from "./panel-details.ts";
 import {
     getDirectionWordsForMetric,
     getWordsForNoun,
@@ -68,6 +69,8 @@ export interface ScreenState {
     typeStep: TypeStep;
     /** How big a reader made each window by its corner, kept beside the folds (ADR 0013). */
     windowSizes: WindowSizes;
+    /** The details window a kept fight opened, and what the reader chose in it (ADR 0058). */
+    details: DetailsChoice | null;
 }
 
 export interface ScreenStrip {
@@ -142,6 +145,7 @@ export function createScreenState(
         isHelperCollapsed,
         typeStep,
         windowSizes,
+        details: null,
     };
     return state;
 }

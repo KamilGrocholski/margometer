@@ -26,6 +26,8 @@ import {
     COUNTED_NOUN_WORDS,
     DEFENCE_WORD_BY_KEY,
     DESTROYED_WORD_BY_KEY,
+    DETAILS_NOTES,
+    DETAILS_WORDS,
     ELEMENT_WORD_BY_KEY,
     EVERY_SLOT_PINNED_ANSWER,
     FIGHT_CARD_WORDS,
@@ -100,6 +102,7 @@ import {
     PROFESSION_WORD_BY_KEY,
     REGION_WORDS,
     ROWS_BESIDE_THE_STATUSES,
+    STATUS_WORD_BY_KEY,
     STORE_MADE_ROOM_ANSWER,
     STORE_REFUSED_ANSWER,
 } from "#/src/ui/panel-words.ts";
@@ -349,6 +352,8 @@ const TABLES = {
     PROC_WORD_BY_KEY,
     PROFESSION_WORD_BY_KEY,
     HELPER_WORDS,
+    DETAILS_WORDS,
+    STATUS_WORD_BY_KEY,
 };
 
 /** Every member of each closed set, read off its vocabulary, so a fifth state is read too. */
@@ -481,6 +486,7 @@ function getSaid(): Said[] {
         }
     }
     add("suspicions", ENDING.fullStop, getSentencesFromSuspicions());
+    add("DETAILS_NOTES", ENDING.fullStop, Object.values(DETAILS_NOTES));
     // ⚠️ **Every table the module keeps, and every word it hands out that a table does not.**
     // Measured 2026-09-18 by putting `oth_dmg` into the first worded value of every table in
     // `src/ui/panel-words.ts` and running this file: all but one lit, and the one that did not

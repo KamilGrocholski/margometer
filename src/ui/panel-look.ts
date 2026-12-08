@@ -18,6 +18,7 @@ import {
 } from "./panel-choice.ts";
 import { type Colour, formatColour, SIGNAL } from "./panel-palette.ts";
 import { RANKING_ROWS } from "./panel-content.ts";
+import { MARK_SHAPE, MARK_TONE, type MarkShape, type MarkTone } from "./panel-details.ts";
 
 /**
  * What follows the type: every length the sheet and the panel spend that a step of type moves.
@@ -59,6 +60,13 @@ export interface TypeTokens {
      * and never a rank or a share, and it is the second thing standing over somebody else's game.
      */
     helperWidthPixels: number;
+    /**
+     * The details window a kept fight opens (ADR 0058), as large as the browser window allows and
+     * never larger, and the inspector standing at its right.
+     */
+    detailsWidthPixels: number;
+    detailsHeightPixels: number;
+    inspectorWidthPixels: number;
 }
 
 /** How many columns a card stands in: one, or two where one stands too tall (ADR 0033). */
@@ -216,6 +224,48 @@ export const CLASS = {
     helperPipLit: "helper-pip-lit",
     /** The corner a window is sized by, in either window (ADR 0013). */
     sizeGrip: "size-grip",
+    /** The details window a kept fight opens (ADR 0058), and everything inside it. */
+    details: "MargoMeter-details",
+    detailsHidden: "details-hidden",
+    detailsOpen: "details-open",
+    detailsBar: "details-bar",
+    detailsTitle: "details-title",
+    detailsSubtitle: "details-subtitle",
+    detailsTabs: "details-tabs",
+    detailsControl: "details-control",
+    detailsChosen: "details-chosen",
+    detailsClose: "details-close",
+    detailsBody: "details-body",
+    detailsMain: "details-main",
+    detailsInspector: "details-inspector",
+    detailsReadout: "details-readout",
+    detailsBlock: "details-block",
+    detailsHeading: "details-heading",
+    detailsQuiet: "details-quiet",
+    detailsControls: "details-controls",
+    detailsTiles: "details-tiles",
+    detailsTile: "details-tile",
+    detailsFigure: "details-figure",
+    detailsChart: "details-chart",
+    detailsAxis: "details-axis",
+    detailsTick: "details-tick",
+    detailsColumn: "details-column",
+    detailsRow: "details-row",
+    detailsRowHeading: "details-row-heading",
+    detailsRowIndented: "details-row-indented",
+    detailsRowTall: "details-row-tall",
+    detailsLabel: "details-label",
+    detailsTrack: "details-track",
+    detailsMark: "details-mark",
+    detailsPin: "details-pin",
+    detailsList: "details-list",
+    detailsListRow: "details-list-row",
+    detailsLegend: "details-legend",
+    detailsNote: "details-note",
+    detailsFacts: "details-facts",
+    detailsPress: "details-press",
+    /** The cell of a list row that takes the room left, and gives way first. */
+    detailsGrow: "details-grow",
 } as const;
 
 /**
@@ -255,7 +305,9 @@ export const LAYER = {
     section: "1",
     grip: "1",
     helper: "2",
-    card: "3",
+    /** The details window stands over both windows and under the card a hint opens over it. */
+    details: "3",
+    card: "4",
 } as const;
 
 /**
@@ -269,6 +321,8 @@ export const LAYER = {
  * recording on 2026-10-11. The bar asks less than any of them (ADR 0055). The card's bound and the
  * window beside are ADR 0013's at 12 and 13px; at 14px, its 250 and 210 at 11px, scaled and made
  * even.
+ * The details window is the round's drawing at 13px, 1360 by 980 with a 330-pixel inspector
+ * (`design/szczegoly/`, 2026-12-08), and at the other two steps those scaled by the type, made even.
  */
 export const TYPE_TOKENS: { readonly [Step in TypeStep]: TypeTokens } = {
     [TYPE_STEP.small]: {
@@ -284,6 +338,9 @@ export const TYPE_TOKENS: { readonly [Step in TypeStep]: TypeTokens } = {
         meterWidthPixels: 274,
         cardWidthPixelsMaximum: 272,
         helperWidthPixels: 228,
+        detailsWidthPixels: 1256,
+        detailsHeightPixels: 904,
+        inspectorWidthPixels: 304,
     },
     [TYPE_STEP.medium]: {
         fontPixels: 13,
@@ -298,6 +355,9 @@ export const TYPE_TOKENS: { readonly [Step in TypeStep]: TypeTokens } = {
         meterWidthPixels: 306,
         cardWidthPixelsMaximum: 296,
         helperWidthPixels: 248,
+        detailsWidthPixels: 1360,
+        detailsHeightPixels: 980,
+        inspectorWidthPixels: 330,
     },
     [TYPE_STEP.large]: {
         fontPixels: 14,
@@ -312,6 +372,9 @@ export const TYPE_TOKENS: { readonly [Step in TypeStep]: TypeTokens } = {
         meterWidthPixels: 316,
         cardWidthPixelsMaximum: 318,
         helperWidthPixels: 268,
+        detailsWidthPixels: 1464,
+        detailsHeightPixels: 1056,
+        inspectorWidthPixels: 356,
     },
 };
 
@@ -353,6 +416,8 @@ const SIDES_TRACK_HEIGHT_PIXELS = SPACE_PIXELS.small;
 const ROW_SIDE_WIDTH_PIXELS = 2;
 /** One stripe of the mask a row standing apart wears; the gap after it is as wide again. */
 const MASK_STRIPE_PIXELS = 4;
+const DETAILS_SHAPE_PREFIX = "details-shape-";
+const DETAILS_TONE_PREFIX = "details-tone-";
 /** Every heading the panel draws stands its letters apart by the same; the title by less. */
 const HEADING_LETTER_SPACING_EM = 0.08;
 const TITLE_LETTER_SPACING_EM = 0.06;
@@ -595,6 +660,15 @@ export function composeOptionsStepClass(step: TypeStep): string {
     return `${CLASS.optionsStep}-${step}`;
 }
 
+/** The classes a mark of the details window wears: what it is, its shape, and its tone. */
+export function composeDetailsMarkClass(shape: MarkShape, tone: MarkTone): string {
+    return `${CLASS.detailsMark} ${DETAILS_SHAPE_PREFIX}${shape} ${composeDetailsToneClass(tone)}`;
+}
+
+export function composeDetailsToneClass(tone: MarkTone): string {
+    return `${DETAILS_TONE_PREFIX}${tone}`;
+}
+
 export function composeStyleSheet(step: TypeStep): string {
     return composeStyleSheetForTokens(TYPE_TOKENS[step]);
 }
@@ -604,7 +678,7 @@ export function composeStyleSheetForTokens(tokens: Readonly<TypeTokens>): string
     return `${composeFrameRules(tokens)}${composeRegionRules(tokens)}` +
         `${composeOptionsRules(tokens)}` +
         `${composeListRules(tokens)}${composeRowRules(tokens)}${composeUnderListRules()}` +
-        `${composeCardRules(tokens)}${composeHelperRules(tokens)}`;
+        `${composeCardRules(tokens)}${composeHelperRules(tokens)}${composeDetailsRules(tokens)}`;
 }
 
 /**
@@ -1272,6 +1346,155 @@ function composeHelperRules(tokens: TypeTokens): string {
         `.${CLASS.helperPip}.${CLASS.helperPipLit}{background:currentColor;}` +
         `.${CLASS.helper}.${CLASS.helperFolded} .${CLASS.sizeGrip}{display:none;}` +
         composeSizeGripRules();
+}
+
+/**
+ * The details window (ADR 0058): one fixed box over the middle of the browser window, never larger
+ * than it, whose charts are spans placed by a share of their track. A mark states its own colour,
+ * where it has one, as its ink: a band fills with it, a glyph and a tick ink with it, and a tone
+ * says how. A mark prints no word, so a fill dimmed is no ink dimmed.
+ */
+function composeDetailsRules(tokens: TypeTokens): string {
+    const [text, quiet, suspect, defect] = ["text", "quiet", "suspect", "defect"].map((name) =>
+        `var(${VARIABLE_PREFIX}${name})`
+    );
+    const [surface, raised, track, border] = ["surface", "raised", "track", "border"].map((name) =>
+        `var(${VARIABLE_PREFIX}${name})`
+    );
+    const [half, small, wide, radius, radiusSmall, rowHeight] = [
+        "half",
+        "small",
+        "wide",
+        "radius",
+        "radius-small",
+        "row-height",
+    ].map((name) => `var(${VARIABLE_PREFIX}${name})`);
+    const region = `var(${VARIABLE_PREFIX}region-down) var(${VARIABLE_PREFIX}region-across)`;
+    const rule = `${RULE_WIDTH_PIXELS}px solid ${border}`;
+    const mark = `.${CLASS.detailsMark}`;
+    const [diamond, tick, cross, dot] = [
+        MARK_SHAPE.diamond,
+        MARK_SHAPE.tick,
+        MARK_SHAPE.cross,
+        MARK_SHAPE.dot,
+    ].map((shapeName) => `${mark}.${DETAILS_SHAPE_PREFIX}${shapeName}`);
+    const [faint, stripes, gap, ready, early, lost, hushed] = [
+        MARK_TONE.faint,
+        MARK_TONE.stripes,
+        MARK_TONE.gap,
+        MARK_TONE.ready,
+        MARK_TONE.early,
+        MARK_TONE.lost,
+        MARK_TONE.quiet,
+    ].map((toneName) => `.${composeDetailsToneClass(toneName)}`);
+    const inset = 2 * PLACE.insetPixels;
+    const labelWidth = Math.round(tokens.inspectorWidthPixels / 2);
+    return `.${CLASS.details}{position:fixed;box-sizing:border-box;` +
+        `left:0;right:0;top:0;bottom:0;margin:auto;z-index:${LAYER.details};` +
+        `width:min(${tokens.detailsWidthPixels}px,calc(100vw - ${inset}px));` +
+        `height:min(${tokens.detailsHeightPixels}px,calc(100vh - ${inset}px));` +
+        `display:flex;flex-direction:column;font:${composeFontBody(tokens)};` +
+        `color:${text};background:${surface};border:${rule};border-radius:${radius};}` +
+        `.${CLASS.details}.${CLASS.detailsHidden}{display:none;}` +
+        `.${CLASS.detailsOpen}{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}` +
+        `.${CLASS.detailsBar}{flex:none;display:flex;align-items:center;gap:${small};` +
+        `padding:${half} ${wide};background:${raised};border-bottom:${rule};` +
+        `border-radius:${radius} ${radius} 0 0;font:${composeFontTitle(tokens)};` +
+        `white-space:nowrap;overflow:hidden;${NO_SELECTION}}` +
+        `.${CLASS.detailsTitle}{flex:none;font-weight:600;` +
+        `letter-spacing:${TITLE_LETTER_SPACING_EM}em;}` +
+        `.${CLASS.detailsSubtitle}{flex:0 1 auto;min-width:0;overflow:hidden;` +
+        `text-overflow:ellipsis;color:${quiet};}` +
+        `.${CLASS.detailsTabs}{flex:none;display:flex;gap:${half};margin-left:${wide};}` +
+        `.${CLASS.detailsControls}{display:flex;flex-wrap:wrap;gap:${half};margin:${small} 0;}` +
+        `.${CLASS.detailsControl}{display:inline-flex;align-items:center;justify-content:center;` +
+        `box-sizing:border-box;min-width:${TARGET_PIXELS_MINIMUM}px;` +
+        `min-height:${TARGET_PIXELS_MINIMUM}px;padding:0 ${small};border:${rule};` +
+        `border-radius:${radiusSmall};color:${quiet};background:${surface};cursor:pointer;` +
+        `white-space:nowrap;}` +
+        `.${CLASS.detailsControl}:hover{color:${text};}` +
+        `.${CLASS.detailsControl}.${CLASS.detailsChosen}{color:${text};background:${track};}` +
+        `.${CLASS.detailsClose}{margin-left:auto;}` +
+        `.${CLASS.detailsBody}{flex:1 1 auto;min-height:0;display:flex;}` +
+        `.${CLASS.detailsMain},.${CLASS.detailsInspector}{min-height:0;overflow-y:auto;` +
+        `overscroll-behavior:contain;box-sizing:border-box;padding:${region};}` +
+        `.${CLASS.detailsMain}{flex:1 1 auto;min-width:0;}` +
+        `.${CLASS.detailsInspector}{flex:none;width:${tokens.inspectorWidthPixels}px;` +
+        `border-left:${rule};background:${raised};}` +
+        `.${CLASS.detailsReadout}{flex:none;padding:${half} ${wide};border-top:${rule};` +
+        `color:${quiet};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}` +
+        `.${CLASS.detailsBlock}{margin-bottom:${wide};}` +
+        `.${CLASS.detailsHeading}{display:flex;flex-wrap:wrap;align-items:baseline;` +
+        `gap:${small};font-weight:600;}` +
+        `.${CLASS.detailsQuiet},.${CLASS.detailsNote}{font-size:${tokens.fontSmallPixels}px;` +
+        `font-weight:400;color:${quiet};}` +
+        `.${CLASS.detailsNote}{margin-top:${small};}` +
+        `.${CLASS.detailsTiles}{display:flex;flex-wrap:wrap;gap:${small};}` +
+        `.${CLASS.detailsTile}{flex:1 1 ${labelWidth}px;display:flex;flex-direction:column;` +
+        `padding:${small} ${wide};background:${raised};border:${rule};` +
+        `border-radius:${radiusSmall};}` +
+        `.${CLASS.detailsFigure}{font-weight:600;font-variant-numeric:tabular-nums;}` +
+        `.${CLASS.detailsChart}{display:flex;flex-direction:column;gap:${half};` +
+        `margin-top:${small};}` +
+        `.${CLASS.detailsRow}{display:flex;gap:${small};min-height:${rowHeight};}` +
+        `.${CLASS.detailsRowTall}{min-height:calc(2 * ${rowHeight});}` +
+        `.${CLASS.detailsLabel}{flex:none;width:${labelWidth}px;display:flex;` +
+        `flex-direction:column;justify-content:center;overflow:hidden;white-space:nowrap;` +
+        `text-overflow:ellipsis;line-height:${tokens.lineHeightTitlePixels}px;}` +
+        `.${CLASS.detailsRowHeading} .${CLASS.detailsLabel}{font-weight:600;}` +
+        `.${CLASS.detailsRowIndented} .${CLASS.detailsLabel}{box-sizing:border-box;` +
+        `padding-left:${wide};}` +
+        `.${CLASS.detailsTrack}{position:relative;flex:1 1 auto;min-width:0;` +
+        `background:${track};border-radius:${radiusSmall};}` +
+        `.${CLASS.detailsAxis} .${CLASS.detailsTrack}{background:transparent;}` +
+        `.${CLASS.detailsTick}{position:absolute;top:0;bottom:0;padding-left:${half};` +
+        `border-left:${rule};white-space:nowrap;font-size:${tokens.fontSmallPixels}px;` +
+        `color:${quiet};pointer-events:none;}` +
+        `.${CLASS.detailsColumn}{position:absolute;top:0;bottom:0;cursor:pointer;}` +
+        `.${CLASS.detailsColumn}:hover{background:${border};}` +
+        `.${CLASS.detailsColumn}.${CLASS.detailsChosen}{background:${quiet};}` +
+        `.${CLASS.detailsPin}{position:absolute;top:0;bottom:0;width:${RULE_WIDTH_PIXELS}px;` +
+        `background:${text};pointer-events:none;}` +
+        `${mark}{position:absolute;top:0;bottom:0;box-sizing:border-box;display:flex;` +
+        `align-items:center;justify-content:center;` +
+        `font-size:${tokens.fontSmallPixels}px;line-height:1;color:${quiet};` +
+        `background:currentColor;}` +
+        `${faint}{opacity:${BAR_TINT};}` +
+        `${stripes}{background:transparent;border:${RULE_WIDTH_PIXELS}px dashed currentColor;}` +
+        `${gap}{background:transparent;border:${ROW_SIDE_WIDTH_PIXELS}px dotted ${suspect};}` +
+        `${ready}{background:transparent;border:${RULE_WIDTH_PIXELS}px solid currentColor;}` +
+        `${early}{background:${suspect};}` +
+        `${lost}{background:${defect};}` +
+        `${hushed}{background:${border};}` +
+        `${diamond},${cross},${dot}{background:transparent;border:none;}` +
+        `${diamond}::before{content:"\\25C6";}` +
+        `${cross}::before{content:"\\2715";color:${defect};}` +
+        `${dot}::before{content:"\\25CF";}` +
+        `${diamond}${early}{color:${suspect};}` +
+        `${diamond}${hushed}{color:${text};}` +
+        `${tick}{top:auto;height:50%;background:transparent;` +
+        `border-left:${RULE_WIDTH_PIXELS}px solid currentColor;}` +
+        `${tick}${lost}{color:${defect};}` +
+        `.${CLASS.detailsList}{display:flex;flex-direction:column;gap:${half};}` +
+        `.${CLASS.detailsListRow}{display:flex;align-items:center;gap:${small};` +
+        `min-height:${rowHeight};padding:0 ${small};` +
+        `border-left:${ROW_SIDE_WIDTH_PIXELS}px solid ${border};background:${raised};` +
+        `border-radius:${radiusSmall};}` +
+        `.${CLASS.detailsListRow}>*{flex:none;white-space:nowrap;}` +
+        `.${CLASS.detailsListRow}>.${CLASS.detailsGrow}{flex:1 1 auto;min-width:0;overflow:hidden;` +
+        `text-overflow:ellipsis;}` +
+        `.${CLASS.detailsListRow}.${CLASS.detailsChosen}{background:${track};}` +
+        `.${CLASS.detailsPress}{cursor:pointer;}` +
+        `.${CLASS.detailsPress}:hover{color:${text};}` +
+        `.${CLASS.detailsLegend}{display:flex;flex-wrap:wrap;gap:${wide};margin-top:${small};` +
+        `font-size:${tokens.fontSmallPixels}px;color:${quiet};}` +
+        `.${CLASS.detailsLegend}>*{display:inline-flex;align-items:center;}` +
+        `.${CLASS.detailsLegend} ${mark}{position:relative;display:inline-flex;` +
+        `width:${tokens.fontPixels}px;height:${tokens.fontSmallPixels}px;margin-right:${half};}` +
+        `.${CLASS.detailsFacts}{display:flex;flex-direction:column;gap:${half};` +
+        `margin:${small} 0;}` +
+        `.${CLASS.detailsFacts}>*{display:flex;justify-content:space-between;gap:${wide};}` +
+        `.${CLASS.detailsFacts}>*>:first-child{color:${quiet};}`;
 }
 
 /**

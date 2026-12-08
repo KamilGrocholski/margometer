@@ -34,6 +34,12 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 > wszystko może się zmienić w każdej chwili. Do czasu `1.0.0` czytaj wpisy oznaczone **Zmiana**
 > przed aktualizacją.
 
+## [Niewydane]
+
+- **Nowość** — Zapisana walka otwiera się z półki przyciskiem „Szczegóły” w osobnym oknie nad grą:
+  przebieg tura po turze, kto czego użył, co na kim stało, odnowienia umiejętności i każda postać z
+  osobna, a kliknięcie dowolnej tury pokazuje, co się w niej stało.
+
 ## [0.24.0] — 2026-10-13
 
 - **Zmiana** — Tekst panelu jest o piksel większy na każdym z trzech rozmiarów w Opcjach: 12, 13

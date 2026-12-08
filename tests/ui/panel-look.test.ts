@@ -29,6 +29,7 @@ import {
     CLASS,
     composeBarColour,
     composeBarIconClass,
+    composeDetailsToneClass,
     composeOptionsStepClass,
     composeStyleSheet,
     composeStyleSheetForTokens,
@@ -51,6 +52,7 @@ import {
     SIGNAL,
 } from "#/src/ui/panel-palette.ts";
 import { NOTHING_SUSPECT, presentScreen } from "#/src/ui/panel-content.ts";
+import { MARK_TONE } from "#/src/ui/panel-details.ts";
 import { parseInteger } from "#/libs/number-text.ts";
 import { DEVELOP_REVISION } from "#/tests/recording-sources.ts";
 import { tallyRecordedFight } from "#/tests/recorded-fights.ts";
@@ -154,8 +156,13 @@ const DEVELOP_TYPE: Readonly<TypeTokens> = {
     meterWidthPixels: 260,
     cardWidthPixelsMaximum: 250,
     helperWidthPixels: 210,
+    detailsWidthPixels: 1150,
+    detailsHeightPixels: 830,
+    inspectorWidthPixels: 280,
 };
 
+/** What every class of the details window spells, and no other class of the sheet does. */
+const DETAILS_SELECTOR_WORD = "details";
 /**
  * ADR 0013, 0014, 0015, 0033, 0036, 0046, 0048 and 0053: the rules the options, the sizing, the
  * fight's line, the card in two columns, the bar's controls and the caveat letter, the shelf's
@@ -172,7 +179,8 @@ const SHEET_DEPARTURES: readonly SheetDeparture[] = [
     { develop: ".MargoMeter-titlebar", here: ".MargoMeter-titlebar", moved: ["width", "padding"] },
     { develop: ".meter", here: ".meter", moved: ["width", "position", "min-height"] },
     { develop: ".meter>.list", here: ".meter>.list", moved: ["flex", "min-height"] },
-    { develop: ".MargoMeter-card", here: ".MargoMeter-card", moved: ["right"] },
+    // And the card stands over the details window a kept fight opens (ADR 0058).
+    { develop: ".MargoMeter-card", here: ".MargoMeter-card", moved: ["right", "z-index"] },
     { develop: ".MargoMeter-helper", here: ".MargoMeter-helper", moved: ["left", "width"] },
     { develop: ".helper-body", here: ".helper-body", moved: ["box-sizing", "height"] },
     { develop: null, here: ".MargoMeter-helper.helper-folded .size-grip" },
@@ -287,6 +295,10 @@ const SHEET_DEPARTURES: readonly SheetDeparture[] = [
     // The pin's star drawn, outlined and filled, rather than spelled (ADR 0057).
     { develop: null, here: `.${CLASS.rowPin}::before` },
     { develop: null, here: `.${CLASS.rowPin}.${CLASS.rowPinSet}::before` },
+    // The details window, a component `develop` never drew: every rule of it is new (ADR 0058).
+    ...readRules(composeStyleSheetForTokens(DEVELOP_TYPE))
+        .filter((rule) => rule.selector.includes(DETAILS_SELECTOR_WORD))
+        .map((rule) => ({ develop: null, here: rule.selector })),
 ];
 const BLACK: Colour = [0, 0, 0];
 const WHITE: Colour = [255, 255, 255];
@@ -551,6 +563,8 @@ function readPaintedInks(
     }
     for (const [dimmed, opacity] of opacityByClass) {
         if (BAR_FILLS.includes(dimmed)) continue;
+        // A mark of the details window prints no word: a faint one is a fill drawn back.
+        if (dimmed === composeDetailsToneClass(MARK_TONE.faint)) continue;
         assert(
             inked.has(dimmed),
             `.${dimmed}: drawn at ${opacity} in an ink no rule names`,

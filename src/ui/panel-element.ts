@@ -7,7 +7,7 @@
  * shows is counted in lines, and the sheet multiplies: **nothing here measures anything**.
  */
 
-import { formatDecimal } from "#/libs/number-text.ts";
+import { formatDecimal, parseInteger } from "#/libs/number-text.ts";
 import * as errors from "#/libs/errors.ts";
 import type { VocabularyWord } from "#/libs/vocabulary.ts";
 import { OUTCOME_RESULT, type OutcomeResult } from "#/src/core/battle-event.ts";
@@ -56,6 +56,14 @@ import {
     PLAIN_MARK,
     readPanelIntent,
 } from "./panel-intent.ts";
+import {
+    DETAILS_MARK,
+    type DetailsAbsence,
+    type DetailsChart,
+    type DetailsContent,
+    type DetailsControl,
+    type InspectorRow,
+} from "./panel-details.ts";
 import { addGuardedListener } from "./panel-listener.ts";
 import {
     BAR_ICON,
@@ -68,6 +76,7 @@ import {
     type CardColumns,
     CLASS,
     composeBarIconClass,
+    composeDetailsMarkClass,
     composeOptionsStepClass,
     composeStyleSheet,
     ROWS_VARIABLE,
@@ -143,6 +152,7 @@ import {
     CAVEAT_MARK,
     CAVEATS,
     DEFECT_MARK,
+    DETAILS_WORDS,
     FIGHT_CARD_WORDS,
     formatCardSubtitle,
     formatChargedSkillSubtitle,
@@ -237,6 +247,7 @@ const CARD_KEY_PREFIX = {
     source: "source",
     shelf: "shelf",
     pin: "pin",
+    details: "details",
     /**
      * Keyed by whoever is making the blow ready: `core/charged-skill.ts` holds one charge per
      * combatant, so one row is one key. A second row under the same key would be refused,
@@ -458,6 +469,8 @@ export interface PanelView {
      * reading, said in one sentence where the reading would stand.
      */
     renderHelper(helper: HelperContent | HelperAbsence, isCollapsed: boolean): RenderReport;
+    /** The details window a kept fight opened, its absence, or null where none stands open. */
+    renderDetails(details: DetailsContent | DetailsAbsence | null): RenderReport;
 }
 
 export interface PanelViewOptions {
@@ -814,6 +827,9 @@ const WAITING_LIST_NAME = "waiting";
 const CARD_CUT_PARTS_MAXIMUM = 6;
 /** A bar is written to one place: a tenth of a percent of a row is under a pixel at every step. */
 const FILL_PLACES = 1;
+/** A mark of the details window, to a hundredth: a tenth of its widest track is past a pixel. */
+const DETAILS_PLACES = 2;
+const DETAILS_CLOSE_MARK = "×";
 const AS_PERCENT = 100;
 
 /**
@@ -1091,9 +1107,18 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
     helperWindow.append(helperBar);
     helperWindow.append(helperBody);
     helperWindow.append(helperGrip);
-    for (const child of [regions.title, frame, cardHandle.element, helperWindow]) {
-        root.append(child);
-    }
+    // The details window a kept fight opens (ADR 0058), standing hidden until one is opened, and
+    // the line under it that says the turn the pointer is over, written with no frame.
+    const detailsWindow = renderElement(document, "div", `${CLASS.details} ${CLASS.detailsHidden}`);
+    let detailsBody = renderSlot(document);
+    const detailsReadout = renderText(document, "div", CLASS.detailsReadout, "");
+    detailsWindow.append(detailsBody);
+    detailsWindow.append(detailsReadout);
+    let detailsReadouts: ReadonlyMap<number, string> = new Map();
+    let detailsReadoutIdle = "";
+    let detailsDrawn: DetailsContent | DetailsAbsence | null = null;
+    const windows = [regions.title, frame, cardHandle.element, helperWindow, detailsWindow];
+    for (const child of windows) root.append(child);
     // Listen at the root, and on no row.
     {
         // Two windows sit under that root — `develop ADR 0060` — so the second is asked whether it
@@ -1153,12 +1178,27 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
         // whole root.
         addGuardedListener(root, EVENT_TYPE.back, PANEL_LISTENER.back, (event) => {
             event.preventDefault?.();
+            // The details window's own way out, and only its own: the panel under it stays where
+            // the reader left it.
+            if (detailsWindow.contains(event.target)) {
+                options.onIntent({ kind: PANEL_INTENT.closeDetails });
+                return;
+            }
             // A press stating no target is nobody's window, and keeps the panel's meaning.
             if (helperWindow.contains(event.target)) return;
             options.onIntent({ kind: PANEL_INTENT.close });
         }, options.onFailure);
         addGuardedListener(root, EVENT_TYPE.move, PANEL_LISTENER.hover, (event) => {
             onHover(readCardKey(event.target), event.clientY);
+            // Say the turn under the pointer on the details window's own line, with no frame.
+            const target = event.target;
+            if (!detailsWindow.contains(target)) return;
+            if (target === null) return;
+            // A text node or the root itself has nothing to read a mark off, as for a card.
+            if (typeof target.getAttribute !== "function") return;
+            const turnIndex = parseInteger(target.getAttribute(DETAILS_MARK.turn) ?? "");
+            const said = turnIndex === null ? undefined : detailsReadouts.get(turnIndex);
+            detailsReadout.textContent = said ?? detailsReadoutIdle;
         }, options.onFailure);
         // What closes the card. `pointerleave` does not bubble and a shadow root is not on the
         // composed path of one dispatched to an element, so the one listener would never see it;
@@ -1171,7 +1211,7 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
             onHover(readCardKey(towards), event.clientY);
             // A press carried out of the panel is let go of where the root never hears it, and a
             // release brought back in by another press would answer the first.
-            for (const element of [regions.title, frame, cardHandle.element, helperWindow]) {
+            for (const element of windows) {
                 if (element.contains(towards)) return;
             }
             pressed = null;
@@ -1360,7 +1400,28 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
             if (refused !== null) report.add(PANEL_REGION.card, refused);
             helperDrag?.holdBarRedrawn();
         });
-    return { element: host, render: renderScreen, renderWaiting, renderHelper };
+    const renderDetails = (details: DetailsContent | DetailsAbsence | null): RenderReport =>
+        report.collect(() => {
+            // The same reading handed again is the window as it stands: a payload of the live
+            // fight redraws the panel, and nothing in a kept fight moved with it.
+            if (details === detailsDrawn) return;
+            detailsDrawn = details;
+            executeRegionStep(report, PANEL_REGION.details, () => {
+                detailsWindow.className = details === null
+                    ? `${CLASS.details} ${CLASS.detailsHidden}`
+                    : CLASS.details;
+                const isContent = details !== null && "readouts" in details;
+                detailsReadouts = isContent ? details.readouts : new Map();
+                detailsReadoutIdle = isContent ? details.readoutIdle : "";
+                detailsReadout.textContent = detailsReadoutIdle;
+            });
+            detailsBody = renderInPlace(
+                detailsBody,
+                PANEL_REGION.details,
+                () => renderDetailsBody(document, details),
+            );
+        });
+    return { element: host, render: renderScreen, renderWaiting, renderHelper, renderDetails };
 }
 
 /**
@@ -1371,6 +1432,270 @@ function readCardKey(target: PanelTarget | null): string | null {
     if (target === null) return null;
     if (typeof target.getAttribute !== "function") return null;
     return target.getAttribute(CARD_ATTRIBUTE);
+}
+
+/** Draw the details window's body: its bar, the blocks of the tab chosen, and the inspector. */
+function renderDetailsBody(
+    document: PanelDocument,
+    details: DetailsContent | DetailsAbsence | null,
+): PanelElement {
+    // Closed, the body is rendered empty rather than rendered and hidden, as the helper's fold is.
+    if (details === null) return renderSlot(document);
+    const body = renderElement(document, "div", CLASS.detailsOpen);
+    const bar = renderElement(document, "div", CLASS.detailsBar);
+    bar.append(renderText(document, "span", CLASS.detailsTitle, details.title));
+    const close = renderText(
+        document,
+        "span",
+        `${CLASS.detailsControl} ${CLASS.detailsClose}`,
+        DETAILS_CLOSE_MARK,
+    );
+    close.setAttribute(DETAILS_MARK.close, "");
+    if (!("tabs" in details)) {
+        bar.append(close);
+        body.append(bar);
+        body.append(renderEmptyNote(document, details.note));
+        return body;
+    }
+    bar.append(renderText(document, "span", CLASS.detailsSubtitle, details.subtitle));
+    for (const controls of [details.tabs, details.sides]) {
+        const strip = renderElement(document, "span", CLASS.detailsTabs);
+        for (const control of controls) strip.append(renderDetailsControl(document, control));
+        bar.append(strip);
+    }
+    bar.append(close);
+    body.append(bar);
+    const columns = renderElement(document, "div", CLASS.detailsBody);
+    const main = renderElement(document, "div", CLASS.detailsMain);
+    for (const block of details.blocks) {
+        // Draw one block: its heading, then whichever of its parts it has, in one order.
+        const element = renderElement(document, "div", CLASS.detailsBlock);
+        const heading = renderElement(document, "div", CLASS.detailsHeading);
+        heading.append(renderText(document, "span", "", block.title));
+        heading.append(renderText(document, "span", CLASS.detailsQuiet, block.subtitle));
+        element.append(heading);
+        if (block.controls.length > 0) {
+            element.append(renderDetailsControls(document, block.controls));
+        }
+        if (block.tiles.length > 0) {
+            const tiles = renderElement(document, "div", CLASS.detailsTiles);
+            for (const tile of block.tiles) {
+                const cell = renderElement(document, "div", CLASS.detailsTile);
+                cell.append(renderText(document, "span", CLASS.detailsQuiet, tile.label));
+                cell.append(renderText(document, "span", CLASS.detailsFigure, tile.figure));
+                cell.append(renderText(document, "span", CLASS.detailsQuiet, tile.sub));
+                tiles.append(cell);
+            }
+            element.append(tiles);
+        }
+        if (block.chart !== null) element.append(renderDetailsChart(document, block.chart));
+        if (block.list.length > 0) {
+            const list = renderElement(document, "div", CLASS.detailsList);
+            for (const row of block.list) {
+                const chosen = row.isChosen ? ` ${CLASS.detailsChosen}` : "";
+                const isPressed = row.inspect !== null || row.turnIndex !== null;
+                const pressed = isPressed ? ` ${CLASS.detailsPress}` : "";
+                const line = renderElement(
+                    document,
+                    "div",
+                    `${CLASS.detailsListRow}${chosen}${pressed}`,
+                );
+                if (row.colour !== null) {
+                    line.setAttribute(
+                        STYLE_ATTRIBUTE,
+                        `border-left-color:${formatColour(row.colour)}`,
+                    );
+                }
+                const cells = [
+                    renderText(document, "span", CLASS.detailsFigure, row.who),
+                    renderText(document, "span", CLASS.detailsGrow, row.what),
+                    renderText(document, "span", CLASS.detailsFigure, row.amount),
+                    renderText(document, "span", CLASS.detailsQuiet, row.tag),
+                ];
+                for (const cell of cells) line.append(cell);
+                if (row.inspect !== null) {
+                    setRowMarks([line, ...cells], DETAILS_MARK.inspect, row.inspect);
+                } else if (row.turnIndex !== null) {
+                    setRowMarks([line, ...cells], DETAILS_MARK.turn, `${row.turnIndex}`);
+                }
+                list.append(line);
+            }
+            element.append(list);
+        }
+        if (block.legend.length > 0) {
+            const legend = renderElement(document, "div", CLASS.detailsLegend);
+            for (const legendEntry of block.legend) {
+                const said = renderElement(document, "span", "");
+                const shown = composeDetailsMarkClass(legendEntry.shape, legendEntry.tone);
+                said.append(renderElement(document, "span", shown));
+                said.append(renderText(document, "span", "", legendEntry.label));
+                legend.append(said);
+            }
+            element.append(legend);
+        }
+        if (block.note !== null) {
+            element.append(renderText(document, "div", CLASS.detailsNote, block.note));
+        }
+        main.append(element);
+    }
+    columns.append(main);
+    // Draw the inspector: what is pointed at, its facts, the rows under it, and where to go next.
+    {
+        const inspector = details.inspector;
+        const element = renderElement(document, "div", CLASS.detailsInspector);
+        element.append(renderText(document, "div", CLASS.detailsQuiet, inspector.kind));
+        const title = renderText(document, "div", CLASS.detailsHeading, inspector.title);
+        if (inspector.colour !== null) {
+            title.setAttribute(STYLE_ATTRIBUTE, `color:${formatColour(inspector.colour)}`);
+        }
+        element.append(title);
+        element.append(renderText(document, "div", CLASS.detailsQuiet, inspector.subtitle));
+        const facts = inspector.facts.map(([label, said]) => ({
+            text: label,
+            figure: said,
+            inspect: null,
+            turnIndex: null,
+        }));
+        if (facts.length > 0) element.append(renderDetailsFacts(document, facts));
+        for (const section of inspector.sections) {
+            if (section.rows.length === 0) continue;
+            element.append(renderText(document, "div", CLASS.detailsHeading, section.heading));
+            element.append(renderDetailsFacts(document, section.rows));
+        }
+        if (inspector.note !== null) {
+            element.append(renderText(document, "div", CLASS.detailsNote, inspector.note));
+        }
+        if (inspector.actions.length > 0) {
+            element.append(renderDetailsControls(document, inspector.actions));
+        }
+        columns.append(element);
+    }
+    body.append(columns);
+    return body;
+}
+
+/** A control of the window: a tab, a side, a person, a step along the turns. */
+function renderDetailsControl(document: PanelDocument, control: DetailsControl): PanelElement {
+    const chosen = control.isChosen ? ` ${CLASS.detailsChosen}` : "";
+    const element = renderText(document, "span", `${CLASS.detailsControl}${chosen}`, control.label);
+    element.setAttribute(control.mark, control.stated);
+    return element;
+}
+
+function renderDetailsControls(
+    document: PanelDocument,
+    controls: readonly DetailsControl[],
+): PanelElement {
+    const element = renderElement(document, "div", CLASS.detailsControls);
+    for (const control of controls) element.append(renderDetailsControl(document, control));
+    return element;
+}
+
+/**
+ * A chart: the axis, whose columns pin a turn each, then a row a person, a skill or a status, each
+ * a label and a track its marks stand on by a share of the axis.
+ */
+function renderDetailsChart(document: PanelDocument, chart: DetailsChart): PanelElement {
+    const element = renderElement(document, "div", CLASS.detailsChart);
+    const columnWidth = AS_PERCENT / Math.max(1, chart.columns.length);
+    const axis = renderElement(document, "div", `${CLASS.detailsRow} ${CLASS.detailsAxis}`);
+    axis.append(renderElement(document, "span", CLASS.detailsLabel));
+    const axisTrack = renderElement(document, "span", CLASS.detailsTrack);
+    for (const tick of chart.ticks) {
+        const said = renderText(document, "span", CLASS.detailsTick, tick.label);
+        said.setAttribute(STYLE_ATTRIBUTE, `left:${formatDecimal(tick.percent, DETAILS_PLACES)}%`);
+        axisTrack.append(said);
+    }
+    for (const [column, turnIndex] of chart.columns.entries()) {
+        const chosen = column === chart.pinnedColumn ? ` ${CLASS.detailsChosen}` : "";
+        const cell = renderElement(document, "span", `${CLASS.detailsColumn}${chosen}`);
+        cell.setAttribute(STYLE_ATTRIBUTE, composeDetailsPlace(column * columnWidth, columnWidth));
+        cell.setAttribute(DETAILS_MARK.turn, `${turnIndex}`);
+        axisTrack.append(cell);
+    }
+    axis.append(axisTrack);
+    element.append(axis);
+    const pinnedPercent = chart.pinnedColumn === null ? null : chart.pinnedColumn * columnWidth;
+    for (const row of chart.rows) {
+        const modifiers = [
+            row.isHeading ? CLASS.detailsRowHeading : "",
+            row.isIndented ? CLASS.detailsRowIndented : "",
+            row.isTall ? CLASS.detailsRowTall : "",
+        ].filter((modifier) => modifier.length > 0);
+        const line = renderElement(document, "div", [CLASS.detailsRow, ...modifiers].join(" "));
+        const pressed = row.inspect === null ? "" : ` ${CLASS.detailsPress}`;
+        const label = renderElement(document, "span", `${CLASS.detailsLabel}${pressed}`);
+        const name = renderText(document, "span", "", row.label);
+        if (row.colour !== null) {
+            name.setAttribute(STYLE_ATTRIBUTE, `color:${formatColour(row.colour)}`);
+        }
+        const sub = renderText(document, "span", CLASS.detailsQuiet, row.sub);
+        label.append(name);
+        label.append(sub);
+        if (row.inspect !== null) {
+            setRowMarks([label, name, sub], DETAILS_MARK.inspect, row.inspect);
+        }
+        line.append(label);
+        const track = renderElement(document, "span", CLASS.detailsTrack);
+        for (const mark of row.marks) {
+            // A mark that inspects is pressed for that; one standing on a turn pins it, and is
+            // read for the line under the window either way.
+            const isPressed = mark.inspect !== null || mark.turnIndex !== null;
+            const drawn = renderElement(
+                document,
+                "span",
+                `${composeDetailsMarkClass(mark.shape, mark.tone)}${
+                    isPressed ? ` ${CLASS.detailsPress}` : ""
+                }`,
+            );
+            let style = composeDetailsPlace(mark.fromPercent, mark.widthPercent);
+            if (mark.heightPercent !== null) {
+                style += `;top:auto;height:${formatDecimal(mark.heightPercent, DETAILS_PLACES)}%`;
+            }
+            if (mark.colour !== null) style += `;color:${formatColour(mark.colour)}`;
+            drawn.setAttribute(STYLE_ATTRIBUTE, style);
+            if (mark.inspect !== null) drawn.setAttribute(DETAILS_MARK.inspect, mark.inspect);
+            else if (mark.turnIndex !== null) {
+                drawn.setAttribute(DETAILS_MARK.turn, `${mark.turnIndex}`);
+            }
+            track.append(drawn);
+        }
+        if (pinnedPercent !== null) {
+            const pin = renderElement(document, "span", CLASS.detailsPin);
+            const pinAt = formatDecimal(pinnedPercent + columnWidth / 2, DETAILS_PLACES);
+            pin.setAttribute(STYLE_ATTRIBUTE, `left:${pinAt}%`);
+            track.append(pin);
+        }
+        line.append(track);
+        element.append(line);
+    }
+    return element;
+}
+
+/** Where on its track a mark stands, as the start and width it is written with. */
+function composeDetailsPlace(fromPercent: number, widthPercent: number): string {
+    return `left:${formatDecimal(fromPercent, DETAILS_PLACES)}%;` +
+        `width:${formatDecimal(widthPercent, DETAILS_PLACES)}%`;
+}
+
+/** Facts as pairs, a label and its figure, each pair pressed for what it points at if anything. */
+function renderDetailsFacts(document: PanelDocument, rows: readonly InspectorRow[]): PanelElement {
+    const element = renderElement(document, "div", CLASS.detailsFacts);
+    for (const row of rows) {
+        const pressed = row.inspect !== null || row.turnIndex !== null;
+        const pair = renderElement(document, "div", pressed ? CLASS.detailsPress : "");
+        const text = renderText(document, "span", "", row.text);
+        const figure = renderText(document, "span", CLASS.detailsFigure, row.figure);
+        pair.append(text);
+        pair.append(figure);
+        if (row.inspect !== null) {
+            setRowMarks([pair, text, figure], DETAILS_MARK.inspect, row.inspect);
+        } else if (row.turnIndex !== null) {
+            setRowMarks([pair, text, figure], DETAILS_MARK.turn, `${row.turnIndex}`);
+        }
+        element.append(pair);
+    }
+    return element;
 }
 
 /** A card that only names something: a control, a pin, or a crumb cut short. */
@@ -1824,6 +2149,21 @@ function renderListLevel(
             const outcome = renderText(document, "span", outcomeClass, outcomeText);
             for (const cell of [where, outcome]) row.append(cell);
             parts.push(where, outcome);
+            // A fight kept, read and over opens its details, the one just ended among them: one
+            // going on has no turns finished to show, and one nobody kept has nothing to read.
+            if (fight.isPinnable && !fight.card.isUnread && fight.outcome !== null) {
+                const details = renderText(
+                    document,
+                    "span",
+                    CLASS.detailsControl,
+                    DETAILS_WORDS.open,
+                );
+                const detailsKey = composeCardKey(CARD_KEY_PREFIX.details, `${fight.openedAt}`);
+                register.add(detailsKey, () => presentNamedCard(DETAILS_WORDS.openHint));
+                details.setAttribute(CARD_ATTRIBUTE, detailsKey);
+                details.setAttribute(PANEL_MARK.detailsOpen, `${fight.openedAt}`);
+                row.append(details);
+            }
             // The live row is keyed by its word and never by a moment: the clock may
             // have given it none, and a moment that could not be a kept fight's
             // does not exist.

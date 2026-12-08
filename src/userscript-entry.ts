@@ -7,6 +7,7 @@
 
 import { FROZEN_AURA_TURNS } from "#/frozen/aura-turns.ts";
 import { FROZEN_BLOWS_GRANTED } from "#/frozen/blows-granted.ts";
+import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import * as errors from "#/libs/errors.ts";
 import { isRecord, type UnknownRecord } from "#/libs/unknown-value.ts";
@@ -15,6 +16,7 @@ import { indexAuraTurnsBySkillId, indexShoutsBySkillId } from "#/src/core/aura-s
 import { indexKeyByStatusBit } from "#/src/core/carried-figure.ts";
 import { indexBlowsGrantedBySkillId } from "#/src/core/fight-decoder.ts";
 import { SESSION_OPTIONS } from "#/src/core/fight-session.ts";
+import { indexCooldownsBySkillId } from "#/src/core/fight-turns.ts";
 import {
     type BrowserStorage,
     initBrowserStore,
@@ -285,6 +287,10 @@ export function composeRuntimeTables(): RuntimeTables {
             },
             keyByStatusBit: indexKeyByStatusBit(FROZEN_STATUS_BITS.bits),
             statusBits: FROZEN_STATUS_BITS.bits,
+        },
+        details: {
+            cooldownsBySkillId: indexCooldownsBySkillId(FROZEN_SKILL_COOLDOWNS.skills),
+            statusNames: FROZEN_STATUS_BITS.bits,
         },
     };
 }

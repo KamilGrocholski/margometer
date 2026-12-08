@@ -179,6 +179,9 @@ legibility.
 | `lineHeight`     | `16px` · `18px` · `20px` — whole pixels, and what a counted card is multiplied by    |
 | `meterWidth`     | `274px` · `306px` · `316px` — narrow on purpose: the meter is a guest                |
 | `helperWidth`    | `228px` · `248px` · `268px` — the window beside the meter                            |
+| `detailsWidth`   | `1256px` · `1360px` · `1464px` — the details window, never wider than the game's     |
+| `detailsHeight`  | `904px` · `980px` · `1056px` — and never taller                                      |
+| `inspectorWidth` | `304px` · `330px` · `356px` — the inspector down the details window's right side     |
 | `panelInset`     | `8px` — the air a panel keeps from an edge it is pushed against                      |
 | `panelLayer`     | `10` — the game's interface layer, and under every window it opens: develop ADR 0114 |
 

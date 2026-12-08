@@ -15,6 +15,7 @@ import {
     readPanelIntent,
 } from "#/src/ui/panel-intent.ts";
 import { UNNAMED_END } from "#/src/ui/panel-content.ts";
+import { DETAILS_TAB, INSPECTED } from "#/src/ui/panel-details.ts";
 import { OPENED_PART, PANEL_METRIC, SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
 
 Deno.test("every mark the panel writes states the intent the runtime is handed", () => {
@@ -72,6 +73,25 @@ Deno.test("every mark the panel writes states the intent the runtime is handed",
         [PANEL_MARK.options, "", { kind: PANEL_INTENT.options }],
         [PANEL_MARK.fold, "", { kind: PANEL_INTENT.fold, window: PANEL_WINDOW.meter }],
         [PANEL_MARK.back, "", { kind: PANEL_INTENT.close }],
+        [PANEL_MARK.detailsOpen, "1786000000000", {
+            kind: PANEL_INTENT.openDetails,
+            openedAt: 1786000000000,
+        }],
+        [PANEL_MARK.detailsClose, "", { kind: PANEL_INTENT.closeDetails }],
+        [PANEL_MARK.detailsTab, DETAILS_TAB.cooldowns, {
+            kind: PANEL_INTENT.detailsTab,
+            tab: DETAILS_TAB.cooldowns,
+        }],
+        [PANEL_MARK.detailsSide, SIDE_CHOICE.opposing, {
+            kind: PANEL_INTENT.detailsSide,
+            side: SIDE_CHOICE.opposing,
+        }],
+        [PANEL_MARK.detailsTurn, "0", { kind: PANEL_INTENT.pinTurn, turnIndex: 0 }],
+        [PANEL_MARK.detailsPerson, "-7", { kind: PANEL_INTENT.choosePerson, combatantId: -7 }],
+        [PANEL_MARK.detailsInspect, "skill:Szarża", {
+            kind: PANEL_INTENT.inspect,
+            inspected: { kind: INSPECTED.skill, skillName: "Szarża" },
+        }],
     ] as const;
     for (const [mark, markValue, intent] of cases) {
         assertEquals(readMark(mark, markValue), intent, `${mark}="${markValue}"`);
@@ -99,6 +119,12 @@ Deno.test("a value no mark of ours writes is a failure naming the mark, never a 
         [PANEL_MARK.storage, "disk"],
         [PANEL_MARK.typeStep, "12"],
         [PANEL_MARK.resetSize, "standing"],
+        [PANEL_MARK.detailsOpen, "now"],
+        [PANEL_MARK.detailsTab, "graph"],
+        [PANEL_MARK.detailsSide, "ours"],
+        [PANEL_MARK.detailsTurn, ""],
+        [PANEL_MARK.detailsPerson, "Gracz 1"],
+        [PANEL_MARK.detailsInspect, "holder:1"],
     ] as const;
     for (const [mark, markValue] of strays) {
         const failure = readMark(mark, markValue);

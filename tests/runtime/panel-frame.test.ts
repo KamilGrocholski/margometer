@@ -151,6 +151,7 @@ function composeFrameWorld(fight: KeptFight, reading: KeptFightState | null) {
                 standings.push(standing);
                 return { undrawn: [] };
             },
+            renderDetails: () => ({ undrawn: [] }),
         },
         clock: {
             readNowMilliseconds: () => 1,
@@ -161,6 +162,8 @@ function composeFrameWorld(fight: KeptFight, reading: KeptFightState | null) {
         tables: RUNTIME_TABLES.tooltip,
         translate: () => null,
         world: null,
+        detailsTables: RUNTIME_TABLES.details,
+        detailsMemo: { choice: null, fightState: null, drawn: null },
     };
     /** The cut each disagreement was said as, or the class of anything else said under figures. */
     const readFiguresSaid = () =>

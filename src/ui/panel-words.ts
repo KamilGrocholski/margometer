@@ -99,6 +99,8 @@ export const PANEL_REGION = {
     card: "card",
     /** The window beside the panel. Its own region, drawn and undrawn like any other. */
     helper: "helper",
+    /** The details window a kept fight opens (ADR 0058), the same. */
+    details: "details",
 } as const;
 export type PanelRegion = VocabularyWord<typeof PANEL_REGION>;
 
@@ -706,7 +708,165 @@ export const COUNTED_NOUN_WORDS = {
     fights: { one: "walka", few: "walki", many: "walk" },
     combatants: { one: "postać", few: "postacie", many: "postaci" },
     turns: { one: "tura", few: "tury", many: "tur" },
+    uses: { one: "użycie", few: "użycia", many: "użyć" },
 } as const;
+
+/**
+ * The details window a kept fight opens (ADR 0058): its tabs, headings, labels and the facts its
+ * inspector states. Every length it draws is counted on one person's own turns, so a word for a
+ * number of turns always says whose.
+ */
+export const DETAILS_WORDS = {
+    title: "Szczegóły walki",
+    open: "Szczegóły",
+    openHint: "Szczegóły walki: tura po turze",
+    tabOverview: "Przegląd",
+    tabSkills: "Umiejętności",
+    tabEffects: "Efekty",
+    tabCooldowns: "Odnowienia",
+    tabTurns: "Tury",
+    tabPerson: "Postać",
+    sideEveryone: "Wszyscy",
+    sideReader: "My",
+    sideOpposing: "Oni",
+    readoutIdle: "Najedź na wykres, a kliknięcie przypnie turę",
+    pinned: "przypięta",
+    ownTurn: "jej tura",
+    ownTurns: "jej tury",
+    turnSkill: "umiejętność",
+    turnBlow: "zwykły cios",
+    turnStep: "krok",
+    turnLost: "tura utracona",
+    figuresHeading: "Walka w liczbach",
+    figuresSub: "każda liczba to postać albo jej tury",
+    combatants: "Postaci",
+    skillUses: "Użycia umiejętności",
+    distinct: "różnych",
+    gaps: "Luki w efektach",
+    longest: "najdłuższa",
+    none: "brak",
+    nobody: "nikt",
+    waitedReady: "Czekały gotowe",
+    waitedReadySub: "umiejętności z odnowieniem",
+    neverUsed: "Nie użyła ani razu",
+    neverUsedSub: "przy tej samej profesji",
+    fallen: "Padli",
+    courseHeading: "Przebieg",
+    courseSub: "pole to życie, kreska to jej tura, romb to umiejętność, krzyżyk to zgon",
+    standoutHeading: "Co rzuca się w oczy",
+    standoutSub: "najdłuższe luki, najdłużej czekające umiejętności i kto czego nie użył",
+    without: "bez",
+    waitedReadyRow: "czekała gotowa, nieużyta",
+    neverUsedRow: "ani razu",
+    usedBy: "używali",
+    skillsHeading: "Kto czego użył",
+    skillsSub: "wiersz to umiejętność, klik w nazwę rozwija ją na postaci",
+    cooldown: "odnowienie",
+    cooldownByLevel: "odnowienie zależy od poziomu",
+    notUsed: "nie użyła",
+    effectsHeading: "Co na kim stało",
+    effectsSub: "w turach noszącej, po każdym wywołaniu gry",
+    nothingCarried: "nic nie stało",
+    cooldownsHeading: "Tor odnowień",
+    cooldownsSub: "oś to jej własne tury",
+    health: "życie",
+    gameStated: "gra podaje",
+    turnsHeading: "Cała walka, tura po turze",
+    turnsSub: "kreska to tura w kolorze profesji tej, która ją otworzyła",
+    logHeading: "Dziennik",
+    logSub: "tury wokół przypiętej, klik otwiera turę w Inspektorze",
+    previous: "‹",
+    next: "›",
+    backTen: "‹ −10",
+    forwardTen: "+10 ›",
+    nextLost: "następna utracona",
+    nextDeath: "następny zgon",
+    personSub: "życie, tury, każda umiejętność i każdy status",
+    level: "poziom",
+    dealt: "Zadane",
+    taken: "Otrzymane",
+    given: "Leczenie oddane",
+    wholeFight: "cała walka",
+    turnsTaken: "Jej tury",
+    lostTurns: "utraconych",
+    statusesOn: "Statusy na niej",
+    readyUnused: "Gotowe, nieużyte",
+    readyUnusedSub: "suma okien odnowień",
+    legendUsed: "użycie",
+    legendEarly: "użycie przed końcem odnowienia",
+    legendWaiting: "w odnowieniu",
+    legendReady: "gotowa, nieużyta",
+    legendStood: "stał",
+    legendShifted: "zmienił się w środku wywołania",
+    legendGap: "luka: był przed i po, tu nie",
+    inspector: "Inspektor",
+    inspectTurn: "tura",
+    inspectPerson: "postać",
+    inspectSkill: "umiejętność",
+    inspectStatus: "efekt na postaci",
+    inspectGap: "luka w efekcie",
+    inspectCooldown: "okno odnowienia",
+    did: "Co zrobiła",
+    target: "Cel",
+    damage: "Obrażenia jej ciosów",
+    healthAfter: "Jej życie po turze",
+    onHer: "Na niej w tej turze",
+    herCooldowns: "Jej odnowienia w tej turze",
+    ready: "gotowa",
+    readyIn: "za",
+    usedNow: "użyta",
+    sinceUse: "Od poprzedniego użycia",
+    firstUse: "pierwsze w walce",
+    tableCooldown: "Odnowienie z tabeli",
+    tableSilent: "tabela nie podaje",
+    gameAgrees: "Gra potwierdza",
+    of: "z",
+    herSkills: "Jej umiejętności",
+    carried: "Na niej stało",
+    fell: "Padła",
+    no: "nie",
+    users: "Kto używał",
+    sameProfessionUnused: "Ta sama profesja, nie użyła ani razu",
+    stood: "Stał",
+    absent: "Bez efektu",
+    span: "Długość",
+    allSkills: "Wszystkie jej użycia",
+    openPerson: "Otwórz postać",
+    showTrack: "Jej tor odnowień",
+    showLog: "Pokaż w dzienniku",
+    showSkill: "Ta umiejętność na osi",
+    statusUnnamed: "status bez nazwy",
+} as const;
+
+/** What the window says in whole sentences: a note under a chart, or an empty state. */
+export const DETAILS_NOTES = {
+    unread: "Tej walki nie da się już odczytać.",
+    notOver: "Ta walka jeszcze trwa: szczegóły pokażą się, gdy się skończy.",
+    pickHint: "Kliknij turę, pas, romb albo wiersz, a tu pojawi się wszystko, co o nim wiadomo.",
+    auras: "Aura nie dostaje pasa na noszących, bo jej długość liczy się w turach rzucającej.",
+    computedTrack: "To nie twoja postać, więc tor jest wyliczony z tabeli gry i z jej użyć.",
+    statedTrack: "To twoja postać: gdzie gra podała odnowienie, tor bierze je od gry.",
+    byLevel:
+        "Odnowienie tej umiejętności zależy od jej poziomu, a walka go nie podaje, więc tor pokazuje tylko użycia.",
+    earlyUse: "Użyta wcześniej, niż pozwala odnowienie z tabeli.",
+    noGaps: "W tej walce nie ma żadnej luki.",
+    noCooldowns: "Ta postać nie używała żadnej umiejętności.",
+    perOwnTurn:
+        "Stan liczy się w turach każdej postaci osobno: za trzy to trzy jej tury, nie trzy tury walki.",
+} as const;
+
+/**
+ * The statuses a mask carries, in the player's words. A status the panel has no word for is drawn
+ * as `DETAILS_WORDS.statusUnnamed`, never under a name guessed from its key.
+ */
+export const STATUS_WORD_BY_KEY: ReadonlyMap<string, string> = new Map(Object.entries({
+    speed_up: "przyspieszenie",
+    swow_down: "spowolnienie",
+    poisoned: "zatrucie",
+    fire: "podpalenie",
+    shock: "porażenie",
+    wound: "głęboka rana",
+}));
 
 /**
  * What takes health down outside a blow, in the player's words.
@@ -939,6 +1099,7 @@ export const REGION_WORDS: { readonly [Region in PanelRegion]: string } = {
     defects: "spisu usterek",
     card: "szczegółów wiersza",
     [PANEL_REGION.helper]: "pomocnika",
+    [PANEL_REGION.details]: "okna szczegółów",
 };
 
 /** **L3**: a player is told a part of the panel is missing, never what our code believed. */

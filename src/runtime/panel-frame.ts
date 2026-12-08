@@ -14,6 +14,11 @@ import { type CombatantRoster, COMBATANTS_MAXIMUM } from "#/src/core/combatant-r
 import { replayAuraStandings } from "#/src/core/aura-standing.ts";
 import type { OutcomeResult } from "#/src/core/battle-event.ts";
 import { composeFightView, type FightView } from "#/src/core/fight-session.ts";
+import {
+    type FightTurnTables,
+    replayFightTurns,
+    verifyFightTurns,
+} from "#/src/core/fight-turns.ts";
 import type { MargonemEngineTooltipPort } from "#/src/ports/margonem-engine-tooltip.ts";
 import type { FightPlace } from "#/src/ports/fight-place.ts";
 import type { BrowserClock } from "#/src/ports/browser-time.ts";
@@ -21,6 +26,7 @@ import { type TooltipTables, writeCarriedTooltips } from "./carried-tooltip.ts";
 import { DEFECT_KIND, type DefectLedger } from "./defect-ledger.ts";
 import {
     type FightState,
+    type KeptFightState,
     lookupShownFight,
     lookupShownKeptFight,
     type ShownFight,
@@ -64,6 +70,12 @@ import {
 } from "#/src/ui/panel-content.ts";
 import { composeListName, OPENED_PART, type ScreenState } from "#/src/ui/panel-screen.ts";
 import {
+    type DetailsAbsence,
+    type DetailsChoice,
+    type DetailsContent,
+    presentDetails,
+} from "#/src/ui/panel-details.ts";
+import {
     HELPER_ABSENCE,
     type HelperAbsence,
     type HelperContent,
@@ -71,9 +83,12 @@ import {
 } from "#/src/ui/panel-helper.ts";
 import {
     CHOICE_REFUSED_ANSWER,
+    DETAILS_NOTES,
+    DETAILS_WORDS,
     EVERY_SLOT_PINNED_ANSWER,
     formatPlace,
     formatPlaceWords,
+    formatShelfTime,
     MOVE_REFUSED_ANSWER,
     PIN_REFUSED_ANSWER,
     type PlaceWords,
@@ -129,6 +144,19 @@ export interface FrameParts {
      * Standard, §12.2.2 and §12.2.3, the storage getters; read 2026-10-12).
      */
     world: string | null;
+    /** What the details window is read with, and what it drew last (ADR 0058). */
+    detailsTables: FightTurnTables;
+    detailsMemo: DetailsMemo;
+}
+
+/**
+ * The details window's last reading, and what it was read from: a frame whose choice and kept
+ * fight are the ones read last hands the same reading on, which the view draws nothing for.
+ */
+export interface DetailsMemo {
+    choice: DetailsChoice | null;
+    fightState: KeptFightState | null;
+    drawn: DetailsContent | DetailsAbsence | null;
 }
 
 export interface OpenedLevels {
@@ -203,6 +231,31 @@ export function renderFrame(parts: FrameParts): void {
             parts.defects,
             parts.view.renderHelper(helper, parts.screen.isHelperCollapsed),
         );
+    }
+    // Draw the details window a kept fight opened, over both windows and before the panel.
+    {
+        const memo = parts.detailsMemo;
+        const choice = parts.screen.details;
+        const fightState = choice === null
+            ? null
+            : parts.keeper.getKeptFightStates().get(choice.openedAt) ?? null;
+        const isSame = choice === memo.choice && fightState === memo.fightState;
+        if (!isSame) {
+            const detailsRead = errors.attempt(() =>
+                presentDetailsForFrame(parts, choice, fightState)
+            );
+            if (detailsRead instanceof Error) {
+                parts.defects.add({
+                    kind: DEFECT_KIND.reading,
+                    region: null,
+                    failure: detailsRead,
+                });
+                memo.drawn = { title: DETAILS_WORDS.title, note: DETAILS_NOTES.unread };
+            } else memo.drawn = detailsRead;
+            memo.choice = choice;
+            memo.fightState = fightState;
+        }
+        addUndrawnDefects(parts.defects, parts.view.renderDetails(memo.drawn));
     }
     const defects = getPanelDefects(parts.defects);
     // Draw the panel, or waiting where there is nothing to stand on — no fight and an empty shelf —
@@ -310,6 +363,38 @@ export function renderFrame(parts: FrameParts): void {
     };
     assert(waiting.defects.length > 0, "a panel that could not be drawn says why");
     addUndrawnDefects(parts.defects, parts.view.renderWaiting(waiting));
+}
+
+/**
+ * A kept fight walked turn by turn, and its figures checked against the walk, or the absence that
+ * says it does not read: a fight off the shelf or one that never read.
+ */
+function presentDetailsForFrame(
+    parts: FrameParts,
+    choice: DetailsChoice | null,
+    fightState: KeptFightState | null,
+): DetailsContent | DetailsAbsence | null {
+    if (choice === null) return null;
+    const keptFight = parts.keeper.getFights().find((kept) => kept.openedAt === choice.openedAt);
+    if (keptFight === undefined) return { title: DETAILS_WORDS.title, note: DETAILS_NOTES.unread };
+    if (fightState === null) return { title: DETAILS_WORDS.title, note: DETAILS_NOTES.unread };
+    // A kept fight still going on is walked once it is over, which a later frame draws.
+    if (!fightState.view.isOver) return { title: DETAILS_WORDS.title, note: DETAILS_NOTES.notOver };
+    const view = fightState.view;
+    const statistics = fightState.figures.statistics;
+    const fightTurns = replayFightTurns(view, fightState.payloadMarks, parts.detailsTables);
+    verifyFightTurns(fightTurns, view, statistics);
+    const moment = parts.clock.readMoment(keptFight.openedAt);
+    const heading = [formatFightPlace(keptFight.place), formatShelfTime(moment, false)]
+        .filter((said) => said !== null && said.length > 0)
+        .join(" · ");
+    return presentDetails({
+        view,
+        statistics,
+        fightTurns,
+        statusNames: parts.detailsTables.statusNames,
+        heading,
+    }, choice);
 }
 
 function addRegionDefect(parts: FrameParts, failure: RuntimeFailure): void {

@@ -19,6 +19,14 @@ import {
     type WindowSize,
 } from "./panel-choice.ts";
 import type { PanelTarget } from "./panel-document.ts";
+import {
+    DETAILS_MARK,
+    DETAILS_TABS,
+    type DetailsTab,
+    encodeInspected,
+    type Inspected,
+    parseInspected,
+} from "./panel-details.ts";
 import { type OpenedPart, type PanelUnnamedEnd, UNNAMED_END } from "./panel-content.ts";
 import {
     composeNameForPart,
@@ -54,6 +62,14 @@ export const PANEL_MARK = {
     resetSize: "data-reset-size",
     /** The helper's own fold: one mark over both would put away the window being watched. */
     helperFold: "data-helper-fold",
+    /** The details window's own, spelled where that window is composed (ADR 0058). */
+    detailsOpen: DETAILS_MARK.open,
+    detailsClose: DETAILS_MARK.close,
+    detailsTab: DETAILS_MARK.tab,
+    detailsSide: DETAILS_MARK.side,
+    detailsTurn: DETAILS_MARK.turn,
+    detailsPerson: DETAILS_MARK.person,
+    detailsInspect: DETAILS_MARK.inspect,
 } as const;
 export type PanelMark = VocabularyWord<typeof PANEL_MARK>;
 
@@ -76,6 +92,13 @@ export const PANEL_INTENT = {
     showKept: "show-kept",
     showLive: "show-live",
     pin: "pin",
+    openDetails: "open-details",
+    closeDetails: "close-details",
+    detailsTab: "details-tab",
+    detailsSide: "details-side",
+    pinTurn: "pin-turn",
+    choosePerson: "choose-person",
+    inspect: "inspect",
 } as const;
 
 export type PanelIntent =
@@ -96,7 +119,14 @@ export type PanelIntent =
     | { kind: typeof PANEL_INTENT.options }
     | { kind: typeof PANEL_INTENT.showKept; openedAt: number }
     | { kind: typeof PANEL_INTENT.showLive }
-    | { kind: typeof PANEL_INTENT.pin; openedAt: number };
+    | { kind: typeof PANEL_INTENT.pin; openedAt: number }
+    | { kind: typeof PANEL_INTENT.openDetails; openedAt: number }
+    | { kind: typeof PANEL_INTENT.closeDetails }
+    | { kind: typeof PANEL_INTENT.detailsTab; tab: DetailsTab }
+    | { kind: typeof PANEL_INTENT.detailsSide; side: PanelSideChoice }
+    | { kind: typeof PANEL_INTENT.pinTurn; turnIndex: number }
+    | { kind: typeof PANEL_INTENT.choosePerson; combatantId: number }
+    | { kind: typeof PANEL_INTENT.inspect; inspected: Inspected };
 
 /** A mark of ours stating a value nothing of ours writes: a stray, and never the first choice. */
 export class MarkValueUnknown extends Error {
@@ -125,6 +155,46 @@ const UNNAMED_ENDS = Object.values(UNNAMED_END);
 export function readPanelIntent(target: PanelTarget): IntentReading {
     // A text node or the root itself: nothing to read a mark off, and nothing asked for.
     if (typeof target.getAttribute !== "function") return null;
+    // Read what the details window offers: open and close it, and every choice inside it.
+    {
+        const opened = target.getAttribute(PANEL_MARK.detailsOpen);
+        if (opened !== null) {
+            const openedAt = parseInteger(opened);
+            if (openedAt === null) return new MarkValueUnknown(PANEL_MARK.detailsOpen);
+            return { kind: PANEL_INTENT.openDetails, openedAt };
+        }
+        if (target.getAttribute(PANEL_MARK.detailsClose) !== null) {
+            return { kind: PANEL_INTENT.closeDetails };
+        }
+        const tab = target.getAttribute(PANEL_MARK.detailsTab);
+        if (tab !== null) {
+            if (!isOneOf(DETAILS_TABS, tab)) return new MarkValueUnknown(PANEL_MARK.detailsTab);
+            return { kind: PANEL_INTENT.detailsTab, tab };
+        }
+        const side = target.getAttribute(PANEL_MARK.detailsSide);
+        if (side !== null) {
+            if (!isOneOf(SIDE_CHOICES, side)) return new MarkValueUnknown(PANEL_MARK.detailsSide);
+            return { kind: PANEL_INTENT.detailsSide, side };
+        }
+        const turn = target.getAttribute(PANEL_MARK.detailsTurn);
+        if (turn !== null) {
+            const turnIndex = parseInteger(turn);
+            if (turnIndex === null) return new MarkValueUnknown(PANEL_MARK.detailsTurn);
+            return { kind: PANEL_INTENT.pinTurn, turnIndex };
+        }
+        const person = target.getAttribute(PANEL_MARK.detailsPerson);
+        if (person !== null) {
+            const combatantId = parseInteger(person);
+            if (combatantId === null) return new MarkValueUnknown(PANEL_MARK.detailsPerson);
+            return { kind: PANEL_INTENT.choosePerson, combatantId };
+        }
+        const inspect = target.getAttribute(PANEL_MARK.detailsInspect);
+        if (inspect !== null) {
+            const inspected = parseInspected(inspect);
+            if (inspected === null) return new MarkValueUnknown(PANEL_MARK.detailsInspect);
+            return { kind: PANEL_INTENT.inspect, inspected };
+        }
+    }
     // Read what the screen offers: a metric, a side, a row, an unnamed end.
     {
         const metric = target.getAttribute(PANEL_MARK.screen);
@@ -252,6 +322,14 @@ function composeNameForIntent(intent: Readonly<PanelIntent>): string {
     if (intent.kind === PANEL_INTENT.typeStep) return `${intent.kind}:${intent.step}`;
     if (intent.kind === PANEL_INTENT.showKept) return `${intent.kind}:${intent.openedAt}`;
     if (intent.kind === PANEL_INTENT.pin) return `${intent.kind}:${intent.openedAt}`;
+    if (intent.kind === PANEL_INTENT.openDetails) return `${intent.kind}:${intent.openedAt}`;
+    if (intent.kind === PANEL_INTENT.detailsTab) return `${intent.kind}:${intent.tab}`;
+    if (intent.kind === PANEL_INTENT.detailsSide) return `${intent.kind}:${intent.side}`;
+    if (intent.kind === PANEL_INTENT.pinTurn) return `${intent.kind}:${intent.turnIndex}`;
+    if (intent.kind === PANEL_INTENT.choosePerson) return `${intent.kind}:${intent.combatantId}`;
+    if (intent.kind === PANEL_INTENT.inspect) {
+        return `${intent.kind}:${encodeInspected(intent.inspected)}`;
+    }
     // The kinds that carry nothing but themselves.
     return intent.kind;
 }

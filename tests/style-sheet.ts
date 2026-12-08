@@ -11,10 +11,10 @@ export interface SheetRule {
 }
 
 /**
- * What the sheet holds at its widest, measured over `composeStyleSheet()` on 2026-08-29: 78 rules,
- * the longest of them `:host` at 790 characters, which is the tokens and the frame together.
+ * What the sheet holds at its widest, measured over `composeStyleSheet()` on 2026-12-08: 215 rules
+ * at every step, the details window's 64 among them.
  */
-export const RULES_IN_A_SHEET = 200;
+export const RULES_IN_A_SHEET = 320;
 export const LONGEST_RULE = 1024;
 
 /** Read rather than matched, so a length typed into a rule is caught as a token misspent is. */
