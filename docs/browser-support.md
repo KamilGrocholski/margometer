@@ -172,8 +172,10 @@ Pairs: `-webkit-user-select: none` · `align-items: baseline` · `align-items: c
 `text-transform: uppercase` · `top: auto` · `touch-action: none` · `user-select: none` ·
 `white-space: nowrap` · `white-space: pre` · `width: max-content`
 
-Functions: `calc` · `clamp` · `linear-gradient` · `min` · `repeating-linear-gradient` · `rgb` ·
-`url`, only ever over a `data:` SVG the sheet composes, so it reaches no network · `var`
+Functions: `calc` · `clamp` · `host`, the selector `:host()` that lifts the host while a details
+window is open, first in Chrome 54, Firefox 63 and Safari 10 (read 2026-12-08) · `linear-gradient` ·
+`min` · `repeating-linear-gradient` · `rgb` · `url`, only ever over a `data:` SVG the sheet
+composes, so it reaches no network · `var`
 
 Selectors: `after` · `before` · `first-child` · `host` · `hover`
 

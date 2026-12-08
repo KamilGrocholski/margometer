@@ -161,6 +161,7 @@ function readTokensSpent(): Record<string, readonly string[]> {
         inspectorWidth: readStepPixels((tokens) => tokens.inspectorWidthPixels),
         panelInset: [`${PLACE.insetPixels}px`],
         panelLayer: [PLACE.layer],
+        detailsLayer: [PLACE.detailsLayer],
         radius: [`${SHAPE.radiusPixels}px`],
         radiusSmall: [`${SHAPE.radiusSmallPixels}px`],
         windowShadow: [SHAPE.windowShadow],

@@ -5067,7 +5067,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ELSEWHERE` — `tests/tools/protocol-key-shape.test.ts`
 - `ELSEWHERE_KEYS` — `tests/core/granted-blow-rule.test.ts`
 - `EMPTY` — `tests/runtime/shelf.test.ts`
-- `ENDING` — in 5 files: `tests/`
+- `ENDING` — in 6 files: `tests/`
 - `ENDINGS` — `tests/repository/cited-paths.test.ts`
 - `ENGINES` — `tests/repository/browser-support.test.ts`
 - `ENGINE_ANSWER` — `tests/e2e/margonem-page.ts`
@@ -5218,6 +5218,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `LOOT` — `tests/core/fight-statistics.test.ts`
 - `LOST` — `tests/core/fight-decoder.test.ts`
 - `MANIFEST_PATH` — `tests/repository/name-register.test.ts`
+- `MARGONEM_CAPTCHA_LAYER` — `tests/e2e/panel-layer.spec.ts`
 - `MARGONEM_CLIENT_BUILD` — `tests/e2e/margonem-page.ts`, `tests/runtime-world.ts`
 - `MARGONEM_CLIENT_KEYS` — `tests/ui/panel-words.test.ts`
 - `MARGONEM_CLIENT_SCRIPT_NAME` — `tests/e2e/margonem-page.ts`
@@ -7918,6 +7919,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `candidate` — in 4 files: `tests/`
 - `cap` — `tests/ui/panel-element.test.ts`
 - `capped` — `tests/core/combatant-health.test.ts`
+- `captcha` — `tests/e2e/panel-layer.spec.ts`
 - `capture` — `tests/runtime/live-fight.test.ts`
 - `capturedStamp` — `tests/runtime/margometer-runtime.test.ts`
 - `card` — in 14 files: `tests/`
@@ -7988,7 +7990,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `clock` — in 4 files: `tests/`
 - `close` — `tests/core/last-heal-rule.test.ts`, `tests/markdown-document.ts`,
   `tests/repository/browser-support.test.ts`
-- `closed` — in 11 files: `tests/`
+- `closed` — in 12 files: `tests/`
 - `closes` — `tests/repository/captured-fight-register.test.ts`,
   `tests/repository/protocol-keys.test.ts`, `tests/tools/drill-report.test.ts`
 - `closest` — `tests/core/last-heal-rule.test.ts`
@@ -9450,7 +9452,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `unclaused` — `tests/tools/aura-lifetime.test.ts`
 - `uncounted` — `tests/repository/protocol-keys.test.ts`
 - `undated` — `tests/tools/frozen-files.test.ts`
-- `under` — in 13 files: `tests/`
+- `under` — in 14 files: `tests/`
 - `underAnnouncement` — `tests/tools/drill-report.test.ts`
 - `underHand` — `tests/e2e/panel-level.spec.ts`
 - `underway` — `tests/tools/panel-shots.test.ts`, `tests/ui/helper-window.test.ts`,
@@ -12259,6 +12261,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `detailsInspect` — `src/ui/panel-intent.ts`
 - `detailsInspector` — `src/ui/panel-look.ts`
 - `detailsLabel` — `src/ui/panel-look.ts`
+- `detailsLayer` — `src/ui/panel-look.ts`
 - `detailsLegend` — `src/ui/panel-look.ts`
 - `detailsList` — `src/ui/panel-look.ts`
 - `detailsListRow` — `src/ui/panel-look.ts`
@@ -12276,6 +12279,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `detailsRowIndented` — `src/ui/panel-look.ts`
 - `detailsRowTall` — `src/ui/panel-look.ts`
 - `detailsSide` — `src/ui/panel-intent.ts`
+- `detailsStanding` — `src/ui/panel-look.ts`
 - `detailsSubtitle` — `src/ui/panel-look.ts`
 - `detailsTab` — `src/ui/panel-intent.ts`
 - `detailsTabs` — `src/ui/panel-look.ts`
@@ -13832,6 +13836,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `detail` — in 4 files: `tests/`
 - `detailsHeight` — `tests/repository/design-tokens.test.ts`
 - `detailsHeightPixels` — `tests/ui/panel-look.test.ts`
+- `detailsLayer` — `tests/repository/design-tokens.test.ts`
 - `detailsMemo` — `tests/runtime/panel-frame.test.ts`
 - `detailsTables` — `tests/runtime/panel-frame.test.ts`
 - `detailsWidth` — `tests/repository/design-tokens.test.ts`
@@ -14370,7 +14375,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readerSide` — in 9 files: `tests/`
 - `reading` — in 4 files: `tests/`
 - `readings` — `tests/tools/turn-reading.test.ts`
-- `recording` — in 9 files: `tests/`
+- `recording` — in 10 files: `tests/`
 - `recordings` — `tests/tools/aura-standing.test.ts`
 - `recursive` — in 7 files: `tests/`
 - `refusals` — `tests/runtime/margonem-engine-search.test.ts`
@@ -14817,14 +14822,14 @@ Each `as const` object of a module, by its keys.
   `cardGroup`, `cardHeading`, `cardLine`, `cardStrong`, `cardSub`, `cardLabel`, `cardCaveat`,
   `cardValue`, `cardNote`, `cardSuspect`, `cardDefect`, `cardOutcome`, `cardCaveatNote`, `helper`,
   `helperBar`, `helperBody`, `helperFolded`, `helperUnder`, `helperCast`, `helperHolding`,
-  `helperPips`, `helperPip`, `helperPipLit`, `sizeGrip`, `details`, `detailsHidden`, `detailsOpen`,
-  `detailsBar`, `detailsTitle`, `detailsSubtitle`, `detailsTabs`, `detailsControl`, `detailsChosen`,
-  `detailsClose`, `detailsBody`, `detailsMain`, `detailsInspector`, `detailsReadout`,
-  `detailsBlock`, `detailsHeading`, `detailsQuiet`, `detailsControls`, `detailsTiles`,
-  `detailsTile`, `detailsFigure`, `detailsChart`, `detailsAxis`, `detailsTick`, `detailsColumn`,
-  `detailsRow`, `detailsRowHeading`, `detailsRowIndented`, `detailsRowTall`, `detailsLabel`,
-  `detailsTrack`, `detailsMark`, `detailsPin`, `detailsList`, `detailsListRow`, `detailsLegend`,
-  `detailsNote`, `detailsFacts`, `detailsPress`, `detailsGrow`
+  `helperPips`, `helperPip`, `helperPipLit`, `sizeGrip`, `details`, `detailsHidden`,
+  `detailsStanding`, `detailsOpen`, `detailsBar`, `detailsTitle`, `detailsSubtitle`, `detailsTabs`,
+  `detailsControl`, `detailsChosen`, `detailsClose`, `detailsBody`, `detailsMain`,
+  `detailsInspector`, `detailsReadout`, `detailsBlock`, `detailsHeading`, `detailsQuiet`,
+  `detailsControls`, `detailsTiles`, `detailsTile`, `detailsFigure`, `detailsChart`, `detailsAxis`,
+  `detailsTick`, `detailsColumn`, `detailsRow`, `detailsRowHeading`, `detailsRowIndented`,
+  `detailsRowTall`, `detailsLabel`, `detailsTrack`, `detailsMark`, `detailsPin`, `detailsList`,
+  `detailsListRow`, `detailsLegend`, `detailsNote`, `detailsFacts`, `detailsPress`, `detailsGrow`
 - `COUNTED_NOUN_WORDS` — `src/ui/panel-words.ts`: `messages`, `heals`, `fights`, `combatants`,
   `turns`, `uses`
 - `DETAILS_MARK` — `src/ui/panel-details.ts`: `open`, `close`, `tab`, `side`, `turn`, `person`,
@@ -14902,7 +14907,7 @@ Each `as const` object of a module, by its keys.
 - `PINNED_CASE` — `src/ui/panel-content.ts`: `dealtWithNoActor`, `givenWithNoActor`,
   `takenWithNoActor`, `takenWithNoTarget`, `restoredWithNoActor`
 - `PINNED_PLACING` — `src/ui/panel-content.ts`: `apart`, `cut`
-- `PLACE` — `src/ui/panel-look.ts`: `insetPixels`, `layer`
+- `PLACE` — `src/ui/panel-look.ts`: `insetPixels`, `layer`, `detailsLayer`
 - `SHAPE` — `src/ui/panel-look.ts`: `radiusPixels`, `radiusSmallPixels`, `windowShadow`
 - `SIDE_CHOICE` — `src/ui/panel-screen.ts`: `everyone`, `reader`, `opposing`
 - `SIDE_RELATION` — `src/ui/panel-content.ts`: `reader`, `opposing`, `nobody`
@@ -16194,6 +16199,7 @@ suite's material.
 - `"details-row-indented"` — `CLASS`
 - `"details-row-tall"` — `CLASS`
 - `"details-shape-"` — `DETAILS_SHAPE_PREFIX`
+- `"details-standing"` — `CLASS`
 - `"details-subtitle"` — `CLASS`
 - `"details-tabs"` — `CLASS`
 - `"details-tick"` — `CLASS`
@@ -17009,6 +17015,7 @@ suite's material.
 - `docs/adr/0056-every-hint-the-panel-gives-is-its-own-card.md`
 - `docs/adr/0057-the-pins-star-is-drawn-larger-than-its-rows-type.md`
 - `docs/adr/0058-a-finished-fight-opens-in-a-details-window-beside-the-game.md`
+- `docs/adr/0059-an-open-details-window-stands-over-the-game-s-windows-and-under-its-captcha.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`

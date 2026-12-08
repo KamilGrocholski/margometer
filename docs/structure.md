@@ -127,6 +127,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0056-every-hint-the-panel-gives-is-its-own-card.md`                                          | a control, a pin and the crumb's name open the panel's own card, nothing drawn carries `title`, and the drag hint is the grip                                        |
 | `docs/adr/0057-the-pins-star-is-drawn-larger-than-its-rows-type.md`                                    | the shelf's pin draws its star, outlined or filled, at 14, 16 and 18px, and keeps the glyph as text at no size                                                       |
 | `docs/adr/0058-a-finished-fight-opens-in-a-details-window-beside-the-game.md`                          | a kept fight opens in a window beside the game, from its shelf row; cooldowns only where one value stands, the game wins on the reader's row, nobody named for a gap |
+| `docs/adr/0059-an-open-details-window-stands-over-the-game-s-windows-and-under-its-captcha.md`         | while a details window is open the host stands at 24: over the game's windows and menus, under its captcha                                                           |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |

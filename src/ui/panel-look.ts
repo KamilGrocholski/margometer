@@ -227,6 +227,7 @@ export const CLASS = {
     /** The details window a kept fight opens (ADR 0058), and everything inside it. */
     details: "MargoMeter-details",
     detailsHidden: "details-hidden",
+    detailsStanding: "details-standing",
     detailsOpen: "details-open",
     detailsBar: "details-bar",
     detailsTitle: "details-title",
@@ -292,6 +293,12 @@ export const PLACE = {
      * `develop ADR 0114`.
      */
     layer: "10",
+    /**
+     * The host while a details window is open, over every layer the game opens a window, a menu
+     * or an alert on, and under its captcha at 25, which a player must never lose under a window
+     * of ours (ADR 0059, on `develop ADR 0114`'s reading of 2026-09-23).
+     */
+    detailsLayer: "24",
 } as const;
 
 /**
@@ -1389,7 +1396,8 @@ function composeDetailsRules(tokens: TypeTokens): string {
     ].map((toneName) => `.${composeDetailsToneClass(toneName)}`);
     const inset = 2 * PLACE.insetPixels;
     const labelWidth = Math.round(tokens.inspectorWidthPixels / 2);
-    return `.${CLASS.details}{position:fixed;box-sizing:border-box;` +
+    return `:host(.${CLASS.detailsStanding}){z-index:${PLACE.detailsLayer};}` +
+        `.${CLASS.details}{position:fixed;box-sizing:border-box;` +
         `left:0;right:0;top:0;bottom:0;margin:auto;z-index:${LAYER.details};` +
         `width:min(${tokens.detailsWidthPixels}px,calc(100vw - ${inset}px));` +
         `height:min(${tokens.detailsHeightPixels}px,calc(100vh - ${inset}px));` +

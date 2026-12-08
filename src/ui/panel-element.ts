@@ -1410,6 +1410,8 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
                 detailsWindow.className = details === null
                     ? `${CLASS.details} ${CLASS.detailsHidden}`
                     : CLASS.details;
+                // The window stands in the host, so the host is what is lifted over the game.
+                host.className = details === null ? "" : CLASS.detailsStanding;
                 const isContent = details !== null && "readouts" in details;
                 detailsReadouts = isContent ? details.readouts : new Map();
                 detailsReadoutIdle = isContent ? details.readoutIdle : "";

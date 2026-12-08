@@ -36,9 +36,9 @@ Quotable, and each one settles a real argument.
   over the whole screen, and never on a cut of a figure that cannot carry it.
 - **The Quiet Panel Rule.** Nothing animates, flashes, pulses or moves, and **nothing interrupts** —
   no `alert`, `confirm`, `prompt`, modal, overlay, stolen focus or sound. Detail appears on demand
-  and disappears the same way. **One exception, by size only**: the details window a kept fight
-  opens from the shelf covers part of the game, and still dims nothing, takes no focus and closes on
-  its own control or a right-click (ADR 0058).
+  and disappears the same way. **One exception, by size and layer**: the details window a kept fight
+  opens from the shelf covers part of the game and stands over its windows, and still dims nothing,
+  takes no focus and closes on its own control or a right-click (ADR 0058, ADR 0059).
 - **The Section Is Its Own Size Rule.** A failure replaces its own section in place. It never blanks
   the panel and never resizes what still drew.
 - **The Frame Is Not A Screen Rule.** A screenshot is a crop of a real screen. Two halves, held by
@@ -184,6 +184,7 @@ legibility.
 | `inspectorWidth` | `304px` · `330px` · `356px` — the inspector down the details window's right side     |
 | `panelInset`     | `8px` — the air a panel keeps from an edge it is pushed against                      |
 | `panelLayer`     | `10` — the game's interface layer, and under every window it opens: develop ADR 0114 |
+| `detailsLayer`   | `24` — an open details window's: over the game's windows, under its captcha          |
 
 **Every row is the same height**, accent included. A row whose background is taller than its
 neighbour reads as a different kind of row, and it is not one.

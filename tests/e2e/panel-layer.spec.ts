@@ -31,6 +31,10 @@ interface LayerStandIn {
  */
 const MARGONEM_INTERFACE_LAYER = 10;
 const MARGONEM_WINDOW_LAYER_LOWEST = 11;
+/** The same sheet: the captcha's layer, which nothing of ours stands over (ADR 0059). */
+const MARGONEM_CAPTCHA_LAYER = 25;
+/** A recording whose fight ends, which is the fight the shelf offers details of. */
+const ENDING = "captures/2026-08-27-luvia-grupa-vs-amaimon-53XkBRxF-0.9.0.json";
 
 test("a window of the game's stands over the panel", async ({ panel }) => {
     await expect(panel.host, "the panel is drawn to be covered").toBeVisible();
@@ -108,4 +112,33 @@ test("the reader tells a window under the panel from one over it", async ({ pane
     expect(covered.hostAt, "and the panel stands over a block under it").toBeLessThan(
         covered.windowAt,
     );
+});
+
+test.describe("while a kept fight's details are open", () => {
+    test.use({ recording: ENDING });
+
+    test("the panel stands over the game's windows, under its captcha, and goes back after", async ({ panel }) => {
+        await panel.at("[data-shelf]").click();
+        await panel.at(".list .row [data-details]").first().click();
+        await expect(panel.at(".MargoMeter-details"), "the window is open").toBeVisible();
+        const under = await readStacksUnder(panel.page, MARGONEM_CAPTCHA_LAYER - 1);
+        expect(under.covered.hostAt, "the panel is in the stack").toBeGreaterThanOrEqual(0);
+        expect(under.covered.hostAt, "and over every layer under the captcha's").toBeLessThan(
+            under.covered.windowAt,
+        );
+        await panel.page.reload();
+        await panel.at("[data-shelf]").click();
+        await panel.at(".list .row [data-details]").first().click();
+        const captcha = await readStacksUnder(panel.page, MARGONEM_CAPTCHA_LAYER);
+        expect(captcha.covered.windowAt, "the captcha is drawn over the panel").toBeLessThan(
+            captcha.covered.hostAt,
+        );
+        await panel.page.reload();
+        await panel.at("[data-shelf]").click();
+        await panel.at(".list .row [data-details]").first().click();
+        await panel.at("[data-details-close]").click();
+        const closed = await readStacksUnder(panel.page, MARGONEM_WINDOW_LAYER_LOWEST);
+        expect(closed.covered.windowAt, "closed, a game window covers the panel again")
+            .toBeLessThan(closed.covered.hostAt);
+    });
 });
