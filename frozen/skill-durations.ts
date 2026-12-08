@@ -5,7 +5,7 @@
 
 export const FROZEN_SKILL_DURATIONS = {
     /** When the page these were read from was fetched, not when a person read it. */
-    fetchedAt: "2026-10-02T14:46:17.688Z",
+    fetchedAt: "2026-12-08T14:46:45.507Z",
     skills: [
         {
             id: 7,
@@ -1674,7 +1674,7 @@ export const FROZEN_SKILL_DURATIONS = {
         {
             id: 284,
             effects: [
-                { key: "test", turns: [5, 5, 5] },
+                { key: "dmg-force-4_fire", turns: [] },
             ],
         },
         {
@@ -1724,7 +1724,7 @@ export const FROZEN_SKILL_DURATIONS = {
         {
             id: 291,
             effects: [
-                { key: "vamp", turns: [5] },
+                { key: "slow", turns: [] },
             ],
         },
         {
@@ -1833,15 +1833,52 @@ export const FROZEN_SKILL_DURATIONS = {
         {
             id: 305,
             effects: [
-                { key: "vulture_perw", turns: [] },
-                { key: "perdmg", turns: [] },
-                { key: "crit", turns: [] },
+                { key: "dmg-target_fire-per", turns: [3] },
+                { key: "dmg-target_frost-per", turns: [3] },
+                { key: "dmg-target_light-per", turns: [3] },
+                { key: "dmg-target_poison-per", turns: [3] },
             ],
         },
         {
             id: 306,
             effects: [
-                { key: "test", turns: [5, 5, 5] },
+                { key: "pierce", turns: [] },
+                { key: "of-thirdatt", turns: [] },
+            ],
+        },
+        {
+            id: 307,
+            effects: [
+                { key: "dmg-force-10_light-per", turns: [] },
+                { key: "dmg_hpp-force-10_light-per", turns: [] },
+            ],
+        },
+        {
+            id: 308,
+            effects: [
+                { key: "dmg-force-10_frost-per", turns: [] },
+                { key: "dmg_hpp-force-10_frost-per", turns: [] },
+            ],
+        },
+        {
+            id: 309,
+            effects: [
+                { key: "dmg-force-10_fire-per", turns: [] },
+                { key: "dmg_hpp-force-10_fire-per", turns: [] },
+            ],
+        },
+        {
+            id: 310,
+            effects: [
+                { key: "dmg-force-10_frost-per", turns: [] },
+                { key: "dmg_hpp-force-10_frost-per", turns: [] },
+            ],
+        },
+        {
+            id: 311,
+            effects: [
+                { key: "dmg-force-10_frost-per", turns: [] },
+                { key: "dmg_hpp-force-10_frost-per", turns: [] },
             ],
         },
     ],

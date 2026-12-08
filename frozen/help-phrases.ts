@@ -5,7 +5,7 @@
 export const FROZEN_HELP_PHRASES = {
     article: "372",
     /** When the dump these counts were taken from was fetched, not when it was read. */
-    fetchedAt: "2026-10-02T14:46:17.315Z",
+    fetchedAt: "2026-11-06T15:31:34.751Z",
     counts: {
         "( fire )": 2,
         "( heal )": 3,
@@ -62,7 +62,7 @@ export const FROZEN_HELP_PHRASES = {
         "energy": 11,
         "engback": 2,
         "evade": 50,
-        "exp": 17,
+        "exp": 15,
         "facade": 1,
         "fastarrow": 1,
         "fizyczne": 63,
