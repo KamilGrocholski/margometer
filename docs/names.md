@@ -15977,6 +15977,7 @@ suite's material.
 - `design/szczegoly/Wejscie-B.dc.html`
 - `design/szczegoly/Wejscie-C.dc.html`
 - `design/szczegoly/canvas.json`
+- `design/szczegoly/links.ts`
 - `design/szczegoly/measure.ts`
 - `design/szczegoly/measured.json`
 - `docs/adr/0001-a-vocabulary-is-an-object.md`

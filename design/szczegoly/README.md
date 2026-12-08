@@ -20,6 +20,8 @@ reads: how a sheet works, where its figures come from, what is open, and what th
 - `measure.ts` and `measured.json` — the figures every sheet draws, read through the shipped chain
   (`tools/recorded-material.ts`, `src/core/turn-clock.ts`, `src/runtime/fight-state.ts`) and the
   published skill table `tools/skill-table.ts` caches. The canvas loads the same file as an asset.
+- `links.ts` — whether a skill gives the status the table's effect keys tie it to, over every
+  recording under `captures/`. It prints, and the figures below are its output of 2026-12-08.
 
 The material is three recordings, each a dated snapshot of 2026-12-08:
 
@@ -44,6 +46,19 @@ The material is three recordings, each a dated snapshot of 2026-12-08:
 - **One reuse comes too early.** In the Hildur recording, Gracz 2 casts a skill whose table cooldown
   is 6 after only 6 of its own turns, where the reading above wants 7. It is the only one across the
   three recordings, and its cause is not known.
+- **Of the four links the table gives, three hold and one cannot be shown** (`links.ts`, all of
+  `captures/`, 2026-12-08). A status "appears" when the mask shows it on a bearer who did not carry
+  it at the previous payload. A cast is counted "alone" when it was the only turn in its payload.
+  - _Podpalenie_: each of its 21 appearances came in a payload holding a fire skill the table
+    links, and no lone cast failed to bring it or find it already standing.
+  - _Przyspieszenie_: 196 of its 255 appearances came in the payload of a linked cast, or within one
+    of the bearer's own turns after one. 38 of the 50 lone appearances came in the bearer's own
+    turn, so the mask shows this status late, when the bearer acts.
+  - _Zatrucie_: only 18 of its 85 appearances shared a payload with a linked cast, and 54 had no
+    linked cast before them at all. The link holds, but it is one source among several.
+  - _Spowolnienie_: 176 of its 184 appearances had no linked cast before them. 51 of 52 lone casts of
+    the linked skill found it already standing, so the corpus cannot show that the skill gives it.
+    The engine draws no link for it.
 - **The figures agree with the core.** For each combatant, the turns and skill uses `measure.ts`
   counts are asserted equal to the ones `tallyFightState` reports for the same recording.
 
@@ -57,10 +72,11 @@ The material is three recordings, each a dated snapshot of 2026-12-08:
 3. **A cooldown that depends on the level.** The skill announcement does not say which level the
    caster has, so a skill whose cooldown differs by level is drawn as a range with a dashed band.
    The alternative is to draw nothing for it.
-4. **The link from a skill to the effect it gives** is read from the table's effect keys, and was
-   not measured on the recordings. The inspector uses it to say who held a skill that could have
-   closed a gap. That is close to naming a caster from a cast, which `develop ADR 0061` refuses at
-   84.6%. Either measure the link on `captures/` before it is drawn, or leave it out.
+4. **Whether the inspector names who could have closed a gap at all.** With the measurement above,
+   it names a holder for _podpalenie_, _przyspieszenie_ with the late-showing caveat, and
+   _zatrucie_ with a note that most of it comes from elsewhere. It names none for _spowolnienie_.
+   Naming a holder is close to naming a caster from a cast, which `develop ADR 0061` refuses at
+   84.6%. The other choices are to keep only _podpalenie_, or to name nobody.
 5. **The game's own statement against the table.** For the reader's own character, the game states
    the cooldowns; for everyone else, only the table can. On the reader's row they could disagree,
    and a choice is needed on which one is shown.

@@ -231,7 +231,12 @@ class Component extends DCLogic {
       const v = row[people[i].id];
       return v == null ? null : v;
     };
-    const LINK = { speed_up: { ids: [89], same: true }, swow_down: { ids: [123], same: false }, poisoned: { ids: [232, 82], same: false }, fire: { ids: [26, 21], same: false } };
+    // Measured over captures/ by links.ts (2026-12-08). Spowolnienie has no entry: on every recording it already stood before the first Szadź.
+    const LINK = {
+      speed_up: { ids: [89], same: true, note: 'Na postaci widać go zwykle dopiero w jej turze, więc brzeg luki może się przesunąć o turę.' },
+      poisoned: { ids: [232, 82], same: false, note: 'To tylko jedno ze źródeł: większość zatruć w nagraniach przyszła bez tej umiejętności.' },
+      fire: { ids: [26, 21, 99, 299], same: false, note: '' },
+    };
     // A gap matters where the bearer's side wanted the status: a buff on anyone, a debuff on the side facing the reader.
     const wanted = (bit, p) => bit === 'speed_up' ? true : p.side !== F.readerSide;
     // Statuses, per own turn of the bearer: 2 stood, 1 changed inside one payload, 0 did not.
@@ -627,6 +632,7 @@ class Component extends DCLogic {
         out.facts.push({ k: 'Cały czas na niej', v: turnsWord(stp.on) + ' z ' + people[I.i].turns + (stp.unc ? ', +' + stp.unc + ' niepewnych' : '') });
         if (LINK[I.bit]) {
           const holders = linkedHolders(I.bit, s0, s1, I.i);
+          if (LINK[I.bit].note) { out.hasNote = true; out.note = LINK[I.bit].note; }
           out.sections.push({ h: r.v === 0 ? 'W tym czasie, kto mógł go dać' : 'W tym czasie, kto go daje', rows: holders.length ? holders : [row('nikt w tej walce tego nie używał', '', null, null)] });
         }
         const same = people.filter((p) => p.side === people[I.i].side && p.i !== I.i).map((p) => {
