@@ -62,26 +62,20 @@ The material is three recordings, each a dated snapshot of 2026-12-08:
 - **The figures agree with the core.** For each combatant, the turns and skill uses `measure.ts`
   counts are asserted equal to the ones `tallyFightState` reports for the same recording.
 
-## Open, for the maintainer
+## Settled, with the maintainer, 2026-12-08
 
-1. **Which variant of each tab**, and which way in: the shelf, the fight line's card, or the row's
-   card (page _Okno i wejście_). None of the three widens the bar.
-2. **The early reuse in Hildur.** Possible causes are a level the table reads wrong, the game
-   counting a turn it never announces, or our turn clock. Until one is shown, a tracker drawing the
-   table's cooldown would mark that cast impossible.
-3. **A cooldown that depends on the level.** The skill announcement does not say which level the
-   caster has, so a skill whose cooldown differs by level is drawn as a range with a dashed band.
-   The alternative is to draw nothing for it.
-4. **Whether the inspector names who could have closed a gap at all.** With the measurement above,
-   it names a holder for _podpalenie_, _przyspieszenie_ with the late-showing caveat, and
-   _zatrucie_ with a note that most of it comes from elsewhere. It names none for _spowolnienie_.
-   Naming a holder is close to naming a caster from a cast, which `develop ADR 0061` refuses at
-   84.6%. The other choices are to keep only _podpalenie_, or to name nobody.
-5. **The game's own statement against the table.** For the reader's own character, the game states
-   the cooldowns; for everyone else, only the table can. On the reader's row they could disagree,
-   and a choice is needed on which one is shown.
-6. **Building it is new work in the core.** Today no event keeps the turn it fell in, and the frozen
-   tables hold no cooldown value. Both would have to be added before any of this ships.
+ADR 0058 records the decisions, and `src/ui/panel-details.ts` builds them.
+
+1. **The variants and the way in.** _Umiejętności_, _Efekty_, _Cooldowny_ and _Tury_ are built as
+   variant A each, with _Przegląd_ and _Postać_ as drawn. The way in is the shelf row's
+   _Szczegóły_ control. _Cooldowny_ D, the card on a row of the live panel, is not built.
+2. **The early reuse in Hildur** is drawn as a use before the cooldown ended, and nothing hides it.
+3. **A cooldown that depends on the level** is drawn as its uses alone, with a sentence saying why.
+   No range is drawn.
+4. **Nobody is named as a holder** who could have closed a gap (`develop ADR 0061`).
+5. **On the reader's row the game's statement wins** over the table wherever it stated one.
+6. **The core work is done.** `src/core/fight-turns.ts` walks the turns of a kept fight, and
+   `frozen/skill-cooldowns.ts` holds the table's values.
 
 ## What the round refuses
 
