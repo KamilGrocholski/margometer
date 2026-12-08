@@ -11,12 +11,14 @@ import { assert, assertEquals, assertStrictEquals, assertThrows } from "@std/ass
 import { HTML_CHARACTERS_MAXIMUM } from "#/libs/html-text.ts";
 import { SKILL_EFFECTS_MAXIMUM, SKILLS_DATED_MAXIMUM } from "#/src/core/aura-standing.ts";
 import { BLOWS_GRANTED_MAXIMUM, SKILLS_GRANTING_MAXIMUM } from "#/src/core/fight-decoder.ts";
+import { COOLDOWN_TURNS_MAXIMUM, SKILLS_COOLING_MAXIMUM } from "#/src/core/fight-turns.ts";
 import { SkillTableError } from "#/tools/margometer-tool-error.ts";
 import {
     CACHE_ROOT,
     composeAuraSkills,
     composeGrantedBlows,
     composeShoutSkills,
+    composeSkillCooldowns,
     EFFECTS_MAXIMUM,
     readCachedSkillTable,
     readFrozenSkillTable,
@@ -317,4 +319,46 @@ Deno.test("a skill's effects are bounded where the add-on bounds them", () => {
 Deno.test("a grant the page writes as arithmetic is carried nowhere", () => {
     const skills = requireSkillsOfMargonemApi(composeRow("283", "add_attacks=0.5*cplvl"));
     assertEquals(composeGrantedBlows(skills), [], "a figure nothing could read is not a grant");
+});
+
+/** The cooldown has no `@`, so it is the one figure the durations table drops (ADR 0058). */
+Deno.test("a cooldown is carried level by level, and a skill stating none is left behind", () => {
+    const skills = requireSkillsOfMargonemApi(
+        composeRow("89", "aura-sa_per=11@8;<br>cooldown=6") +
+            composeRow("21", "fire=5;<br>cooldown=1,1,2") +
+            composeRow("7", "energy=10"),
+    );
+    assertEquals(
+        composeSkillCooldowns(skills),
+        [{ id: 89, cooldowns: [6] }, { id: 21, cooldowns: [1, 1, 2] }],
+        "every level kept, because which of them a fight may draw is the core's to say",
+    );
+});
+
+Deno.test("a cooldown the add-on could not hold is refused, and the least and most it holds are read", () => {
+    const cooling = (turns: number) =>
+        composeSkillCooldowns(requireSkillsOfMargonemApi(composeRow("89", `cooldown=${turns}`)));
+    assertEquals(cooling(0), [{ id: 89, cooldowns: [0] }], "none is a cooldown the table states");
+    assertEquals(cooling(1), [{ id: 89, cooldowns: [1] }], "and one beside it");
+    assertEquals(
+        cooling(COOLDOWN_TURNS_MAXIMUM),
+        [{ id: 89, cooldowns: [COOLDOWN_TURNS_MAXIMUM] }],
+        "as long as the add-on reads",
+    );
+    assertThrows(() => cooling(COOLDOWN_TURNS_MAXIMUM + 1), SkillTableError, "past the");
+    const stating = (count: number) =>
+        requireSkillsOfMargonemApi(
+            Array.from({ length: count }, (_, rowIndex) =>
+                composeRow(String(rowIndex + 1), "cooldown=1")).join(""),
+        );
+    assertStrictEquals(
+        composeSkillCooldowns(stating(SKILLS_COOLING_MAXIMUM)).length,
+        SKILLS_COOLING_MAXIMUM,
+        "at the bound, every one",
+    );
+    assertThrows(
+        () => composeSkillCooldowns(stating(SKILLS_COOLING_MAXIMUM + 1)),
+        SkillTableError,
+        "more than",
+    );
 });

@@ -26,7 +26,8 @@ import { STATUS_BITS_MAXIMUM } from "#/src/core/carried-status.ts";
 import type { ChargedSkillStatement } from "#/src/core/charged-skill.ts";
 import { type Combatant, COMBATANTS_MAXIMUM } from "#/src/core/combatant-roster.ts";
 import { MESSAGES_MAXIMUM } from "#/src/core/fight-decoder.ts";
-import type { PayloadRecord, TurnStatement } from "#/src/core/fight-session.ts";
+import type { PayloadRecord, StatedCooldown, TurnStatement } from "#/src/core/fight-session.ts";
+import { COOLDOWN_TURNS_MAXIMUM, STATED_COOLDOWNS_MAXIMUM } from "#/src/core/fight-turns.ts";
 
 /** Record fields read straight off one envelope key; `Pick` admits no name outside the record. */
 export type EnvelopeField = keyof Pick<
@@ -93,7 +94,8 @@ type PayloadWarriorField =
     | "level"
     | "health"
     | "statuses"
-    | "charge";
+    | "charge"
+    | "cooldowns";
 
 type HealthField = "maximum" | "now";
 
@@ -103,6 +105,7 @@ export interface PayloadWarriorEntries {
     combatants: Combatant[];
     statusMasksByCombatantId: Map<number, number>;
     chargeStatements: ChargedSkillStatement[];
+    statedCooldowns: StatedCooldown[];
 }
 
 /** The only place the game's envelope keys are spelled; the compiler holds it complete. */
@@ -129,7 +132,13 @@ export const WARRIOR_FIELDS: FieldKeys<PayloadWarriorField> = {
     health: "hp",
     statuses: "buffs",
     charge: "super_cast",
+    cooldowns: "cooldowns",
 };
+/**
+ * A skill stated as a pair: its id, then the turns left. The reader's 22 of the 37 recordings in
+ * `captures/` that state any state pairs and nothing else (2026-12-08).
+ */
+const COOLDOWN_PAIR_LENGTH = 2;
 export const HEALTH_FIELDS: FieldKeys<HealthField> = { maximum: "max", now: "cur" };
 export const CHARGE_FIELDS: FieldKeys<ChargeField> = {
     name: "name",
@@ -232,6 +241,7 @@ export function readPayloadEnvelope(payload: unknown): PayloadRecord | EnvelopeF
         combatants: warriorEntries.combatants,
         statusMasksByCombatantId: warriorEntries.statusMasksByCombatantId,
         chargeStatements: warriorEntries.chargeStatements,
+        statedCooldowns: warriorEntries.statedCooldowns,
     };
 }
 
@@ -283,6 +293,7 @@ export function readPayloadWarriorEntries(entries: readonly unknown[]): PayloadW
         combatants: [],
         statusMasksByCombatantId: new Map(),
         chargeStatements: [],
+        statedCooldowns: [],
     };
     for (const warriorEntry of entries) {
         if (!isRecord(warriorEntry)) continue;
@@ -417,6 +428,30 @@ export function readPayloadWarriorEntries(entries: readonly unknown[]): PayloadW
             charge = { skillName, turnsElapsed, turnsStated };
         }
         warriorEntries.chargeStatements.push({ combatantId: id, charge });
+        // Read the cooldowns the entry states: a pair the game wrote otherwise is passed over.
+        {
+            const stated = getListField(
+                warriorEntry,
+                WARRIOR_FIELDS,
+                "cooldowns",
+                STATED_COOLDOWNS_MAXIMUM,
+            );
+            if (stated instanceof Error) continue;
+            for (const pair of stated ?? []) {
+                if (!Array.isArray(pair)) continue;
+                if (pair.length !== COOLDOWN_PAIR_LENGTH) continue;
+                // `Array.isArray` hands back `any[]`, so each half is read as what it is.
+                const skillId: unknown = pair[0];
+                const turnsLeft: unknown = pair[1];
+                if (typeof skillId !== "number") continue;
+                if (typeof turnsLeft !== "number") continue;
+                if (!Number.isSafeInteger(skillId)) continue;
+                if (!Number.isSafeInteger(turnsLeft)) continue;
+                if (turnsLeft < 0) continue;
+                if (turnsLeft > COOLDOWN_TURNS_MAXIMUM) continue;
+                warriorEntries.statedCooldowns.push({ combatantId: id, skillId, turnsLeft });
+            }
+        }
     }
     assert(warriorEntries.combatants.length <= entries.length, "a combatant is one entry");
     return warriorEntries;

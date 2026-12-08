@@ -8,22 +8,29 @@
 import { assert, assertEquals, assertStrictEquals } from "@std/assert";
 import { FROZEN_AURA_TURNS } from "#/frozen/aura-turns.ts";
 import { FROZEN_BLOWS_GRANTED } from "#/frozen/blows-granted.ts";
+import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_SKILL_DURATIONS } from "#/frozen/skill-durations.ts";
 import { indexAuraTurnsBySkillId, lookupAuraTurnsStated } from "#/src/core/aura-standing.ts";
 import { BATTLE_EVENT, type SkillUsedEvent } from "#/src/core/battle-event.ts";
 import { COMBATANTS_MAXIMUM } from "#/src/core/combatant-roster.ts";
 import { indexBlowsGrantedBySkillId } from "#/src/core/fight-decoder.ts";
+import { indexCooldownsBySkillId } from "#/src/core/fight-turns.ts";
 import { isSideWideKey, PROVOCATION_KEY } from "#/src/core/protocol-key.ts";
 import { readRecordedMaterial, replayRecordedMaterial } from "#/tools/recorded-material.ts";
-import { BLOWS_GRANTED_KEY } from "#/tools/skill-table.ts";
+import { BLOWS_GRANTED_KEY, COOLDOWN_KEY } from "#/tools/skill-table.ts";
 
-Deno.test("all three frozen files were taken off the same page, on the same fetch", () => {
+Deno.test("all four frozen files were taken off the same page, on the same fetch", () => {
     assertStrictEquals(
         FROZEN_AURA_TURNS.fetchedAt,
         FROZEN_SKILL_DURATIONS.fetchedAt,
         "a side's table derived from a page other than the one beside it dates nothing",
     );
     assertStrictEquals(FROZEN_BLOWS_GRANTED.fetchedAt, FROZEN_SKILL_DURATIONS.fetchedAt, "a grant");
+    assertStrictEquals(
+        FROZEN_SKILL_COOLDOWNS.fetchedAt,
+        FROZEN_SKILL_DURATIONS.fetchedAt,
+        "a cooldown",
+    );
     assert(FROZEN_SKILL_DURATIONS.skills.length > 0, "and the page served skills");
 });
 
@@ -50,6 +57,24 @@ Deno.test("the skills granting a blow are the rows of the table carrying that ke
         indexBlowsGrantedBySkillId(FROZEN_BLOWS_GRANTED.skills).size,
         FROZEN_BLOWS_GRANTED.skills.length,
         "each of them is keyed once",
+    );
+});
+
+/** Only the membership again: the whole table drops the value, which is all a cooldown states. */
+Deno.test("the skills stating a cooldown are the rows of the table carrying that key", () => {
+    const carrying = FROZEN_SKILL_DURATIONS.skills
+        .filter((skill) => skill.effects.some((effect) => effect.key === COOLDOWN_KEY))
+        .map((skill) => skill.id);
+    assertEquals(
+        FROZEN_SKILL_COOLDOWNS.skills.map((skill) => skill.id),
+        carrying,
+        "and nothing else",
+    );
+    assert(carrying.length > 0, "the page states it on something");
+    assertStrictEquals(
+        indexCooldownsBySkillId(FROZEN_SKILL_COOLDOWNS.skills).size,
+        FROZEN_SKILL_COOLDOWNS.skills.length,
+        "each of them is keyed once, inside the bounds the add-on asserts",
     );
 });
 

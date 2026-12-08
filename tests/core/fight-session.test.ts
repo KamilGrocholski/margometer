@@ -51,6 +51,7 @@ const NOTHING: PayloadRecord = {
     combatants: [],
     statusMasksByCombatantId: new Map(),
     chargeStatements: [],
+    statedCooldowns: [],
 };
 const OPENING: PayloadRecord = { ...NOTHING, isInit: true };
 /** One message per name a cut is kept under, each adding one name and nothing else. */

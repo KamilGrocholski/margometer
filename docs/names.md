@@ -128,6 +128,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `verifyDefenceMechanisms` — `src/core/fight-statistics.ts`
 - `verifyFightFigures` — `src/core/fight-figures.ts`
 - `verifyFightStatistics` — `src/core/fight-statistics.ts`
+- `verifyFightTurns` — `src/core/fight-turns.ts`
 - `verifyQueueHolders` — `tools/turn-count.ts`
 - `verifyScreenState` — `src/runtime/margometer-runtime.ts`
 
@@ -380,6 +381,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupChangelogSection` — `tools/changelog.ts`
 - `lookupColourForProfession` — `src/ui/panel-palette.ts`
 - `lookupCombatantIdByName` — `src/core/combatant-roster.ts`
+- `lookupCooldownLane` — `tests/core/fight-turns.test.ts`
+- `lookupCooldownSource` — `src/core/fight-turns.ts`
 - `lookupDeclarationOpenerKey` — `src/core/turn-clock.ts`
 - `lookupDeclarationsOutOfOrder` — `tests/repository/declaration-order.test.ts`
 - `lookupDecodedCause` — `tests/repository/protocol-keys.test.ts`
@@ -400,6 +403,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupGuardingNames` — `tests/repository/handed-callbacks.test.ts`
 - `lookupHandedChanges` — `tests/repository/purity.test.ts`
 - `lookupHeadingName` — `tools/develop-reports.ts`
+- `lookupHealthPercents` — `src/core/fight-turns.ts`
 - `lookupHeldDate` — `tools/frozen-files.ts`
 - `lookupHelpLine` — `tests/tools/aura-lifetime.test.ts`
 - `lookupHelpersOutOfPlace` — `tests/repository/declaration-order.test.ts`
@@ -461,6 +465,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupSingleImported` — `tests/repository/single-importer.test.ts`
 - `lookupStandingOnSide` — `tools/fabricated-fight.ts`
 - `lookupStatedCombatants` — `tools/fabricated-fight.ts`
+- `lookupStatedCooldowns` — `src/core/fight-turns.ts`
+- `lookupStatusGaps` — `src/core/fight-turns.ts`
+- `lookupStatusMark` — `src/core/fight-turns.ts`
 - `lookupStoreValueTooLong` — `src/ports/browser-store.ts`
 - `lookupStyleFetches` — `tools/build-userscript.ts`
 - `lookupSwitchSubjectStart` — `tools/protocol-key-table.ts`
@@ -1128,6 +1135,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `calculateMessagesLost` — `src/core/fight-session.ts`
 - `calculatePlaceForClosing` — `src/ui/panel-content.ts`
 - `calculateRankedOrder` — `src/ui/ranked-order.ts`
+- `calculateReadyTurn` — `src/core/fight-turns.ts`
 - `calculateReduction` — `tools/fabricated-fight.ts`
 - `calculateRowOrderByFigureThenId` — `src/ui/panel-content.ts`
 - `calculateScaled` — `tools/fabricated-fight.ts`
@@ -1135,7 +1143,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `calculateSmall` — `tools/fabricated-fight.ts`
 - `calculateSmallHealth` — `tools/fabricated-fight.ts`
 - `calculateStruckShare` — `tools/shout-holding.ts`
+- `calculateTurnDamage` — `src/core/fight-turns.ts`
 - `calculateTurnVerdict` — `tools/turn-count.ts`
+- `calculateTurnsLeft` — `src/core/fight-turns.ts`
 - `calculateWindowRight` — `src/ui/panel-drag.ts`
 
 ### `index` — strong
@@ -1149,6 +1159,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `indexChargeBrokenIds` — `src/core/charged-skill.ts`
 - `indexCombatantRoll` — `tools/capture-intake.ts`
 - `indexCombatantRoster` — `src/core/combatant-roster.ts`
+- `indexCooldownsBySkillId` — `src/core/fight-turns.ts`
 - `indexDefences` — `src/core/protocol-key.ts`
 - `indexFightEntryHealth` — `src/core/combatant-health.ts`
 - `indexImportReach` — `tests/repository/name-shapes.test.ts`
@@ -1164,6 +1175,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `indexReportSections` — `tools/develop-reports.ts`
 - `indexShoutsBySkillId` — `src/core/aura-standing.ts`
 - `indexSideHeals` — `src/core/combatant-health.ts`
+- `indexSkillUses` — `src/core/fight-turns.ts`
 - `indexTurnsByCombatantId` — `tools/turn-count.ts`
 
 ### `replay` — strong
@@ -1174,6 +1186,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `replayEpisodes` — `tools/shout-holding.ts`
 - `replayFabricatedFight` — `tests/tools/fabricated-fight.test.ts`
 - `replayFightPayloads` — `src/runtime/fight-state.ts`
+- `replayFightTurns` — `src/core/fight-turns.ts`
 - `replayFrostFigure` — `tests/core/carried-figure.test.ts`
 - `replayKeptFight` — `src/runtime/fight-state.ts`
 - `replayLightingRows` — `tools/aura-lifetime.ts`
@@ -1183,9 +1196,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `replayRecordedFight` — `tests/core/fight-figures.test.ts`, `tests/recorded-fights.ts`
 - `replayRecordedMaterial` — `tools/recorded-material.ts`
 - `replayRecordedSteps` — `tools/recorded-material.ts`
+- `replayRecordingTurns` — `tests/core/fight-turns.test.ts`
 - `replayShort` — `tests/tools/decoding-status.test.ts`
 - `replayStandings` — `tests/core/aura-standing.test.ts`
+- `replayStatusLanes` — `src/core/fight-turns.ts`
 - `replayStatusRuns` — `tools/aura-lifetime.ts`
+- `replayTurnList` — `src/core/fight-turns.ts`
 
 ### `present` — strong
 
@@ -1460,6 +1476,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `addCaseToTally` — `tools/drill-report.ts`
 - `addCombatantFigures` — `src/core/fight-statistics.ts`
 - `addComparison` — `tests/core/health-witness.test.ts`
+- `addCooldownStretch` — `src/core/fight-turns.ts`
 - `addCriticalBlow` — `tools/fabricated-fight.ts`
 - `addCriticalPierce` — `tools/fabricated-fight.ts`
 - `addCursedBlow` — `tools/fabricated-fight.ts`
@@ -1567,6 +1584,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `createFabricatedFight` — `tools/fabricated-fight.ts`
 - `createFightCapture` — `src/ports/fight-capture.ts`
 - `createFightSession` — `src/core/fight-session.ts`
+- `createFightTurn` — `src/core/fight-turns.ts`
 - `createObjectURL` — `src/ports/browser-file.ts`, `src/userscript-entry.ts`,
   `tests/ports/browser-file.test.ts`
 - `createOpenPartIntent` — `src/ui/panel-intent.ts`
@@ -1681,6 +1699,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeColourOver` — `src/ui/panel-look.ts`
 - `composeColourOverChannel` — `src/ui/panel-look.ts`
 - `composeCombatant` — `tests/core/aura-standing.test.ts`, `tests/core/fight-session.test.ts`
+- `composeCooldownLanes` — `src/core/fight-turns.ts`
+- `composeCooldownStretches` — `src/core/fight-turns.ts`
 - `composeCrawlCheck` — `tests/e2e/panel-crawler.ts`
 - `composeCrawlFirst` — `tests/e2e/panel-crawler.ts`
 - `composeCrawlHelpers` — `tests/e2e/panel-crawler.ts`
@@ -1824,6 +1844,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composePanelPage` — `tests/e2e/margonem-page.ts`
 - `composePanelShots` — `tools/panel-shots.ts`
 - `composePanelSides` — `src/ui/panel-content.ts`
+- `composePayloadMark` — `src/core/fight-turns.ts`
 - `composePeopleForKey` — `src/ui/panel-content.ts`
 - `composePeopleForPart` — `src/ui/panel-content.ts`
 - `composePeopleForSkill` — `src/ui/panel-content.ts`
@@ -1913,6 +1934,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeSizeBounds` — `src/ui/panel-drag.ts`
 - `composeSizeGripRules` — `src/ui/panel-look.ts`
 - `composeSizedPanelStyle` — `src/ui/panel-look.ts`
+- `composeSkillCooldowns` — `tools/skill-table.ts`
 - `composeSkillCut` — `src/ui/panel-content.ts`
 - `composeSkillRows` — `src/ui/panel-content.ts`
 - `composeSkillRowsReceived` — `src/ui/panel-content.ts`
@@ -2037,6 +2059,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isNameEdgeAt` — `tools/capture-intake.ts`
 - `isNameLike` — `tests/repository/name-register.test.ts`
 - `isNoteGroup` — `src/ui/panel-element.ts`
+- `isOnOtherSide` — `src/core/fight-turns.ts`
 - `isOnPath` — `tests/repository/event-entries.test.ts`
 - `isOneOf` — `libs/vocabulary.ts`
 - `isOneWord` — `tests/repository/name-shapes.test.ts`
@@ -2276,6 +2299,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 ### `controls` — not in N2's table
 
 - `controls` — `tests/ui/panel-element.test.ts`
+
+### `cooling` — not in N2's table
+
+- `cooling` — `tests/tools/skill-table.test.ts`
 
 ### `copies` — not in N2's table
 
@@ -3021,6 +3048,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `Combatant` — `src/core/combatant-roster.ts`
 - `CombatantFigures` — `src/core/fight-statistics.ts`
 - `CombatantRoster` — `src/core/combatant-roster.ts`
+- `CooldownLane` — `src/core/fight-turns.ts`
+- `CooldownPart` — `src/core/fight-turns.ts`
+- `CooldownSource` — `src/core/fight-turns.ts`
+- `CooldownStatement` — `src/core/fight-turns.ts`
+- `CooldownStretch` — `src/core/fight-turns.ts`
 - `DamageFigure` — `src/core/battle-event.ts`
 - `DamageHalf` — `src/core/protocol-key.ts`
 - `DamageToNamedCombatantEvent` — `src/core/battle-event.ts`
@@ -3039,12 +3071,16 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `FightStandings` — `src/core/aura-standing.ts`
 - `FightStatistics` — `src/core/fight-statistics.ts`
 - `FightTotals` — `src/core/fight-statistics.ts`
+- `FightTurn` — `src/core/fight-turns.ts`
+- `FightTurnTables` — `src/core/fight-turns.ts`
+- `FightTurns` — `src/core/fight-turns.ts`
 - `FightView` — `src/core/fight-session.ts`
 - `FigureCut` — `src/core/fight-statistics.ts`
 - `GrammarFailure` — `src/core/fight-decoder.ts`
 - `HealingToNamedCombatantEvent` — `src/core/battle-event.ts`
 - `HealthChangeDecoded` — `src/core/fight-decoder.ts`
 - `HealthChangeEvent` — `src/core/battle-event.ts`
+- `HealthReading` — `src/core/fight-turns.ts`
 - `HeldByShout` — `src/core/aura-standing.ts`
 - `KeyMeaning` — `src/core/protocol-key.ts`
 - `KeyReach` — `src/core/protocol-key.ts`
@@ -3059,10 +3095,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `MessageParameter` — `src/core/fight-decoder.ts`
 - `NamedTargetDecoded` — `src/core/fight-decoder.ts`
 - `OutcomeResult` — `src/core/battle-event.ts`
+- `OwnTurnSpan` — `src/core/fight-turns.ts`
 - `ParametersDecoded` — `src/core/fight-decoder.ts`
 - `PayloadCommitted` — `src/core/fight-session.ts`
 - `PayloadDecoded` — `src/core/fight-decoder.ts`
 - `PayloadFailure` — `src/core/fight-session.ts`
+- `PayloadMark` — `src/core/fight-turns.ts`
 - `PayloadRecord` — `src/core/fight-session.ts`
 - `PreparedPayload` — `src/core/fight-session.ts`
 - `PreparedStanding` — `src/core/fight-session.ts`
@@ -3078,13 +3116,18 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `SkillEffectTurns` — `src/core/aura-standing.ts`
 - `SkillFigures` — `src/core/fight-statistics.ts`
 - `SkillUsedEvent` — `src/core/battle-event.ts`
+- `SkillUses` — `src/core/fight-turns.ts`
 - `StandingAnnouncement` — `src/core/fight-decoder.ts`
+- `StatedCooldown` — `src/core/fight-session.ts`
 - `StatedEnd` — `src/core/fight-decoder.ts`
 - `StatedSkills` — `src/core/aura-standing.ts`
+- `StatusLane` — `src/core/fight-turns.ts`
+- `StatusMark` — `src/core/fight-turns.ts`
 - `Tallying` — `src/core/fight-statistics.ts`
 - `TallyingFigures` — `src/core/fight-statistics.ts`
 - `TallyingSkillFigures` — `src/core/fight-statistics.ts`
 - `TallyingStatistics` — `src/core/fight-statistics.ts`
+- `TurnKind` — `src/core/fight-turns.ts`
 - `TurnLostEvent` — `src/core/battle-event.ts`
 - `TurnStanding` — `src/core/turn-clock.ts`
 - `TurnStatement` — `src/core/fight-session.ts`
@@ -3471,6 +3514,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ShotMoment` — `tools/panel-shots.ts`
 - `ShotStep` — `tools/panel-shots.ts`
 - `ShoutSkill` — `tools/skill-table.ts`
+- `SkillCooldowns` — `tools/skill-table.ts`
 - `SkillEffectReading` — `tools/skill-table.ts`
 - `SkillReading` — `tools/skill-table.ts`
 - `SkillTally` — `tools/aura-standing.ts`
@@ -3792,6 +3836,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `CHARGE_BROKEN_KEY` — `src/core/protocol-key.ts`
 - `CLEANSE_KEY` — `src/core/protocol-key.ts`
 - `COMBATANTS_MAXIMUM` — `src/core/combatant-roster.ts`
+- `COOLDOWN_PART` — `src/core/fight-turns.ts`
+- `COOLDOWN_SOURCE` — `src/core/fight-turns.ts`
+- `COOLDOWN_TURNS_MAXIMUM` — `src/core/fight-turns.ts`
 - `CRITICAL_KEY` — `src/core/protocol-key.ts`
 - `CRITICAL_OF_KEY` — `src/core/protocol-key.ts`
 - `CRITICAL_PROC_KEYS` — `src/core/protocol-key.ts`
@@ -3851,6 +3898,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `NO_WINNER` — `src/core/fight-decoder.ts`
 - `OUTCOME_RESULT` — `src/core/battle-event.ts`
 - `PAYLOADS_MAXIMUM` — `src/core/fight-session.ts`
+- `PAYLOAD_MARKS_MAXIMUM` — `src/core/fight-turns.ts`
 - `PERCENT_CLOSER` — `src/core/fight-decoder.ts`
 - `PERCENT_OPENER` — `src/core/fight-decoder.ts`
 - `PERCENT_WHOLE` — `src/core/combatant-health.ts`
@@ -3863,6 +3911,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `PUNCTURE_KEY` — `src/core/protocol-key.ts`
 - `RAW_SIGN` — `src/core/protocol-key.ts`
 - `REACH_BY_KEY` — `src/core/protocol-key.ts`
+- `READINGS_PER_EVENT_MAXIMUM` — `src/core/fight-turns.ts`
 - `SEGMENTS_MAXIMUM` — `src/core/fight-decoder.ts`
 - `SEGMENT_SEPARATOR` — `src/core/fight-decoder.ts`
 - `SELF_SOURCED_HEALING_KEYS` — `src/core/protocol-key.ts`
@@ -3873,6 +3922,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `SIDE_WIDE_ENDINGS` — `src/core/protocol-key.ts`
 - `SIDE_WIDE_KEYS` — `src/core/protocol-key.ts`
 - `SIDE_WIDE_OPENING` — `src/core/protocol-key.ts`
+- `SKILLS_COOLING_MAXIMUM` — `src/core/fight-turns.ts`
 - `SKILLS_DATED_MAXIMUM` — `src/core/aura-standing.ts`
 - `SKILLS_GRANTING_MAXIMUM` — `src/core/fight-decoder.ts`
 - `SKILLS_MAXIMUM` — `src/core/fight-statistics.ts`
@@ -3883,10 +3933,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `SLOW_BIT_NAME` — `src/core/carried-figure.ts`
 - `SOURCES_COUNTED` — `src/core/carried-figure.ts`
 - `STANDINGS_MAXIMUM` — `src/core/aura-standing.ts`
+- `STATED_COOLDOWNS_MAXIMUM` — `src/core/fight-turns.ts`
 - `STATUS_BITS_MAXIMUM` — `src/core/carried-status.ts`
+- `STATUS_MARK` — `src/core/fight-turns.ts`
 - `STEP_KEY` — `src/core/protocol-key.ts`
 - `TEXT_KEY` — `src/core/protocol-key.ts`
 - `TOTALLED_FIELDS` — `src/core/fight-statistics.ts`
+- `TURN_KIND` — `src/core/fight-turns.ts`
 - `TURN_LOST_SEPARATOR` — `src/core/fight-decoder.ts`
 - `UNREAD_CAUSE` — `src/core/battle-event.ts`
 - `UNREAD_COUNT_BY_CAUSE` — `src/core/fight-statistics.ts`
@@ -3908,6 +3961,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `CALLS_MAXIMUM` — `src/ports/fight-capture.ts`
 - `CHARGE_FIELDS` — `src/ports/payload-envelope.ts`
 - `CLIENT_BREAK` — `src/ports/margonem-engine-tooltip.ts`
+- `COOLDOWN_PAIR_LENGTH` — `src/ports/payload-envelope.ts`
 - `COPIED_KEYS` — `src/ports/margonem-engine-warriors.ts`
 - `DAY_MAXIMUM` — `src/ports/browser-time.ts`
 - `DIRECTION_SIGNS` — `src/ports/margonem-client-dictionary.ts`
@@ -4270,6 +4324,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `FROZEN_BLOWS_GRANTED` — `frozen/blows-granted.ts`
 - `FROZEN_HELP_PHRASES` — `frozen/help-phrases.ts`
 - `FROZEN_PROTOCOL_KEYS` — `frozen/protocol-keys.ts`
+- `FROZEN_SKILL_COOLDOWNS` — `frozen/skill-cooldowns.ts`
 - `FROZEN_SKILL_DURATIONS` — `frozen/skill-durations.ts`
 - `FROZEN_STATUS_BITS` — `frozen/status-bits.ts`
 
@@ -4340,6 +4395,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `COMPLETE_MARK` — `tools/develop-reports.ts`
 - `CONFIGURATION_FILE` — `tools/build-userscript.ts`
 - `CONTEXT_CHARACTERS` — `tools/help-article.ts`
+- `COOLDOWN_KEY` — `tools/skill-table.ts`
 - `COUNT_RULE_STATED` — `tools/protocol-key-shape.ts`
 - `COUNT_WIDTH` — in 5 files: `tools/`
 - `COUNT_WORDS` — `tools/protocol-key-shape.ts`
@@ -4409,6 +4465,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `FROZEN_AURA_PATH` — `tools/skill-table.ts`
 - `FROZEN_BLOWS_BANNER` — `tools/skill-table.ts`
 - `FROZEN_BLOWS_PATH` — `tools/skill-table.ts`
+- `FROZEN_COOLDOWNS_BANNER` — `tools/skill-table.ts`
+- `FROZEN_COOLDOWNS_PATH` — `tools/skill-table.ts`
 - `FROZEN_DATE_FIELD` — in 4 files: `tools/`
 - `FROZEN_DIRECTORY` — `tools/frozen-files.ts`
 - `FROZEN_HELP_BANNER` — `tools/help-article.ts`
@@ -4690,6 +4748,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ALONG_THE_BAR` — `tests/e2e/panel-drag.spec.ts`
 - `ALPHABET` — `tests/ui/panel-palette.test.ts`
 - `ALTERNATIVE_SEPARATOR` — `tests/verb-purities.ts`
+- `AMAIMON` — `tests/core/fight-turns.test.ts`
 - `ANNOUNCED` — `tests/core/fight-statistics.test.ts`
 - `ANNOUNCEMENT` — in 5 files: `tests/`
 - `ANNOUNCEMENT_ELSEWHERE` — `tests/core/fight-decoder.test.ts`
@@ -4870,9 +4929,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `DOCUMENTS_LEAD` — `tests/repository/documents.test.ts`
 - `DOCUMENT_OPENER` — `tests/repository/documents.test.ts`
 - `DOM_HEADING` — `tests/repository/browser-support.test.ts`
+- `DOUBLE_BREATH` — `tests/core/fight-turns.test.ts`
 - `DOWN` — `tests/e2e/panel-drag.spec.ts`, `tests/e2e/panel-reload.spec.ts`
 - `DRAINED` — `tests/ui/panel-content.test.ts`
-- `DUEL` — `tests/tools/fabricated-fight.test.ts`
+- `DUEL` — `tests/core/fight-turns.test.ts`, `tests/tools/fabricated-fight.test.ts`
 - `DUET` — `tests/runtime/carried-tooltip.test.ts`
 - `ELSEWHERE` — `tests/tools/protocol-key-shape.test.ts`
 - `ELSEWHERE_KEYS` — `tests/core/granted-blow-rule.test.ts`
@@ -4963,7 +5023,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `HEX_BASE` — `tests/ui/panel-look.test.ts`
 - `HEX_COLOUR_LENGTH` — `tests/ui/panel-look.test.ts`
 - `HEX_DIGITS` — `tests/ui/panel-look.test.ts`
-- `HILDUR` — in 13 files: `tests/`
+- `HILDUR` — in 14 files: `tests/`
+- `HILDUR_EARLY_CASTER_ID` — `tests/core/fight-turns.test.ts`
 - `HILDUR_ID` — `tests/ui/panel-element.test.ts`
 - `HILDUR_NAME` — `tests/tools/card-height.test.ts`
 - `HISTORY_MARK` — `tests/repository/cited-paths.test.ts`
@@ -5369,8 +5430,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `SVG_MASK_OPENER` — `tests/e2e/panel-type.spec.ts`
 - `SWOW_DOWN` — `tests/core/carried-status.test.ts`
 - `TABLE` — `tests/repository/purity.test.ts`
-- `TABLES` — `tests/core/granted-blow-rule.test.ts`, `tests/frozen-tables.ts`,
-  `tests/ui/panel-words.test.ts`
+- `TABLES` — in 4 files: `tests/`
 - `TABLES_DATING_NOTHING` — `tests/runtime/margometer-runtime.test.ts`
 - `TABLES_GRANTING_LESS_THAN_NOTHING` — `tests/runtime/live-fight.test.ts`
 - `TABLE_NAME_KEY` — `tests/core/skill-announcement-rule.test.ts`
@@ -5566,6 +5626,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `src/core/`
 
+- `absentFrom` — `src/core/fight-turns.ts`
 - `absorbed` — `src/core/fight-statistics.ts`
 - `absorbedPart` — `src/core/fight-statistics.ts`
 - `absorbedParts` — `src/core/fight-statistics.ts`
@@ -5573,6 +5634,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `actorId` — `src/core/fight-decoder.ts`, `src/core/fight-statistics.ts`,
   `src/core/legendary-standing.ts`
 - `actorSegment` — `src/core/fight-decoder.ts`
+- `agreeing` — `src/core/fight-turns.ts`
 - `amount` — in 4 files: `src/core/`
 - `amountByKey` — `src/core/aura-standing.ts`
 - `amountIndex` — `src/core/carried-figure.ts`
@@ -5587,7 +5649,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `auraTurnsBySkillId` — `src/core/aura-standing.ts`
 - `band` — `src/core/combatant-health.ts`
 - `bearer` — `src/core/carried-figure.ts`
-- `bit` — `src/core/carried-figure.ts`, `src/core/carried-status.ts`
+- `bit` — `src/core/carried-figure.ts`, `src/core/carried-status.ts`, `src/core/fight-turns.ts`
+- `bits` — `src/core/fight-turns.ts`
+- `bitsBefore` — `src/core/fight-turns.ts`
+- `bitsNow` — `src/core/fight-turns.ts`
 - `blow` — `src/core/fight-statistics.ts`
 - `blowsGranted` — `src/core/fight-decoder.ts`
 - `blowsGrantedBySkillId` — `src/core/fight-decoder.ts`
@@ -5595,6 +5660,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `bonus` — `src/core/legendary-standing.ts`, `src/core/protocol-key.ts`
 - `byId` — `src/core/combatant-roster.ts`
 - `candidates` — `src/core/fight-statistics.ts`
+- `carried` — `src/core/fight-turns.ts`
 - `carriedFigures` — `src/core/carried-figure.ts`
 - `carriedStatuses` — `src/core/carried-status.ts`
 - `cast` — `src/core/aura-standing.ts`, `src/core/carried-figure.ts`
@@ -5611,10 +5677,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `chargedSkills` — `src/core/fight-session.ts`
 - `charging` — `src/core/charged-skill.ts`
 - `combatant` — in 4 files: `src/core/`
-- `combatantId` — in 8 files: `src/core/`
+- `combatantId` — in 9 files: `src/core/`
 - `combatantIds` — `src/core/fight-decoder.ts`, `src/core/fight-statistics.ts`
 - `combatantNames` — `src/core/fight-decoder.ts`
 - `combatants` — `src/core/fight-session.ts`
+- `cooldownLanes` — `src/core/fight-turns.ts`
+- `cooldownTurns` — `src/core/fight-turns.ts`
+- `cooldownsBySkillId` — `src/core/fight-turns.ts`
 - `count` — `src/core/fight-decoder.ts`
 - `countByKey` — `src/core/legendary-standing.ts`
 - `counts` — `src/core/fight-session.ts`
@@ -5630,6 +5699,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `dealt` — `src/core/fight-statistics.ts`
 - `dealtCut` — `src/core/fight-statistics.ts`
 - `dealtToNobody` — `src/core/fight-statistics.ts`
+- `deathTurnIndexByCombatantId` — `src/core/fight-turns.ts`
 - `declaration` — `src/core/fight-decoder.ts`
 - `declared` — `src/core/fight-decoder.ts`, `src/core/fight-statistics.ts`
 - `declaredEffect` — `src/core/aura-standing.ts`, `src/core/fight-decoder.ts`
@@ -5646,10 +5716,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `end` — `src/core/protocol-key.ts`
 - `ending` — `src/core/protocol-key.ts`
 - `entryHealthByCombatantId` — `src/core/combatant-health.ts`
-- `event` — in 7 files: `src/core/`
+- `event` — in 8 files: `src/core/`
 - `eventCombatantIds` — `src/core/fight-session.ts`
 - `eventCutKeys` — `src/core/fight-session.ts`
-- `eventIndex` — `src/core/aura-standing.ts`
+- `eventIndex` — `src/core/aura-standing.ts`, `src/core/fight-turns.ts`
 - `events` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`
 - `eventsAfter` — `src/core/fight-session.ts`
 - `eventsAtSeating` — `src/core/aura-standing.ts`, `src/core/fight-session.ts`
@@ -5658,15 +5728,18 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `existing` — `src/core/fight-statistics.ts`
 - `field` — `src/core/fight-statistics.ts`
 - `figure` — `src/core/fight-statistics.ts`
-- `figures` — `src/core/fight-statistics.ts`
+- `figures` — `src/core/fight-statistics.ts`, `src/core/fight-turns.ts`
+- `firstUsedTurn` — `src/core/fight-turns.ts`
 - `fraction` — `src/core/protocol-number.ts`
 - `from` — `src/core/fight-decoder.ts`
+- `gaps` — `src/core/fight-turns.ts`
 - `given` — `src/core/fight-statistics.ts`
 - `giver` — `src/core/fight-statistics.ts`
 - `giverId` — `src/core/fight-statistics.ts`
 - `half` — `src/core/protocol-key.ts`
 - `hasClosed` — `src/core/fight-session.ts`
 - `hasSpentLastheal` — `src/core/legendary-standing.ts`
+- `hasStood` — `src/core/fight-turns.ts`
 - `heal` — `src/core/combatant-health.ts`, `src/core/fight-statistics.ts`
 - `healed` — `src/core/fight-statistics.ts`
 - `heals` — `src/core/legendary-standing.ts`
@@ -5674,7 +5747,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `healthAtEntry` — `src/core/combatant-health.ts`
 - `healthByCombatantId` — `src/core/combatant-health.ts`
 - `healthNow` — `src/core/combatant-health.ts`
-- `healthPercent` — `src/core/fight-decoder.ts`, `src/core/protocol-number.ts`
+- `healthPercent` — `src/core/fight-decoder.ts`, `src/core/fight-turns.ts`,
+  `src/core/protocol-number.ts`
+- `healthPercentByCombatantId` — `src/core/fight-turns.ts`
+- `healthReadings` — `src/core/fight-turns.ts`
 - `highest` — `src/core/carried-figure.ts`
 - `highestByCasterId` — `src/core/carried-figure.ts`
 - `holderId` — `src/core/legendary-standing.ts`
@@ -5682,7 +5758,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `idByName` — `src/core/combatant-roster.ts`
 - `idText` — `src/core/fight-decoder.ts`
 - `imbalance` — `src/core/fight-statistics.ts`
+- `index` — `src/core/fight-turns.ts`
 - `isBlow` — `src/core/fight-decoder.ts`
+- `isEarly` — `src/core/fight-turns.ts`
+- `isKnown` — `src/core/fight-turns.ts`
 - `isLit` — `src/core/legendary-standing.ts`
 - `isOnAuto` — `src/core/fight-session.ts`
 - `isRead` — `src/core/fight-decoder.ts`
@@ -5690,22 +5769,28 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isShoutRead` — `src/core/fight-decoder.ts`
 - `isStriking` — `src/core/turn-clock.ts`
 - `isUserNamed` — `src/core/fight-decoder.ts`
+- `isWanted` — `src/core/fight-turns.ts`
 - `isWhole` — `src/core/combatant-health.ts`
-- `key` — in 6 files: `src/core/`
+- `key` — in 7 files: `src/core/`
 - `keyByStatusBit` — `src/core/carried-figure.ts`
 - `keyMeaning` — `src/core/fight-decoder.ts`, `src/core/fight-statistics.ts`
 - `keyMeaningByKey` — `src/core/protocol-key.ts`
 - `keys` — `src/core/fight-decoder.ts`, `src/core/legendary-standing.ts`
 - `kind` — `src/core/fight-statistics.ts`
 - `kinds` — `src/core/fight-statistics.ts`
+- `known` — `src/core/fight-turns.ts`
+- `laneMarks` — `src/core/fight-turns.ts`
 - `lastHealSpentCombatantIds` — `src/core/legendary-standing.ts`
+- `latestUsedTurn` — `src/core/fight-turns.ts`
 - `lightingTurnByBit` — `src/core/carried-status.ts`
 - `lightingTurnByBitByCombatantId` — `src/core/carried-status.ts`
 - `listed` — `src/core/protocol-key.ts`
 - `longest` — `src/core/aura-standing.ts`, `src/core/fight-decoder.ts`
-- `look` — `src/core/fight-decoder.ts`
+- `look` — `src/core/fight-decoder.ts`, `src/core/fight-turns.ts`
 - `lost` — `src/core/fight-statistics.ts`
 - `magnitude` — `src/core/fight-decoder.ts`
+- `mark` — `src/core/fight-turns.ts`
+- `marksByBit` — `src/core/fight-turns.ts`
 - `mask` — `src/core/carried-status.ts`
 - `maximum` — `src/core/combatant-health.ts`
 - `mechanism` — `src/core/fight-statistics.ts`
@@ -5719,20 +5804,24 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `namedCombatantIds` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`
 - `namedText` — `src/core/fight-decoder.ts`
 - `names` — `src/core/fight-decoder.ts`
-- `openerId` — `src/core/fight-statistics.ts`
+- `nextUsedTurn` — `src/core/fight-turns.ts`
+- `openerId` — `src/core/fight-statistics.ts`, `src/core/fight-turns.ts`
 - `openerIndex` — `src/core/fight-decoder.ts`
 - `options` — `src/core/fight-session.ts`
 - `otherEndKey` — `src/core/fight-statistics.ts`
 - `outcomeSoFar` — `src/core/fight-statistics.ts`
+- `ownTurn` — `src/core/fight-turns.ts`
+- `ownTurns` — `src/core/fight-turns.ts`
 - `ownerId` — `src/core/fight-statistics.ts`
 - `parameter` — `src/core/fight-decoder.ts`
 - `parameters` — `src/core/fight-decoder.ts`
 - `parametersDecoded` — `src/core/fight-decoder.ts`
 - `parametersReadCount` — `src/core/fight-decoder.ts`
-- `payloadIndex` — `src/core/fight-session.ts`
+- `payloadIndex` — `src/core/fight-session.ts`, `src/core/fight-turns.ts`
 - `payloadsApplied` — `src/core/fight-session.ts`
 - `percent` — `src/core/carried-figure.ts`, `src/core/combatant-health.ts`
 - `percentText` — `src/core/fight-decoder.ts`
+- `percents` — `src/core/fight-turns.ts`
 - `places` — `src/core/combatant-health.ts`
 - `pointIndex` — `src/core/protocol-number.ts`
 - `preventedPart` — `src/core/fight-statistics.ts`
@@ -5746,6 +5835,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `reachedByCombatantId` — `src/core/legendary-standing.ts`
 - `reachedByKey` — `src/core/legendary-standing.ts`
 - `reachedId` — `src/core/legendary-standing.ts`
+- `readySince` — `src/core/fight-turns.ts`
+- `readyTurn` — `src/core/fight-turns.ts`
+- `readyTurns` — `src/core/fight-turns.ts`
 - `reducedSides` — `src/core/combatant-health.ts`
 - `restored` — `src/core/fight-decoder.ts`, `src/core/fight-statistics.ts`
 - `restoredByCombatantId` — `src/core/combatant-health.ts`
@@ -5761,12 +5853,15 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `shoutNames` — `src/core/aura-standing.ts`
 - `shoutStated` — `src/core/aura-standing.ts`
 - `shoutsBySkillId` — `src/core/aura-standing.ts`
+- `side` — `src/core/fight-turns.ts`
 - `sideHealByEvent` — `src/core/combatant-health.ts`, `src/core/fight-figures.ts`
-- `skill` — `src/core/aura-standing.ts`, `src/core/fight-decoder.ts`
+- `skill` — `src/core/aura-standing.ts`, `src/core/fight-decoder.ts`, `src/core/fight-turns.ts`
 - `skillFigures` — `src/core/fight-statistics.ts`
 - `skillId` — `src/core/fight-decoder.ts`
+- `skillName` — `src/core/fight-turns.ts`
 - `skillNames` — `src/core/charged-skill.ts`, `src/core/fight-session.ts`
 - `skillNamesByActorId` — `src/core/charged-skill.ts`
+- `skillUses` — `src/core/fight-turns.ts`
 - `skills` — `src/core/fight-statistics.ts`
 - `source` — `src/core/combatant-health.ts`
 - `standingBefore` — `src/core/charged-skill.ts`
@@ -5775,15 +5870,21 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `state` — `src/core/charged-skill.ts`, `src/core/fight-session.ts`
 - `stateAfter` — `src/core/fight-session.ts`
 - `stateBefore` — `src/core/fight-session.ts`
-- `stated` — `src/core/combatant-health.ts`, `src/core/fight-statistics.ts`
+- `stated` — `src/core/combatant-health.ts`, `src/core/fight-statistics.ts`,
+  `src/core/fight-turns.ts`
 - `statedEnd` — `src/core/fight-decoder.ts`
-- `statement` — `src/core/charged-skill.ts`, `src/core/fight-session.ts`
+- `statement` — `src/core/charged-skill.ts`, `src/core/fight-session.ts`, `src/core/fight-turns.ts`
 - `statementByCombatantId` — `src/core/charged-skill.ts`
+- `statements` — `src/core/fight-turns.ts`
 - `statistics` — `src/core/fight-figures.ts`
 - `status` — `src/core/carried-figure.ts`
+- `statusBitsByCombatantId` — `src/core/fight-turns.ts`
+- `statusLanes` — `src/core/fight-turns.ts`
 - `statusMasksByCombatantId` — `src/core/fight-session.ts`
 - `stopped` — `src/core/fight-statistics.ts`
+- `stretches` — `src/core/fight-turns.ts`
 - `summed` — `src/core/carried-figure.ts`
+- `tableCooldowns` — `src/core/fight-turns.ts`
 - `taken` — `src/core/fight-statistics.ts`
 - `takenCut` — `src/core/fight-statistics.ts`
 - `takenFromNobody` — `src/core/fight-statistics.ts`
@@ -5797,27 +5898,40 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `token` — `src/core/fight-decoder.ts`, `src/core/protocol-key.ts`
 - `total` — `src/core/fight-statistics.ts`
 - `totals` — `src/core/fight-statistics.ts`
+- `turn` — `src/core/fight-turns.ts`
+- `turnIndex` — `src/core/fight-turns.ts`
+- `turnIndexes` — `src/core/fight-turns.ts`
 - `turnLost` — `src/core/fight-decoder.ts`
-- `turnStanding` — `src/core/aura-standing.ts`, `src/core/carried-status.ts`
+- `turnStanding` — `src/core/aura-standing.ts`, `src/core/carried-status.ts`,
+  `src/core/fight-turns.ts`
 - `turnStatement` — `src/core/fight-session.ts`
-- `turns` — `src/core/aura-standing.ts`
+- `turnTakerId` — `src/core/fight-turns.ts`
+- `turns` — `src/core/aura-standing.ts`, `src/core/fight-turns.ts`
 - `turnsAtCast` — `src/core/aura-standing.ts`, `src/core/carried-figure.ts`
 - `turnsAtCastByCombatantId` — `src/core/aura-standing.ts`
 - `turnsAtLighting` — `src/core/carried-status.ts`
 - `turnsAtShout` — `src/core/aura-standing.ts`
-- `turnsByCombatantId` — `src/core/carried-status.ts`
+- `turnsBefore` — `src/core/fight-turns.ts`
+- `turnsByCombatantId` — `src/core/carried-status.ts`, `src/core/fight-turns.ts`
 - `turnsElapsed` — `src/core/aura-standing.ts`, `src/core/carried-figure.ts`,
   `src/core/carried-status.ts`
-- `turnsNow` — `src/core/carried-status.ts`
+- `turnsNow` — `src/core/carried-status.ts`, `src/core/fight-turns.ts`
 - `turnsStated` — `src/core/aura-standing.ts`
-- `turnsTaken` — `src/core/aura-standing.ts`, `src/core/carried-figure.ts`, `src/core/turn-clock.ts`
+- `turnsTaken` — in 4 files: `src/core/`
 - `turnsTakenNow` — `src/core/aura-standing.ts`
 - `unaccounted` — `src/core/fight-decoder.ts`
 - `unread` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`,
   `src/core/fight-statistics.ts`
 - `unreadCause` — `src/core/fight-decoder.ts`, `src/core/fight-statistics.ts`
+- `useIndex` — `src/core/fight-turns.ts`
+- `usePart` — `src/core/fight-turns.ts`
+- `usedTurn` — `src/core/fight-turns.ts`
+- `uses` — `src/core/fight-turns.ts`
+- `usesByKey` — `src/core/fight-turns.ts`
 - `valueText` — `src/core/fight-decoder.ts`
+- `waitingTo` — `src/core/fight-turns.ts`
 - `walk` — `src/core/aura-standing.ts`
+- `walked` — `src/core/fight-turns.ts`
 - `wasOver` — `src/core/fight-session.ts`
 - `weakeningPercent` — `src/core/fight-statistics.ts`
 - `wound` — `src/core/fight-statistics.ts`
@@ -5933,6 +6047,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ordinalText` — `src/ports/payload-envelope.ts`
 - `ordinals` — `src/ports/payload-envelope.ts`
 - `original` — `src/ports/margonem-engine-battle.ts`
+- `pair` — `src/ports/payload-envelope.ts`
 - `payloadCopy` — `src/ports/fight-capture.ts`
 - `prof` — `src/ports/margonem-engine-warriors.ts`
 - `profession` — `src/ports/payload-envelope.ts`
@@ -5948,6 +6063,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `scriptIndex` — `src/ports/margonem-client-build.ts`
 - `shape` — `src/ports/fight-capture.ts`
 - `side` — `src/ports/payload-envelope.ts`
+- `skillId` — `src/ports/payload-envelope.ts`
 - `skillName` — `src/ports/payload-envelope.ts`
 - `snapshot` — `src/ports/margonem-engine-warriors.ts`
 - `source` — `src/ports/margonem-client-build.ts`
@@ -5966,6 +6082,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `translation` — `src/ports/margonem-client-dictionary.ts`
 - `turnStatement` — `src/ports/payload-envelope.ts`
 - `turnsElapsed` — `src/ports/payload-envelope.ts`
+- `turnsLeft` — `src/ports/payload-envelope.ts`
 - `turnsStated` — `src/ports/payload-envelope.ts`
 - `unsigned` — `src/ports/margonem-client-dictionary.ts`
 - `url` — `src/ports/browser-file.ts`
@@ -6012,7 +6129,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `chosenFightOpenedAt` — `src/runtime/margometer-runtime.ts`, `src/runtime/panel-frame.ts`
 - `combatant` — `src/runtime/panel-frame.ts`
 - `combatantId` — `src/runtime/carried-tooltip.ts`, `src/runtime/margometer-runtime.ts`
-- `committed` — `src/runtime/live-fight.ts`
+- `committed` — `src/runtime/fight-state.ts`, `src/runtime/live-fight.ts`
 - `counted` — `src/runtime/panel-frame.ts`
 - `countsByRowKey` — `src/runtime/defect-ledger.ts`
 - `cut` — `src/runtime/fight-file.ts`
@@ -6099,6 +6216,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `parsed` — `src/runtime/settings.ts`, `src/runtime/shelf.ts`
 - `partLevel` — `src/runtime/panel-frame.ts`
 - `payload` — `src/runtime/fight-state.ts`
+- `payloadMarks` — `src/runtime/fight-state.ts`
 - `payloadRecord` — `src/runtime/live-fight.ts`
 - `payloads` — `src/runtime/live-fight.ts`, `src/runtime/shelf.ts`
 - `payloadsReplayedCount` — `src/runtime/fight-handover.ts`, `src/runtime/shelf-keeper.ts`
@@ -6802,6 +6920,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `configuration` — `tools/build-userscript.ts`
 - `contested` — `tools/turn-reading.ts`
 - `context` — `tools/turn-reading.ts`
+- `cooldownsText` — `tools/skill-table.ts`
+- `cooled` — `tools/skill-table.ts`
+- `cooling` — `tools/skill-table.ts`
 - `cost` — `tools/payload-cost.ts`
 - `costs` — `tools/payload-cost.ts`
 - `count` — in 6 files: `tools/`
@@ -7681,6 +7802,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `dealtRows` — `tests/ui/panel-content.test.ts`
 - `dealtTogether` — `tests/ui/panel-content.test.ts`
 - `dealtTotal` — `tests/tools/drill-report.test.ts`
+- `deaths` — `tests/core/fight-turns.test.ts`
 - `declaration` — in 13 files: `tests/`
 - `declarationStart` — `tests/repository/browser-support.test.ts`
 - `declarations` — `tests/repository/browser-support.test.ts`
@@ -7705,6 +7827,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `denied` — `tests/repository/documents.test.ts`
 - `density` — `tests/repository/assertion-density.test.ts`
 - `departure` — `tests/ui/panel-look.test.ts`
+- `dependent` — `tests/core/fight-turns.test.ts`
 - `depth` — in 12 files: `tests/`
 - `depths` — `tests/repository/readmes.test.ts`
 - `derived` — `tests/repository/declaration-order.test.ts`,
@@ -7850,6 +7973,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/tools/recorded-material.test.ts`
 - `fightNumber` — `tests/runtime/margometer-runtime.test.ts`
 - `fightTaken` — `tests/core/fight-statistics.test.ts`
+- `fightTurns` — `tests/core/fight-turns.test.ts`
 - `fightView` — `tests/core/fight-session.test.ts`, `tests/ports/recorded-session.test.ts`
 - `fights` — in 7 files: `tests/`
 - `figure` — in 8 files: `tests/`
@@ -7928,7 +8052,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `functions` — in 6 files: `tests/`
 - `further` — `tests/core/message-grammar.test.ts`
 - `game` — `tests/repository/layers.test.ts`, `tests/tools/preview-page.test.ts`
-- `gap` — `tests/e2e/panel-card.spec.ts`
+- `gap` — `tests/core/fight-turns.test.ts`, `tests/e2e/panel-card.spec.ts`
+- `gaps` — `tests/core/fight-turns.test.ts`
 - `gesture` — `tests/e2e/panel-camera.ts`
 - `getShelf` — `tests/runtime/shelf-keeper.test.ts`
 - `given` — in 5 files: `tests/`
@@ -7937,6 +8062,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `glued` — `tests/core/fight-decoder.test.ts`
 - `glyph` — `tests/e2e/panel-type.spec.ts`
 - `goFile` — `tests/repository/control-flow.test.ts`
+- `going` — `tests/core/fight-turns.test.ts`
 - `gone` — `tests/core/charged-skill.test.ts`, `tests/repository/protocol-keys.test.ts`,
   `tests/tools/fabricated-fight.test.ts`
 - `grade` — `tests/tools/fabricated-fight.test.ts`, `tests/tools/turn-count.test.ts`
@@ -8068,7 +8194,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `inserted` — `tests/tools/develop-reports.test.ts`
 - `insetAbove` — `tests/ui/panel-look.test.ts`
 - `insetBelow` — `tests/ui/panel-look.test.ts`
-- `inside` — in 8 files: `tests/`
+- `inside` — in 9 files: `tests/`
 - `intake` — `tests/tools/capture-intake.test.ts`
 - `intent` — `tests/ui/panel-intent.test.ts`
 - `interval` — `tests/ports/browser-interval.test.ts`
@@ -8084,6 +8210,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isExported` — `tests/repository/declaration-order.test.ts`
 - `isFolded` — `tests/e2e/panel-type.spec.ts`
 - `isFunction` — `tests/repository/name-register.test.ts`
+- `isHaste` — `tests/core/fight-turns.test.ts`
 - `isInit` — `tests/core/fight-figures.test.ts`
 - `isInside` — `tests/tools/turn-count.test.ts`, `tests/tools/turn-reading.test.ts`
 - `isLiteral` — `tests/repository/regular-expressions.test.ts`
@@ -8131,7 +8258,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `kind` — in 10 files: `tests/`
 - `kindCell` — `tests/ui/panel-element.test.ts`
 - `kindIndex` — `tests/core/fight-statistics.test.ts`
-- `kinds` — in 10 files: `tests/`
+- `kinds` — in 11 files: `tests/`
 - `kindsSaid` — `tests/simulation.ts`
 - `known` — in 7 files: `tests/`
 - `label` — `tests/e2e/panel-card.spec.ts`, `tests/repository/browser-support.test.ts`
@@ -8142,6 +8269,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lacking` — `tests/libs/unknown-value.test.ts`
 - `landed` — `tests/core/carried-figure.test.ts`, `tests/e2e/panel-drag.spec.ts`,
   `tests/e2e/panel-tooltip.spec.ts`
+- `lane` — `tests/core/fight-turns.test.ts`
 - `large` — `tests/runtime/margometer-runtime.test.ts`, `tests/ui/panel-element.test.ts`
 - `largest` — in 4 files: `tests/`
 - `lastLine` — `tests/e2e/panel-options.spec.ts`
@@ -8207,7 +8335,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `longWanted` — `tests/e2e/panel-helper.spec.ts`
 - `longer` — `tests/core/granted-blow-rule.test.ts`, `tests/tools/develop-reports.test.ts`,
   `tests/ui/card-window.test.ts`
-- `longest` — in 4 files: `tests/`
+- `longest` — in 5 files: `tests/`
 - `longhand` — `tests/ui/panel-look.test.ts`
 - `look` — `tests/core/granted-blow-rule.test.ts`, `tests/ui/panel-words.test.ts`
 - `looked` — `tests/repository/protocol-keys.test.ts`, `tests/tools/preview-site.test.ts`
@@ -8467,7 +8595,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pastMidnight` — `tests/ui/panel-words.test.ts`
 - `pastTheHour` — `tests/ui/panel-words.test.ts`
 - `pastTheMonth` — `tests/ui/panel-words.test.ts`
-- `path` — in 33 files: `tests/`
+- `path` — in 34 files: `tests/`
 - `paths` — in 9 files: `tests/`
 - `pathsByName` — `tests/repository/name-register.test.ts`
 - `pattern` — `tests/repository/browser-globals.test.ts`, `tests/repository/purity.test.ts`
@@ -8584,7 +8712,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `reader` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/preview-server.test.ts`
 - `readerOutcome` — `tests/repository/captured-fight-register.test.ts`
 - `readerSide` — in 6 files: `tests/`
-- `reading` — in 27 files: `tests/`
+- `reading` — in 28 files: `tests/`
 - `readings` — `tests/runtime/panel-frame.test.ts`
 - `readingsChecked` — `tests/core/combatant-health.test.ts`
 - `reads` — `tests/repository/browser-suite-keys.test.ts`
@@ -8639,7 +8767,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `replacing` — `tests/repository/decisions.test.ts`
 - `replay` — `tests/tools/fabricated-fight.test.ts`, `tests/ui/level-drawn.test.ts`,
   `tests/ui/panel-content.test.ts`
-- `replayed` — in 10 files: `tests/`
+- `replayed` — in 11 files: `tests/`
 - `replayedOffShelf` — `tests/runtime/shelf.test.ts`
 - `replays` — `tests/ui/level-drawn.test.ts`, `tests/ui/panel-content.test.ts`
 - `report` — in 9 files: `tests/`
@@ -8778,7 +8906,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `shown` — in 7 files: `tests/`
 - `shut` — `tests/tools/drill-report.test.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/panel-look.test.ts`
-- `side` — in 9 files: `tests/`
+- `side` — in 10 files: `tests/`
 - `sideIndex` — `tests/e2e/panel-strips.spec.ts`
 - `sidecar` — `tests/tools/panel-shots.test.ts`
 - `sides` — in 6 files: `tests/`
@@ -8847,7 +8975,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `started` — `tests/ports/browser-interval.test.ts`
 - `starts` — `tests/runtime/margonem-engine-search.test.ts`
 - `state` — in 8 files: `tests/`
-- `stated` — in 40 files: `tests/`
+- `stated` — in 41 files: `tests/`
 - `statedHere` — `tests/core/health-witness.test.ts`
 - `statedName` — `tests/repository/throws.test.ts`
 - `statement` — in 4 files: `tests/`
@@ -9005,13 +9133,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `trimmed` — `tests/core/aura-standing.test.ts`, `tests/repository/comment-share.test.ts`,
   `tests/ui/panel-words.test.ts`
 - `truncated` — `tests/tools/help-article.test.ts`, `tests/tools/margonem-client-source.test.ts`
-- `turn` — `tests/core/aura-standing.test.ts`, `tests/core/carried-status.test.ts`,
-  `tests/runtime/margonem-engine-search.test.ts`
+- `turn` — in 4 files: `tests/`
 - `turnStanding` — `tests/core/carried-figure.test.ts`
 - `turns` — in 5 files: `tests/`
 - `turnsByCombatantId` — `tests/core/carried-figure.test.ts`, `tests/core/turn-clock.test.ts`
 - `turnsElapsed` — `tests/tools/shout-holding.test.ts`, `tests/ui/helper-window.test.ts`
 - `turnsLeft` — `tests/ui/helper-window.test.ts`
+- `turnsTaken` — `tests/core/fight-turns.test.ts`
 - `twentieth` — `tests/runtime/shelf.test.ts`
 - `twice` — in 9 files: `tests/`
 - `two` — in 4 files: `tests/`
@@ -9233,14 +9361,16 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `chargeBrokenIds` — `src/core/charged-skill.ts`
 - `chargedSkillStanding` — `src/core/charged-skill.ts`
 - `chargedSkillStandings` — `src/core/charged-skill.ts`
-- `combatantId` — in 4 files: `src/core/`
+- `combatantId` — in 5 files: `src/core/`
 - `combatantName` — `src/core/fight-decoder.ts`, `src/core/fight-statistics.ts`
 - `combatants` — `src/core/combatant-roster.ts`, `src/core/fight-session.ts`
 - `combatantsArriving` — `src/core/fight-session.ts`
 - `combatantsBefore` — `src/core/fight-session.ts`
 - `context` — `src/core/fight-decoder.ts`
+- `cooldownTurns` — `src/core/fight-turns.ts`
+- `cooldownsBySkillId` — `src/core/fight-turns.ts`
 - `count` — `src/core/fight-session.ts`
-- `counted` — `src/core/fight-statistics.ts`
+- `counted` — `src/core/fight-statistics.ts`, `src/core/fight-turns.ts`
 - `cut` — `src/core/fight-statistics.ts`
 - `cutKeysBefore` — `src/core/fight-session.ts`
 - `dealer` — `src/core/fight-statistics.ts`
@@ -9254,15 +9384,17 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `effects` — `src/core/aura-standing.ts`
 - `end` — `src/core/fight-decoder.ts`
 - `entryHealthByCombatantId` — `src/core/combatant-health.ts`
-- `event` — in 5 files: `src/core/`
+- `event` — in 6 files: `src/core/`
 - `eventIndex` — `src/core/aura-standing.ts`
-- `events` — in 7 files: `src/core/`
+- `events` — in 8 files: `src/core/`
 - `eventsAtSeatingBefore` — `src/core/fight-session.ts`
 - `eventsAtSeatingByCombatantId` — `src/core/aura-standing.ts`
 - `eventsBefore` — `src/core/fight-session.ts`
+- `fightTurns` — `src/core/fight-turns.ts`
 - `figure` — `src/core/fight-session.ts`, `src/core/fight-statistics.ts`
 - `figures` — `src/core/fight-figures.ts`, `src/core/fight-statistics.ts`
 - `from` — `src/core/fight-decoder.ts`
+- `fromOwnTurn` — `src/core/fight-turns.ts`
 - `giverId` — `src/core/fight-statistics.ts`
 - `healedId` — `src/core/fight-statistics.ts`
 - `healthByCombatantId` — `src/core/combatant-health.ts`
@@ -9270,16 +9402,22 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `healthPercent` — `src/core/protocol-number.ts`
 - `heldId` — `src/core/aura-standing.ts`
 - `index` — `src/core/fight-decoder.ts`
+- `indexed` — `src/core/fight-turns.ts`
 - `inputs` — `src/core/carried-figure.ts`
 - `isBlow` — `src/core/fight-decoder.ts`
+- `isKnown` — `src/core/fight-turns.ts`
+- `isLast` — `src/core/fight-turns.ts`
+- `isStanding` — `src/core/fight-turns.ts`
 - `key` — in 4 files: `src/core/`
 - `keyMeaning` — `src/core/fight-decoder.ts`, `src/core/protocol-key.ts`
 - `kinds` — `src/core/fight-statistics.ts`
 - `largestSoFar` — `src/core/fight-statistics.ts`
+- `left` — `src/core/fight-turns.ts`
 - `leftAmount` — `src/core/carried-figure.ts`
 - `leftStanding` — `src/core/legendary-standing.ts`
 - `leftStatus` — `src/core/carried-status.ts`
 - `lightingTurnByBitBefore` — `src/core/carried-status.ts`
+- `marks` — `src/core/fight-turns.ts`
 - `mask` — `src/core/carried-status.ts`
 - `masksByCombatantId` — `src/core/carried-status.ts`
 - `maximum` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`
@@ -9287,16 +9425,23 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `name` — `src/core/combatant-roster.ts`, `src/core/fight-decoder.ts`,
   `src/core/fight-statistics.ts`
 - `namedBefore` — `src/core/fight-session.ts`
+- `nextUsedTurn` — `src/core/fight-turns.ts`
 - `options` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`
 - `ordinal` — `src/core/charged-skill.ts`
 - `otherEndKey` — `src/core/fight-statistics.ts`
 - `outcomeResult` — `src/core/fight-decoder.ts`
+- `ownTurn` — `src/core/fight-turns.ts`
 - `parametersDecoded` — `src/core/fight-decoder.ts`
+- `payloadIndex` — `src/core/fight-turns.ts`
 - `percent` — `src/core/combatant-health.ts`
 - `prepared` — `src/core/fight-session.ts`
 - `procs` — `src/core/fight-statistics.ts`
 - `raw` — `src/core/fight-statistics.ts`
+- `readerSide` — `src/core/fight-turns.ts`
+- `readyTurn` — `src/core/fight-turns.ts`
+- `readyTurns` — `src/core/fight-turns.ts`
 - `record` — `src/core/fight-session.ts`
+- `right` — `src/core/fight-turns.ts`
 - `rightAmount` — `src/core/carried-figure.ts`
 - `rightStanding` — `src/core/legendary-standing.ts`
 - `rightStatus` — `src/core/carried-status.ts`
@@ -9305,37 +9450,52 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `segment` — `src/core/fight-decoder.ts`
 - `segments` — `src/core/fight-decoder.ts`
 - `session` — `src/core/fight-session.ts`
+- `side` — `src/core/fight-turns.ts`
 - `sideHealByEvent` — `src/core/fight-statistics.ts`
 - `skill` — `src/core/fight-decoder.ts`
 - `skillName` — `src/core/charged-skill.ts`
 - `skillNamesBefore` — `src/core/fight-session.ts`
 - `skillNamesByActorId` — `src/core/charged-skill.ts`
-- `skills` — `src/core/aura-standing.ts`, `src/core/fight-decoder.ts`,
-  `src/core/fight-statistics.ts`
+- `skillUses` — `src/core/fight-turns.ts`
+- `skills` — in 4 files: `src/core/`
 - `source` — `src/core/fight-statistics.ts`
 - `stateBefore` — `src/core/fight-session.ts`
 - `stated` — `src/core/fight-statistics.ts`
+- `statedCooldowns` — `src/core/fight-turns.ts`
 - `statedEnd` — `src/core/fight-decoder.ts`
 - `statedSkills` — `src/core/aura-standing.ts`
-- `statement` — `src/core/charged-skill.ts`, `src/core/fight-session.ts`
-- `statements` — `src/core/charged-skill.ts`
-- `statistics` — `src/core/fight-statistics.ts`
-- `tables` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`
+- `statement` — `src/core/charged-skill.ts`, `src/core/fight-session.ts`, `src/core/fight-turns.ts`
+- `statements` — `src/core/charged-skill.ts`, `src/core/fight-turns.ts`
+- `statementsRead` — `src/core/fight-turns.ts`
+- `statistics` — `src/core/fight-statistics.ts`, `src/core/fight-turns.ts`
+- `statusNames` — `src/core/fight-turns.ts`
+- `stretchPart` — `src/core/fight-turns.ts`
+- `stretches` — `src/core/fight-turns.ts`
+- `tables` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`, `src/core/fight-turns.ts`
 - `tallying` — `src/core/fight-statistics.ts`
 - `target` — `src/core/fight-statistics.ts`
 - `targetId` — `src/core/fight-statistics.ts`
 - `text` — `src/core/fight-decoder.ts`, `src/core/protocol-number.ts`
 - `texts` — `src/core/fight-decoder.ts`
+- `toOwnTurn` — `src/core/fight-turns.ts`
 - `token` — `src/core/protocol-key.ts`
+- `turn` — `src/core/fight-turns.ts`
 - `turnStanding` — `src/core/turn-clock.ts`
-- `turnsByCombatantId` — `src/core/aura-standing.ts`, `src/core/turn-clock.ts`
+- `turns` — `src/core/fight-turns.ts`
+- `turnsByCombatantId` — `src/core/aura-standing.ts`, `src/core/fight-turns.ts`,
+  `src/core/turn-clock.ts`
 - `turnsNow` — `src/core/carried-status.ts`
+- `turnsTaken` — `src/core/fight-turns.ts`
 - `unread` — `src/core/fight-decoder.ts`
 - `unreadBefore` — `src/core/fight-session.ts`
+- `usedTurn` — `src/core/fight-turns.ts`
+- `usedTurns` — `src/core/fight-turns.ts`
+- `uses` — `src/core/fight-turns.ts`
 - `valueText` — `src/core/fight-decoder.ts`
-- `view` — `src/core/aura-standing.ts`, `src/core/fight-figures.ts`
+- `view` — `src/core/aura-standing.ts`, `src/core/fight-figures.ts`, `src/core/fight-turns.ts`
 - `walk` — `src/core/aura-standing.ts`, `src/core/carried-status.ts`,
   `src/core/legendary-standing.ts`
+- `wasStanding` — `src/core/fight-turns.ts`
 
 ### `src/ports/`
 
@@ -9894,6 +10054,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `configuration` — `tools/build-userscript.ts`
 - `context` — `tools/help-article.ts`, `tools/turn-reading.ts`
 - `controller` — `tools/preview-server.ts`
+- `cooling` — `tools/skill-table.ts`
 - `cost` — `tools/payload-cost.ts`
 - `costs` — `tools/payload-cost.ts`
 - `count` — in 8 files: `tools/`
@@ -10267,7 +10428,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `context` — `tests/source-tree.ts`
 - `control` — `tests/ui/panel-element.test.ts`
 - `controller` — `tests/tools/margonem-client-source.test.ts`
-- `count` — in 31 files: `tests/`
+- `cooldownLane` — `tests/core/fight-turns.test.ts`
+- `count` — in 32 files: `tests/`
 - `countClaim` — `tests/repository/protocol-keys.test.ts`
 - `crumb` — `tests/ui/panel-element.test.ts`
 - `cutPart` — `tests/ui/panel-content.test.ts`
@@ -10338,6 +10500,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `field` — in 6 files: `tests/`
 - `fieldValue` — `tests/source-tree.ts`
 - `fight` — in 19 files: `tests/`
+- `fightTurns` — `tests/core/fight-turns.test.ts`
 - `fights` — `tests/runtime/shelf.test.ts`
 - `figure` — in 8 files: `tests/`
 - `figureText` — `tests/core/last-heal-rule.test.ts`
@@ -10438,6 +10601,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `labelId` — `tests/simulation.ts`
 - `labelKey` — `tests/ui/blow-vocabulary.test.ts`
 - `labels` — `tests/ui/blow-vocabulary.test.ts`
+- `lane` — `tests/core/fight-turns.test.ts`
 - `layer` — `tests/repository/name-register.test.ts`
 - `left` — in 14 files: `tests/`
 - `legendaryBonuses` — `tests/ui/panel-card.test.ts`
@@ -10456,7 +10620,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `margin` — `tests/ui/panel-look.test.ts`
 - `margonem` — `tests/runtime/live-fight.test.ts`
 - `margonemClientBuild` — `tests/runtime/shelf.test.ts`
-- `mark` — in 9 files: `tests/`
+- `mark` — in 10 files: `tests/`
 - `markSelector` — `tests/e2e/panel-marks.spec.ts`
 - `markValue` — `tests/runtime/margometer-runtime.test.ts`, `tests/ui/panel-intent.test.ts`
 - `marker` — `tests/repository/protocol-keys.test.ts`
@@ -10523,7 +10687,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `parts` — `tests/fake-window.ts`, `tests/ports/browser-clock.test.ts`,
   `tests/ui/panel-content.test.ts`
 - `past` — `tests/repository/changelog.test.ts`
-- `path` — in 24 files: `tests/`
+- `path` — in 25 files: `tests/`
 - `pathIndex` — `tests/tools/preview-server.test.ts`
 - `paths` — `tests/repository/name-register.test.ts`
 - `pattern` — `tests/repository/purity.test.ts`, `tests/source-tree.ts`
@@ -10648,7 +10812,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/tools/skill-table.test.ts`
 - `skillId` — `tests/core/aura-standing.test.ts`
 - `skillIndex` — `tests/core/aura-standing.test.ts`, `tests/core/fight-decoder.test.ts`
-- `skillName` — `tests/core/charged-skill.test.ts`, `tests/ui/view-failure.test.ts`
+- `skillName` — `tests/core/charged-skill.test.ts`, `tests/core/fight-turns.test.ts`,
+  `tests/ui/view-failure.test.ts`
 - `skillRow` — in 4 files: `tests/`
 - `skills` — `tests/core/aura-standing.test.ts`
 - `snapshot` — `tests/recorded-fights.ts`
@@ -10673,6 +10838,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `stored` — in 6 files: `tests/`
 - `storedText` — `tests/fake-window.ts`, `tests/runtime-world.ts`,
   `tests/runtime/shelf-keeper.test.ts`
+- `stretch` — `tests/core/fight-turns.test.ts`
 - `strings` — `tests/repository/name-register.test.ts`
 - `strip` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-screen.test.ts`
 - `strong` — `tests/repository/called-once.test.ts`
@@ -10718,7 +10884,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `translate` — `tests/ui/panel-card.test.ts`
 - `tree` — `tests/repository/name-register.test.ts`
 - `trimmed` — `tests/core/aura-standing.test.ts`, `tests/repository/workflows.test.ts`
-- `turns` — `tests/core/aura-standing.test.ts`, `tests/tools/turn-count.test.ts`
+- `turns` — `tests/core/aura-standing.test.ts`, `tests/tools/skill-table.test.ts`,
+  `tests/tools/turn-count.test.ts`
 - `turnsByCombatantId` — `tests/core/carried-figure.test.ts`
 - `turnsElapsed` — `tests/core/charged-skill.test.ts`, `tests/ui/panel-words.test.ts`
 - `turnsStated` — `tests/core/charged-skill.test.ts`
@@ -10789,6 +10956,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `src/core/`
 
+- `absent` — `src/core/fight-turns.ts`
 - `absorbed` — `src/core/fight-statistics.ts`
 - `absorbedParts` — `src/core/fight-statistics.ts`
 - `actor` — `src/core/fight-decoder.ts`, `src/core/protocol-key.ts`
@@ -10806,7 +10974,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `attack` — `src/core/battle-event.ts`
 - `auraTurnsBySkillId` — `src/core/aura-standing.ts`
 - `auras` — `src/core/aura-standing.ts`
-- `bit` — `src/core/carried-figure.ts`, `src/core/carried-status.ts`
+- `bit` — `src/core/carried-figure.ts`, `src/core/carried-status.ts`, `src/core/fight-turns.ts`
+- `blow` — `src/core/fight-turns.ts`
 - `blows` — `src/core/fight-statistics.ts`
 - `blowsCritical` — `src/core/fight-statistics.ts`
 - `blowsGrantedBySkillId` — `src/core/fight-decoder.ts`
@@ -10833,11 +11002,15 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `chargeStatements` — `src/core/fight-session.ts`
 - `chargedSkills` — `src/core/fight-session.ts`
 - `charging` — `src/core/charged-skill.ts`
-- `combatantId` — in 7 files: `src/core/`
+- `combatantId` — in 8 files: `src/core/`
 - `combatantIds` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
 - `combatantNames` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
 - `combatants` — `src/core/fight-session.ts`
 - `combatantsMaximum` — `src/core/fight-session.ts`
+- `cooldownLanes` — `src/core/fight-turns.ts`
+- `cooldownTurns` — `src/core/fight-turns.ts`
+- `cooldowns` — `src/core/fight-turns.ts`
+- `cooldownsBySkillId` — `src/core/fight-turns.ts`
 - `count` — `src/core/fight-session.ts`
 - `coverageMinimum` — `src/core/aura-standing.ts`
 - `customSkillName` — `src/core/protocol-key.ts`
@@ -10845,7 +11018,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `damage` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`, `src/core/protocol-key.ts`
 - `damageByNeitherEnd` — `src/core/fight-statistics.ts`
 - `damageByNeitherEndByKind` — `src/core/fight-statistics.ts`
-- `damageDealt` — `src/core/fight-statistics.ts`
+- `damageDealt` — `src/core/fight-statistics.ts`, `src/core/fight-turns.ts`
 - `damageDealtAbsorbed` — `src/core/fight-statistics.ts`
 - `damageDealtAbsorbedByDefence` — `src/core/fight-statistics.ts`
 - `damageDealtApplied` — `src/core/fight-statistics.ts`
@@ -10877,6 +11050,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `damageTakenWithoutSkillByKey` — `src/core/fight-statistics.ts`
 - `damageTakenWithoutSkillByOpponent` — `src/core/fight-statistics.ts`
 - `damageToNamedCombatant` — `src/core/battle-event.ts`
+- `deathTurnIndexByCombatantId` — `src/core/fight-turns.ts`
 - `declaration` — `src/core/battle-event.ts`, `src/core/protocol-key.ts`
 - `declared` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
 - `declaredShare` — `src/core/battle-event.ts`, `src/core/combatant-health.ts`,
@@ -10887,6 +11061,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `doesReachOtherEnd` — `src/core/protocol-key.ts`
 - `doesTakeValue` — `src/core/protocol-key.ts`
 - `drawn` — `src/core/battle-event.ts`
+- `early` — `src/core/fight-turns.ts`
 - `effect` — `src/core/aura-standing.ts`, `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
 - `element` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`,
   `src/core/fight-statistics.ts`
@@ -10896,10 +11071,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `events` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`
 - `eventsAdded` — `src/core/fight-session.ts`
 - `eventsAtSeatingByCombatantId` — `src/core/fight-session.ts`
+- `eventsEnd` — `src/core/fight-turns.ts`
 - `eventsMaximum` — `src/core/fight-session.ts`
 - `fightOutcome` — `src/core/battle-event.ts`
 - `fired` — `src/core/protocol-key.ts`
 - `fled` — `src/core/battle-event.ts`, `src/core/protocol-key.ts`
+- `fromOwnTurn` — `src/core/fight-turns.ts`
+- `game` — `src/core/fight-turns.ts`
+- `gaps` — `src/core/fight-turns.ts`
 - `grammarRefused` — `src/core/battle-event.ts`
 - `half` — `src/core/protocol-key.ts`
 - `hasClosed` — `src/core/fight-session.ts`
@@ -10914,7 +11093,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `healthGivenByReceiver` — `src/core/fight-statistics.ts`
 - `healthGivenWithoutSkillByReceiverAndKey` — `src/core/fight-statistics.ts`
 - `healthMaximum` — `src/core/combatant-roster.ts`
-- `healthPercent` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
+- `healthPercent` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`,
+  `src/core/fight-turns.ts`
+- `healthReadings` — `src/core/fight-turns.ts`
 - `healthRestored` — `src/core/fight-statistics.ts`
 - `healthRestoredByGiver` — `src/core/fight-statistics.ts`
 - `healthRestoredByKey` — `src/core/fight-statistics.ts`
@@ -10925,7 +11106,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `held` — `src/core/protocol-key.ts`
 - `holytouchHealsByHolderId` — `src/core/legendary-standing.ts`
 - `holytouchHealsReceived` — `src/core/legendary-standing.ts`
-- `id` — `src/core/aura-standing.ts`, `src/core/combatant-roster.ts`, `src/core/fight-decoder.ts`
+- `id` — in 4 files: `src/core/`
 - `idByName` — `src/core/combatant-roster.ts`
 - `index` — `src/core/fight-decoder.ts`
 - `isDrawn` — `src/core/fight-statistics.ts`
@@ -10933,6 +11114,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isFled` — `src/core/fight-statistics.ts`
 - `isGlued` — `src/core/fight-decoder.ts`
 - `isInit` — `src/core/fight-session.ts`
+- `isLevelDependent` — `src/core/fight-turns.ts`
 - `isOnAuto` — `src/core/fight-session.ts`
 - `isOnTarget` — `src/core/fight-decoder.ts`, `src/core/protocol-key.ts`
 - `isOpening` — `src/core/fight-session.ts`
@@ -10941,7 +11123,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `key` — `src/core/aura-standing.ts`, `src/core/fight-decoder.ts`
 - `keyByStatusBit` — `src/core/carried-figure.ts`
 - `keys` — `src/core/fight-decoder.ts`
-- `kind` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`, `src/core/protocol-key.ts`
+- `kind` — in 4 files: `src/core/`
 - `kinds` — `src/core/fight-statistics.ts`
 - `lastActorId` — `src/core/turn-clock.ts`
 - `lastHealSpentCombatantIds` — `src/core/legendary-standing.ts`
@@ -10950,8 +11132,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `legendaryWalk` — `src/core/fight-session.ts`
 - `level` — `src/core/combatant-roster.ts`
 - `lightingTurnByBitByCombatantId` — `src/core/carried-status.ts`
-- `lost` — `src/core/battle-event.ts`
+- `lost` — `src/core/battle-event.ts`, `src/core/fight-turns.ts`
 - `lostNames` — `src/core/fight-statistics.ts`
+- `marks` — `src/core/fight-turns.ts`
 - `maximum` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`
 - `mechanism` — `src/core/protocol-key.ts`
 - `message` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
@@ -10971,8 +11154,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `outcome` — `src/core/fight-statistics.ts`, `src/core/protocol-key.ts`
 - `outcomes` — `src/core/fight-decoder.ts`
 - `over` — `src/core/fight-session.ts`
+- `ownTurn` — `src/core/fight-turns.ts`
+- `ownTurns` — `src/core/fight-turns.ts`
 - `parameters` — `src/core/fight-decoder.ts`
-- `payloadIndex` — `src/core/fight-session.ts`
+- `part` — `src/core/fight-turns.ts`
+- `payloadIndex` — `src/core/fight-session.ts`, `src/core/fight-turns.ts`
 - `payloadsApplied` — `src/core/fight-figures.ts`, `src/core/fight-session.ts`
 - `payloadsMaximum` — `src/core/fight-session.ts`
 - `percent` — `src/core/carried-figure.ts`
@@ -10989,10 +11175,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `raw` — in 4 files: `src/core/`
 - `reach` — `src/core/aura-standing.ts`
 - `readerSide` — `src/core/fight-session.ts`
+- `ready` — `src/core/fight-turns.ts`
 - `restoredByCombatantId` — `src/core/combatant-health.ts`
 - `result` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`, `src/core/protocol-key.ts`
 - `roster` — `src/core/carried-figure.ts`, `src/core/fight-decoder.ts`, `src/core/fight-session.ts`
 - `segments` — `src/core/fight-decoder.ts`
+- `shifted` — `src/core/fight-turns.ts`
 - `shout` — `src/core/aura-standing.ts`
 - `shoutByProvokedId` — `src/core/aura-standing.ts`
 - `shoutTargetId` — `src/core/aura-standing.ts`
@@ -11003,39 +11191,56 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `sideHealsStated` — `src/core/fight-statistics.ts`
 - `sideHealsUnsized` — `src/core/fight-statistics.ts`
 - `sign` — `src/core/fight-decoder.ts`, `src/core/protocol-key.ts`
-- `skillId` — in 4 files: `src/core/`
+- `skill` — `src/core/fight-turns.ts`
+- `skillId` — in 6 files: `src/core/`
 - `skillKeysRead` — `src/core/fight-decoder.ts`
-- `skillName` — in 5 files: `src/core/`
+- `skillName` — in 6 files: `src/core/`
 - `skillNames` — `src/core/fight-session.ts`
 - `skillUsed` — `src/core/battle-event.ts`
+- `skillUses` — `src/core/fight-turns.ts`
 - `skills` — `src/core/fight-statistics.ts`
-- `source` — in 4 files: `src/core/`
+- `source` — in 5 files: `src/core/`
 - `standing` — `src/core/fight-statistics.ts`
 - `state` — `src/core/charged-skill.ts`, `src/core/fight-session.ts`
 - `stateAfter` — `src/core/fight-session.ts`
+- `statedCooldowns` — `src/core/fight-session.ts`, `src/core/fight-turns.ts`
+- `statements` — `src/core/fight-turns.ts`
+- `statementsAgreeing` — `src/core/fight-turns.ts`
+- `statementsRead` — `src/core/fight-turns.ts`
 - `statistic` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
 - `statistics` — `src/core/fight-figures.ts`
 - `statisticsDestroyed` — `src/core/fight-statistics.ts`
+- `statusBitsByCombatantId` — `src/core/fight-turns.ts`
+- `statusLanes` — `src/core/fight-turns.ts`
 - `statusMasksByCombatantId` — `src/core/fight-session.ts`
+- `statusNames` — `src/core/fight-turns.ts`
 - `statuses` — `src/core/carried-figure.ts`
+- `step` — `src/core/fight-turns.ts`
+- `stood` — `src/core/fight-turns.ts`
+- `stretches` — `src/core/fight-turns.ts`
 - `struck` — `src/core/charged-skill.ts`
+- `table` — `src/core/fight-turns.ts`
 - `tables` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`
 - `target` — `src/core/fight-decoder.ts`, `src/core/protocol-key.ts`
 - `targetHealthPercent` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
-- `targetId` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
+- `targetId` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`, `src/core/fight-turns.ts`
 - `targetName` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
 - `text` — `src/core/battle-event.ts`, `src/core/fight-decoder.ts`
+- `toOwnTurn` — `src/core/fight-turns.ts`
 - `totals` — `src/core/fight-statistics.ts`
+- `turnIndex` — `src/core/fight-turns.ts`
+- `turnIndexes` — `src/core/fight-turns.ts`
 - `turnLost` — `src/core/battle-event.ts`
 - `turnStanding` — `src/core/carried-status.ts`, `src/core/fight-statistics.ts`
 - `turnStatement` — `src/core/fight-session.ts`
-- `turns` — `src/core/aura-standing.ts`
+- `turns` — `src/core/aura-standing.ts`, `src/core/fight-turns.ts`
 - `turnsAtCast` — `src/core/aura-standing.ts`
 - `turnsAtCastByCombatantId` — `src/core/aura-standing.ts`
 - `turnsAtShout` — `src/core/aura-standing.ts`
-- `turnsByCombatantId` — in 4 files: `src/core/`
+- `turnsByCombatantId` — in 5 files: `src/core/`
 - `turnsElapsed` — `src/core/aura-standing.ts`, `src/core/carried-status.ts`,
   `src/core/charged-skill.ts`
+- `turnsLeft` — `src/core/fight-session.ts`, `src/core/fight-turns.ts`
 - `turnsLost` — `src/core/fight-statistics.ts`
 - `turnsStated` — `src/core/aura-standing.ts`, `src/core/charged-skill.ts`
 - `turnsTaken` — `src/core/carried-figure.ts`, `src/core/fight-statistics.ts`
@@ -11052,10 +11257,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `unreadMessagesNoParameter` — `src/core/fight-statistics.ts`
 - `unreadMessagesUnknownKey` — `src/core/fight-statistics.ts`
 - `unsettled` — `src/core/protocol-key.ts`
-- `uses` — `src/core/fight-statistics.ts`
+- `used` — `src/core/fight-turns.ts`
+- `uses` — `src/core/fight-statistics.ts`, `src/core/fight-turns.ts`
 - `value` — `src/core/fight-decoder.ts`
 - `valuelessDeclaration` — `src/core/protocol-key.ts`
-- `waiting` — `src/core/fight-session.ts`
+- `waiting` — `src/core/fight-session.ts`, `src/core/fight-turns.ts`
 - `won` — `src/core/battle-event.ts`
 - `wonNames` — `src/core/fight-statistics.ts`
 - `woundByWoundedId` — `src/core/fight-statistics.ts`
@@ -11083,6 +11289,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `combatantsAfter` — `src/ports/fight-capture.ts`
 - `combatantsBefore` — `src/ports/fight-capture.ts`
 - `composed` — `src/ports/margonem-engine-tooltip.ts`
+- `cooldowns` — `src/ports/payload-envelope.ts`
 - `count` — `src/ports/margonem-engine-battle.ts`, `src/ports/margonem-engine-warriors.ts`,
   `src/ports/payload-envelope.ts`
 - `data` — `src/ports/margonem-engine-battle.ts`
@@ -11151,8 +11358,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `shape` — `src/ports/fight-capture.ts`
 - `shapesSeen` — `src/ports/fight-capture.ts`
 - `side` — `src/ports/payload-envelope.ts`
+- `skillId` — `src/ports/payload-envelope.ts`
 - `skillName` — `src/ports/payload-envelope.ts`
 - `state` — `src/ports/fight-capture.ts`
+- `statedCooldowns` — `src/ports/payload-envelope.ts`
 - `statesSeen` — `src/ports/fight-capture.ts`
 - `statusMasksByCombatantId` — `src/ports/payload-envelope.ts`
 - `statuses` — `src/ports/payload-envelope.ts`
@@ -11160,6 +11369,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `team` — `src/ports/margonem-engine-warriors.ts`
 - `turnStatement` — `src/ports/payload-envelope.ts`
 - `turnsElapsed` — `src/ports/payload-envelope.ts`
+- `turnsLeft` — `src/ports/payload-envelope.ts`
 - `turnsStated` — `src/ports/payload-envelope.ts`
 - `typeStep` — `src/ports/browser-store.ts`
 - `wasRefused` — `src/ports/fight-capture.ts`
@@ -11402,6 +11612,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `part` — `src/runtime/panel-frame.ts`
 - `payload` — `src/runtime/fight-file.ts`, `src/runtime/fight-handover.ts`,
   `src/runtime/live-fight.ts`
+- `payloadMarks` — `src/runtime/fight-state.ts`
 - `payloadRefusal` — `src/runtime/live-fight.ts`
 - `payloads` — `src/runtime/fight-file.ts`, `src/runtime/live-fight.ts`, `src/runtime/shelf.ts`
 - `payloadsApplied` — `src/runtime/fight-file.ts`, `src/runtime/fight-handover.ts`
@@ -12211,6 +12422,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `combo-max` — `frozen/help-phrases.ts`
 - `computedFamily` — `frozen/protocol-keys.ts`
 - `contra` — `frozen/help-phrases.ts`
+- `cooldowns` — `frozen/skill-cooldowns.ts`
 - `counts` — `frozen/help-phrases.ts`
 - `coverageMinimum` — `frozen/aura-turns.ts`
 - `crit` — `frozen/help-phrases.ts`
@@ -12239,7 +12451,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `exp` — `frozen/help-phrases.ts`
 - `facade` — `frozen/help-phrases.ts`
 - `fastarrow` — `frozen/help-phrases.ts`
-- `fetchedAt` — in 4 files: `frozen/`
+- `fetchedAt` — in 5 files: `frozen/`
 - `fizyczne` — `frozen/help-phrases.ts`
 - `flee` — `frozen/help-phrases.ts`
 - `freeze` — `frozen/help-phrases.ts`
@@ -12251,7 +12463,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `holytouch` — `frozen/help-phrases.ts`
 - `honoru` — `frozen/help-phrases.ts`
 - `hp_per-allies` — `frozen/help-phrases.ts`
-- `id` — `frozen/aura-turns.ts`, `frozen/blows-granted.ts`, `frozen/skill-durations.ts`
+- `id` — in 4 files: `frozen/`
 - `injure` — `frozen/help-phrases.ts`
 - `key` — `frozen/skill-durations.ts`
 - `keys` — `frozen/protocol-keys.ts`
@@ -12286,7 +12498,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `shout` — `frozen/help-phrases.ts`
 - `shouts` — `frozen/aura-turns.ts`
 - `skillId` — `frozen/help-phrases.ts`
-- `skills` — `frozen/aura-turns.ts`, `frozen/blows-granted.ts`, `frozen/skill-durations.ts`
+- `skills` — in 4 files: `frozen/`
 - `step` — `frozen/help-phrases.ts`
 - `stun` — `frozen/help-phrases.ts`
 - `stun2` — `frozen/help-phrases.ts`
@@ -12383,7 +12595,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `combo` — `tools/fabricated-fight.ts`
 - `commit` — `tools/panel-shots.ts`
 - `content-type` — `tools/preview-server.ts`
-- `cooldowns` — `tools/fabricated-fight.ts`
+- `cooldowns` — `tools/fabricated-fight.ts`, `tools/skill-table.ts`
+- `cooling` — `tools/skill-table.ts`
 - `count` — `tools/frozen-files.ts`
 - `counted` — `tools/turn-count.ts`, `tools/turn-reading.ts`
 - `counts` — `tools/help-article.ts`
@@ -12960,6 +13173,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `constructs` — `tests/repository/browser-support.test.ts`
 - `contentType` — `tests/e2e/panel-camera.ts`, `tests/e2e/panel-fixture.ts`
 - `contents` — `tests/runtime/shelf.test.ts`
+- `cooldowns` — `tests/core/fight-turns.test.ts`, `tests/tools/skill-table.test.ts`
+- `cooldownsBySkillId` — `tests/core/fight-turns.test.ts`
 - `count` — in 7 files: `tests/`
 - `counted` — `tests/e2e/panel-card.spec.ts`, `tests/tools/turn-reading.test.ts`
 - `coverageMinimum` — `tests/core/aura-standing.test.ts`, `tests/tools/aura-standing.test.ts`,
@@ -13097,8 +13312,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fight` — `tests/tools/preview-server.test.ts`, `tests/tools/protocol-key-shape.test.ts`
 - `fightName` — `tests/tools/preview-page.test.ts`
 - `fightPlace` — `tests/shown-screen.ts`, `tests/ui/panel-element.test.ts`
+- `fightTurns` — `tests/core/fight-turns.test.ts`
 - `fightUnread` — `tests/ui/panel-words.test.ts`
-- `fights` — in 11 files: `tests/`
+- `fights` — in 12 files: `tests/`
 - `fightsUnreadable` — `tests/runtime/shelf.test.ts`
 - `figure` — in 5 files: `tests/`
 - `figures` — `tests/runtime/panel-frame.test.ts`, `tests/ui/level-drawn.test.ts`
@@ -13126,6 +13342,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `frame` — `tests/fake-window.ts`, `tests/repository/event-entries.test.ts`
 - `frames` — in 4 files: `tests/`
 - `from` — `tests/tools/turn-reading.test.ts`
+- `fromOwnTurn` — `tests/core/fight-turns.test.ts`
 - `fromPaths` — `tests/tools/preview-server.test.ts`
 - `frozen` — `tests/tools/margonem-readings.test.ts`
 - `fullStop` — `tests/ui/panel-words.test.ts`
@@ -13219,7 +13436,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `href` — `tests/fake-window.ts`, `tests/ports/browser-file.test.ts`,
   `tests/tools/preview-page.test.ts`
 - `html` — `tests/e2e/panel-camera.ts`
-- `id` — in 30 files: `tests/`
+- `id` — in 31 files: `tests/`
 - `imported` — `tests/source-tree.ts`
 - `imports` — `tests/repository/declaration-order.test.ts`
 - `includeDirs` — `tests/source-tree.ts`
@@ -13264,7 +13481,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isOnShelf` — `tests/shown-screen.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/shelf-bound.test.ts`
 - `isOpening` — `tests/ports/fight-capture.test.ts`
-- `isOver` — in 5 files: `tests/`
+- `isOver` — in 6 files: `tests/`
 - `isPastCeiling` — `tests/ports/fight-capture.test.ts`
 - `isPinnable` — `tests/runtime/panel-frame.test.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/shelf-bound.test.ts`
@@ -13351,7 +13568,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `markerAt` — `tests/tools/frozen-files.test.ts`, `tests/tools/protocol-key-table.test.ts`
 - `markerLength` — `tests/tools/frozen-files.test.ts`, `tests/tools/protocol-key-table.test.ts`
 - `marks` — `tests/e2e/panel-marks.spec.ts`, `tests/e2e/panel-targets.spec.ts`
-- `material` — in 7 files: `tests/`
+- `material` — in 8 files: `tests/`
 - `max` — in 5 files: `tests/`
 - `maxHeightShare` — `tests/repository/design-tokens.test.ts`
 - `maximum` — `tests/ports/margonem-engine-warriors.test.ts`, `tests/ports/payload-envelope.test.ts`
@@ -13473,7 +13690,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `parent` — `tests/source-tree.ts`
 - `parsed` — `tests/core/absorption-destruction-rule.test.ts`,
   `tests/core/skill-announcement-rule.test.ts`
-- `part` — in 5 files: `tests/`
+- `part` — in 6 files: `tests/`
 - `parts` — `tests/runtime/panel-frame.test.ts`
 - `past` — `tests/core/last-heal-rule.test.ts`, `tests/ports/fight-capture.test.ts`
 - `path` — in 17 files: `tests/`
@@ -13547,8 +13764,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readerId` — `tests/runtime/panel-frame.test.ts`, `tests/runtime/shelf-keeper.test.ts`,
   `tests/runtime/shelf.test.ts`
 - `readerSide` — in 9 files: `tests/`
-- `reading` — `tests/tools/decoding-status.test.ts`, `tests/tools/protocol-key-shape.test.ts`,
-  `tests/ui/panel-element.test.ts`
+- `reading` — in 4 files: `tests/`
 - `readings` — `tests/tools/turn-reading.test.ts`
 - `recording` — in 8 files: `tests/`
 - `recordings` — `tests/tools/aura-standing.test.ts`
@@ -13696,6 +13912,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `starts` — `tests/runtime/margonem-engine-search.test.ts`
 - `state` — in 6 files: `tests/`
 - `stated` — `tests/drawn-card.ts`, `tests/ui/card-window.test.ts`, `tests/ui/level-drawn.test.ts`
+- `statedCooldowns` — `tests/core/fight-figures.test.ts`, `tests/core/fight-session.test.ts`
 - `statedSkills` — `tests/runtime/margometer-runtime.test.ts`
 - `statement` — `tests/ui/helper-window.test.ts`, `tests/ui/panel-helper.test.ts`
 - `statistic` — `tests/core/fight-decoder.test.ts`
@@ -13706,6 +13923,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `statusMask` — `tests/tools/fabricated-fight.test.ts`
 - `statusMasksByCombatantId` — `tests/core/fight-figures.test.ts`,
   `tests/core/fight-session.test.ts`
+- `statusNames` — `tests/core/fight-turns.test.ts`
 - `statuses` — `tests/core/carried-figure.test.ts`, `tests/ui/panel-words.test.ts`
 - `stderr` — `tests/repository/cited-paths.test.ts`, `tests/tools/fabricated-fight.test.ts`,
   `tests/tools/margonem-readings.test.ts`
@@ -13770,6 +13988,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/runtime/margonem-engine-search.test.ts`
 - `title` — in 4 files: `tests/`
 - `to` — `tests/tools/turn-reading.test.ts`
+- `toOwnTurn` — `tests/core/fight-turns.test.ts`
 - `toString` — `tests/libs/unknown-value.test.ts`, `tests/tools/capture-intake.test.ts`
 - `together` — `tests/tools/aura-lifetime.test.ts`
 - `told` — in 5 files: `tests/`
@@ -13912,6 +14131,8 @@ Each `as const` object of a module, by its keys.
   `fightOutcome`, `healingToNamedCombatant`, `healthChange`, `skillUsed`, `turnLost`,
   `unaccountedHealth`, `unknownMessage`
 - `CHARGED_SKILL_STATE` — `src/core/charged-skill.ts`: `charging`, `struck`, `broken`
+- `COOLDOWN_PART` — `src/core/fight-turns.ts`: `ready`, `used`, `early`, `waiting`
+- `COOLDOWN_SOURCE` — `src/core/fight-turns.ts`: `table`, `game`
 - `DAMAGE_HALF` — `src/core/protocol-key.ts`: `raw`, `applied`
 - `DEFENCE_MECHANISM` — `src/core/protocol-key.ts`: `pool`, `chance`
 - `KEY_FAMILY` — `src/core/protocol-key.ts`: `damage`, `prevented`, `destroyed`, `proc`,
@@ -13923,6 +14144,8 @@ Each `as const` object of a module, by its keys.
 - `OUTCOME_RESULT` — `src/core/battle-event.ts`: `won`, `lost`, `drawn`, `fled`
 - `PROC_END` — `src/core/protocol-key.ts`: `actor`, `target`, `unsettled`
 - `SESSION_PHASE` — `src/core/fight-session.ts`: `waiting`, `underway`, `over`
+- `STATUS_MARK` — `src/core/fight-turns.ts`: `stood`, `shifted`, `absent`
+- `TURN_KIND` — `src/core/fight-turns.ts`: `skill`, `blow`, `step`, `lost`
 - `UNREAD_CAUSE` — `src/core/battle-event.ts`: `unknownKey`, `noParameter`, `grammarRefused`
 
 ### `src/ports/`
@@ -14063,6 +14286,7 @@ Each `as const` object of a module, by its keys.
 - `FROZEN_BLOWS_GRANTED` — `frozen/blows-granted.ts`: `fetchedAt`, `skills`
 - `FROZEN_HELP_PHRASES` — `frozen/help-phrases.ts`: `article`, `fetchedAt`, `counts`
 - `FROZEN_PROTOCOL_KEYS` — `frozen/protocol-keys.ts`: `gameBuild`, `computedFamily`, `keys`
+- `FROZEN_SKILL_COOLDOWNS` — `frozen/skill-cooldowns.ts`: `fetchedAt`, `skills`
 - `FROZEN_SKILL_DURATIONS` — `frozen/skill-durations.ts`: `fetchedAt`, `skills`
 - `FROZEN_STATUS_BITS` — `frozen/status-bits.ts`: `gameBuild`, `bits`
 
@@ -14686,6 +14910,22 @@ suite's material.
 - `"unreadMessagesUnknownKey"` — `UNREAD_COUNT_BY_CAUSE`
 - `"|"` — `KIND_ELEMENTS_SEPARATOR`
 
+### `src/core/fight-turns.ts`
+
+- `"absent"` — `STATUS_MARK`
+- `"blow"` — `TURN_KIND`
+- `"early"` — `COOLDOWN_PART`
+- `"game"` — `COOLDOWN_SOURCE`
+- `"lost"` — `TURN_KIND`
+- `"ready"` — `COOLDOWN_PART`
+- `"shifted"` — `STATUS_MARK`
+- `"skill"` — `TURN_KIND`
+- `"step"` — `TURN_KIND`
+- `"stood"` — `STATUS_MARK`
+- `"table"` — `COOLDOWN_SOURCE`
+- `"used"` — `COOLDOWN_PART`
+- `"waiting"` — `COOLDOWN_PART`
+
 ### `src/core/protocol-key.ts`
 
 - `"+"` — `RAW_SIGN`
@@ -14915,6 +15155,7 @@ suite's material.
 
 - `"auto"` — `ENVELOPE_KEYS`
 - `"buffs"` — `WARRIOR_FIELDS`
+- `"cooldowns"` — `WARRIOR_FIELDS`
 - `"cur"` — `HEALTH_FIELDS`
 - `"endBattle"` — `ENVELOPE_KEYS`
 - `"hp"` — `WARRIOR_FIELDS`
@@ -15801,11 +16042,13 @@ suite's material.
 - `"="` — `EFFECT_ASSIGNMENT`
 - `"@"` — `DURATION_MARKER`
 - `"add_attacks"` — `BLOWS_GRANTED_KEY`
+- `"cooldown"` — `COOLDOWN_KEY`
 - `"description"` — `COLUMNS`
 - `"effects"` — `COLUMNS`
 - `"fetchedAt"` — `FROZEN_DATE_FIELD`
 - `"frozen/aura-turns.ts"` — `FROZEN_AURA_PATH`
 - `"frozen/blows-granted.ts"` — `FROZEN_BLOWS_PATH`
+- `"frozen/skill-cooldowns.ts"` — `FROZEN_COOLDOWNS_PATH`
 - `"frozen/skill-durations.ts"` — `FROZEN_PATH`
 - `"https://public-api.margonem.pl/we_get/skills/"` — `SKILLS_ADDRESS`
 - `"id"` — `COLUMNS`
@@ -16037,6 +16280,7 @@ suite's material.
 - `docs/adr/0055-the-bar-states-no-version-and-a-panel-is-as-wide-as-its-rows-ask.md`
 - `docs/adr/0056-every-hint-the-panel-gives-is-its-own-card.md`
 - `docs/adr/0057-the-pins-star-is-drawn-larger-than-its-rows-type.md`
+- `docs/adr/0058-a-finished-fight-opens-in-a-details-window-beside-the-game.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`
@@ -16053,6 +16297,7 @@ suite's material.
 - `frozen/blows-granted.ts`
 - `frozen/help-phrases.ts`
 - `frozen/protocol-keys.ts`
+- `frozen/skill-cooldowns.ts`
 - `frozen/skill-durations.ts`
 - `frozen/status-bits.ts`
 - `libs/errors.ts`
@@ -16087,6 +16332,7 @@ suite's material.
 - `src/core/fight-figures.ts`
 - `src/core/fight-session.ts`
 - `src/core/fight-statistics.ts`
+- `src/core/fight-turns.ts`
 - `src/core/legendary-standing.ts`
 - `src/core/protocol-key.ts`
 - `src/core/protocol-number.ts`
@@ -16149,6 +16395,7 @@ suite's material.
 - `tests/core/fight-figures.test.ts`
 - `tests/core/fight-session.test.ts`
 - `tests/core/fight-statistics.test.ts`
+- `tests/core/fight-turns.test.ts`
 - `tests/core/granted-blow-rule.test.ts`
 - `tests/core/health-witness.test.ts`
 - `tests/core/injure-rule.test.ts`

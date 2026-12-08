@@ -219,7 +219,7 @@ type TallyingFigures = Tallying<CombatantFigures>;
 type TallyingSkillFigures = Tallying<SkillFigures>;
 
 /** A blow's figures, read once: what it put out, what reached health, and what a pool took. */
-interface BlowFigures {
+export interface BlowFigures {
     raw: number;
     applied: number;
     absorbed: number;
@@ -1019,72 +1019,6 @@ function addSkillFigures(
     return skillFigures;
 }
 
-/**
- * A pool's part joins the kind cut under the element of the blow it took from. The protocol states
- * one figure per pool, so where several of its elements rode the blow no one of them is credited
- * with any of it: the part stands under all of them at once (ADR 0012, ADR 0045).
- */
-function tallyBlowFigures(event: AttackEvent): BlowFigures {
-    const raw = tallyDamageAmounts(event.raw);
-    const applied = tallyDamageAmounts(event.applied);
-    assert(raw >= 0, "a blow puts out no less than nothing");
-    assert(applied >= 0, "and lands no less than nothing");
-    assert(event.prevented.length <= MESSAGE_PARTS_MAXIMUM, "and is stopped as far as it is read");
-    const kinds = [...event.applied];
-    const absorbedParts: PreventedDamage[] = [];
-    const preventedParts: PreventedDamage[] = [];
-    let absorbed = 0;
-    for (const stopped of event.prevented) {
-        if (getDefenceMechanism(stopped.defence) === DEFENCE_MECHANISM.pool) {
-            absorbedParts.push(stopped);
-            const element = composeKindAbsorbed(event.raw, stopped.defence);
-            kinds.push({ element, amount: stopped.amount });
-            absorbed += stopped.amount;
-        } else preventedParts.push(stopped);
-    }
-    assert(Number.isSafeInteger(absorbed), "a total stays inside what a number holds exactly");
-    assert(
-        absorbedParts.length + preventedParts.length === event.prevented.length,
-        "every defence either drained a pool or drained nothing",
-    );
-    const amount = applied + absorbed;
-    return { raw, applied, absorbed, amount, kinds, absorbedParts, preventedParts };
-}
-
-function tallyDamageAmounts(figures: readonly DamageFigure[]): number {
-    let total = 0;
-    for (const figure of figures) {
-        assert(Number.isSafeInteger(figure.amount), "a figure totalled is a whole number");
-        total += figure.amount;
-    }
-    assert(Number.isSafeInteger(total), "a total stays inside what a number holds exactly");
-    return total;
-}
-
-/**
- * The raw half and not the applied one: an element a pool took whole is missing from what landed.
- * A pool that rode none of its elements took from one of them all the same, so it stands under
- * every one of them rather than under a kind nobody stated.
- */
-function composeKindAbsorbed(raw: readonly DamageFigure[], defence: string): string {
-    assert(raw.length <= MESSAGE_PARTS_MAXIMUM, "a blow puts out as far as it is read");
-    const elementsAbsorbed = getElementsAbsorbed(defence);
-    assert(elementsAbsorbed.length > 0, "a pool takes from some element");
-    const candidates: string[] = [];
-    for (const element of elementsAbsorbed) {
-        for (const figure of raw) {
-            if (figure.element !== element) continue;
-            if (figure.amount <= 0) continue;
-            candidates.push(element);
-            break;
-        }
-    }
-    assert(candidates.length <= elementsAbsorbed.length, "each element is a candidate once");
-    const elements = candidates.length === 0 ? elementsAbsorbed : candidates;
-    assert(elements.length > 0, "a pool's part stands under some element");
-    return elements.join(KIND_ELEMENTS_SEPARATOR);
-}
-
 function addSkillDealt(
     skills: Map<string, TallyingSkillFigures>,
     announced: AnnouncedSkill,
@@ -1278,6 +1212,72 @@ function tallyTotals(byCombatantId: ReadonlyMap<number, TallyingFigures>): Fight
     assert(totals.damageDealt >= totals.damageDealtApplied, "health is a part of what was dealt");
     assert(totals.healthRestored >= 0, "a total of health restored never runs below nought");
     return totals;
+}
+
+/**
+ * A pool's part joins the kind cut under the element of the blow it took from. The protocol states
+ * one figure per pool, so where several of its elements rode the blow no one of them is credited
+ * with any of it: the part stands under all of them at once (ADR 0012, ADR 0045).
+ */
+export function tallyBlowFigures(event: AttackEvent): BlowFigures {
+    const raw = tallyDamageAmounts(event.raw);
+    const applied = tallyDamageAmounts(event.applied);
+    assert(raw >= 0, "a blow puts out no less than nothing");
+    assert(applied >= 0, "and lands no less than nothing");
+    assert(event.prevented.length <= MESSAGE_PARTS_MAXIMUM, "and is stopped as far as it is read");
+    const kinds = [...event.applied];
+    const absorbedParts: PreventedDamage[] = [];
+    const preventedParts: PreventedDamage[] = [];
+    let absorbed = 0;
+    for (const stopped of event.prevented) {
+        if (getDefenceMechanism(stopped.defence) === DEFENCE_MECHANISM.pool) {
+            absorbedParts.push(stopped);
+            const element = composeKindAbsorbed(event.raw, stopped.defence);
+            kinds.push({ element, amount: stopped.amount });
+            absorbed += stopped.amount;
+        } else preventedParts.push(stopped);
+    }
+    assert(Number.isSafeInteger(absorbed), "a total stays inside what a number holds exactly");
+    assert(
+        absorbedParts.length + preventedParts.length === event.prevented.length,
+        "every defence either drained a pool or drained nothing",
+    );
+    const amount = applied + absorbed;
+    return { raw, applied, absorbed, amount, kinds, absorbedParts, preventedParts };
+}
+
+function tallyDamageAmounts(figures: readonly DamageFigure[]): number {
+    let total = 0;
+    for (const figure of figures) {
+        assert(Number.isSafeInteger(figure.amount), "a figure totalled is a whole number");
+        total += figure.amount;
+    }
+    assert(Number.isSafeInteger(total), "a total stays inside what a number holds exactly");
+    return total;
+}
+
+/**
+ * The raw half and not the applied one: an element a pool took whole is missing from what landed.
+ * A pool that rode none of its elements took from one of them all the same, so it stands under
+ * every one of them rather than under a kind nobody stated.
+ */
+function composeKindAbsorbed(raw: readonly DamageFigure[], defence: string): string {
+    assert(raw.length <= MESSAGE_PARTS_MAXIMUM, "a blow puts out as far as it is read");
+    const elementsAbsorbed = getElementsAbsorbed(defence);
+    assert(elementsAbsorbed.length > 0, "a pool takes from some element");
+    const candidates: string[] = [];
+    for (const element of elementsAbsorbed) {
+        for (const figure of raw) {
+            if (figure.element !== element) continue;
+            if (figure.amount <= 0) continue;
+            candidates.push(element);
+            break;
+        }
+    }
+    assert(candidates.length <= elementsAbsorbed.length, "each element is a candidate once");
+    const elements = candidates.length === 0 ? elementsAbsorbed : candidates;
+    assert(elements.length > 0, "a pool's part stands under some element");
+    return elements.join(KIND_ELEMENTS_SEPARATOR);
 }
 
 /** The kind each pool's part of a blow stands under, for a bound counted before the tally. */

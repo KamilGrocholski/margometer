@@ -64,6 +64,15 @@ export interface PayloadRecord {
     combatants: readonly Combatant[];
     statusMasksByCombatantId: ReadonlyMap<number, number>;
     chargeStatements: readonly ChargedSkillStatement[];
+    /** What the game states of a combatant's cooldowns, which it does for the reader alone. */
+    statedCooldowns: readonly StatedCooldown[];
+}
+
+/** One skill's cooldown as the game stated it in one payload: the turns left before it is ready. */
+export interface StatedCooldown {
+    combatantId: number;
+    skillId: number;
+    turnsLeft: number;
 }
 
 export const SESSION_PHASE = { waiting: "waiting", underway: "underway", over: "over" } as const;

@@ -21,6 +21,7 @@ import {
     preparePayload,
     type SessionOptions,
 } from "#/src/core/fight-session.ts";
+import { composePayloadMark, type PayloadMark } from "#/src/core/fight-turns.ts";
 import { type EnvelopeFailure, readPayloadEnvelope } from "#/src/ports/payload-envelope.ts";
 import { CALLS_MAXIMUM } from "#/src/ports/fight-capture.ts";
 import { KEPT_MAXIMUM, type KeptFight } from "./shelf.ts";
@@ -33,6 +34,8 @@ export interface FightState {
 export interface KeptFightState extends FightState {
     /** One entry per payload replayed: the messages the envelope took back out of it. */
     messagesByPayload: readonly (readonly string[])[];
+    /** And what the payload left for a walk turn by turn (ADR 0058). */
+    payloadMarks: readonly PayloadMark[];
 }
 
 /** A kept payload the chain will not read costs the whole fight: a gap mid-fight reads as whole. */
@@ -75,6 +78,7 @@ export function replayFightPayloads(
     assert(payloads.length <= CALLS_MAXIMUM, "a fight replayed is inside a recording's bound");
     const session = createFightSession(options);
     const messagesByPayload: (readonly string[])[] = [];
+    const payloadMarks: PayloadMark[] = [];
     for (const payload of payloads) {
         const record = readPayloadEnvelope(payload);
         if (record instanceof Error) return record;
@@ -82,10 +86,14 @@ export function replayFightPayloads(
         if (prepared instanceof Error) return prepared;
         commitPayload(session, prepared);
         messagesByPayload.push(record.messages);
+        const committed = composeFightView(session);
+        if (committed !== null) {
+            payloadMarks.push(composePayloadMark(committed, record.statedCooldowns));
+        }
     }
     const view = composeFightView(session);
     if (view === null) return null;
-    return { ...tallyFightState(view), messagesByPayload };
+    return { ...tallyFightState(view), messagesByPayload, payloadMarks };
 }
 
 /**

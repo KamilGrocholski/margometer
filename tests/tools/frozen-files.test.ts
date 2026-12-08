@@ -41,6 +41,7 @@ import {
     encodeFrozenSkillTexts,
     FROZEN_AURA_PATH,
     FROZEN_BLOWS_PATH,
+    FROZEN_COOLDOWNS_PATH,
     FROZEN_DATE_FIELD as SKILL_DATE_FIELD,
     FROZEN_PATH as SKILL_PATH,
 } from "#/tools/skill-table.ts";
@@ -157,7 +158,7 @@ Deno.test("every frozen reading states its date in the field its tool reads it f
     );
     const help = readHeldDate("frozen/help-phrases.ts", HELP_DATE_FIELD);
     assertStrictEquals(help, FROZEN_HELP_PHRASES.fetchedAt, "the help counts");
-    for (const path of [SKILL_PATH, FROZEN_AURA_PATH, FROZEN_BLOWS_PATH]) {
+    for (const path of [SKILL_PATH, FROZEN_AURA_PATH, FROZEN_BLOWS_PATH, FROZEN_COOLDOWNS_PATH]) {
         const skills = readHeldDate(path, SKILL_DATE_FIELD);
         assertStrictEquals(skills, FROZEN_SKILL_DURATIONS.fetchedAt, `${path} dates with the set`);
     }
@@ -173,8 +174,8 @@ Deno.test("every encoder writes its date in the field its freeze reads it back f
     assertStrictEquals(lookupHeldDate(help, HELP_DATE_FIELD), HELD_DATE, "the help counts");
     const skill = { id: 1, effects: [] };
     const aura = { id: 1, turns: 2 };
-    const texts = encodeFrozenSkillTexts(HELD_DATE, [skill], [aura], [], []);
-    assertStrictEquals(texts.length, 3, "the three skill readings");
+    const texts = encodeFrozenSkillTexts(HELD_DATE, [skill], [aura], [], [], []);
+    assertStrictEquals(texts.length, 4, "the four skill readings");
     for (const text of texts) {
         assertStrictEquals(lookupHeldDate(text, SKILL_DATE_FIELD), HELD_DATE, "each of them");
     }

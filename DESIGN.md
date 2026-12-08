@@ -36,7 +36,9 @@ Quotable, and each one settles a real argument.
   over the whole screen, and never on a cut of a figure that cannot carry it.
 - **The Quiet Panel Rule.** Nothing animates, flashes, pulses or moves, and **nothing interrupts** —
   no `alert`, `confirm`, `prompt`, modal, overlay, stolen focus or sound. Detail appears on demand
-  and disappears the same way.
+  and disappears the same way. **One exception, by size only**: the details window a kept fight
+  opens from the shelf covers part of the game, and still dims nothing, takes no focus and closes on
+  its own control or a right-click (ADR 0058).
 - **The Section Is Its Own Size Rule.** A failure replaces its own section in place. It never blanks
   the panel and never resizes what still drew.
 - **The Frame Is Not A Screen Rule.** A screenshot is a crop of a real screen. Two halves, held by

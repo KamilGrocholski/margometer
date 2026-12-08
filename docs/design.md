@@ -589,6 +589,31 @@ Which side a key reaches is `lookupKeyMeaning`'s file's to say (`lookupKeyReach`
 key means. The published tables (`StatedSkills`, the blows granted, the status bits) are handed in
 by whoever holds a frozen reading; `core/` imports none.
 
+### 6.7 Turns
+
+```ts
+/** One a payload, taken while a kept fight is replayed: where it ended, and what stood after it. */
+export function composePayloadMark(…): PayloadMark;
+export function replayFightTurns(
+    view: FightView,
+    marks: readonly PayloadMark[],
+    tables: FightTurnTables, // the cooldowns of the published table, and the status names
+): FightTurns;
+/** Every combatant's turns are the session's count, and every use a figure's (assertions only). */
+export function verifyFightTurns(
+    fightTurns: FightTurns,
+    view: FightView,
+    statistics: FightStatistics,
+): void;
+```
+
+A finished fight walked turn by turn, for the details window alone (ADR 0058): each turn and what
+opened it, health after it, each skill's uses on its caster's own turns, each status on each
+bearer's own turns, and a cooldown track where the table gives one value for every level. The
+reader's track takes the game's statement where it stated one. The marks are taken while the keeper
+replays a kept fight (`replayFightPayloads`), so a live fight has none and nothing here runs on the
+game's stack. The bounds are asserted, as tallying's are.
+
 ## 7. The game's edge
 
 ```ts

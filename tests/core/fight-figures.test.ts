@@ -45,6 +45,7 @@ const NOTHING: PayloadRecord = {
     combatants: [],
     statusMasksByCombatantId: new Map(),
     chargeStatements: [],
+    statedCooldowns: [],
 };
 
 Deno.test("a fight run through the session tallies what its events tally, everywhere", () => {
