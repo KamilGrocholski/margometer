@@ -7,6 +7,7 @@
  */
 
 import { assert } from "@std/assert/assert";
+import type { VocabularyWord } from "#/libs/vocabulary.ts";
 import {
     type AnnouncedSkill,
     type AttackEvent,
@@ -207,6 +208,35 @@ export interface FightStatistics extends UnreadMessageCounts {
     legendaryBonuses: LegendaryBonusTally;
 }
 
+/** The figures the details window follows turn by turn, each spelled as its field is. */
+export const COURSE_FIGURE = {
+    damageDealt: "damageDealt",
+    damageTaken: "damageTaken",
+    healthGiven: "healthGiven",
+    healthRestored: "healthRestored",
+    damageDealtAbsorbed: "damageDealtAbsorbed",
+    damagePrevented: "damagePrevented",
+    blowsCritical: "blowsCritical",
+} as const satisfies Readonly<Record<string, keyof CombatantFigures>>;
+export type CourseFigure = VocabularyWord<typeof COURSE_FIGURE>;
+
+/** One legendary bonus showing itself on its holder, in the turn it showed in. */
+export interface LegendaryFiring {
+    turnIndex: number;
+    holderId: number;
+    key: string;
+    count: number;
+}
+
+/**
+ * Each figure as it stood once each turn was over: by combatant, one total a turn, in the order
+ * the record holds the turns. What a turn added is the difference from the turn before.
+ */
+export interface FigureCourse {
+    totalsByFigure: Readonly<Record<CourseFigure, ReadonlyMap<number, readonly number[]>>>;
+    legendaryFirings: readonly LegendaryFiring[];
+}
+
 /**
  * The same figures while they are being tallied, derived from the shape a reader is handed and
  * never spelled a second time: two lists of forty fields drift.
@@ -261,6 +291,7 @@ export const CUT_MAXIMUM = 64;
 export const KIND_ELEMENTS_SEPARATOR = "|";
 /** 81 skills are named across `captures/`, 2026-08-29; past it, `SkillsExceeded`. */
 export const SKILLS_MAXIMUM = 256;
+export const COURSE_FIGURES = Object.values(COURSE_FIGURE);
 /** The fight-wide count each cause adds to: the compiler holds every cause to one. */
 const UNREAD_COUNT_BY_CAUSE: { readonly [Cause in UnreadCause]: keyof UnreadMessageCounts } = {
     [UNREAD_CAUSE.unknownKey]: "unreadMessagesUnknownKey",
@@ -277,286 +308,8 @@ export function tallyFightStatistics(
     events: readonly BattleEvent[],
     sideHealByEvent: ReadonlyMap<BattleEvent, SideHeal>,
 ): FightStatistics {
-    const tallying: TallyingStatistics = {
-        byCombatantId: new Map(),
-        woundByWoundedId: new Map(),
-        damageDealtByNobody: 0,
-        damageTakenByNobody: 0,
-        healthGivenByNobody: 0,
-        healthRestoredToNobody: 0,
-        damageByNeitherEnd: 0,
-        damageByNeitherEndByKind: new Map(),
-        unreadMessagesUnknownKey: 0,
-        unreadMessagesNoParameter: 0,
-        unreadMessagesGrammarRefused: 0,
-        sideHealsUnsized: 0,
-        sideHealsStated: 0,
-        turnStanding: NO_TURN_STANDING,
-        outcome: null,
-    };
-    for (const event of events) {
-        if (event.kind === BATTLE_EVENT.unknownMessage) {
-            // Count the unread message under its cause, and charge it to each end it named.
-            const { unreadCause, combatantIds } = event;
-            assert(combatantIds.length <= ENDS_MAXIMUM, "a message names at most its two ends");
-            tallying[UNREAD_COUNT_BY_CAUSE[unreadCause]] += 1;
-            if (unreadCause === UNREAD_CAUSE.grammarRefused) {
-                assert(
-                    combatantIds.length === 0,
-                    "a grammar nobody could read named nobody either",
-                );
-            }
-            for (const combatantId of new Set(combatantIds)) {
-                const figures = addCombatantFigures(tallying.byCombatantId, combatantId);
-                if (unreadCause === UNREAD_CAUSE.unknownKey) {
-                    figures.unreadMessagesUnknownKey += 1;
-                } else figures.unreadMessagesNoParameter += 1;
-            }
-        }
-        if (event.kind === BATTLE_EVENT.unaccountedHealth) {
-            // Add what a cast put back, per member.
-            // A cast nobody could size, or one sized for only part of its side, is counted as
-            // unplaced as well: a partial answer is never read as a whole one.
-            const casterId = event.combatantId;
-            const announced = event.announced;
-            const heal = sideHealByEvent.get(event);
-            tallying.sideHealsStated += 1;
-            if (casterId !== null) {
-                assert(Number.isSafeInteger(casterId), "a caster named is an id read");
-            }
-            if (heal === undefined) {
-                tallying.sideHealsUnsized += 1;
-                // The actor slot; the announcement stands in only where the message named no
-                // actor.
-                addUnplacedCast(tallying, casterId ?? announced?.actorId ?? null);
-            } else {
-                if (!heal.isWhole) {
-                    tallying.sideHealsUnsized += 1;
-                    addUnplacedCast(tallying, heal.casterId);
-                }
-                for (const [combatantId, amount] of heal.restoredByCombatantId) {
-                    assert(amount >= 0, "a cast puts back no less than nothing");
-                    addCombatantFigures(tallying.byCombatantId, combatantId)
-                        .healthRestored += amount;
-                    addHealthRestoredBySource(
-                        tallying,
-                        combatantId,
-                        heal.source,
-                        amount,
-                        announced,
-                    );
-                    // The one healing shape whose giver the protocol states outright: the
-                    // caster.
-                    const stated = { source: heal.source, announced };
-                    addHealthGiven(tallying, heal.casterId, amount, combatantId, stated);
-                    if (announced === null) continue;
-                    assert(
-                        announced.actorId === heal.casterId,
-                        "one combatant cast it and one announced it",
-                    );
-                    addSkillRestored(tallying, announced, amount, combatantId);
-                }
-                assert(
-                    tallying.sideHealsUnsized >= 0,
-                    "a count of casts never falls below nothing",
-                );
-                assert(
-                    tallying.sideHealsUnsized <= tallying.sideHealsStated,
-                    "and no more of them than were stated",
-                );
-            }
-        }
-        if (event.kind === BATTLE_EVENT.attack) {
-            // Add the blow to the row that struck it and the row it struck.
-            const blow = tallyBlowFigures(event);
-            const dealer = event.actorId === null
-                ? null
-                : addCombatantFigures(tallying.byCombatantId, event.actorId);
-            if (dealer === null) tallying.damageDealtByNobody += blow.amount;
-            else addBlowDealt(dealer, event, blow);
-            if (event.targetId === null) {
-                addBlowProcs(dealer, null, event.procs);
-                addBlowWithNoTarget(tallying, event.actorId, blow.amount, blow.kinds);
-            } else {
-                const target = addCombatantFigures(tallying.byCombatantId, event.targetId);
-                addBlowTaken(target, event, blow);
-                addBlowProcs(dealer, target, event.procs);
-            }
-            // Keep the wound a blow announced against whoever carries it: a tick arriving on the
-            // same message is a later event, and finds it the freshest one they carry.
-            const wound = lookupAnnouncedWound(event);
-            if (wound !== null) tallying.woundByWoundedId.set(wound.woundedId, wound.standing);
-            assert(
-                tallying.woundByWoundedId.size <= COMBATANTS_MAXIMUM,
-                "a fight stays inside its bound",
-            );
-        }
-        if (event.kind === BATTLE_EVENT.damageToNamedCombatant) {
-            // Add damage stated against a name to both its ends.
-            // Already reduced where it is stated, so it has no raw half. It weighs into the
-            // hardest blow at both ends and into no count of blows: of the 249 rows that took
-            // damage over `captures/` on 2026-08-30, 149 are named by nothing else. ⚠️ **Where
-            // nothing announced the blow it rode, it reaches the closing row's cut as well**
-            // (`develop ADR 0081`); 0 of 1,175 such figures stand under no announcement there,
-            // 2026-09-13.
-            const amount = event.damage.amount;
-            assert(
-                Number.isSafeInteger(amount),
-                "a figure totalled is a whole number",
-            );
-            assert(
-                amount >= 0,
-                "damage stated against a name is never below nothing",
-            );
-            if (event.actorId === null) tallying.damageDealtByNobody += amount;
-            else {
-                const dealer = addCombatantFigures(tallying.byCombatantId, event.actorId);
-                addDamageDealtApplied(dealer, amount);
-                dealer.damageDealtBlowLargest = calculateBlowLargest(
-                    dealer.damageDealtBlowLargest,
-                    amount,
-                );
-                addToCut(dealer.damageDealtByKind, event.damage.element, amount);
-                // The announcement is spent and the count of blows is not: a blow is a blow.
-                if (event.announced !== null) {
-                    const otherEndKey = getOtherEndKey(event.targetId);
-                    addSkillDealt(dealer.skills, event.announced, amount, otherEndKey);
-                } else if (event.targetId !== null) {
-                    addToCut(
-                        dealer.damageDealtWithoutSkillByOpponent,
-                        `${event.targetId}`,
-                        amount,
-                    );
-                }
-                if (event.targetId !== null) {
-                    addToCut(dealer.damageDealtByOpponent, `${event.targetId}`, amount);
-                    addDamageFiguresToOtherEndCut(
-                        dealer.damageDealtByOpponentAndKind,
-                        `${event.targetId}`,
-                        [event.damage],
-                    );
-                }
-            }
-            if (event.targetId === null) {
-                addBlowWithNoTarget(tallying, event.actorId, amount, [event.damage]);
-            } else {
-                const target = addCombatantFigures(tallying.byCombatantId, event.targetId);
-                addNamedDamageTaken(target, event, amount);
-            }
-        }
-        if (event.kind === BATTLE_EVENT.healthChange) {
-            // Add health moving outside a blow: the key says what restored it, and who gave it.
-            assert(
-                Number.isSafeInteger(event.amount),
-                "a movement totalled is a whole number",
-            );
-            if (event.combatantId === null) {
-                if (event.amount >= 0) addRestoredToNobody(tallying, event.amount);
-                else {
-                    const lost = -event.amount;
-                    tallying.damageTakenByNobody += lost;
-                    tallying.damageDealtByNobody += lost;
-                    tallying.damageByNeitherEnd += lost;
-                    addToCut(tallying.damageByNeitherEndByKind, event.source, lost);
-                }
-            } else {
-                const figures = addCombatantFigures(
-                    tallying.byCombatantId,
-                    event.combatantId,
-                );
-                const combatantId = event.combatantId;
-                if (event.amount >= 0) addHealthRestored(tallying, figures, event, combatantId);
-                else addHealthLost(tallying, figures, event, combatantId);
-            }
-        }
-        if (event.kind === BATTLE_EVENT.healingToNamedCombatant) {
-            // Add healing stated against a name to the one it names.
-            assert(event.amount >= 0, "healing restored is never below nothing");
-            if (event.targetId === null) addRestoredToNobody(tallying, event.amount);
-            else {
-                const figures = addCombatantFigures(
-                    tallying.byCombatantId,
-                    event.targetId,
-                );
-                figures.healthRestored += event.amount;
-                addHealthRestoredBySource(
-                    tallying,
-                    event.targetId,
-                    event.source,
-                    event.amount,
-                    null,
-                );
-                // No announcement to ask: this figure rides a blow struck at somebody else, so
-                // the message's own actor is the blow's actor rather than the healer.
-                const giverId = lookupGiverId(event.source, event.targetId, null);
-                const stated = { source: event.source, announced: null };
-                addHealthGiven(tallying, giverId, event.amount, event.targetId, stated);
-                assert(
-                    Number.isSafeInteger(figures.healthRestored),
-                    "a total stays inside what a number holds exactly",
-                );
-            }
-        }
-        if (event.kind === BATTLE_EVENT.fightOutcome) {
-            // Hold the fight's end: a later statement replaces an earlier one on its own side.
-            // One message names the winners and another the losers, a draw is the winners' key
-            // naming nobody, and an escape is a key of its own.
-            const outcomeSoFar = tallying.outcome ??
-                { wonNames: [], lostNames: [], isDrawn: false, isFled: false };
-            assert(
-                event.combatantNames.every((combatantName) => combatantName.length > 0),
-                "a side named is named in full",
-            );
-            if (event.result === OUTCOME_RESULT.drawn) {
-                tallying.outcome = { ...outcomeSoFar, isDrawn: true };
-            } else if (event.result === OUTCOME_RESULT.fled) {
-                tallying.outcome = { ...outcomeSoFar, isFled: true };
-            } else if (event.result === OUTCOME_RESULT.won) {
-                tallying.outcome = { ...outcomeSoFar, wonNames: [...event.combatantNames] };
-            } else {
-                tallying.outcome = { ...outcomeSoFar, lostNames: [...event.combatantNames] };
-            }
-        }
-        if (event.kind === BATTLE_EVENT.skillUsed) {
-            // Count the use an announcement states, which a blow carrying it does not repeat.
-            if (event.actorId !== null) {
-                assert(
-                    event.skillName.length > 0,
-                    "an announcement names the skill it announces",
-                );
-                const skills = addCombatantFigures(tallying.byCombatantId, event.actorId).skills;
-                const skillFigures = addSkillFigures(skills, event.skillName);
-                skillFigures.uses += 1;
-            }
-        }
-        // Count the turn the event opens: one with no actor named reaches no row, as blows do.
-        {
-            const openerId = lookupTurnOpener(event, tallying.turnStanding);
-            tallying.turnStanding = composeTurnStanding(event, tallying.turnStanding);
-            if (openerId !== null) {
-                assert(
-                    Number.isSafeInteger(openerId),
-                    "a turn is charged to an id that was read",
-                );
-                const figures = addCombatantFigures(tallying.byCombatantId, openerId);
-                figures.turnsTaken += 1;
-            }
-        }
-        if (event.kind === BATTLE_EVENT.turnLost) {
-            // Count the turn a combatant lost.
-            if (event.combatantId !== null) {
-                assert(
-                    Number.isSafeInteger(event.combatantId),
-                    "a turn is lost by an id that was read",
-                );
-                const figures = addCombatantFigures(
-                    tallying.byCombatantId,
-                    event.combatantId,
-                );
-                figures.turnsLost += 1;
-            }
-        }
-    }
+    const tallying = createTallyingStatistics();
+    for (const event of events) addEventStatistics(tallying, event, sideHealByEvent);
     assert(tallying.byCombatantId.size <= COMBATANTS_MAXIMUM, "a fight stays inside its bound");
     assert(tallyUnreadMessages(tallying) <= events.length, "a message is counted unread once");
     return {
@@ -576,6 +329,464 @@ export function tallyFightStatistics(
         outcome: tallying.outcome,
         legendaryBonuses: countLegendaryBonuses(events),
     };
+}
+
+/** A tally with nothing in it yet, which every walk of the figures starts from. */
+function createTallyingStatistics(): TallyingStatistics {
+    return {
+        byCombatantId: new Map(),
+        woundByWoundedId: new Map(),
+        damageDealtByNobody: 0,
+        damageTakenByNobody: 0,
+        healthGivenByNobody: 0,
+        healthRestoredToNobody: 0,
+        damageByNeitherEnd: 0,
+        damageByNeitherEndByKind: new Map(),
+        unreadMessagesUnknownKey: 0,
+        unreadMessagesNoParameter: 0,
+        unreadMessagesGrammarRefused: 0,
+        sideHealsUnsized: 0,
+        sideHealsStated: 0,
+        turnStanding: NO_TURN_STANDING,
+        outcome: null,
+    };
+}
+
+/** Add what one event states to the figures, in the order the fight stated it. */
+function addEventStatistics(
+    tallying: TallyingStatistics,
+    event: BattleEvent,
+    sideHealByEvent: ReadonlyMap<BattleEvent, SideHeal>,
+): void {
+    if (event.kind === BATTLE_EVENT.unknownMessage) {
+        // Count the unread message under its cause, and charge it to each end it named.
+        const { unreadCause, combatantIds } = event;
+        assert(combatantIds.length <= ENDS_MAXIMUM, "a message names at most its two ends");
+        tallying[UNREAD_COUNT_BY_CAUSE[unreadCause]] += 1;
+        if (unreadCause === UNREAD_CAUSE.grammarRefused) {
+            assert(
+                combatantIds.length === 0,
+                "a grammar nobody could read named nobody either",
+            );
+        }
+        for (const combatantId of new Set(combatantIds)) {
+            const figures = addCombatantFigures(tallying.byCombatantId, combatantId);
+            if (unreadCause === UNREAD_CAUSE.unknownKey) {
+                figures.unreadMessagesUnknownKey += 1;
+            } else figures.unreadMessagesNoParameter += 1;
+        }
+    }
+    if (event.kind === BATTLE_EVENT.unaccountedHealth) {
+        // Add what a cast put back, per member.
+        // A cast nobody could size, or one sized for only part of its side, is counted as
+        // unplaced as well: a partial answer is never read as a whole one.
+        const casterId = event.combatantId;
+        const announced = event.announced;
+        const heal = sideHealByEvent.get(event);
+        tallying.sideHealsStated += 1;
+        if (casterId !== null) {
+            assert(Number.isSafeInteger(casterId), "a caster named is an id read");
+        }
+        if (heal === undefined) {
+            tallying.sideHealsUnsized += 1;
+            // The actor slot; the announcement stands in only where the message named no
+            // actor.
+            addUnplacedCast(tallying, casterId ?? announced?.actorId ?? null);
+        } else {
+            if (!heal.isWhole) {
+                tallying.sideHealsUnsized += 1;
+                addUnplacedCast(tallying, heal.casterId);
+            }
+            for (const [combatantId, amount] of heal.restoredByCombatantId) {
+                assert(amount >= 0, "a cast puts back no less than nothing");
+                addCombatantFigures(tallying.byCombatantId, combatantId)
+                    .healthRestored += amount;
+                addHealthRestoredBySource(
+                    tallying,
+                    combatantId,
+                    heal.source,
+                    amount,
+                    announced,
+                );
+                // The one healing shape whose giver the protocol states outright: the
+                // caster.
+                const stated = { source: heal.source, announced };
+                addHealthGiven(tallying, heal.casterId, amount, combatantId, stated);
+                if (announced === null) continue;
+                assert(
+                    announced.actorId === heal.casterId,
+                    "one combatant cast it and one announced it",
+                );
+                addSkillRestored(tallying, announced, amount, combatantId);
+            }
+            assert(
+                tallying.sideHealsUnsized >= 0,
+                "a count of casts never falls below nothing",
+            );
+            assert(
+                tallying.sideHealsUnsized <= tallying.sideHealsStated,
+                "and no more of them than were stated",
+            );
+        }
+    }
+    if (event.kind === BATTLE_EVENT.attack) {
+        // Add the blow to the row that struck it and the row it struck.
+        const blow = tallyBlowFigures(event);
+        const dealer = event.actorId === null
+            ? null
+            : addCombatantFigures(tallying.byCombatantId, event.actorId);
+        if (dealer === null) tallying.damageDealtByNobody += blow.amount;
+        else {
+            // Add the dealing half of the blow, on the row of whoever struck it.
+            assert(
+                blow.amount >= blow.applied,
+                "a pool adds to what landed and never takes from it",
+            );
+            dealer.damageDealtRaw += blow.raw;
+            dealer.damageDealtApplied += blow.applied;
+            dealer.damageDealtAbsorbed += blow.absorbed;
+            dealer.damageDealt += blow.amount;
+            dealer.blowsStruck += 1;
+            if (event.announced === null) {
+                dealer.blowsWithoutSkill += 1;
+                if (event.targetId !== null) {
+                    addToCut(
+                        dealer.damageDealtWithoutSkillByOpponent,
+                        `${event.targetId}`,
+                        blow.amount,
+                    );
+                }
+            } else {
+                const otherEndKey = getOtherEndKey(event.targetId);
+                addSkillDealt(dealer.skills, event.announced, blow.amount, otherEndKey);
+                // Count the blow: a figure stated against a name is not one.
+                {
+                    assert(
+                        event.announced.skillName.length > 0,
+                        "a blow is counted under the announcement named",
+                    );
+                    const skillFigures = addSkillFigures(
+                        dealer.skills,
+                        event.announced.skillName,
+                    );
+                    skillFigures.blows += 1;
+                }
+            }
+            addDamageFiguresToCut(dealer.damageDealtByKind, blow.kinds);
+            for (const absorbedPart of blow.absorbedParts) {
+                addToCut(
+                    dealer.damageDealtAbsorbedByDefence,
+                    absorbedPart.defence,
+                    absorbedPart.amount,
+                );
+            }
+            if (event.targetId !== null) {
+                addToCut(
+                    dealer.damageDealtByOpponent,
+                    `${event.targetId}`,
+                    blow.amount,
+                );
+                addDamageFiguresToOtherEndCut(
+                    dealer.damageDealtByOpponentAndKind,
+                    `${event.targetId}`,
+                    blow.kinds,
+                );
+            }
+            // Add what the blow says about who struck it, beyond the damage.
+            {
+                assert(blow.amount >= 0, "a blow lands no less than nothing");
+                assert(
+                    event.destroyed.length <= MESSAGE_PARTS_MAXIMUM,
+                    "and destroys no more than one message is read to state",
+                );
+                dealer.damageDealtBlowLargest = calculateBlowLargest(
+                    dealer.damageDealtBlowLargest,
+                    blow.amount,
+                );
+                if (isBlowCritical(event.procs)) dealer.blowsCritical += 1;
+                for (const destroyed of event.destroyed) {
+                    addToCut(
+                        dealer.statisticsDestroyed,
+                        destroyed.statistic,
+                        destroyed.amount,
+                    );
+                }
+            }
+        }
+        if (event.targetId === null) {
+            addBlowProcs(dealer, null, event.procs);
+            addBlowWithNoTarget(tallying, event.actorId, blow.amount, blow.kinds);
+        } else {
+            const target = addCombatantFigures(tallying.byCombatantId, event.targetId);
+            addBlowTaken(target, event, blow);
+            addBlowProcs(dealer, target, event.procs);
+        }
+        // Keep the wound a blow announced against whoever carries it: a tick arriving on the
+        // same message is a later event, and finds it the freshest one they carry.
+        const wound = lookupAnnouncedWound(event);
+        if (wound !== null) tallying.woundByWoundedId.set(wound.woundedId, wound.standing);
+        assert(
+            tallying.woundByWoundedId.size <= COMBATANTS_MAXIMUM,
+            "a fight stays inside its bound",
+        );
+    }
+    if (event.kind === BATTLE_EVENT.damageToNamedCombatant) {
+        // Add damage stated against a name to both its ends.
+        // Already reduced where it is stated, so it has no raw half. It weighs into the
+        // hardest blow at both ends and into no count of blows: of the 249 rows that took
+        // damage over `captures/` on 2026-08-30, 149 are named by nothing else. ⚠️ **Where
+        // nothing announced the blow it rode, it reaches the closing row's cut as well**
+        // (`develop ADR 0081`); 0 of 1,175 such figures stand under no announcement there,
+        // 2026-09-13.
+        const amount = event.damage.amount;
+        assert(
+            Number.isSafeInteger(amount),
+            "a figure totalled is a whole number",
+        );
+        assert(
+            amount >= 0,
+            "damage stated against a name is never below nothing",
+        );
+        if (event.actorId === null) tallying.damageDealtByNobody += amount;
+        else {
+            const dealer = addCombatantFigures(tallying.byCombatantId, event.actorId);
+            addDamageDealtApplied(dealer, amount);
+            dealer.damageDealtBlowLargest = calculateBlowLargest(
+                dealer.damageDealtBlowLargest,
+                amount,
+            );
+            addToCut(dealer.damageDealtByKind, event.damage.element, amount);
+            // The announcement is spent and the count of blows is not: a blow is a blow.
+            if (event.announced !== null) {
+                const otherEndKey = getOtherEndKey(event.targetId);
+                addSkillDealt(dealer.skills, event.announced, amount, otherEndKey);
+            } else if (event.targetId !== null) {
+                addToCut(
+                    dealer.damageDealtWithoutSkillByOpponent,
+                    `${event.targetId}`,
+                    amount,
+                );
+            }
+            if (event.targetId !== null) {
+                addToCut(dealer.damageDealtByOpponent, `${event.targetId}`, amount);
+                addDamageFiguresToOtherEndCut(
+                    dealer.damageDealtByOpponentAndKind,
+                    `${event.targetId}`,
+                    [event.damage],
+                );
+            }
+        }
+        if (event.targetId === null) {
+            addBlowWithNoTarget(tallying, event.actorId, amount, [event.damage]);
+        } else {
+            const target = addCombatantFigures(tallying.byCombatantId, event.targetId);
+            addNamedDamageTaken(target, event, amount);
+        }
+    }
+    if (event.kind === BATTLE_EVENT.healthChange) {
+        // Add health moving outside a blow: the key says what restored it, and who gave it.
+        assert(
+            Number.isSafeInteger(event.amount),
+            "a movement totalled is a whole number",
+        );
+        if (event.combatantId === null) {
+            if (event.amount >= 0) addRestoredToNobody(tallying, event.amount);
+            else {
+                const lost = -event.amount;
+                tallying.damageTakenByNobody += lost;
+                tallying.damageDealtByNobody += lost;
+                tallying.damageByNeitherEnd += lost;
+                addToCut(tallying.damageByNeitherEndByKind, event.source, lost);
+            }
+        } else {
+            const figures = addCombatantFigures(
+                tallying.byCombatantId,
+                event.combatantId,
+            );
+            const combatantId = event.combatantId;
+            if (event.amount >= 0) {
+                // Add health a key restored to the row it names, and to whoever the key says gave it.
+                figures.healthRestored += event.amount;
+                addHealthRestoredBySource(
+                    tallying,
+                    combatantId,
+                    event.source,
+                    event.amount,
+                    event.announced,
+                );
+                if (event.announced !== null) {
+                    addSkillRestored(
+                        tallying,
+                        event.announced,
+                        event.amount,
+                        combatantId,
+                    );
+                }
+                const giverId = lookupGiverId(
+                    event.source,
+                    combatantId,
+                    event.announced,
+                );
+                const stated = { source: event.source, announced: event.announced };
+                addHealthGiven(
+                    tallying,
+                    giverId,
+                    event.amount,
+                    combatantId,
+                    stated,
+                );
+            } else {
+                // Add health a key took off the row it names, and to whoever's wound it ticks for.
+                const lost = -event.amount;
+                addDamageTakenApplied(figures, lost);
+                // The key joins the kind cut, because a tick of poison is a kind of damage taken; and the cut
+                // the skills section closes against, which is a different question.
+                addToCut(figures.damageTakenByKind, event.source, lost);
+                addToCut(figures.damageTakenWithoutSkillByKey, event.source, lost);
+                const actorId = lookupWoundActorId(tallying, event);
+                if (actorId === null) {
+                    figures.damageTakenFromNobody += lost;
+                    addToCut(figures.damageTakenFromNobodyByKind, event.source, lost);
+                    tallying.damageDealtByNobody += lost;
+                } else {
+                    // Add the tick to both rows and a blow's cuts, not to a count of blows.
+                    const woundedId = combatantId;
+                    assert(lost > 0, "a wound ticking takes health off");
+                    assert(
+                        Number.isSafeInteger(lost),
+                        "a figure totalled is a whole number",
+                    );
+                    const tickFigures: DamageFigure[] = [{
+                        element: WOUND_TICK_KEY,
+                        amount: lost,
+                    }];
+                    const dealer = addCombatantFigures(
+                        tallying.byCombatantId,
+                        actorId,
+                    );
+                    addDamageDealtApplied(dealer, lost);
+                    addToCut(dealer.damageDealtByKind, WOUND_TICK_KEY, lost);
+                    addToCut(
+                        dealer.damageDealtWithoutSkillByKey,
+                        WOUND_TICK_KEY,
+                        lost,
+                    );
+                    addToCut(
+                        addCutForOtherEnd(
+                            dealer.damageDealtWithoutSkillByOpponentAndKey,
+                            `${woundedId}`,
+                        ),
+                        WOUND_TICK_KEY,
+                        lost,
+                    );
+                    addToCut(dealer.damageDealtByOpponent, `${woundedId}`, lost);
+                    addDamageFiguresToOtherEndCut(
+                        dealer.damageDealtByOpponentAndKind,
+                        `${woundedId}`,
+                        tickFigures,
+                    );
+                    const wounded = addCombatantFigures(tallying.byCombatantId, woundedId);
+                    addToCut(wounded.damageTakenByOpponent, `${actorId}`, lost);
+                    addDamageFiguresToOtherEndCut(
+                        wounded.damageTakenByOpponentAndKind,
+                        `${actorId}`,
+                        tickFigures,
+                    );
+                }
+                assert(
+                    figures.damageTakenApplied >= lost,
+                    "a row has taken at least the health this loss took",
+                );
+            }
+        }
+    }
+    if (event.kind === BATTLE_EVENT.healingToNamedCombatant) {
+        // Add healing stated against a name to the one it names.
+        assert(event.amount >= 0, "healing restored is never below nothing");
+        if (event.targetId === null) addRestoredToNobody(tallying, event.amount);
+        else {
+            const figures = addCombatantFigures(
+                tallying.byCombatantId,
+                event.targetId,
+            );
+            figures.healthRestored += event.amount;
+            addHealthRestoredBySource(
+                tallying,
+                event.targetId,
+                event.source,
+                event.amount,
+                null,
+            );
+            // No announcement to ask: this figure rides a blow struck at somebody else, so
+            // the message's own actor is the blow's actor rather than the healer.
+            const giverId = lookupGiverId(event.source, event.targetId, null);
+            const stated = { source: event.source, announced: null };
+            addHealthGiven(tallying, giverId, event.amount, event.targetId, stated);
+            assert(
+                Number.isSafeInteger(figures.healthRestored),
+                "a total stays inside what a number holds exactly",
+            );
+        }
+    }
+    if (event.kind === BATTLE_EVENT.fightOutcome) {
+        // Hold the fight's end: a later statement replaces an earlier one on its own side.
+        // One message names the winners and another the losers, a draw is the winners' key
+        // naming nobody, and an escape is a key of its own.
+        const outcomeSoFar = tallying.outcome ??
+            { wonNames: [], lostNames: [], isDrawn: false, isFled: false };
+        assert(
+            event.combatantNames.every((combatantName) => combatantName.length > 0),
+            "a side named is named in full",
+        );
+        if (event.result === OUTCOME_RESULT.drawn) {
+            tallying.outcome = { ...outcomeSoFar, isDrawn: true };
+        } else if (event.result === OUTCOME_RESULT.fled) {
+            tallying.outcome = { ...outcomeSoFar, isFled: true };
+        } else if (event.result === OUTCOME_RESULT.won) {
+            tallying.outcome = { ...outcomeSoFar, wonNames: [...event.combatantNames] };
+        } else {
+            tallying.outcome = { ...outcomeSoFar, lostNames: [...event.combatantNames] };
+        }
+    }
+    if (event.kind === BATTLE_EVENT.skillUsed) {
+        // Count the use an announcement states, which a blow carrying it does not repeat.
+        if (event.actorId !== null) {
+            assert(
+                event.skillName.length > 0,
+                "an announcement names the skill it announces",
+            );
+            const skills = addCombatantFigures(tallying.byCombatantId, event.actorId).skills;
+            const skillFigures = addSkillFigures(skills, event.skillName);
+            skillFigures.uses += 1;
+        }
+    }
+    // Count the turn the event opens: one with no actor named reaches no row, as blows do.
+    {
+        const openerId = lookupTurnOpener(event, tallying.turnStanding);
+        tallying.turnStanding = composeTurnStanding(event, tallying.turnStanding);
+        if (openerId !== null) {
+            assert(
+                Number.isSafeInteger(openerId),
+                "a turn is charged to an id that was read",
+            );
+            const figures = addCombatantFigures(tallying.byCombatantId, openerId);
+            figures.turnsTaken += 1;
+        }
+    }
+    if (event.kind === BATTLE_EVENT.turnLost) {
+        // Count the turn a combatant lost.
+        if (event.combatantId !== null) {
+            assert(
+                Number.isSafeInteger(event.combatantId),
+                "a turn is lost by an id that was read",
+            );
+            const figures = addCombatantFigures(
+                tallying.byCombatantId,
+                event.combatantId,
+            );
+            figures.turnsLost += 1;
+        }
+    }
 }
 
 /** Add the taking half of damage stated against a name, on the row it names. */
@@ -609,191 +820,6 @@ function addNamedDamageTaken(
                 target.damageTakenWithoutSkillByOpponent,
                 `${event.actorId}`,
                 amount,
-            );
-        }
-    }
-}
-
-/** Add health a key restored to the row it names, and to whoever the key says gave it. */
-function addHealthRestored(
-    tallying: TallyingStatistics,
-    figures: TallyingFigures,
-    event: Readonly<HealthChangeEvent>,
-    combatantId: number,
-): void {
-    figures.healthRestored += event.amount;
-    addHealthRestoredBySource(
-        tallying,
-        combatantId,
-        event.source,
-        event.amount,
-        event.announced,
-    );
-    if (event.announced !== null) {
-        addSkillRestored(
-            tallying,
-            event.announced,
-            event.amount,
-            combatantId,
-        );
-    }
-    const giverId = lookupGiverId(
-        event.source,
-        combatantId,
-        event.announced,
-    );
-    const stated = { source: event.source, announced: event.announced };
-    addHealthGiven(
-        tallying,
-        giverId,
-        event.amount,
-        combatantId,
-        stated,
-    );
-}
-
-/** Add health a key took off the row it names, and to whoever's wound it ticks for. */
-function addHealthLost(
-    tallying: TallyingStatistics,
-    figures: TallyingFigures,
-    event: Readonly<HealthChangeEvent>,
-    combatantId: number,
-): void {
-    const lost = -event.amount;
-    addDamageTakenApplied(figures, lost);
-    // The key joins the kind cut, because a tick of poison is a kind of damage taken; and the cut
-    // the skills section closes against, which is a different question.
-    addToCut(figures.damageTakenByKind, event.source, lost);
-    addToCut(figures.damageTakenWithoutSkillByKey, event.source, lost);
-    const actorId = lookupWoundActorId(tallying, event);
-    if (actorId === null) {
-        figures.damageTakenFromNobody += lost;
-        addToCut(figures.damageTakenFromNobodyByKind, event.source, lost);
-        tallying.damageDealtByNobody += lost;
-    } else {
-        // Add the tick to both rows and a blow's cuts, not to a count of blows.
-        const woundedId = combatantId;
-        assert(lost > 0, "a wound ticking takes health off");
-        assert(
-            Number.isSafeInteger(lost),
-            "a figure totalled is a whole number",
-        );
-        const tickFigures: DamageFigure[] = [{
-            element: WOUND_TICK_KEY,
-            amount: lost,
-        }];
-        const dealer = addCombatantFigures(
-            tallying.byCombatantId,
-            actorId,
-        );
-        addDamageDealtApplied(dealer, lost);
-        addToCut(dealer.damageDealtByKind, WOUND_TICK_KEY, lost);
-        addToCut(
-            dealer.damageDealtWithoutSkillByKey,
-            WOUND_TICK_KEY,
-            lost,
-        );
-        addToCut(
-            addCutForOtherEnd(
-                dealer.damageDealtWithoutSkillByOpponentAndKey,
-                `${woundedId}`,
-            ),
-            WOUND_TICK_KEY,
-            lost,
-        );
-        addToCut(dealer.damageDealtByOpponent, `${woundedId}`, lost);
-        addDamageFiguresToOtherEndCut(
-            dealer.damageDealtByOpponentAndKind,
-            `${woundedId}`,
-            tickFigures,
-        );
-        const wounded = addCombatantFigures(tallying.byCombatantId, woundedId);
-        addToCut(wounded.damageTakenByOpponent, `${actorId}`, lost);
-        addDamageFiguresToOtherEndCut(
-            wounded.damageTakenByOpponentAndKind,
-            `${actorId}`,
-            tickFigures,
-        );
-    }
-    assert(
-        figures.damageTakenApplied >= lost,
-        "a row has taken at least the health this loss took",
-    );
-}
-
-/** Add the dealing half of the blow, on the row of whoever struck it. */
-function addBlowDealt(dealer: TallyingFigures, event: AttackEvent, blow: BlowFigures): void {
-    assert(
-        blow.amount >= blow.applied,
-        "a pool adds to what landed and never takes from it",
-    );
-    dealer.damageDealtRaw += blow.raw;
-    dealer.damageDealtApplied += blow.applied;
-    dealer.damageDealtAbsorbed += blow.absorbed;
-    dealer.damageDealt += blow.amount;
-    dealer.blowsStruck += 1;
-    if (event.announced === null) {
-        dealer.blowsWithoutSkill += 1;
-        if (event.targetId !== null) {
-            addToCut(
-                dealer.damageDealtWithoutSkillByOpponent,
-                `${event.targetId}`,
-                blow.amount,
-            );
-        }
-    } else {
-        const otherEndKey = getOtherEndKey(event.targetId);
-        addSkillDealt(dealer.skills, event.announced, blow.amount, otherEndKey);
-        // Count the blow: a figure stated against a name is not one.
-        {
-            assert(
-                event.announced.skillName.length > 0,
-                "a blow is counted under the announcement named",
-            );
-            const skillFigures = addSkillFigures(
-                dealer.skills,
-                event.announced.skillName,
-            );
-            skillFigures.blows += 1;
-        }
-    }
-    addDamageFiguresToCut(dealer.damageDealtByKind, blow.kinds);
-    for (const absorbedPart of blow.absorbedParts) {
-        addToCut(
-            dealer.damageDealtAbsorbedByDefence,
-            absorbedPart.defence,
-            absorbedPart.amount,
-        );
-    }
-    if (event.targetId !== null) {
-        addToCut(
-            dealer.damageDealtByOpponent,
-            `${event.targetId}`,
-            blow.amount,
-        );
-        addDamageFiguresToOtherEndCut(
-            dealer.damageDealtByOpponentAndKind,
-            `${event.targetId}`,
-            blow.kinds,
-        );
-    }
-    // Add what the blow says about who struck it, beyond the damage.
-    {
-        assert(blow.amount >= 0, "a blow lands no less than nothing");
-        assert(
-            event.destroyed.length <= MESSAGE_PARTS_MAXIMUM,
-            "and destroys no more than one message is read to state",
-        );
-        dealer.damageDealtBlowLargest = calculateBlowLargest(
-            dealer.damageDealtBlowLargest,
-            blow.amount,
-        );
-        if (isBlowCritical(event.procs)) dealer.blowsCritical += 1;
-        for (const destroyed of event.destroyed) {
-            addToCut(
-                dealer.statisticsDestroyed,
-                destroyed.statistic,
-                destroyed.amount,
             );
         }
     }
@@ -1212,6 +1238,75 @@ function tallyTotals(byCombatantId: ReadonlyMap<number, TallyingFigures>): Fight
     assert(totals.damageDealt >= totals.damageDealtApplied, "health is a part of what was dealt");
     assert(totals.healthRestored >= 0, "a total of health restored never runs below nought");
     return totals;
+}
+
+/**
+ * The figures after every turn, in one walk over the events: the step `tallyFightStatistics` takes,
+ * read off once each turn is over. What came before the first turn is the first turn's.
+ */
+export function replayFigureCourse(
+    events: readonly BattleEvent[],
+    sideHealByEvent: ReadonlyMap<BattleEvent, SideHeal>,
+    turnEventIndexes: readonly number[],
+    combatantIds: readonly number[],
+): FigureCourse {
+    assert(turnEventIndexes.length <= events.length, "an event opens one turn at most");
+    assert(combatantIds.length <= COMBATANTS_MAXIMUM, "a course follows a bounded cast");
+    const tallying = createTallyingStatistics();
+    const totalsByFigure = {
+        damageDealt: new Map<number, number[]>(),
+        damageTaken: new Map<number, number[]>(),
+        healthGiven: new Map<number, number[]>(),
+        healthRestored: new Map<number, number[]>(),
+        damageDealtAbsorbed: new Map<number, number[]>(),
+        damagePrevented: new Map<number, number[]>(),
+        blowsCritical: new Map<number, number[]>(),
+    } satisfies Record<CourseFigure, Map<number, number[]>>;
+    const legendaryFirings: LegendaryFiring[] = [];
+    let eventIndex = 0;
+    for (const [turnIndex, turnEventIndex] of turnEventIndexes.entries()) {
+        assert(turnEventIndex >= eventIndex || turnIndex === 0, "turns open in the events' order");
+        const eventsEnd = turnEventIndexes[turnIndex + 1] ?? events.length;
+        assert(eventsEnd <= events.length, "a turn ends inside the events");
+        const turnStart = eventIndex;
+        for (; eventIndex < eventsEnd; eventIndex += 1) {
+            const event = events[eventIndex];
+            assert(event !== undefined, "an index below the length reads an event");
+            addEventStatistics(tallying, event, sideHealByEvent);
+        }
+        // What each figure stood at once the turn was over.
+        for (const figure of COURSE_FIGURES) {
+            const totalsById = totalsByFigure[figure];
+            for (const combatantId of combatantIds) {
+                const totals = totalsById.get(combatantId) ?? [];
+                totals.push(tallying.byCombatantId.get(combatantId)?.[figure] ?? 0);
+                totalsById.set(combatantId, totals);
+            }
+        }
+        // The legendary bonuses the turn showed, on their holders.
+        const tally = countLegendaryBonuses(events.slice(turnStart, eventsEnd));
+        for (const [holderId, countByKey] of tally.byHolderId) {
+            for (const [key, count] of countByKey) {
+                legendaryFirings.push({ turnIndex, holderId, key, count });
+            }
+        }
+    }
+    assert(eventIndex === events.length || turnEventIndexes.length === 0, "every event is walked");
+    return { totalsByFigure, legendaryFirings };
+}
+
+/** The course ends where the figures do: its last totals are the fight's, row by row. */
+export function verifyFigureCourse(
+    course: Readonly<FigureCourse>,
+    statistics: Readonly<FightStatistics>,
+): void {
+    for (const figure of COURSE_FIGURES) {
+        const totalsById = course.totalsByFigure[figure];
+        for (const [combatantId, totals] of totalsById) {
+            const total = statistics.byCombatantId.get(combatantId)?.[figure] ?? 0;
+            assert(totals.at(-1) === total, "a course ends on the figures of the whole fight");
+        }
+    }
 }
 
 /**

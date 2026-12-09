@@ -58,6 +58,8 @@ export interface FightTurn {
     /** What their blows dealt in this turn, the way the figures count damage dealt. */
     damageDealt: number;
     payloadIndex: number;
+    /** The event that opened the turn, as its place among the fight's events. */
+    eventIndex: number;
 }
 
 /** A health percent read during a turn, kept only where it moved. */
@@ -226,7 +228,9 @@ function replayTurnList(
         turnStanding = addEventTurns(turnsByCombatantId, event, turnStanding);
         const turnTakerId = event.kind === BATTLE_EVENT.turnLost ? event.combatantId : openerId;
         if (turnTakerId !== null) {
-            turns.push(createFightTurn(event, turnTakerId, turnsByCombatantId, payloadIndex));
+            turns.push(
+                createFightTurn(event, turnTakerId, turnsByCombatantId, payloadIndex, eventIndex),
+            );
         }
         // What the event did in the turn standing, and the percents it read.
         {
@@ -256,6 +260,7 @@ function createFightTurn(
     combatantId: number,
     turnsByCombatantId: ReadonlyMap<number, number>,
     payloadIndex: number,
+    eventIndex: number,
 ): FightTurn {
     const ownTurn = turnsByCombatantId.get(combatantId) ?? 0;
     assert(ownTurn > 0, "a turn opened is a turn counted on its taker's clock");
@@ -268,6 +273,7 @@ function createFightTurn(
         targetId: null,
         damageDealt: 0,
         payloadIndex,
+        eventIndex,
     };
     if (event.kind === BATTLE_EVENT.turnLost) turn.kind = TURN_KIND.lost;
     else if (event.kind === BATTLE_EVENT.skillUsed) {
