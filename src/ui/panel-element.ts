@@ -59,11 +59,16 @@ import {
 import {
     DETAILS_MARK,
     type DetailsAbsence,
+    type DetailsBlock,
     type DetailsChart,
     type DetailsContent,
     type DetailsControl,
+    INSPECTED,
     type InspectorRow,
     isDetailsOffered,
+    MARK_SHAPE,
+    parseInspected,
+    type TurnFocus,
 } from "./panel-details.ts";
 import { addGuardedListener } from "./panel-listener.ts";
 import {
@@ -80,6 +85,9 @@ import {
     composeDetailsMarkClass,
     composeOptionsStepClass,
     composeStyleSheet,
+    DETAILS_FOCUS,
+    FOCUS_ROLE,
+    type FocusRole,
     ROWS_VARIABLE,
     TYPE_TOKENS,
 } from "./panel-look.ts";
@@ -261,6 +269,25 @@ const CARD_KEY_PREFIX = {
     helperHeld: "helper:held",
 } as const;
 type CardKeyPrefix = VocabularyWord<typeof CARD_KEY_PREFIX>;
+
+/** The elements of the details window its centre can fall on, gathered as they are drawn. */
+interface DetailsFocusRegister {
+    rowsByPerson: Map<number, PanelElement[]>;
+    turnsByPerson: Map<number, PanelElement[]>;
+    turnsByIndex: Map<number, PanelElement[]>;
+    sectionsByFigure: Map<string, PanelElement[]>;
+}
+
+/** What the details window is centred on, held between frames and written with none. */
+interface DetailsHover {
+    register: DetailsFocusRegister;
+    focusByTurn: ReadonlyMap<number, TurnFocus>;
+    pinnedId: number | null;
+    pinnedFigure: string | null;
+    shownFigure: string | null;
+    focusKey: string;
+    focused: PanelElement[];
+}
 
 interface RowCard {
     register: CardRegister;
@@ -840,6 +867,8 @@ const CARD_CUT_PARTS_MAXIMUM = 6;
 const FILL_PLACES = 1;
 /** A mark of the details window, to a hundredth: a tenth of its widest track is past a pixel. */
 const DETAILS_PLACES = 2;
+/** What a window centred on something says it is. */
+const DETAILS_FOCUS_ON = "on";
 const DETAILS_CLOSE_MARK = "×";
 const AS_PERCENT = 100;
 
@@ -1128,6 +1157,16 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
     let detailsReadouts: ReadonlyMap<number, string> = new Map();
     let detailsReadoutIdle = "";
     let detailsDrawn: DetailsContent | DetailsAbsence | null = null;
+    const detailsHover: DetailsHover = {
+        register: createDetailsFocusRegister(),
+        focusByTurn: new Map(),
+        pinnedId: null,
+        pinnedFigure: null,
+        shownFigure: null,
+        // Pinned on nobody, as the window stands hidden: a pointer leaving it writes nothing.
+        focusKey: composePinnedKey(null),
+        focused: [],
+    };
     const windows = [regions.title, frame, cardHandle.element, helperWindow, detailsWindow];
     for (const child of windows) root.append(child);
     // Listen at the root, and on no row.
@@ -1210,6 +1249,7 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
             const turnIndex = parseInteger(target.getAttribute(DETAILS_MARK.turn) ?? "");
             const said = turnIndex === null ? undefined : detailsReadouts.get(turnIndex);
             detailsReadout.textContent = said ?? detailsReadoutIdle;
+            renderDetailsHover(detailsHover, detailsWindow, target);
         }, options.onFailure);
         // What closes the card. `pointerleave` does not bubble and a shadow root is not on the
         // composed path of one dispatched to an element, so the one listener would never see it;
@@ -1220,6 +1260,10 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
         addGuardedListener(root, EVENT_TYPE.leave, PANEL_LISTENER.leave, (event) => {
             const towards = event.relatedTarget ?? null;
             onHover(readCardKey(towards), event.clientY);
+            // Out of the details window, it stands on what was pinned in it again.
+            if (!detailsWindow.contains(towards)) {
+                renderDetailsHover(detailsHover, detailsWindow, null);
+            }
             // A press carried out of the panel is let go of where the root never hears it, and a
             // release brought back in by another press would answer the first.
             for (const element of windows) {
@@ -1428,11 +1472,24 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
                 detailsReadoutIdle = isContent ? details.readoutIdle : "";
                 detailsReadout.textContent = detailsReadoutIdle;
             });
+            const register = createDetailsFocusRegister();
             detailsBody = renderInPlace(
                 detailsBody,
                 PANEL_REGION.details,
-                () => renderDetailsBody(document, details),
+                () => renderDetailsBody(document, details, register),
             );
+            // Stand on what was pinned, among the elements drawn now.
+            {
+                const isContent = details !== null && "focusByTurn" in details;
+                detailsHover.register = register;
+                detailsHover.focusByTurn = isContent ? details.focusByTurn : new Map();
+                detailsHover.pinnedId = isContent ? details.focusedId : null;
+                detailsHover.pinnedFigure = isContent ? details.figure : null;
+                detailsHover.shownFigure = detailsHover.pinnedFigure;
+                detailsHover.focusKey = "";
+                detailsHover.focused = [];
+                renderDetailsHover(detailsHover, detailsWindow, null);
+            }
         });
     return { element: host, render: renderScreen, renderWaiting, renderHelper, renderDetails };
 }
@@ -1451,6 +1508,7 @@ function readCardKey(target: PanelTarget | null): string | null {
 function renderDetailsBody(
     document: PanelDocument,
     details: DetailsContent | DetailsAbsence | null,
+    register: DetailsFocusRegister,
 ): PanelElement {
     // Closed, the body is rendered empty rather than rendered and hidden, as the helper's fold is.
     if (details === null) return renderSlot(document);
@@ -1478,78 +1536,13 @@ function renderDetailsBody(
     }
     bar.append(close);
     body.append(bar);
+    const line = renderElement(document, "div", CLASS.detailsLine);
+    line.append(renderDetailsBlock(document, details.turnLine, register, details.focusByTurn));
+    body.append(line);
     const columns = renderElement(document, "div", CLASS.detailsBody);
     const main = renderElement(document, "div", CLASS.detailsMain);
     for (const block of details.blocks) {
-        // Draw one block: its heading, then whichever of its parts it has, in one order.
-        const element = renderElement(document, "div", CLASS.detailsBlock);
-        const heading = renderElement(document, "div", CLASS.detailsHeading);
-        heading.append(renderText(document, "span", "", block.title));
-        heading.append(renderText(document, "span", CLASS.detailsQuiet, block.subtitle));
-        element.append(heading);
-        if (block.controls.length > 0) {
-            element.append(renderDetailsControls(document, block.controls));
-        }
-        if (block.tiles.length > 0) {
-            const tiles = renderElement(document, "div", CLASS.detailsTiles);
-            for (const tile of block.tiles) {
-                const cell = renderElement(document, "div", CLASS.detailsTile);
-                cell.append(renderText(document, "span", CLASS.detailsQuiet, tile.label));
-                cell.append(renderText(document, "span", CLASS.detailsFigure, tile.figure));
-                cell.append(renderText(document, "span", CLASS.detailsQuiet, tile.sub));
-                tiles.append(cell);
-            }
-            element.append(tiles);
-        }
-        if (block.chart !== null) element.append(renderDetailsChart(document, block.chart));
-        if (block.list.length > 0) {
-            const list = renderElement(document, "div", CLASS.detailsList);
-            for (const row of block.list) {
-                const chosen = row.isChosen ? ` ${CLASS.detailsChosen}` : "";
-                const isPressed = row.inspect !== null || row.turnIndex !== null;
-                const pressed = isPressed ? ` ${CLASS.detailsPress}` : "";
-                const line = renderElement(
-                    document,
-                    "div",
-                    `${CLASS.detailsListRow}${chosen}${pressed}`,
-                );
-                if (row.colour !== null) {
-                    line.setAttribute(
-                        STYLE_ATTRIBUTE,
-                        `border-left-color:${formatColour(row.colour)}`,
-                    );
-                }
-                const cells = [
-                    renderText(document, "span", CLASS.detailsFigure, row.who),
-                    renderText(document, "span", CLASS.detailsGrow, row.what),
-                    renderText(document, "span", CLASS.detailsFigure, row.amount),
-                    renderText(document, "span", CLASS.detailsQuiet, row.tag),
-                ];
-                for (const cell of cells) line.append(cell);
-                if (row.inspect !== null) {
-                    setRowMarks([line, ...cells], DETAILS_MARK.inspect, row.inspect);
-                } else if (row.turnIndex !== null) {
-                    setRowMarks([line, ...cells], DETAILS_MARK.turn, `${row.turnIndex}`);
-                }
-                list.append(line);
-            }
-            element.append(list);
-        }
-        if (block.legend.length > 0) {
-            const legend = renderElement(document, "div", CLASS.detailsLegend);
-            for (const legendEntry of block.legend) {
-                const said = renderElement(document, "span", "");
-                const shown = composeDetailsMarkClass(legendEntry.shape, legendEntry.tone);
-                said.append(renderElement(document, "span", shown));
-                said.append(renderText(document, "span", "", legendEntry.label));
-                legend.append(said);
-            }
-            element.append(legend);
-        }
-        if (block.note !== null) {
-            element.append(renderText(document, "div", CLASS.detailsNote, block.note));
-        }
-        main.append(element);
+        main.append(renderDetailsBlock(document, block, register, null));
     }
     columns.append(main);
     // Draw the inspector: what is pointed at, its facts, the rows under it, and where to go next.
@@ -1569,11 +1562,20 @@ function renderDetailsBody(
             inspect: null,
             turnIndex: null,
         }));
-        if (facts.length > 0) element.append(renderDetailsFacts(document, facts));
+        if (facts.length > 0) element.append(renderDetailsFacts(document, facts, register));
         for (const section of inspector.sections) {
             if (section.rows.length === 0) continue;
-            element.append(renderText(document, "div", CLASS.detailsHeading, section.heading));
-            element.append(renderDetailsFacts(document, section.rows));
+            // A ranking stands for its figure, and only the figure chosen is shown.
+            const isShown = section.figure === null ? true : section.figure === details.figure;
+            const drawn = renderElement(document, "div", isShown ? "" : CLASS.detailsSectionHidden);
+            drawn.append(renderText(document, "div", CLASS.detailsHeading, section.heading));
+            drawn.append(renderDetailsFacts(document, section.rows, register));
+            if (section.figure !== null) {
+                const sections = register.sectionsByFigure.get(section.figure) ?? [];
+                sections.push(drawn);
+                register.sectionsByFigure.set(section.figure, sections);
+            }
+            element.append(drawn);
         }
         if (inspector.note !== null) {
             element.append(renderText(document, "div", CLASS.detailsNote, inspector.note));
@@ -1585,6 +1587,144 @@ function renderDetailsBody(
     }
     body.append(columns);
     return body;
+}
+
+/** One block of the window: its heading, then whichever of its parts it has, in one order. */
+function renderDetailsBlock(
+    document: PanelDocument,
+    block: DetailsBlock,
+    register: DetailsFocusRegister,
+    focusByTurn: ReadonlyMap<number, TurnFocus> | null,
+): PanelElement {
+    const element = renderElement(document, "div", CLASS.detailsBlock);
+    const heading = renderElement(document, "div", CLASS.detailsHeading);
+    heading.append(renderText(document, "span", "", block.title));
+    heading.append(renderText(document, "span", CLASS.detailsQuiet, block.subtitle));
+    element.append(heading);
+    if (block.controls.length > 0) {
+        element.append(renderDetailsControls(document, block.controls));
+    }
+    if (block.tiles.length > 0) {
+        const tiles = renderElement(document, "div", CLASS.detailsTiles);
+        for (const tile of block.tiles) {
+            const cell = renderElement(document, "div", CLASS.detailsTile);
+            cell.append(renderText(document, "span", CLASS.detailsQuiet, tile.label));
+            cell.append(renderText(document, "span", CLASS.detailsFigure, tile.figure));
+            cell.append(renderText(document, "span", CLASS.detailsQuiet, tile.sub));
+            tiles.append(cell);
+        }
+        element.append(tiles);
+    }
+    if (block.chart !== null) {
+        element.append(renderDetailsChart(document, block.chart, register, focusByTurn));
+    }
+    const table = block.table;
+    if (table !== null) {
+        // Draw the table: its figures, each pressed to sort by, then a row a side and a person.
+        const drawn = renderElement(document, "div", CLASS.detailsTable);
+        const header = renderElement(
+            document,
+            "div",
+            `${CLASS.detailsTableRow} ${CLASS.detailsQuiet}`,
+        );
+        header.append(renderText(document, "span", CLASS.detailsTableName, table.heading));
+        for (const column of table.columns) {
+            const chosen = column.isChosen ? ` ${CLASS.detailsChosen}` : "";
+            const cell = renderText(
+                document,
+                "span",
+                `${CLASS.detailsTableCell} ${CLASS.detailsPress}${chosen}`,
+                column.label,
+            );
+            cell.setAttribute(column.mark, column.stated);
+            header.append(cell);
+        }
+        drawn.append(header);
+        for (const row of table.rows) {
+            const heading = row.isHeading ? ` ${CLASS.detailsTableHeading}` : "";
+            const pressed = row.inspect === null ? "" : ` ${CLASS.detailsPress}`;
+            const line = renderElement(
+                document,
+                "div",
+                `${CLASS.detailsTableRow}${heading}${pressed}`,
+            );
+            if (row.colour !== null) {
+                line.setAttribute(STYLE_ATTRIBUTE, `border-left-color:${formatColour(row.colour)}`);
+            }
+            const fallen = row.isFallen ? ` ${CLASS.detailsFallen}` : "";
+            const said = row.sub.length > 0 ? `${row.label} ${row.sub}` : row.label;
+            const name = renderText(document, "span", `${CLASS.detailsTableName}${fallen}`, said);
+            line.append(name);
+            const parts = [line, name];
+            for (const cell of row.cells) {
+                const chosen = cell.isChosen ? ` ${CLASS.detailsChosen}` : "";
+                const figures = renderElement(
+                    document,
+                    "span",
+                    `${CLASS.detailsTableCell}${chosen}`,
+                );
+                const figure = renderText(document, "span", "", cell.figure);
+                const added = renderText(document, "span", CLASS.detailsAdded, cell.added);
+                figures.append(figure);
+                figures.append(added);
+                line.append(figures);
+                parts.push(figures, figure, added);
+            }
+            if (row.inspect !== null) setRowMarks(parts, DETAILS_MARK.inspect, row.inspect);
+            const personId = lookupInspectedPerson(row.inspect);
+            if (personId !== null) addFocusElement(register.rowsByPerson, personId, line);
+            drawn.append(line);
+        }
+        element.append(drawn);
+    }
+    if (block.list.length > 0) {
+        const list = renderElement(document, "div", CLASS.detailsList);
+        for (const row of block.list) {
+            const chosen = row.isChosen ? ` ${CLASS.detailsChosen}` : "";
+            const isPressed = row.inspect !== null || row.turnIndex !== null;
+            const pressed = isPressed ? ` ${CLASS.detailsPress}` : "";
+            const line = renderElement(
+                document,
+                "div",
+                `${CLASS.detailsListRow}${chosen}${pressed}`,
+            );
+            if (row.colour !== null) {
+                line.setAttribute(
+                    STYLE_ATTRIBUTE,
+                    `border-left-color:${formatColour(row.colour)}`,
+                );
+            }
+            const cells = [
+                renderText(document, "span", CLASS.detailsFigure, row.who),
+                renderText(document, "span", CLASS.detailsGrow, row.what),
+                renderText(document, "span", CLASS.detailsFigure, row.amount),
+                renderText(document, "span", CLASS.detailsQuiet, row.tag),
+            ];
+            for (const cell of cells) line.append(cell);
+            if (row.inspect !== null) {
+                setRowMarks([line, ...cells], DETAILS_MARK.inspect, row.inspect);
+            } else if (row.turnIndex !== null) {
+                setRowMarks([line, ...cells], DETAILS_MARK.turn, `${row.turnIndex}`);
+            }
+            list.append(line);
+        }
+        element.append(list);
+    }
+    if (block.legend.length > 0) {
+        const legend = renderElement(document, "div", CLASS.detailsLegend);
+        for (const legendEntry of block.legend) {
+            const said = renderElement(document, "span", "");
+            const shown = composeDetailsMarkClass(legendEntry.shape, legendEntry.tone);
+            said.append(renderElement(document, "span", shown));
+            said.append(renderText(document, "span", "", legendEntry.label));
+            legend.append(said);
+        }
+        element.append(legend);
+    }
+    if (block.note !== null) {
+        element.append(renderText(document, "div", CLASS.detailsNote, block.note));
+    }
+    return element;
 }
 
 /** A control of the window: a tab, a side, a person, a step along the turns. */
@@ -1608,7 +1748,12 @@ function renderDetailsControls(
  * A chart: the axis, whose columns pin a turn each, then a row a person, a skill or a status, each
  * a label and a track its marks stand on by a share of the axis.
  */
-function renderDetailsChart(document: PanelDocument, chart: DetailsChart): PanelElement {
+function renderDetailsChart(
+    document: PanelDocument,
+    chart: DetailsChart,
+    register: DetailsFocusRegister,
+    focusByTurn: ReadonlyMap<number, TurnFocus> | null,
+): PanelElement {
     const element = renderElement(document, "div", CLASS.detailsChart);
     const columnWidth = AS_PERCENT / Math.max(1, chart.columns.length);
     const axis = renderElement(document, "div", `${CLASS.detailsRow} ${CLASS.detailsAxis}`);
@@ -1648,6 +1793,13 @@ function renderDetailsChart(document: PanelDocument, chart: DetailsChart): Panel
         if (row.inspect !== null) {
             setRowMarks([label, name, sub], DETAILS_MARK.inspect, row.inspect);
         }
+        const personId = lookupInspectedPerson(row.inspect);
+        if (personId !== null) addFocusElement(register.rowsByPerson, personId, line);
+        // A figure's row is pointed at to rank the inspector by it, and pressed to keep it.
+        if (row.figure !== null) {
+            label.className = `${CLASS.detailsLabel} ${CLASS.detailsPress}`;
+            setRowMarks([label, name, sub], DETAILS_MARK.figure, row.figure);
+        }
         line.append(label);
         const track = renderElement(document, "span", CLASS.detailsTrack);
         for (const mark of row.marks) {
@@ -1671,6 +1823,14 @@ function renderDetailsChart(document: PanelDocument, chart: DetailsChart): Panel
             else if (mark.turnIndex !== null) {
                 drawn.setAttribute(DETAILS_MARK.turn, `${mark.turnIndex}`);
             }
+            // On the line of turns, a turn's band is its taker's, for the centre to fall on.
+            const focus = mark.turnIndex === null ? undefined : focusByTurn?.get(mark.turnIndex);
+            if (focus !== undefined) {
+                if (mark.shape === MARK_SHAPE.band) {
+                    addFocusElement(register.turnsByIndex, mark.turnIndex ?? -1, drawn);
+                    addFocusElement(register.turnsByPerson, focus.sourceId, drawn);
+                }
+            }
             track.append(drawn);
         }
         if (pinnedPercent !== null) {
@@ -1692,7 +1852,11 @@ function composeDetailsPlace(fromPercent: number, widthPercent: number): string 
 }
 
 /** Facts as pairs, a label and its figure, each pair pressed for what it points at if anything. */
-function renderDetailsFacts(document: PanelDocument, rows: readonly InspectorRow[]): PanelElement {
+function renderDetailsFacts(
+    document: PanelDocument,
+    rows: readonly InspectorRow[],
+    register: DetailsFocusRegister,
+): PanelElement {
     const element = renderElement(document, "div", CLASS.detailsFacts);
     for (const row of rows) {
         const pressed = row.inspect !== null || row.turnIndex !== null;
@@ -1706,9 +1870,134 @@ function renderDetailsFacts(document: PanelDocument, rows: readonly InspectorRow
         } else if (row.turnIndex !== null) {
             setRowMarks([pair, text, figure], DETAILS_MARK.turn, `${row.turnIndex}`);
         }
+        const personId = lookupInspectedPerson(row.inspect);
+        if (personId !== null) addFocusElement(register.rowsByPerson, personId, pair);
         element.append(pair);
     }
     return element;
+}
+
+/** Whom an inspector target names, where it names a person. */
+function lookupInspectedPerson(inspect: string | null): number | null {
+    if (inspect === null) return null;
+    const inspected = parseInspected(inspect);
+    if (inspected?.kind !== INSPECTED.person) return null;
+    return inspected.combatantId;
+}
+
+function createDetailsFocusRegister(): DetailsFocusRegister {
+    return {
+        rowsByPerson: new Map(),
+        turnsByPerson: new Map(),
+        turnsByIndex: new Map(),
+        sectionsByFigure: new Map(),
+    };
+}
+
+/** Put an element among those the centre can fall on, standing on none for now. */
+function addFocusElement(
+    elementsByKey: Map<number, PanelElement[]>,
+    key: number,
+    element: PanelElement,
+): void {
+    element.setAttribute(DETAILS_FOCUS.element, FOCUS_ROLE.none);
+    const elements = elementsByKey.get(key) ?? [];
+    elements.push(element);
+    elementsByKey.set(key, elements);
+}
+
+/**
+ * Centre the window on what the pointer is over, with no frame: a person, or a turn with whoever
+ * took it and at whom it went; a figure ranks the inspector by it until another is pointed at.
+ * Over nothing of either, and out of the window, it stands on what was pinned.
+ */
+function renderDetailsHover(
+    hover: DetailsHover,
+    window: PanelElement,
+    target: PanelTarget | null,
+): void {
+    const register = hover.register;
+    const pinnedKey = composePinnedKey(hover.pinnedId);
+    if (target === null) {
+        renderDetailsFigure(hover, hover.pinnedFigure);
+        renderDetailsFocus(hover, window, pinnedKey, composePinnedRoles(hover));
+        return;
+    }
+    // A text node or the root itself has nothing to read a mark off.
+    if (typeof target.getAttribute !== "function") return;
+    const figure = target.getAttribute(DETAILS_MARK.figure);
+    if (figure !== null) renderDetailsFigure(hover, figure);
+    const personId = lookupInspectedPerson(target.getAttribute(DETAILS_MARK.inspect));
+    if (personId !== null) {
+        const elements = lookupPersonElements(register, personId);
+        renderDetailsFocus(hover, window, `person:${personId}`, [[elements, FOCUS_ROLE.person]]);
+        return;
+    }
+    const turnIndex = parseInteger(target.getAttribute(DETAILS_MARK.turn) ?? "") ?? -1;
+    const turn = hover.focusByTurn.get(turnIndex);
+    if (turn === undefined) {
+        renderDetailsFocus(hover, window, pinnedKey, composePinnedRoles(hover));
+        return;
+    }
+    const roles: [readonly PanelElement[], FocusRole][] = [
+        [register.rowsByPerson.get(turn.sourceId) ?? [], FOCUS_ROLE.source],
+        [register.turnsByIndex.get(turnIndex) ?? [], FOCUS_ROLE.source],
+    ];
+    if (turn.targetId !== null) {
+        if (turn.targetId !== turn.sourceId) {
+            roles.push([register.rowsByPerson.get(turn.targetId) ?? [], FOCUS_ROLE.target]);
+        }
+    }
+    renderDetailsFocus(hover, window, `turn:${turnIndex}`, roles);
+}
+
+function composePinnedKey(pinnedId: number | null): string {
+    return `pinned:${pinnedId ?? ""}`;
+}
+
+function lookupPersonElements(register: DetailsFocusRegister, personId: number): PanelElement[] {
+    return [
+        ...register.rowsByPerson.get(personId) ?? [],
+        ...register.turnsByPerson.get(personId) ?? [],
+    ];
+}
+
+function composePinnedRoles(hover: Readonly<DetailsHover>): [readonly PanelElement[], FocusRole][] {
+    if (hover.pinnedId === null) return [];
+    return [[lookupPersonElements(hover.register, hover.pinnedId), FOCUS_ROLE.person]];
+}
+
+/** Let go of the elements centred on before, and centre on these, each in its part. */
+function renderDetailsFocus(
+    hover: DetailsHover,
+    window: PanelElement,
+    focusKey: string,
+    roles: readonly (readonly [readonly PanelElement[], FocusRole])[],
+): void {
+    if (hover.focusKey === focusKey) return;
+    for (const element of hover.focused) {
+        element.setAttribute(DETAILS_FOCUS.element, FOCUS_ROLE.none);
+    }
+    const focused: PanelElement[] = [];
+    for (const [elements, role] of roles) {
+        for (const element of elements) {
+            element.setAttribute(DETAILS_FOCUS.element, role);
+            focused.push(element);
+        }
+    }
+    window.setAttribute(DETAILS_FOCUS.window, focused.length > 0 ? DETAILS_FOCUS_ON : "");
+    hover.focused = focused;
+    hover.focusKey = focusKey;
+}
+
+/** Show the inspector's ranking by one figure, and keep the others it holds hidden. */
+function renderDetailsFigure(hover: DetailsHover, figure: string | null): void {
+    if (hover.shownFigure === figure) return;
+    for (const [sectionFigure, sections] of hover.register.sectionsByFigure) {
+        const shown = sectionFigure === figure ? "" : CLASS.detailsSectionHidden;
+        for (const section of sections) section.className = shown;
+    }
+    hover.shownFigure = figure;
 }
 
 /** A card that only names something: a control, a pin, or a crumb cut short. */

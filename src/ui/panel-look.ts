@@ -82,6 +82,14 @@ export const BAR_ICON = {
     unfold: "unfold",
 } as const;
 export type BarIcon = VocabularyWord<typeof BAR_ICON>;
+/** The part an element of the details window plays in what it centres on: none, where it plays none. */
+export const FOCUS_ROLE = {
+    none: "",
+    person: "person",
+    source: "source",
+    target: "target",
+} as const;
+export type FocusRole = VocabularyWord<typeof FOCUS_ROLE>;
 
 export const SURFACE = {
     panel: [0x0f, 0x16, 0x1d],
@@ -269,6 +277,26 @@ export const CLASS = {
     detailsPress: "details-press",
     /** The cell of a list row that takes the room left, and gives way first. */
     detailsGrow: "details-grow",
+    /** The line of turns over every tab, and the ranking's table under it. */
+    detailsLine: "details-line",
+    detailsTable: "details-table",
+    detailsTableRow: "details-table-row",
+    detailsTableHeading: "details-table-heading",
+    detailsTableName: "details-table-name",
+    detailsTableCell: "details-table-cell",
+    detailsAdded: "details-added",
+    detailsFallen: "details-fallen",
+    /** A ranking the inspector keeps for a figure nobody points at. */
+    detailsSectionHidden: "details-section-hidden",
+} as const;
+
+/**
+ * What the details window centres on, written onto it with no frame: the window says whether it
+ * centres on anything, and each element that can be centred on says what part it plays.
+ */
+export const DETAILS_FOCUS = {
+    window: "data-details-focus",
+    element: "data-details-focused",
 } as const;
 
 /**
@@ -398,6 +426,11 @@ export const SHAPE = {
  */
 const ROW_INK_DROP_PIXELS = 1;
 const BAR_TINT = 0.55;
+/**
+ * A figure's column of the ranking's table, in letters of the body type: its widest heading,
+ * „Leczenie otrzymane”, ran 121px at 13px in Chrome 154 over Hildur (2026-12-09).
+ */
+const TABLE_CELL_WIDTH_LETTERS = 10;
 /**
  * Pure black, and only ever as a mask. A `mask-image` reads alpha and throws the hue away, so
  * this is not a colour anybody sees — it is the opaque end of a gradient, named because a raw hex
@@ -1386,6 +1419,7 @@ function composeDetailsRules(tokens: TypeTokens): string {
     const region = `var(${VARIABLE_PREFIX}region-down) var(${VARIABLE_PREFIX}region-across)`;
     const rule = `${RULE_WIDTH_PIXELS}px solid ${border}`;
     const mark = `.${CLASS.detailsMark}`;
+    const focusRing = `inset 0 0 0 ${RULE_WIDTH_PIXELS * 2}px ${text}`;
     const [diamond, tick, cross, dot] = [
         MARK_SHAPE.diamond,
         MARK_SHAPE.tick,
@@ -1435,6 +1469,7 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `overscroll-behavior:contain;box-sizing:border-box;padding:${region};}` +
         `.${CLASS.detailsMain}{flex:1 1 auto;min-width:0;}` +
         `.${CLASS.detailsInspector}{flex:none;width:${tokens.inspectorWidthPixels}px;` +
+        `scrollbar-width:none;overflow-x:hidden;` +
         `border-left:${rule};background:${raised};}` +
         `.${CLASS.detailsReadout}{flex:none;padding:${half} ${wide};border-top:${rule};` +
         `color:${quiet};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}` +
@@ -1509,7 +1544,36 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsFacts}{display:flex;flex-direction:column;gap:${half};` +
         `margin:${small} 0;}` +
         `.${CLASS.detailsFacts}>*{display:flex;justify-content:space-between;gap:${wide};}` +
-        `.${CLASS.detailsFacts}>*>:first-child{color:${quiet};}`;
+        `.${CLASS.detailsFacts}>*>:first-child{color:${quiet};min-width:0;overflow:hidden;` +
+        `text-overflow:ellipsis;white-space:nowrap;}` +
+        `.${CLASS.detailsFacts} .${CLASS.detailsFigure}{flex:none;white-space:nowrap;}` +
+        `.${CLASS.detailsInspector} .${CLASS.detailsHeading}{display:block;white-space:nowrap;` +
+        `overflow:hidden;text-overflow:ellipsis;}` +
+        `.${CLASS.detailsSectionHidden}{display:none;}` +
+        `.${CLASS.detailsLine}{flex:none;padding:${region};border-bottom:${rule};}` +
+        `.${CLASS.detailsLine} .${CLASS.detailsBlock}{margin-bottom:0;}` +
+        `.${CLASS.detailsTable}{display:flex;flex-direction:column;gap:${half};}` +
+        `.${CLASS.detailsTableRow}{display:flex;align-items:center;gap:${small};` +
+        `min-height:${TARGET_PIXELS_MINIMUM}px;padding-left:${half};` +
+        `border-left:${ROW_SIDE_WIDTH_PIXELS}px solid ${border};border-radius:${radiusSmall};}` +
+        `.${CLASS.detailsTableHeading}{font-weight:600;background:${track};}` +
+        `.${CLASS.detailsTableName}{flex:1 1 auto;min-width:0;overflow:hidden;` +
+        `text-overflow:ellipsis;white-space:nowrap;}` +
+        `.${CLASS.detailsTableCell}{flex:none;` +
+        `width:${TABLE_CELL_WIDTH_LETTERS * tokens.fontPixels}px;display:flex;` +
+        `flex-direction:column;text-align:right;font-variant-numeric:tabular-nums;` +
+        `white-space:nowrap;}` +
+        `.${CLASS.detailsTableCell}.${CLASS.detailsChosen}{font-weight:600;}` +
+        `.${CLASS.detailsAdded}{font-size:${tokens.fontSmallPixels}px;` +
+        `color:var(${VARIABLE_PREFIX}ours);}` +
+        `.${CLASS.detailsFallen}{color:${quiet};}` +
+        // What the centre does not touch goes quiet rather than faint: a faded word would fall
+        // under the contrast its ink is held to.
+        `[${DETAILS_FOCUS.window}="on"] [${DETAILS_FOCUS.element}=""]{color:${quiet};}` +
+        `[${DETAILS_FOCUS.element}="${FOCUS_ROLE.person}"],` +
+        `[${DETAILS_FOCUS.element}="${FOCUS_ROLE.source}"]{box-shadow:${focusRing};}` +
+        `[${DETAILS_FOCUS.element}="${FOCUS_ROLE.target}"]{` +
+        `box-shadow:inset 0 0 0 ${RULE_WIDTH_PIXELS}px ${text};}`;
 }
 
 /**

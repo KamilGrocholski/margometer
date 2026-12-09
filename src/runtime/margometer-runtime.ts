@@ -10,6 +10,7 @@ import * as errors from "#/libs/errors.ts";
 import type { DecoderTables } from "#/src/core/fight-decoder.ts";
 import { composeFightView, type SessionOptions } from "#/src/core/fight-session.ts";
 import type { FightTurnTables } from "#/src/core/fight-turns.ts";
+import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
 import type { KeyValueStore, StoreUnavailable } from "#/src/ports/browser-store.ts";
 import {
     MargonemEngineAlreadyWrapped,
@@ -71,7 +72,13 @@ import type { PanelDocument, PanelElement } from "#/src/ui/panel-document.ts";
 import type { PanelPlacement, PanelViewport } from "#/src/ui/panel-drag.ts";
 import { initPanelView, type PanelView } from "#/src/ui/panel-element.ts";
 import { PANEL_INTENT, type PanelIntent } from "#/src/ui/panel-intent.ts";
-import { DETAILS_TAB, INSPECTED } from "#/src/ui/panel-details.ts";
+import {
+    COURSE_SHAPE,
+    DETAILS_TAB,
+    type DetailsChoice,
+    INSPECTED,
+    type Inspected,
+} from "#/src/ui/panel-details.ts";
 import { createScreenState, type ScreenState, SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
 import { ROWS_BESIDE_THE_STATUSES, type TranslateLabel } from "#/src/ui/panel-words.ts";
 import { GestureDropped, RegionUndrawn } from "#/src/ui/view-failure.ts";
@@ -295,7 +302,7 @@ export function initRuntime(ports: RuntimePorts, options: RuntimeOptions): Runti
             hasFrameRefused: false,
             isMounted: false,
             isStoodDown: false,
-            detailsMemo: { choice: null, fightState: null, drawn: null },
+            detailsMemo: { choice: null, fightState: null, drawn: null, walk: null },
         };
         builtState = state;
         state.search = initMargonemEngineSearch({
@@ -933,12 +940,14 @@ export function executeScreenIntent(screen: ScreenState, intent: PanelIntent): b
                 assert(Number.isSafeInteger(intent.openedAt), "a fight is opened by a moment");
                 screen.details = {
                     openedAt: intent.openedAt,
-                    tab: DETAILS_TAB.overview,
+                    tab: DETAILS_TAB.ranking,
                     side: SIDE_CHOICE.everyone,
                     turnIndex: null,
                     inspected: null,
                     combatantId: null,
                     skillName: null,
+                    figure: COURSE_FIGURE.damageDealt,
+                    courseShape: COURSE_SHAPE.turns,
                 };
                 hasMoved = true;
                 break;
@@ -985,8 +994,19 @@ function executeDetailsIntent(screen: ScreenState, intent: PanelIntent): boolean
             };
             return true;
         }
+        case PANEL_INTENT.detailsFigure:
+            screen.details = { ...details, figure: intent.figure };
+            return true;
+        case PANEL_INTENT.detailsShape:
+            screen.details = { ...details, courseShape: intent.shape };
+            return true;
         case PANEL_INTENT.inspect: {
             const inspected = intent.inspected;
+            // A person pressed a second time lets go of the centre the window stood on.
+            if (isPersonInspectedAgain(details, inspected)) {
+                screen.details = { ...details, inspected: null };
+                return true;
+            }
             const skillName = inspected.kind === INSPECTED.skill
                 ? inspected.skillName
                 : details.skillName;
@@ -996,6 +1016,16 @@ function executeDetailsIntent(screen: ScreenState, intent: PanelIntent): boolean
         default:
             assert(false, "every intent outside the window is the screen's own");
     }
+}
+
+/** Whether the person pressed is the one the inspector already stands on. */
+function isPersonInspectedAgain(
+    details: Readonly<DetailsChoice>,
+    inspected: Readonly<Inspected>,
+): boolean {
+    if (inspected.kind !== INSPECTED.person) return false;
+    if (details.inspected?.kind !== INSPECTED.person) return false;
+    return details.inspected.combatantId === inspected.combatantId;
 }
 
 /**

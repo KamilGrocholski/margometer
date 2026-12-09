@@ -15,6 +15,12 @@ import { replayAuraStandings } from "#/src/core/aura-standing.ts";
 import type { OutcomeResult } from "#/src/core/battle-event.ts";
 import { composeFightView, type FightView } from "#/src/core/fight-session.ts";
 import {
+    type FigureCourse,
+    replayFigureCourse,
+    verifyFigureCourse,
+} from "#/src/core/fight-statistics.ts";
+import {
+    type FightTurns,
     type FightTurnTables,
     replayFightTurns,
     verifyFightTurns,
@@ -158,6 +164,15 @@ export interface DetailsMemo {
     choice: DetailsChoice | null;
     fightState: KeptFightState | null;
     drawn: DetailsContent | DetailsAbsence | null;
+    /** The last kept fight walked, which a pin, a tab or a side chosen on it does not walk again. */
+    walk: DetailsWalk | null;
+}
+
+/** A kept fight that is over, walked turn by turn and figure by figure. */
+export interface DetailsWalk {
+    fightState: Readonly<KeptFightState>;
+    fightTurns: FightTurns;
+    course: FigureCourse;
 }
 
 export interface OpenedLevels {
@@ -242,9 +257,14 @@ export function renderFrame(parts: FrameParts): void {
             : parts.keeper.getKeptFightStates().get(choice.openedAt) ?? null;
         const isSame = choice === memo.choice && fightState === memo.fightState;
         if (!isSame) {
-            const detailsRead = errors.attempt(() =>
-                presentDetailsForFrame(parts, choice, fightState)
-            );
+            const detailsRead = errors.attempt(() => {
+                // Walk a fight that is over once, for every choice made on it.
+                if (fightState?.view.isOver === true) {
+                    const isWalked = memo.walk?.fightState === fightState;
+                    if (!isWalked) memo.walk = replayDetailsWalk(fightState, parts.detailsTables);
+                }
+                return presentDetailsForFrame(parts, choice, fightState, memo.walk);
+            });
             if (detailsRead instanceof Error) {
                 parts.defects.add({
                     kind: DEFECT_KIND.reading,
@@ -379,6 +399,7 @@ function presentDetailsForFrame(
     parts: FrameParts,
     choice: DetailsChoice | null,
     fightState: KeptFightState | null,
+    walk: Readonly<DetailsWalk> | null,
 ): DetailsContent | DetailsAbsence | null {
     if (choice === null) return null;
     const keptFight = parts.keeper.getFights().find((kept) => kept.openedAt === choice.openedAt);
@@ -386,18 +407,17 @@ function presentDetailsForFrame(
     if (fightState === null) return { title: DETAILS_WORDS.title, note: DETAILS_NOTES.unread };
     // A kept fight still going on is walked once it is over, which a later frame draws.
     if (!fightState.view.isOver) return { title: DETAILS_WORDS.title, note: DETAILS_NOTES.notOver };
-    const view = fightState.view;
-    const statistics = fightState.figures.statistics;
-    const fightTurns = replayFightTurns(view, fightState.payloadMarks, parts.detailsTables);
-    verifyFightTurns(fightTurns, view, statistics);
+    assert(walk !== null, "a fight that is over was walked before it is presented");
+    assert(walk.fightState === fightState, "and the walk is the fight's own");
     const moment = parts.clock.readMoment(keptFight.openedAt);
     const heading = [formatFightPlace(keptFight.place), formatShelfTime(moment, false)]
         .filter((said) => said !== null && said.length > 0)
         .join(" · ");
     return presentDetails({
-        view,
-        statistics,
-        fightTurns,
+        view: fightState.view,
+        statistics: fightState.figures.statistics,
+        fightTurns: walk.fightTurns,
+        course: walk.course,
         statusNames: parts.detailsTables.statusNames,
         heading,
     }, choice);
@@ -759,6 +779,25 @@ function presentShelfAnswers(shelfAnswers: ShelfAnswers): string[] {
 
 function getPanelDefects(defects: DefectLedger): PanelDefect[] {
     return defects.getCounts().map(({ kind, region, count }) => ({ kind, region, count }));
+}
+
+/** A kept fight that is over, walked turn by turn and figure by figure, each walk checked. */
+export function replayDetailsWalk(
+    fightState: Readonly<KeptFightState>,
+    tables: Readonly<FightTurnTables>,
+): DetailsWalk {
+    const view = fightState.view;
+    const statistics = fightState.figures.statistics;
+    const fightTurns = replayFightTurns(view, fightState.payloadMarks, tables);
+    verifyFightTurns(fightTurns, view, statistics);
+    const course = replayFigureCourse(
+        view.events,
+        fightState.figures.sideHealByEvent,
+        fightTurns.turns.map((turn) => turn.eventIndex),
+        [...view.roster.byId.keys()],
+    );
+    verifyFigureCourse(course, statistics);
+    return { fightState, fightTurns, course };
 }
 
 /**

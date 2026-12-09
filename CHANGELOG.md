@@ -34,6 +34,12 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 > wszystko może się zmienić w każdej chwili. Do czasu `1.0.0` czytaj wpisy oznaczone **Zmiana**
 > przed aktualizacją.
 
+## [Niewydane]
+
+- **Nowość** — Okno szczegółów otwiera się na rankingu, nad którym biegnie linia tur: kliknięta tura
+  pokazuje walkę taką, jaka była po niej, a nowa zakładka „Przebieg” rysuje obrażenia, leczenie i
+  krytyki tura po turze.
+
 ## [0.25.0] — 2026-12-08
 
 - **Nowość** — Zakończona walka otwiera się żółtą ikoną wykresu na pasku panelu albo przyciskiem

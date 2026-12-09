@@ -10,7 +10,12 @@ import { parseInteger } from "#/libs/number-text.ts";
 import type { VocabularyWord } from "#/libs/vocabulary.ts";
 import type { Combatant } from "#/src/core/combatant-roster.ts";
 import type { FightView } from "#/src/core/fight-session.ts";
-import type { FightStatistics } from "#/src/core/fight-statistics.ts";
+import {
+    COURSE_FIGURE,
+    type CourseFigure,
+    type FightStatistics,
+    type FigureCourse,
+} from "#/src/core/fight-statistics.ts";
 import {
     COOLDOWN_PART,
     type CooldownLane,
@@ -38,6 +43,8 @@ import {
 } from "./panel-words.ts";
 
 export const DETAILS_TAB = {
+    ranking: "ranking",
+    course: "course",
     overview: "overview",
     skills: "skills",
     effects: "effects",
@@ -70,8 +77,14 @@ export const DETAILS_MARK = {
     turn: "data-details-turn",
     person: "data-details-person",
     inspect: "data-details-inspect",
+    figure: "data-details-figure",
+    shape: "data-details-shape",
 } as const;
 export type DetailsMark = VocabularyWord<typeof DETAILS_MARK>;
+
+/** How the course tab draws a figure: what each turn added, or what it stood at after each. */
+export const COURSE_SHAPE = { turns: "turns", cumulative: "cumulative" } as const;
+export type CourseShape = VocabularyWord<typeof COURSE_SHAPE>;
 
 /** What a reader chose in the window, which the runtime holds beside the panel's own screen. */
 export interface DetailsChoice {
@@ -85,6 +98,9 @@ export interface DetailsChoice {
     combatantId: number | null;
     /** The skill opened onto its users on the skills tab. */
     skillName: string | null;
+    /** The figure the ranking sorts by and the course's inspector ranks by. */
+    figure: CourseFigure;
+    courseShape: CourseShape;
 }
 
 /** How a mark on a chart is drawn: its shape, and the fill that says what it is. */
@@ -138,6 +154,8 @@ export interface ChartRow {
     isIndented: boolean;
     isTall: boolean;
     inspect: string | null;
+    /** The figure the row draws, which pointing at it ranks the inspector by. */
+    figure: CourseFigure | null;
     marks: readonly ChartMark[];
 }
 
@@ -177,12 +195,36 @@ export interface LegendEntry {
     label: string;
 }
 
+/** One cell of the ranking: the figure after the pinned turn, and what that one turn added. */
+export interface DetailsTableCell {
+    figure: string;
+    added: string;
+    isChosen: boolean;
+}
+
+export interface DetailsTableRow {
+    label: string;
+    sub: string;
+    colour: Colour | null;
+    inspect: string | null;
+    isHeading: boolean;
+    isFallen: boolean;
+    cells: readonly DetailsTableCell[];
+}
+
+export interface DetailsTable {
+    heading: string;
+    columns: readonly DetailsControl[];
+    rows: readonly DetailsTableRow[];
+}
+
 export interface DetailsBlock {
     title: string;
     subtitle: string;
     controls: readonly DetailsControl[];
     tiles: readonly DetailsTile[];
     chart: DetailsChart | null;
+    table: DetailsTable | null;
     list: readonly DetailsListRow[];
     legend: readonly LegendEntry[];
     note: string | null;
@@ -198,6 +240,8 @@ export interface InspectorRow {
 export interface InspectorSection {
     heading: string;
     rows: readonly InspectorRow[];
+    /** The figure a ranking section ranks by: of several, the one chosen is the one shown. */
+    figure: CourseFigure | null;
 }
 
 export interface InspectorContent {
@@ -211,12 +255,24 @@ export interface InspectorContent {
     actions: readonly DetailsControl[];
 }
 
+/** Who took a turn, and at whom it went where it named anybody. */
+export interface TurnFocus {
+    sourceId: number;
+    targetId: number | null;
+}
+
 export interface DetailsContent {
     title: string;
     subtitle: string;
     tabs: readonly DetailsControl[];
     sides: readonly DetailsControl[];
+    /** The line of every turn over every tab, which pins the turn the whole window stands after. */
+    turnLine: DetailsBlock;
     blocks: readonly DetailsBlock[];
+    /** The person the window centres on until the pointer points elsewhere. */
+    focusedId: number | null;
+    figure: CourseFigure;
+    focusByTurn: ReadonlyMap<number, TurnFocus>;
     inspector: InspectorContent;
     /** What hovering a turn says, by the turn's place in the record. */
     readouts: ReadonlyMap<number, string>;
@@ -234,6 +290,7 @@ export interface DetailsFight {
     view: FightView;
     statistics: FightStatistics;
     fightTurns: FightTurns;
+    course: FigureCourse;
     /** The client's name of each status, at the position that is its bit in the mask. */
     statusNames: readonly string[];
     heading: string;
@@ -251,9 +308,14 @@ interface DetailsReading {
     healthsByCombatantId: ReadonlyMap<number, readonly (readonly [number, number])[]>;
     names: ReadonlyMap<number, string>;
     chosenId: number | null;
+    /** The turn the window stands after: the one pinned, or the last. */
+    pinnedIndex: number;
+    /** The sides drawn, the reader's first. */
+    sides: readonly number[];
 }
 
 export const DETAILS_TABS = Object.values(DETAILS_TAB);
+export const COURSE_SHAPES = Object.values(COURSE_SHAPE);
 const INSPECTED_KINDS = Object.values(INSPECTED);
 const INSPECT_SEPARATOR = ":";
 const PERCENT_WHOLE = 100;
@@ -266,6 +328,8 @@ const TICK_SPACINGS: readonly (readonly [number, number])[] = [[30, 5], [80, 10]
 const TICK_SPACING_WIDEST = 50;
 const ROW_SEPARATOR = " · ";
 const TAB_WORDS: Record<DetailsTab, string> = {
+    ranking: DETAILS_WORDS.tabRanking,
+    course: DETAILS_WORDS.tabCourse,
     overview: DETAILS_WORDS.tabOverview,
     skills: DETAILS_WORDS.tabSkills,
     effects: DETAILS_WORDS.tabEffects,
@@ -301,6 +365,46 @@ const STATUS_MARK_TONES: Record<StatusMark, MarkTone | null> = {
     shifted: MARK_TONE.stripes,
     absent: null,
 };
+/** The panel's own four figures, in its order, which the ranking tables. */
+const RANKING_FIGURES: readonly CourseFigure[] = [
+    COURSE_FIGURE.damageDealt,
+    COURSE_FIGURE.damageTaken,
+    COURSE_FIGURE.healthGiven,
+    COURSE_FIGURE.healthRestored,
+];
+/** The figures the course draws a row each of: healing received mirrors healing given. */
+const COURSE_CHART_FIGURES: readonly CourseFigure[] = [
+    COURSE_FIGURE.damageDealt,
+    COURSE_FIGURE.damageTaken,
+    COURSE_FIGURE.healthGiven,
+    COURSE_FIGURE.damageDealtAbsorbed,
+    COURSE_FIGURE.damagePrevented,
+    COURSE_FIGURE.blowsCritical,
+];
+const FIGURE_WORDS: Record<CourseFigure, string> = {
+    damageDealt: DETAILS_WORDS.dealt,
+    damageTaken: DETAILS_WORDS.taken,
+    healthGiven: DETAILS_WORDS.given,
+    healthRestored: DETAILS_WORDS.restored,
+    damageDealtAbsorbed: DETAILS_WORDS.absorbed,
+    damagePrevented: DETAILS_WORDS.prevented,
+    blowsCritical: DETAILS_WORDS.critical,
+};
+const COURSE_SHAPE_WORDS: Record<CourseShape, string> = {
+    turns: DETAILS_WORDS.shapeTurns,
+    cumulative: DETAILS_WORDS.shapeCumulative,
+};
+const COURSE_SHAPE_SUBS: Record<CourseShape, string> = {
+    turns: DETAILS_WORDS.courseTurnsSub,
+    cumulative: DETAILS_WORDS.courseCumulativeSub,
+};
+const TURN_LINE_LEGEND: readonly LegendEntry[] = [
+    { shape: MARK_SHAPE.band, tone: MARK_TONE.solid, label: DETAILS_WORDS.turnSkill },
+    { shape: MARK_SHAPE.band, tone: MARK_TONE.faint, label: DETAILS_WORDS.turnBlow },
+    { shape: MARK_SHAPE.band, tone: MARK_TONE.lost, label: DETAILS_WORDS.turnLost },
+    { shape: MARK_SHAPE.cross, tone: MARK_TONE.solid, label: DETAILS_WORDS.fell },
+    { shape: MARK_SHAPE.tick, tone: MARK_TONE.quiet, label: DETAILS_WORDS.stepBorder },
+];
 const TURN_KIND_TONES: Record<TurnKind, MarkTone> = {
     skill: MARK_TONE.solid,
     blow: MARK_TONE.faint,
@@ -338,12 +442,23 @@ export function presentDetails(
         mark: DETAILS_MARK.side,
         stated: side,
     }));
+    const focusByTurn = new Map(
+        reading.turns.map((turn, turnIndex) => [
+            turnIndex,
+            { sourceId: turn.combatantId, targetId: turn.targetId },
+        ]),
+    );
+    const inspected = choice.inspected;
     return {
         title: DETAILS_WORDS.title,
         subtitle: fight.heading,
         tabs,
         sides,
+        turnLine: presentTurnLine(reading),
         blocks: presentDetailsBlocks(reading),
+        focusedId: inspected?.kind === INSPECTED.person ? inspected.combatantId : null,
+        figure: choice.figure,
+        focusByTurn,
         inspector: presentInspector(reading),
         readouts: presentReadouts(reading),
         readoutIdle: DETAILS_WORDS.readoutIdle,
@@ -375,6 +490,9 @@ function composeDetailsReading(
         healthsByCombatantId.set(reading.combatantId, healths);
     }
     const names = new Map(combatants.map((combatant) => [combatant.id, combatant.name]));
+    const sides = [...new Set(visible.map((combatant) => combatant.side))].sort((left, right) =>
+        calculateSideOrder(left, right, view.readerSide)
+    );
     return {
         fight,
         choice,
@@ -386,7 +504,17 @@ function composeDetailsReading(
         healthsByCombatantId,
         names,
         chosenId: lookupChosenCombatantId(fight, choice, combatants),
+        pinnedIndex: choice.turnIndex ?? Math.max(0, turns.length - 1),
+        sides,
     };
+}
+
+/** The reader's side before any other, then the sides in their own order. */
+function calculateSideOrder(left: number, right: number, readerSide: number | null): number {
+    const leftOurs = left === readerSide ? 0 : 1;
+    const rightOurs = right === readerSide ? 0 : 1;
+    if (leftOurs !== rightOurs) return leftOurs - rightOurs;
+    return left - right;
 }
 
 /** The reader's side first, then whoever dealt the most, so the axis reads as the ranking does. */
@@ -440,14 +568,408 @@ function lookupChosenCombatantId(
     return chosenId ?? combatants[0]?.id ?? null;
 }
 
+/**
+ * The line of every turn, a row a side, standing over every tab: a band a turn in the colour of
+ * whoever took it, a cross where somebody fell, and under it the borders of what the game sent at
+ * once. Pressing a turn pins it, and the whole window stands after the turn pinned.
+ */
+function presentTurnLine(reading: Readonly<DetailsReading>): DetailsBlock {
+    const pinned = reading.pinnedIndex;
+    const lastIndex = Math.max(0, reading.turns.length - 1);
+    const controls: DetailsControl[] = [
+        composeTurnControl(DETAILS_WORDS.first, 0),
+        composeTurnControl(DETAILS_WORDS.backTen, Math.max(0, pinned - TURNS_STEP_LONG)),
+        composeTurnControl(DETAILS_WORDS.previous, Math.max(0, pinned - 1)),
+        composeTurnControl(DETAILS_WORDS.next, Math.min(lastIndex, pinned + 1)),
+        composeTurnControl(DETAILS_WORDS.forwardTen, Math.min(lastIndex, pinned + TURNS_STEP_LONG)),
+        composeTurnControl(DETAILS_WORDS.last, lastIndex),
+    ];
+    const deaths = [...reading.fight.fightTurns.deathTurnIndexByCombatantId.values()]
+        .sort((left, right) => left - right);
+    const deathBefore = deaths.filter((turnIndex) => turnIndex < pinned).at(-1);
+    if (deathBefore !== undefined) {
+        controls.push(
+            composeTurnControl(`${DETAILS_WORDS.previousDeath} #${deathBefore + 1}`, deathBefore),
+        );
+    }
+    const deathAfter = deaths.find((turnIndex) => turnIndex > pinned);
+    if (deathAfter !== undefined) {
+        controls.push(
+            composeTurnControl(`${DETAILS_WORDS.nextDeath} #${deathAfter + 1}`, deathAfter),
+        );
+    }
+    const nextLost = reading.turns.findIndex((turn, turnIndex) =>
+        turnIndex > pinned && turn.kind === TURN_KIND.lost
+    );
+    if (nextLost !== -1) {
+        controls.push(composeTurnControl(`${DETAILS_WORDS.nextLost}: #${nextLost + 1}`, nextLost));
+    }
+    const rows = reading.sides.map((side) => presentSideTurnRow(reading, side));
+    rows.push(presentStepRow(reading));
+    const isEnd = reading.choice.turnIndex === null;
+    const title = `${DETAILS_WORDS.afterTurn} #${pinned + 1}`;
+    return composeBlock(isEnd ? `${title}${ROW_SEPARATOR}${DETAILS_WORDS.fightEnd}` : title, "", {
+        controls,
+        chart: composeGlobalChart(reading, rows),
+        legend: TURN_LINE_LEGEND,
+    });
+}
+
+/** One side's turns on the line, and the crosses of whoever on it fell. */
+function presentSideTurnRow(reading: Readonly<DetailsReading>, side: number): ChartRow {
+    const marks: ChartMark[] = [];
+    for (const [turnIndex, turn] of reading.turns.entries()) {
+        const combatant = reading.fight.view.roster.byId.get(turn.combatantId);
+        if (combatant?.side !== side) continue;
+        const colour = lookupColourForProfession(combatant.profession);
+        marks.push(
+            composeGlobalMark(
+                reading,
+                MARK_SHAPE.band,
+                TURN_KIND_TONES[turn.kind],
+                turnIndex,
+                colour,
+            ),
+        );
+    }
+    for (
+        const [combatantId, deathTurnIndex] of reading.fight.fightTurns.deathTurnIndexByCombatantId
+    ) {
+        if (reading.fight.view.roster.byId.get(combatantId)?.side !== side) continue;
+        marks.push(
+            composeGlobalMark(reading, MARK_SHAPE.cross, MARK_TONE.solid, deathTurnIndex, null),
+        );
+    }
+    return {
+        label: presentSideWord(reading, side),
+        sub: "",
+        colour: lookupSideColour(reading, side),
+        isHeading: false,
+        isIndented: false,
+        isTall: false,
+        inspect: null,
+        figure: null,
+        marks,
+    };
+}
+
+/** A tick where a turn came in a later call of the game's than the turn before it. */
+function presentStepRow(reading: Readonly<DetailsReading>): ChartRow {
+    const marks: ChartMark[] = [];
+    for (const [turnIndex, turn] of reading.turns.entries()) {
+        const before = reading.turns[turnIndex - 1];
+        if (before === undefined) continue;
+        if (before.payloadIndex === turn.payloadIndex) continue;
+        marks.push(composeGlobalMark(reading, MARK_SHAPE.tick, MARK_TONE.quiet, turnIndex, null));
+    }
+    return {
+        label: DETAILS_WORDS.steps,
+        sub: "",
+        colour: null,
+        isHeading: false,
+        isIndented: false,
+        isTall: false,
+        inspect: null,
+        figure: null,
+        marks,
+    };
+}
+
+function presentSideWord(reading: Readonly<DetailsReading>, side: number): string {
+    const readerSide = reading.fight.view.readerSide;
+    if (readerSide === null) return `${DETAILS_WORDS.side} ${side}`;
+    return side === readerSide ? DETAILS_WORDS.sideReader : DETAILS_WORDS.sideOpposing;
+}
+
+/** The reader's side in the panel's own ink for it, any other in the other's. */
+function lookupSideColour(reading: Readonly<DetailsReading>, side: number): Colour {
+    const readerSide = reading.fight.view.readerSide ?? reading.sides[0];
+    return side === readerSide ? SIGNAL.ours : SIGNAL.theirs;
+}
+
 function presentDetailsBlocks(reading: Readonly<DetailsReading>): DetailsBlock[] {
     const tab = reading.choice.tab;
+    if (tab === DETAILS_TAB.ranking) return [presentRankingBlock(reading)];
+    if (tab === DETAILS_TAB.course) return [presentCourseBlock(reading)];
     if (tab === DETAILS_TAB.overview) return presentOverviewBlocks(reading);
     if (tab === DETAILS_TAB.skills) return [presentSkillsBlock(reading)];
     if (tab === DETAILS_TAB.effects) return [presentEffectsBlock(reading)];
     if (tab === DETAILS_TAB.cooldowns) return [presentCooldownsBlock(reading)];
     if (tab === DETAILS_TAB.turns) return presentTurnsBlocks(reading);
     return [presentPersonBlock(reading)];
+}
+
+/**
+ * The panel's four figures after the pinned turn, a side at a time, and what that one turn added
+ * to each: the last turn's ranking is the panel's own.
+ */
+function presentRankingBlock(reading: Readonly<DetailsReading>): DetailsBlock {
+    const pinned = reading.pinnedIndex;
+    const course = reading.fight.course;
+    const sortFigure = RANKING_FIGURES.includes(reading.choice.figure)
+        ? reading.choice.figure
+        : COURSE_FIGURE.damageDealt;
+    const columns = RANKING_FIGURES.map((figure) => ({
+        label: FIGURE_WORDS[figure],
+        isChosen: figure === sortFigure,
+        mark: DETAILS_MARK.figure,
+        stated: figure,
+    }));
+    const rows: DetailsTableRow[] = [];
+    for (const side of reading.sides) {
+        const members = reading.visible.filter((combatant) => combatant.side === side);
+        if (reading.sides.length > 1) {
+            rows.push({
+                label: presentSideWord(reading, side),
+                sub: "",
+                colour: lookupSideColour(reading, side),
+                inspect: null,
+                isHeading: true,
+                isFallen: false,
+                cells: RANKING_FIGURES.map((figure) => ({
+                    figure: formatFigure(tallySideFigure(reading, figure, side, pinned)),
+                    added: "",
+                    isChosen: figure === sortFigure,
+                })),
+            });
+        }
+        const ranked = [...members].sort((left, right) =>
+            calculateFigureOrder(course, sortFigure, pinned, left.id, right.id)
+        );
+        for (const combatant of ranked) {
+            const deathTurnIndex = reading.fight.fightTurns.deathTurnIndexByCombatantId.get(
+                combatant.id,
+            );
+            const isFallen = deathTurnIndex !== undefined && deathTurnIndex <= pinned;
+            rows.push({
+                label: combatant.name,
+                sub: isFallen ? `✕ #${(deathTurnIndex ?? 0) + 1}` : "",
+                colour: lookupColourForProfession(combatant.profession),
+                inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
+                isHeading: false,
+                isFallen,
+                cells: RANKING_FIGURES.map((figure) => {
+                    const added = calculateFigureAdded(course, figure, combatant.id, pinned);
+                    return {
+                        figure: formatFigure(getFigureAfter(course, figure, combatant.id, pinned)),
+                        added: added > 0 ? `+${formatFigure(added)}` : "",
+                        isChosen: figure === sortFigure,
+                    };
+                }),
+            });
+        }
+    }
+    return composeBlock(
+        `${DETAILS_WORDS.rankingHeading} #${pinned + 1}`,
+        DETAILS_WORDS.rankingSub,
+        { table: { heading: DETAILS_WORDS.person, columns, rows } },
+    );
+}
+
+/** The larger figure after the turn first, as the panel ranks. */
+function calculateFigureOrder(
+    course: Readonly<FigureCourse>,
+    figure: CourseFigure,
+    turnIndex: number,
+    leftId: number,
+    rightId: number,
+): number {
+    return getFigureAfter(course, figure, rightId, turnIndex) -
+        getFigureAfter(course, figure, leftId, turnIndex);
+}
+
+function getFigureAfter(
+    course: Readonly<FigureCourse>,
+    figure: CourseFigure,
+    combatantId: number,
+    turnIndex: number,
+): number {
+    return course.totalsByFigure[figure].get(combatantId)?.[turnIndex] ?? 0;
+}
+
+/** What one turn added to a figure: the difference from the turn before it. */
+function calculateFigureAdded(
+    course: Readonly<FigureCourse>,
+    figure: CourseFigure,
+    combatantId: number,
+    turnIndex: number,
+): number {
+    const before = turnIndex > 0 ? getFigureAfter(course, figure, combatantId, turnIndex - 1) : 0;
+    return getFigureAfter(course, figure, combatantId, turnIndex) - before;
+}
+
+/** A side's figure after a turn: what its members shown stood at, together. */
+function tallySideFigure(
+    reading: Readonly<DetailsReading>,
+    figure: CourseFigure,
+    side: number,
+    turnIndex: number,
+): number {
+    let total = 0;
+    for (const combatant of reading.visible) {
+        if (combatant.side !== side) continue;
+        total += getFigureAfter(reading.fight.course, figure, combatant.id, turnIndex);
+    }
+    return total;
+}
+
+/**
+ * Every figure of the whole fight on one axis of turns, a row a side, told apart by their place,
+ * their ink and their word: what each turn added, or where each stood after it. Under them, the
+ * legendary bonuses each turn showed and the turns somebody fell in.
+ */
+function presentCourseBlock(reading: Readonly<DetailsReading>): DetailsBlock {
+    const pinned = reading.pinnedIndex;
+    const shape = reading.choice.courseShape;
+    const controls = COURSE_SHAPES.map((candidate) => ({
+        label: COURSE_SHAPE_WORDS[candidate],
+        isChosen: candidate === shape,
+        mark: DETAILS_MARK.shape,
+        stated: candidate,
+    }));
+    const rows: ChartRow[] = [];
+    for (const figure of COURSE_CHART_FIGURES) {
+        const series = reading.sides.map((side) => calculateSideSeries(reading, figure, side));
+        const top = Math.max(1, ...series.flat());
+        rows.push({
+            label: FIGURE_WORDS[figure],
+            sub: `${DETAILS_WORDS.untilTurn} #${pinned + 1}`,
+            colour: null,
+            isHeading: true,
+            isIndented: false,
+            isTall: false,
+            inspect: null,
+            figure,
+            marks: [],
+        });
+        for (const [sideIndex, side] of reading.sides.entries()) {
+            rows.push({
+                label: presentSideWord(reading, side),
+                sub: formatFigure(tallySideFigure(reading, figure, side, pinned)),
+                colour: lookupSideColour(reading, side),
+                isHeading: false,
+                isIndented: true,
+                isTall: true,
+                inspect: null,
+                figure,
+                marks: presentSeriesMarks(reading, series[sideIndex] ?? [], top, side),
+            });
+        }
+    }
+    rows.push(...presentLegendaryRows(reading));
+    return composeBlock(DETAILS_WORDS.courseTabHeading, COURSE_SHAPE_SUBS[shape], {
+        controls,
+        chart: composeGlobalChart(reading, rows),
+    });
+}
+
+/** One side's figure turn by turn, in the shape chosen: what each turn added, or the running sum. */
+function calculateSideSeries(
+    reading: Readonly<DetailsReading>,
+    figure: CourseFigure,
+    side: number,
+): number[] {
+    const totals = reading.turns.map((_, turnIndex) =>
+        tallySideFigure(reading, figure, side, turnIndex)
+    );
+    if (reading.choice.courseShape === COURSE_SHAPE.cumulative) return totals;
+    return totals.map((total, turnIndex) => total - (totals[turnIndex - 1] ?? 0));
+}
+
+/** A band a run of turns standing at one figure, as tall as the figure against the tallest. */
+function presentSeriesMarks(
+    reading: Readonly<DetailsReading>,
+    series: readonly number[],
+    top: number,
+    side: number,
+): ChartMark[] {
+    const colour = lookupSideColour(reading, side);
+    const marks: ChartMark[] = [];
+    let runFrom = 0;
+    for (const [turnIndex, figure] of series.entries()) {
+        if (series[turnIndex + 1] === figure) continue;
+        if (figure > 0) {
+            marks.push({
+                shape: MARK_SHAPE.band,
+                tone: MARK_TONE.solid,
+                fromPercent: calculatePercent(runFrom, reading.turnCount),
+                widthPercent: calculatePercent(turnIndex + 1 - runFrom, reading.turnCount),
+                heightPercent: calculatePercent(figure, top),
+                colour,
+                inspect: null,
+                turnIndex: runFrom,
+            });
+        }
+        runFrom = turnIndex + 1;
+    }
+    return marks;
+}
+
+/** The legendary bonuses each turn showed, a row a side, and the turns somebody fell in. */
+function presentLegendaryRows(reading: Readonly<DetailsReading>): ChartRow[] {
+    const pinned = reading.pinnedIndex;
+    const rows: ChartRow[] = [{
+        label: DETAILS_WORDS.legendary,
+        sub: `${DETAILS_WORDS.untilTurn} #${pinned + 1}`,
+        colour: null,
+        isHeading: true,
+        isIndented: false,
+        isTall: false,
+        inspect: null,
+        figure: null,
+        marks: [],
+    }];
+    for (const side of reading.sides) {
+        const marks: ChartMark[] = [];
+        let fired = 0;
+        for (const firing of reading.fight.course.legendaryFirings) {
+            if (reading.fight.view.roster.byId.get(firing.holderId)?.side !== side) continue;
+            if (firing.turnIndex <= pinned) fired += firing.count;
+            marks.push(
+                composeGlobalMark(
+                    reading,
+                    MARK_SHAPE.tick,
+                    MARK_TONE.solid,
+                    firing.turnIndex,
+                    lookupSideColour(reading, side),
+                ),
+            );
+        }
+        rows.push({
+            label: presentSideWord(reading, side),
+            sub: formatFigure(fired),
+            colour: lookupSideColour(reading, side),
+            isHeading: false,
+            isIndented: true,
+            isTall: false,
+            inspect: null,
+            figure: null,
+            marks,
+        });
+    }
+    const deaths: ChartMark[] = [];
+    let fallen = 0;
+    for (
+        const [combatantId, deathTurnIndex] of reading.fight.fightTurns.deathTurnIndexByCombatantId
+    ) {
+        if (!reading.visible.some((combatant) => combatant.id === combatantId)) continue;
+        if (deathTurnIndex <= pinned) fallen += 1;
+        deaths.push(
+            composeGlobalMark(reading, MARK_SHAPE.cross, MARK_TONE.solid, deathTurnIndex, null),
+        );
+    }
+    rows.push({
+        label: DETAILS_WORDS.fallen,
+        sub: formatFigure(fallen),
+        colour: null,
+        isHeading: true,
+        isIndented: false,
+        isTall: false,
+        inspect: null,
+        figure: null,
+        marks: deaths,
+    });
+    return rows;
 }
 
 function presentOverviewBlocks(reading: Readonly<DetailsReading>): DetailsBlock[] {
@@ -527,6 +1049,7 @@ function composeBlock(
         controls: parts.controls ?? [],
         tiles: parts.tiles ?? [],
         chart: parts.chart ?? null,
+        table: parts.table ?? null,
         list: parts.list ?? [],
         legend: parts.legend ?? [],
         note: parts.note ?? null,
@@ -573,6 +1096,7 @@ function presentCourseRow(
         isIndented: false,
         isTall: true,
         inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
+        figure: null,
         marks,
     };
 }
@@ -829,6 +1353,7 @@ function presentSkillsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
             isIndented: false,
             isTall: false,
             inspect: encodeInspected({ kind: INSPECTED.skill, skillName }),
+            figure: null,
             marks,
         });
         if (reading.choice.skillName !== skillName) continue;
@@ -846,6 +1371,7 @@ function presentSkillsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
                 isIndented: true,
                 isTall: false,
                 inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
+                figure: null,
                 marks: [composeSpanMark(0, PERCENT_WHOLE, MARK_TONE.quiet, null, null)],
             });
         }
@@ -938,6 +1464,7 @@ function presentLaneRow(
         isIndented: !isOwnAxis,
         isTall: false,
         inspect: encodeInspected({ kind: INSPECTED.skill, skillName: lane.skillName }),
+        figure: null,
         marks,
     };
 }
@@ -983,6 +1510,7 @@ function presentEffectsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
             isIndented: false,
             isTall: false,
             inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
+            figure: null,
             marks: [],
         });
         for (const lane of lanes) rows.push(presentStatusRow(reading, combatant, lane, false));
@@ -1033,6 +1561,7 @@ function presentStatusRow(
         isIndented: !isOwnAxis,
         isTall: false,
         inspect: null,
+        figure: null,
         marks,
     };
 }
@@ -1156,6 +1685,7 @@ function presentOwnHealthRow(
         isIndented: false,
         isTall: true,
         inspect: null,
+        figure: null,
         marks,
     };
 }
@@ -1190,6 +1720,7 @@ function presentOwnTurnsRow(
         isIndented: false,
         isTall: false,
         inspect: null,
+        figure: null,
         marks,
     };
 }
@@ -1226,59 +1757,14 @@ function presentStatedRow(
         isIndented: false,
         isTall: false,
         inspect: null,
+        figure: null,
         marks,
     };
 }
 
-/** The whole fight as a strip of turns, and the log of the turns around the one pinned. */
+/** The turns around the one pinned, a line each, which the line over the tabs steps along. */
 function presentTurnsBlocks(reading: Readonly<DetailsReading>): DetailsBlock[] {
-    const marks: ChartMark[] = [];
-    for (const [turnIndex, turn] of reading.turns.entries()) {
-        const combatant = reading.fight.view.roster.byId.get(turn.combatantId);
-        const colour = lookupColourForProfession(combatant?.profession ?? null);
-        marks.push(
-            composeGlobalMark(
-                reading,
-                MARK_SHAPE.band,
-                TURN_KIND_TONES[turn.kind],
-                turnIndex,
-                colour,
-            ),
-        );
-    }
-    const strip: ChartRow = {
-        label: "",
-        sub: "",
-        colour: null,
-        isHeading: false,
-        isIndented: false,
-        isTall: true,
-        inspect: null,
-        marks,
-    };
-    const pinned = reading.choice.turnIndex ?? 0;
-    const lastIndex = Math.max(0, reading.turns.length - 1);
-    const controls: DetailsControl[] = [
-        composeTurnControl(DETAILS_WORDS.backTen, Math.max(0, pinned - TURNS_STEP_LONG)),
-        composeTurnControl(DETAILS_WORDS.previous, Math.max(0, pinned - 1)),
-        composeTurnControl(DETAILS_WORDS.next, Math.min(lastIndex, pinned + 1)),
-        composeTurnControl(DETAILS_WORDS.forwardTen, Math.min(lastIndex, pinned + TURNS_STEP_LONG)),
-    ];
-    const nextLost = reading.turns.findIndex((turn, turnIndex) =>
-        turnIndex > pinned && turn.kind === TURN_KIND.lost
-    );
-    if (nextLost !== -1) {
-        controls.push(composeTurnControl(`${DETAILS_WORDS.nextLost}: #${nextLost + 1}`, nextLost));
-    }
-    const deaths = [...reading.fight.fightTurns.deathTurnIndexByCombatantId.values()]
-        .filter((turnIndex) => turnIndex > pinned)
-        .sort((left, right) => left - right);
-    const nextDeath = deaths[0];
-    if (nextDeath !== undefined) {
-        controls.push(
-            composeTurnControl(`${DETAILS_WORDS.nextDeath}: #${nextDeath + 1}`, nextDeath),
-        );
-    }
+    const pinned = reading.pinnedIndex;
     const fromIndex = Math.max(
         0,
         Math.min(pinned - LOG_ROWS_BEFORE, reading.turns.length - LOG_ROWS),
@@ -1300,13 +1786,7 @@ function presentTurnsBlocks(reading: Readonly<DetailsReading>): DetailsBlock[] {
             isChosen: turnIndex === reading.choice.turnIndex,
         });
     }
-    return [
-        composeBlock(DETAILS_WORDS.turnsHeading, DETAILS_WORDS.turnsSub, {
-            controls,
-            chart: composeGlobalChart(reading, [strip]),
-        }),
-        composeBlock(DETAILS_WORDS.logHeading, DETAILS_WORDS.logSub, { list: log }),
-    ];
+    return [composeBlock(DETAILS_WORDS.logHeading, DETAILS_WORDS.logSub, { list: log })];
 }
 
 function composeTurnControl(label: string, turnIndex: number): DetailsControl {
@@ -1452,6 +1932,72 @@ function presentReadouts(reading: Readonly<DetailsReading>): Map<number, string>
 
 /** The inspector, pointed where the reader pointed it last: a target, a pinned turn, or a person. */
 function presentInspector(reading: Readonly<DetailsReading>): InspectorContent {
+    const inspector = lookupInspector(reading);
+    const tab = reading.choice.tab;
+    if (tab === DETAILS_TAB.course) {
+        const rankings = COURSE_CHART_FIGURES.map((figure) =>
+            presentRankingSection(reading, figure)
+        );
+        return { ...inspector, sections: [...rankings, ...inspector.sections] };
+    }
+    if (tab === DETAILS_TAB.ranking) {
+        return { ...inspector, sections: [presentLifeSection(reading), ...inspector.sections] };
+    }
+    return inspector;
+}
+
+/** Everybody shown ranked by one figure after the pinned turn, with what that turn added. */
+function presentRankingSection(
+    reading: Readonly<DetailsReading>,
+    figure: CourseFigure,
+): InspectorSection {
+    const pinned = reading.pinnedIndex;
+    const course = reading.fight.course;
+    const ranked = [...reading.visible].sort((left, right) =>
+        calculateFigureOrder(course, figure, pinned, left.id, right.id)
+    );
+    const rows = ranked.map((combatant) => {
+        const added = calculateFigureAdded(course, figure, combatant.id, pinned);
+        const after = formatFigure(getFigureAfter(course, figure, combatant.id, pinned));
+        return {
+            text: combatant.name,
+            figure: added > 0 ? `${after} +${formatFigure(added)}` : after,
+            inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
+            turnIndex: null,
+        };
+    });
+    return {
+        heading: `${DETAILS_WORDS.rankingHeading} #${pinned + 1}: ${FIGURE_WORDS[figure]}`,
+        rows,
+        figure,
+    };
+}
+
+/** Everybody shown, and the health each last read at by the pinned turn, or the turn they fell. */
+function presentLifeSection(reading: Readonly<DetailsReading>): InspectorSection {
+    const pinned = reading.pinnedIndex;
+    const rows = reading.visible.map((combatant) => {
+        const deathTurnIndex = reading.fight.fightTurns.deathTurnIndexByCombatantId.get(
+            combatant.id,
+        );
+        const healths = reading.healthsByCombatantId.get(combatant.id) ?? [];
+        const healthPercent = healths.filter(([readAt]) => readAt <= pinned).at(-1)?.[1] ?? null;
+        let said = healthPercent === null ? "—" : `${Math.round(healthPercent)}%`;
+        if (deathTurnIndex !== undefined) {
+            if (deathTurnIndex <= pinned) said = `✕ #${deathTurnIndex + 1}`;
+        }
+        return {
+            text: combatant.name,
+            figure: said,
+            inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
+            turnIndex: null,
+        };
+    });
+    return { heading: `${DETAILS_WORDS.lifeAfter} #${pinned + 1}`, rows, figure: null };
+}
+
+/** The inspector, pointed where the reader pointed it last. */
+function lookupInspector(reading: Readonly<DetailsReading>): InspectorContent {
     const inspected = reading.choice.inspected;
     if (inspected?.kind === INSPECTED.skill) {
         return presentSkillInspector(reading, inspected.skillName);
@@ -1552,8 +2098,8 @@ function presentTurnInspector(
         {
             facts,
             sections: [
-                { heading: DETAILS_WORDS.onHer, rows: onHer },
-                { heading: DETAILS_WORDS.herCooldowns, rows: cooldowns },
+                { heading: DETAILS_WORDS.onHer, rows: onHer, figure: null },
+                { heading: DETAILS_WORDS.herCooldowns, rows: cooldowns, figure: null },
             ],
             actions: [
                 {
@@ -1639,8 +2185,8 @@ function presentPersonInspector(
         {
             facts,
             sections: [
-                { heading: DETAILS_WORDS.herSkills, rows: skills },
-                { heading: DETAILS_WORDS.carried, rows: carried },
+                { heading: DETAILS_WORDS.herSkills, rows: skills, figure: null },
+                { heading: DETAILS_WORDS.carried, rows: carried, figure: null },
             ],
             actions: [{
                 label: DETAILS_WORDS.openPerson,
@@ -1689,8 +2235,8 @@ function presentSkillInspector(
                 presentCooldownWords(lane) || DETAILS_WORDS.tableSilent,
             ]],
             sections: [
-                { heading: DETAILS_WORDS.users, rows },
-                { heading: DETAILS_WORDS.sameProfessionUnused, rows: unused },
+                { heading: DETAILS_WORDS.users, rows, figure: null },
+                { heading: DETAILS_WORDS.sameProfessionUnused, rows: unused, figure: null },
             ],
             note: lane?.isLevelDependent === true ? DETAILS_NOTES.byLevel : null,
             actions: [{
@@ -1796,7 +2342,7 @@ function presentCooldownInspector(
         null,
         {
             facts,
-            sections: [{ heading: DETAILS_WORDS.allSkills, rows: all }],
+            sections: [{ heading: DETAILS_WORDS.allSkills, rows: all, figure: null }],
             note,
             actions: [{
                 label: DETAILS_WORDS.showTrack,

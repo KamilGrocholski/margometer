@@ -4,6 +4,7 @@
  */
 
 import { assertEquals, assertInstanceOf, assertStrictEquals } from "@std/assert";
+import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
 import { PANEL_WINDOW, STORAGE_CHOICE, TYPE_STEP } from "#/src/ui/panel-choice.ts";
 import type { PanelTarget } from "#/src/ui/panel-document.ts";
 import {
@@ -15,7 +16,7 @@ import {
     readPanelIntent,
 } from "#/src/ui/panel-intent.ts";
 import { UNNAMED_END } from "#/src/ui/panel-content.ts";
-import { DETAILS_TAB, INSPECTED } from "#/src/ui/panel-details.ts";
+import { COURSE_SHAPE, DETAILS_TAB, INSPECTED } from "#/src/ui/panel-details.ts";
 import { OPENED_PART, PANEL_METRIC, SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
 
 Deno.test("every mark the panel writes states the intent the runtime is handed", () => {
@@ -92,6 +93,14 @@ Deno.test("every mark the panel writes states the intent the runtime is handed",
             kind: PANEL_INTENT.inspect,
             inspected: { kind: INSPECTED.skill, skillName: "Szarża" },
         }],
+        [PANEL_MARK.detailsFigure, COURSE_FIGURE.blowsCritical, {
+            kind: PANEL_INTENT.detailsFigure,
+            figure: COURSE_FIGURE.blowsCritical,
+        }],
+        [PANEL_MARK.detailsShape, COURSE_SHAPE.cumulative, {
+            kind: PANEL_INTENT.detailsShape,
+            shape: COURSE_SHAPE.cumulative,
+        }],
     ] as const;
     for (const [mark, markValue, intent] of cases) {
         assertEquals(readMark(mark, markValue), intent, `${mark}="${markValue}"`);
@@ -125,6 +134,8 @@ Deno.test("a value no mark of ours writes is a failure naming the mark, never a 
         [PANEL_MARK.detailsTurn, ""],
         [PANEL_MARK.detailsPerson, "Gracz 1"],
         [PANEL_MARK.detailsInspect, "holder:1"],
+        [PANEL_MARK.detailsFigure, "turnsTaken"],
+        [PANEL_MARK.detailsShape, "lines"],
     ] as const;
     for (const [mark, markValue] of strays) {
         const failure = readMark(mark, markValue);

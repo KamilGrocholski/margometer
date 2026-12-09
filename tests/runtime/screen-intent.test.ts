@@ -5,7 +5,8 @@
 
 import { AssertionError, assertStrictEquals, assertThrows } from "@std/assert";
 import { executeScreenIntent } from "#/src/runtime/margometer-runtime.ts";
-import { DETAILS_TAB, INSPECTED } from "#/src/ui/panel-details.ts";
+import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
+import { COURSE_SHAPE, DETAILS_TAB, INSPECTED } from "#/src/ui/panel-details.ts";
 import { PANEL_INTENT } from "#/src/ui/panel-intent.ts";
 import { UNNAMED_END } from "#/src/ui/panel-content.ts";
 import { NO_WINDOW_SIZES, TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
@@ -91,7 +92,7 @@ Deno.test("an end left out is pressed from the level over it, never beside a pai
     assertStrictEquals(opened.pairCombatantId, null, "and the press refused moved nothing");
 });
 
-Deno.test("the details window opens on a fight's overview, and every choice in it moves only it", () => {
+Deno.test("the details window opens on a fight's ranking, and every choice in it moves only it", () => {
     const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
     assertStrictEquals(
         executeScreenIntent(screen, { kind: PANEL_INTENT.detailsTab, tab: DETAILS_TAB.turns }),
@@ -101,7 +102,23 @@ Deno.test("the details window opens on a fight's overview, and every choice in i
     executeScreenIntent(screen, { kind: PANEL_INTENT.shelf });
     executeScreenIntent(screen, { kind: PANEL_INTENT.openDetails, openedAt: KEPT });
     assertStrictEquals(screen.details?.openedAt, KEPT, "the window opens on the fight pressed");
-    assertStrictEquals(screen.details?.tab, DETAILS_TAB.overview, "on its overview");
+    assertStrictEquals(screen.details?.tab, DETAILS_TAB.ranking, "on its ranking");
+    assertStrictEquals(screen.details?.figure, COURSE_FIGURE.damageDealt, "sorted by damage dealt");
+    executeScreenIntent(screen, {
+        kind: PANEL_INTENT.detailsFigure,
+        figure: COURSE_FIGURE.healthGiven,
+    });
+    assertStrictEquals(screen.details?.figure, COURSE_FIGURE.healthGiven, "a figure pressed sorts");
+    executeScreenIntent(screen, {
+        kind: PANEL_INTENT.detailsShape,
+        shape: COURSE_SHAPE.cumulative,
+    });
+    assertStrictEquals(screen.details?.courseShape, COURSE_SHAPE.cumulative, "a shape is chosen");
+    const person = { kind: INSPECTED.person, combatantId: PERSON } as const;
+    executeScreenIntent(screen, { kind: PANEL_INTENT.inspect, inspected: person });
+    assertStrictEquals(screen.details?.inspected?.kind, INSPECTED.person, "a person is centred on");
+    executeScreenIntent(screen, { kind: PANEL_INTENT.inspect, inspected: person });
+    assertStrictEquals(screen.details?.inspected, null, "and let go of when pressed again");
     assertStrictEquals(screen.isOnShelf, true, "over the shelf, which stays where it was");
 
     executeScreenIntent(screen, { kind: PANEL_INTENT.pinTurn, turnIndex: 0 });

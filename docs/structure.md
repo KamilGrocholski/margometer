@@ -129,6 +129,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0058-a-finished-fight-opens-in-a-details-window-beside-the-game.md`                          | a kept fight opens in a window beside the game, from its shelf row; cooldowns only where one value stands, the game wins on the reader's row, nobody named for a gap |
 | `docs/adr/0059-an-open-details-window-stands-over-the-game-s-windows-and-under-its-captcha.md`         | while a details window is open the host stands at 24: over the game's windows and menus, under its captcha                                                           |
 | `docs/adr/0060-a-chart-on-the-panel-s-bar-opens-the-fight-s-details-in-a-colour-of-its-own.md`         | a chart first on the panel's bar opens the drawn fight's details once it has ended, in a yellow nothing else wears                                                   |
+| `docs/adr/0061-a-finished-fights-details-open-on-its-ranking-under-a-line-of-its-turns.md`             | a finished fight's details open on its ranking under a line of its turns, a pressed turn standing for every tab and a hover centring without a frame                 |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |

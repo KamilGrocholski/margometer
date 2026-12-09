@@ -27,6 +27,8 @@ import {
     renderFrame,
 } from "#/src/runtime/panel-frame.ts";
 import type { KeptFight } from "#/src/runtime/shelf.ts";
+import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
+import { COURSE_SHAPE, DETAILS_TAB, type DetailsChoice } from "#/src/ui/panel-details.ts";
 import { NO_WINDOW_SIZES, STORAGE_CHOICE, TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
 import type { ShownScreen, WaitingContent } from "#/src/ui/panel-element.ts";
 import {
@@ -34,6 +36,7 @@ import {
     OPENED_PART,
     PANEL_METRIC,
     type ScreenState,
+    SIDE_CHOICE,
 } from "#/src/ui/panel-screen.ts";
 import { HELPER_ABSENCE, type HelperAbsence, type HelperContent } from "#/src/ui/panel-helper.ts";
 import {
@@ -163,7 +166,7 @@ function composeFrameWorld(fight: KeptFight, reading: KeptFightState | null) {
         translate: () => null,
         world: null,
         detailsTables: RUNTIME_TABLES.details,
-        detailsMemo: { choice: null, fightState: null, drawn: null },
+        detailsMemo: { choice: null, fightState: null, drawn: null, walk: null },
     };
     /** The cut each disagreement was said as, or the class of anything else said under figures. */
     const readFiguresSaid = () =>
@@ -414,6 +417,49 @@ Deno.test("a kept fight that reads has its save, and one that does not read has 
     renderFrame(illegible.parts);
     assertStrictEquals(illegible.shown.length, 0, "a fight that does not read is not drawn");
     assertStrictEquals(illegible.waited[0]?.hasFightToSave, false, "and has no file to hand over");
+});
+
+Deno.test("a kept fight is walked once, and a turn pinned on it is only presented", () => {
+    const fight: KeptFight = {
+        openedAt: 1,
+        payloads: lookupRecordedFight(HILDUR).updates,
+        place: null,
+        readerId: null,
+        margonemClientBuild: null,
+        isPinned: false,
+    };
+    const replayed = replayKeptFight(fight, RUNTIME_TABLES.decoder, SESSION_OPTIONS);
+    assert(!(replayed instanceof Error), "the recording replays");
+    assert(replayed !== null, "into a fight");
+    const world = composeFrameWorld(fight, replayed);
+    const opened: DetailsChoice = {
+        openedAt: fight.openedAt,
+        tab: DETAILS_TAB.overview,
+        side: SIDE_CHOICE.everyone,
+        turnIndex: null,
+        inspected: null,
+        combatantId: null,
+        skillName: null,
+        figure: COURSE_FIGURE.damageDealt,
+        courseShape: COURSE_SHAPE.turns,
+    };
+    world.parts.screen.details = opened;
+    renderFrame(world.parts);
+    const walk = world.parts.detailsMemo.walk;
+    assertExists(walk, "a fight that is over is walked when its window opens");
+    const drawn = world.parts.detailsMemo.drawn;
+    world.parts.screen.details = { ...opened, turnIndex: 5 };
+    renderFrame(world.parts);
+    assertStrictEquals(world.parts.detailsMemo.walk, walk, "a pin does not walk the fight again");
+    assert(world.parts.detailsMemo.drawn !== drawn, "and the window is presented anew");
+
+    const again = replayKeptFight(fight, RUNTIME_TABLES.decoder, SESSION_OPTIONS);
+    assert(!(again instanceof Error), "the recording replays again");
+    assert(again !== null, "into a fight of its own");
+    world.parts.keeper.getKeptFightStates = () => new Map([[fight.openedAt, again]]);
+    renderFrame(world.parts);
+    assert(world.parts.detailsMemo.walk !== walk, "a fight read anew is walked anew");
+    assertStrictEquals(world.parts.detailsMemo.walk?.fightState, again, "as itself");
 });
 
 /**

@@ -1,8 +1,8 @@
 /**
- * The details window a kept fight opens from its shelf row (ADR 0058): it opens over the game and
- * not over the panel's own screen, every tab draws, a turn pressed is pinned and inspected, the line
- * under it says the turn the pointer is over, and the window closes on its control and on a press
- * of the other button inside it, leaving the panel where it was.
+ * The details window a kept fight opens from its shelf row (ADR 0058): it opens over the game on
+ * its ranking, every tab draws, a turn pressed is pinned and inspected, the line under it says the
+ * turn the pointer is over, what the pointer is over is centred on without the inspector moving
+ * (ADR 0061), and the window closes on its control and on a press of the other button inside it.
  */
 
 import { expect, type PanelHandle, test } from "./panel-fixture.ts";
@@ -15,6 +15,9 @@ const TAB = "[data-details-tab]";
 const TURN_COLUMN = ".details-column[data-details-turn]";
 const INSPECTOR = ".details-inspector";
 const READOUT = ".details-readout";
+const RANKING_ROW = ".details-table-row[data-details-inspect]";
+const TURN_BAND = "[data-details-turn][data-details-focused]";
+const FOCUSED = "data-details-focused";
 
 test.use({ recording: ENDING });
 
@@ -22,8 +25,11 @@ test("a fight that ended opens its details from the shelf, over the game", async
     await openDetails(panel);
     const window = panel.at(WINDOW);
     await expect(window, "the window stands").toBeVisible();
-    await expect(panel.at(`${WINDOW} ${TAB}`), "with a tab for each view").toHaveCount(6);
-    await expect(panel.at(`${WINDOW} .details-tile`), "the overview opens on its figures")
+    await expect(panel.at(`${WINDOW} ${TAB}`), "with a tab for each view").toHaveCount(8);
+    await expect(panel.at(`${WINDOW} .details-chosen${TAB}`), "opened on the ranking")
+        .toHaveAttribute("data-details-tab", "ranking");
+    await expect(panel.at(`${WINDOW} ${RANKING_ROW}`), "which ranks everybody").not.toHaveCount(0);
+    await expect(panel.at(`${WINDOW} .details-line ${TURN_BAND}`), "under the line of turns")
         .not.toHaveCount(0);
     await expect(panel.at(INSPECTOR), "and the inspector stands beside it").toBeVisible();
     await expect(panel.at(".list .row[data-fight]"), "the shelf under it stays where it was")
@@ -66,6 +72,31 @@ test("a turn pressed is pinned and inspected, and the line says the turn pointed
     await expect(panel.at(`${INSPECTOR} .details-heading`).first(), "and inspected")
         .toContainText("#4");
     await panel.expectHonest("a turn pinned");
+});
+
+test("what the pointer is over is centred on, and the inspector stays where it stood", async ({ panel }) => {
+    await openDetails(panel);
+    const inspector = panel.at(INSPECTOR);
+    const standing = await inspector.boundingBox();
+    const row = panel.at(RANKING_ROW).first();
+    await row.hover();
+    await expect(row, "a person pointed at is centred on").toHaveAttribute(FOCUSED, "person");
+    await expect(panel.at(WINDOW), "and the window says so").toHaveAttribute(
+        "data-details-focus",
+        "on",
+    );
+    const band = panel.at(`${WINDOW} .details-line ${TURN_BAND}`).nth(2);
+    await band.hover();
+    await expect(band, "a turn pointed at is its taker's").toHaveAttribute(FOCUSED, "source");
+    await expect(panel.at(`[${FOCUSED}="source"]${RANKING_ROW}`), "and so is the taker's row")
+        .toHaveCount(1);
+    await panel.at(`${WINDOW} [data-details-tab="course"]`).click();
+    const before = await panel.at(`${INSPECTOR} .details-heading:visible`).allTextContents();
+    await panel.at(`${WINDOW} .details-label[data-details-figure="damageTaken"]`).first().hover();
+    const after = await panel.at(`${INSPECTOR} .details-heading:visible`).allTextContents();
+    expect(after, "a figure pointed at ranks the inspector by it").not.toEqual(before);
+    expect(await inspector.boundingBox(), "and the inspector never moved").toEqual(standing);
+    await panel.expectHonest("the window centred on what the pointer is over");
 });
 
 test("the window closes on its control, and on the other button inside it", async ({ panel }) => {

@@ -19,7 +19,10 @@ import {
     type WindowSize,
 } from "./panel-choice.ts";
 import type { PanelTarget } from "./panel-document.ts";
+import { COURSE_FIGURES, type CourseFigure } from "#/src/core/fight-statistics.ts";
 import {
+    COURSE_SHAPES,
+    type CourseShape,
     DETAILS_MARK,
     DETAILS_TABS,
     type DetailsTab,
@@ -70,6 +73,8 @@ export const PANEL_MARK = {
     detailsTurn: DETAILS_MARK.turn,
     detailsPerson: DETAILS_MARK.person,
     detailsInspect: DETAILS_MARK.inspect,
+    detailsFigure: DETAILS_MARK.figure,
+    detailsShape: DETAILS_MARK.shape,
 } as const;
 export type PanelMark = VocabularyWord<typeof PANEL_MARK>;
 
@@ -99,6 +104,8 @@ export const PANEL_INTENT = {
     pinTurn: "pin-turn",
     choosePerson: "choose-person",
     inspect: "inspect",
+    detailsFigure: "details-figure",
+    detailsShape: "details-shape",
 } as const;
 
 export type PanelIntent =
@@ -126,7 +133,9 @@ export type PanelIntent =
     | { kind: typeof PANEL_INTENT.detailsSide; side: PanelSideChoice }
     | { kind: typeof PANEL_INTENT.pinTurn; turnIndex: number }
     | { kind: typeof PANEL_INTENT.choosePerson; combatantId: number }
-    | { kind: typeof PANEL_INTENT.inspect; inspected: Inspected };
+    | { kind: typeof PANEL_INTENT.inspect; inspected: Inspected }
+    | { kind: typeof PANEL_INTENT.detailsFigure; figure: CourseFigure }
+    | { kind: typeof PANEL_INTENT.detailsShape; shape: CourseShape };
 
 /** A mark of ours stating a value nothing of ours writes: a stray, and never the first choice. */
 export class MarkValueUnknown extends Error {
@@ -187,6 +196,20 @@ export function readPanelIntent(target: PanelTarget): IntentReading {
             const combatantId = parseInteger(person);
             if (combatantId === null) return new MarkValueUnknown(PANEL_MARK.detailsPerson);
             return { kind: PANEL_INTENT.choosePerson, combatantId };
+        }
+        const figure = target.getAttribute(PANEL_MARK.detailsFigure);
+        if (figure !== null) {
+            if (!isOneOf(COURSE_FIGURES, figure)) {
+                return new MarkValueUnknown(PANEL_MARK.detailsFigure);
+            }
+            return { kind: PANEL_INTENT.detailsFigure, figure };
+        }
+        const shape = target.getAttribute(PANEL_MARK.detailsShape);
+        if (shape !== null) {
+            if (!isOneOf(COURSE_SHAPES, shape)) {
+                return new MarkValueUnknown(PANEL_MARK.detailsShape);
+            }
+            return { kind: PANEL_INTENT.detailsShape, shape };
         }
         const inspect = target.getAttribute(PANEL_MARK.detailsInspect);
         if (inspect !== null) {
@@ -327,6 +350,8 @@ function composeNameForIntent(intent: Readonly<PanelIntent>): string {
     if (intent.kind === PANEL_INTENT.detailsSide) return `${intent.kind}:${intent.side}`;
     if (intent.kind === PANEL_INTENT.pinTurn) return `${intent.kind}:${intent.turnIndex}`;
     if (intent.kind === PANEL_INTENT.choosePerson) return `${intent.kind}:${intent.combatantId}`;
+    if (intent.kind === PANEL_INTENT.detailsFigure) return `${intent.kind}:${intent.figure}`;
+    if (intent.kind === PANEL_INTENT.detailsShape) return `${intent.kind}:${intent.shape}`;
     if (intent.kind === PANEL_INTENT.inspect) {
         return `${intent.kind}:${encodeInspected(intent.inspected)}`;
     }
