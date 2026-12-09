@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Linia tur — silnik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#11161b}
+.lt{font-family:system-ui,sans-serif;color:#e3e7ea;font-size:13px;line-height:18px;box-sizing:border-box;background:#11161b}
+.lt *{box-sizing:border-box}
+.lt button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.tab{padding:0 12px;color:#979fa8;border-bottom:2px solid transparent;min-height:34px}
+.tab:hover,.s:hover,.vb:hover{color:#e3e7ea}
+.tab.on{color:#e3e7ea;border-bottom-color:#e3e7ea;font-weight:600}
+.tab.new{color:#cfe6ff}
+.s,.vb{padding:0 8px;color:#979fa8;border-radius:3px;line-height:24px}
+.s.on,.vb.on{color:#e3e7ea;background:#1b232a;box-shadow:inset 0 0 0 1px #5d656d}
+.nav{min-width:28px;height:26px;padding:0 8px!important;border-radius:3px;background:#1b232a!important;text-align:center!important;color:#c3c9cf;white-space:nowrap}
+.nav:hover{background:#232b33!important;color:#e3e7ea}
+.blk{background:#171e25;border:1px solid #232b33;border-radius:8px;padding:10px 12px 12px;flex:none}
+.cap{display:inline-block;width:3px;height:14px;border-radius:1px;flex:none}
+.x{position:absolute;width:11px;height:11px;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
+.x::before,.x::after{content:"";position:absolute;left:4.5px;top:-1px;width:2px;height:13px;background:#e3e7ea;border-radius:1px}
+.x::before{transform:rotate(45deg)}
+.x::after{transform:rotate(-45deg)}
+.xl{position:absolute;color:#979fa8;font-size:11px;line-height:14px;transform:translateX(-50%);white-space:nowrap}
+.rk{display:flex;align-items:center;gap:8px;width:100%;min-height:28px;padding:0 8px;border-radius:3px;position:relative}
+.rk:hover{background:#1b232a}
+.rk.on{background:#1b232a;box-shadow:inset 0 0 0 1px #838a93}
+.tag{display:inline-block;font-size:11px;line-height:16px;padding:0 5px;border-radius:3px;background:#232b33;color:#c3c9cf;white-space:nowrap}
+.tt{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+.tt th{color:#979fa8;font-size:12px;font-weight:400;text-align:right;padding:0;border-bottom:1px solid #232b33;white-space:nowrap}
+.tt th:first-child,.tt td:first-child{text-align:left}
+.tt td{padding:3px 8px;border-bottom:1px solid #1b232a;text-align:right;white-space:nowrap}
+.irow{display:flex;align-items:center;gap:8px;width:100%;padding:3px 6px;border-radius:3px;min-height:26px;font-size:12px}
+.irow:hover{background:#1b232a}
+</style>
+</helmet>
+<div class="lt" style="{{rootStyle}}">
+<sc-if value="{{isWaiting}}" hint-placeholder-val="{{ false }}"><div style="padding:40px;color:#979fa8">{{waitText}}</div></sc-if>
+<sc-if value="{{isReady}}" hint-placeholder-val="{{ true }}">
+<div style="{{winStyle}}">
+<div style="background:#171e25;height:32px;display:flex;align-items:center;padding:0 4px 0 12px;gap:8px;color:#979fa8;border-bottom:1px solid #232b33;flex:none">
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex:none"><path d="M2 12V6M6 12V2M10 12V8" stroke="#979fa8" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+<span style="color:#e3e7ea;font-weight:600">Szczegóły walki</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{fightLabel}}</span>
+<button aria-label="Zamknij okno szczegółów" style="width:24px;height:24px;border-radius:6px;background:#232b33;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8" stroke="#c3c9cf" stroke-width="1.6"></path></svg></button>
+</div>
+<section style="padding:8px 14px 6px;border-bottom:1px solid #232b33;background:#131a20;flex:none">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:28px">
+<span style="color:#979fa8;font-size:12px;width:124px;flex:none">{{lineTitle}}</span>
+<span style="font-weight:600;white-space:nowrap">{{pinHead}}</span>
+<span style="color:#c3c9cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1">{{pinText}}</span>
+<sc-for list="{{navs}}" as="n" hint-placeholder-count="6"><button class="nav" aria-label="{{n.aria}}" title="{{n.aria}}" onClick="{{n.pick}}">{{n.t}}</button></sc-for>
+</div>
+<div style="{{chartStyle}}">
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="0"><span style="{{l.style}}"><i class="cap" style="{{l.capStyle}}"></i>{{l.t}}</span></sc-for>
+<svg style="{{svgStyle}}" aria-hidden="true"><sc-for list="{{paths}}" as="p" hint-placeholder-count="0"><path d="{{p.d}}" style="{{p.style}}"></path></sc-for></svg>
+<sc-for list="{{deaths}}" as="d" hint-placeholder-count="0"><span class="x" style="{{d.style}}" title="{{d.t}}"></span></sc-for>
+<sc-for list="{{xlabs}}" as="l" hint-placeholder-count="0"><span class="xl" style="{{l.style}}">{{l.t}}</span></sc-for>
+<sc-if value="{{hasRule}}" hint-placeholder-val="{{ false }}"><span style="{{ruleStyle}}"></span></sc-if>
+<span style="{{pinStyle}}"></span>
+<button aria-label="Linia tur: kliknij turę, żeby przypiąć stan po niej" style="{{hovStyle}}" onMouseMove="{{move}}" onMouseLeave="{{leave}}" onClick="{{click}}"></button>
+</div>
+<div style="display:flex;gap:14px;align-items:center;min-height:20px;color:#979fa8;font-size:12px;padding-left:130px">
+<sc-for list="{{legend}}" as="g" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:6px"><i style="{{g.style}}"></i>{{g.t}}</span></sc-for>
+<span style="flex:1"></span><span style="color:#c3c9cf">{{hoverText}}</span>
+</div>
+</section>
+<div style="display:flex;align-items:flex-end;gap:2px;padding:0 12px;border-bottom:1px solid #232b33;flex:none">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="7"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.t}}</button></sc-for>
+<span style="flex:1"></span>
+<span style="color:#979fa8;font-size:12px;padding-bottom:8px">Pokaż:</span>
+<sc-for list="{{sides}}" as="s" hint-placeholder-count="3"><button class="{{s.cls}}" style="margin-bottom:5px" onClick="{{s.pick}}">{{s.t}}</button></sc-for>
+</div>
+<div style="display:flex;flex:1;min-height:0">
+<main style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:10px 14px 14px;overflow:auto">
+<sc-if value="{{hasSwitches}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;flex:none;font-size:12px;color:#979fa8">
+<span style="margin-right:4px">Linia</span><sc-for list="{{lineSwitch}}" as="v" hint-placeholder-count="4"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.t}}</button></sc-for>
+<span style="margin:0 4px 0 14px">Ranking</span><sc-for list="{{rankSwitch}}" as="v" hint-placeholder-count="4"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.t}}</button></sc-for>
+<span style="margin:0 4px 0 14px">Widok</span><sc-for list="{{viewSwitch}}" as="v" hint-placeholder-count="2"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.t}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isOtherTab}}" hint-placeholder-val="{{ false }}">
+<section class="blk"><div style="font-weight:600;margin-bottom:6px">{{otherTitle}}</div><p style="margin:0;color:#979fa8;font-size:12px">Ta zakładka zostaje taka, jak w 0.25.0. Linia nad zakładkami przypina w niej tę samą turę: wykres stawia znacznik przy niej, a Inspektor pokazuje jej stan.</p></section>
+</sc-if>
+<sc-if value="{{isRanking}}" hint-placeholder-val="{{ true }}">
+<section class="blk">
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap">
+<span style="font-weight:600">{{rankTitle}}</span><span style="color:#979fa8;font-size:12px">{{rankSub}}</span>
+<span style="flex:1"></span>
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="4"><button class="{{m.cls}}" onClick="{{m.pick}}">{{m.t}}</button></sc-for>
+</div>
+<sc-if value="{{isTable}}" hint-placeholder-val="{{ false }}">
+<table class="tt"><thead><tr><sc-for list="{{cols}}" as="c" hint-placeholder-count="5"><th><button class="{{c.cls}}" style="padding:4px 8px;width:100%;text-align:inherit" onClick="{{c.pick}}">{{c.t}}</button></th></sc-for></tr></thead>
+<tbody><sc-for list="{{tableRows}}" as="r" hint-placeholder-count="6"><tr style="{{r.style}}"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5"><td style="{{c.style}}"><i class="cap" style="{{c.capStyle}}"></i> {{c.t}}<span style="display:block;font-size:11px;line-height:13px;color:#7fd9a8">{{c.s}}</span></td></sc-for></tr></sc-for></tbody></table>
+</sc-if>
+<sc-if value="{{isRows}}" hint-placeholder-val="{{ true }}">
+<div style="{{groupsStyle}}">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="min-width:0">
+<div style="display:flex;align-items:baseline;gap:8px;padding:0 8px 4px;border-bottom:1px solid #232b33;margin-bottom:4px"><span style="font-weight:600">{{g.t}}</span><span style="color:#979fa8;font-size:12px">{{g.s}}</span></div>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="5">
+<button class="{{r.cls}}" onClick="{{r.pick}}">
+<span style="{{r.barStyle}}"></span><span style="{{r.ghostStyle}}"></span>
+<span style="position:relative;width:22px;color:#979fa8;font-variant-numeric:tabular-nums;flex:none">{{r.rank}}</span>
+<span style="{{r.moveStyle}}">{{r.move}}</span>
+<i class="cap" style="{{r.capStyle}};position:relative"></i>
+<span style="{{r.nameStyle}}">{{r.name}}</span>
+<span style="position:relative;color:#979fa8;font-size:12px;white-space:nowrap">{{r.sub}}</span>
+<span style="{{r.deltaStyle}}">{{r.delta}}</span>
+<span style="position:relative;font-weight:600;font-variant-numeric:tabular-nums;min-width:64px;text-align:right">{{r.value}}</span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<p style="margin:8px 0 0;color:#979fa8;font-size:12px">{{rankNote}}</p>
+</section>
+</sc-if>
+<sc-if value="{{isBoard}}" hint-placeholder-val="{{ false }}">
+<section class="blk">
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><span style="font-weight:600">{{boardTitle}}</span><span style="color:#979fa8;font-size:12px">Każda postać tak, jak stała po tej turze: życie, efekty na niej i to, co dotąd zadała.</span></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{board}}" as="g" hint-placeholder-count="2">
+<div style="min-width:0">
+<div style="color:#979fa8;font-size:12px;margin-bottom:4px">{{g.t}}</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<sc-for list="{{g.cards}}" as="c" hint-placeholder-count="4">
+<button style="{{c.style}}" onClick="{{c.pick}}">
+<div style="display:flex;align-items:center;gap:8px"><i class="cap" style="{{c.capStyle}}"></i><span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.name}}</span><span style="color:#979fa8;font-size:12px">{{c.prof}}</span><span style="flex:1"></span><span style="font-variant-numeric:tabular-nums;font-weight:600">{{c.hp}}</span></div>
+<div style="height:6px;border-radius:3px;background:#232b33;margin:5px 0 5px;overflow:hidden"><div style="{{c.hpStyle}}"></div></div>
+<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:12px;color:#c3c9cf"><sc-for list="{{c.chips}}" as="h" hint-placeholder-count="1"><span class="tag" style="{{h.style}}">{{h.t}}</span></sc-for><span style="flex:1"></span><span style="color:#979fa8">{{c.figures}}</span></div>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{isRankingOrBoard}}" hint-placeholder-val="{{ true }}">
+<section class="blk">
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px"><span style="font-weight:600">{{changeTitle}}</span><span style="color:#979fa8;font-size:12px">Co ta jedna tura dodała do rankingu, bez dzielenia przez nic.</span></div>
+<sc-for list="{{changes}}" as="c" hint-placeholder-count="3"><div class="irow"><i class="cap" style="{{c.capStyle}}"></i><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.t}}</span><span style="font-variant-numeric:tabular-nums;color:#7fd9a8">{{c.v}}</span></div></sc-for>
+<p style="margin:4px 0 0;color:#979fa8;font-size:12px">{{changeNote}}</p>
+</section>
+</sc-if>
+</main>
+<aside style="width:330px;flex:none;border-left:1px solid #232b33;background:#131a20;display:flex;flex-direction:column;overflow:auto;padding:12px 14px;gap:8px">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#979fa8">Inspektor</span><span style="font-size:11px;color:#979fa8;margin-left:auto">stan po turze</span></div>
+<div style="display:flex;align-items:flex-start;gap:8px"><i class="cap" style="{{insp.capStyle}};height:34px;width:4px"></i><div style="min-width:0"><div style="font-size:16px;line-height:22px;font-weight:600">{{insp.title}}</div><div style="color:#979fa8;font-size:12px">{{insp.sub}}</div></div></div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{insp.facts}}" as="f" hint-placeholder-count="4"><div style="display:flex;gap:10px;padding:3px 0;border-bottom:1px solid #1b232a;font-size:12px"><span style="color:#979fa8;flex:none;width:120px">{{f.k}}</span><span style="font-variant-numeric:tabular-nums">{{f.v}}</span></div></sc-for>
+</div>
+<sc-for list="{{insp.sections}}" as="s" hint-placeholder-count="2">
+<div>
+<div style="color:#979fa8;font-size:12px;margin:4px 0">{{s.h}}</div>
+<sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3"><div class="irow"><i class="cap" style="{{r.capStyle}}"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.t}}</span><span style="{{r.vStyle}}">{{r.v}}</span></div></sc-for>
+</div>
+</sc-for>
+</aside>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"line":{"editor":"enum","default":"a","options":["a","b","c","d"]},"rank":{"editor":"enum","default":"a","options":["a","b","c","d"]},"view":{"editor":"enum","default":"ranking","options":["ranking","board"]},"fight":{"editor":"enum","default":"hildur","options":["hildur","amaimon","pvp"]},"turn":{"editor":"int","default":-1},"metric":{"editor":"enum","default":"damageDealt","options":["damageDealt","damageTaken","healthGiven","healthRestored"]},"switches":{"editor":"boolean","default":false},"width":{"editor":"int","default":1360},"height":{"editor":"int","default":980},"$preview":{"width":1360,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fights: null, failed: false, pin: null, hover: null, line: null, rank: null, view: null, metric: null, side: 'all', tab: 'ranking', who: null };
+    this.cache = {};
+  }
+
+  componentDidMount() {
+    fetch('/_blob/17610ce06d81b32fb7408148af14e795')
+      .then((response) => response.json())
+      .then((fights) => this.setState({ fights }))
+      .catch(() => this.setState({ failed: true }));
+  }
+
+  derive(F, key) {
+    if (this.cache[key]) return this.cache[key];
+    const HUE = { m: '#157cd0', h: '#3f8e2b', p: '#bb4a7f', t: '#9d6f00', b: '#008e71', w: '#c2502b' };
+    const people = F.combatants.map((c, i) => ({ ...c, i, ours: c.side === F.readerSide, hue: HUE[c.letter] || '#9299a0' }));
+    const idx = {};
+    people.forEach((p) => { idx[p.id] = p.i; });
+    const N = F.turns.length;
+    const turns = F.turns.map((r, s) => ({ s, who: idx[r[0]], own: r[1], kind: r[2], skill: r[3], target: r[4] == null ? null : idx[r[4]], dmg: r[5], call: r[6], game: r[7] }));
+    // Own turn count of each person standing at each turn of the record.
+    const ownAt = people.map((p) => {
+      const arr = new Array(N).fill(0);
+      let k = 0;
+      for (let s = 0; s < N; s++) { if (turns[s].who === p.i) k = turns[s].own; arr[s] = k; }
+      return arr;
+    });
+    // Health: the last reading at or before each turn, null before the first.
+    const hp = people.map(() => new Array(N).fill(null));
+    const byPerson = people.map(() => []);
+    F.health.forEach((r) => { const i = idx[r[1]]; if (i != null) byPerson[i].push([Math.max(0, r[0]), r[2]]); });
+    byPerson.forEach((rows, i) => {
+      let k = 0;
+      let cur = null;
+      for (let s = 0; s < N; s++) { while (k < rows.length && rows[k][0] <= s) { cur = rows[k][1]; k++; } hp[i][s] = cur; }
+    });
+    const death = people.map((p) => F.deaths[p.id] == null ? null : F.deaths[p.id]);
+    const statuses = people.map(() => []);
+    F.statuses.forEach((r) => { const i = idx[r[0]]; if (i != null) statuses[i].push({ bit: r[1], marks: r[2] }); });
+    const cooldowns = people.map(() => []);
+    F.cooldowns.forEach((r) => { const i = idx[r[0]]; if (i != null) cooldowns[i].push({ skill: r[1], cd: r[2], parts: r[3] }); });
+    const cum = {};
+    Object.keys(F.cumulative).forEach((m) => { cum[m] = F.cumulative[m]; });
+    // Calls: the game's steps, each the turns one payload brought.
+    const calls = [];
+    turns.forEach((T) => {
+      const last = calls[calls.length - 1];
+      if (last && last.call === T.call) { last.to = T.s; } else calls.push({ call: T.call, from: T.s, to: T.s, game: T.game });
+    });
+    this.cache[key] = { F, N, people, idx, turns, ownAt, hp, death, statuses, cooldowns, cum, calls };
+    return this.cache[key];
+  }
+
+  renderVals() {
+    const props = this.props;
+    const st = this.state;
+    const W = parseInt(props.width, 10) || 1360;
+    const H = parseInt(props.height, 10) || 980;
+    if (!st.fights) {
+      return { rootStyle: 'width:' + W + 'px;height:' + H + 'px', isWaiting: true, isReady: false, waitText: st.failed ? 'Nie udało się wczytać danych walk.' : 'Wczytuję walkę…' };
+    }
+    const fightKey = st.fights[props.fight] ? props.fight : 'hildur';
+    const D = this.derive(st.fights[fightKey], fightKey);
+    const { F, N, people, turns, ownAt, hp, death, statuses, cooldowns, cum, calls } = D;
+    const set = (patch) => this.setState(patch);
+    const line = st.line || props.line || 'a';
+    const rank = st.rank || props.rank || 'a';
+    const view = st.view || props.view || 'ranking';
+    const metric = st.metric || props.metric || 'damageDealt';
+    const propTurn = parseInt(props.turn, 10);
+    const pin = st.pin != null ? st.pin : (propTurn >= 0 && propTurn < N ? propTurn : N - 1);
+
+    // Words.
+    const fmt = (n) => {
+      const s = String(Math.round(Math.abs(n)));
+      let out = '';
+      for (let i = 0; i < s.length; i++) { if (i && (s.length - i) % 3 === 0) out += ' '; out += s[i]; }
+      return out;
+    };
+    const STATUS = { speed_up: 'przyspieszenie', swow_down: 'spowolnienie', poisoned: 'zatrucie', fire: 'podpalenie', shock: 'porażenie', wound: 'głęboka rana' };
+    const STATUS_INK = { speed_up: '#0095b9', swow_down: '#753fbb' };
+    const METRIC = { damageDealt: 'Zadane', damageTaken: 'Otrzymane', healthGiven: 'Leczenie dane', healthRestored: 'Leczenie otrzymane' };
+    const METRIC_LOW = { damageDealt: 'zadane', damageTaken: 'otrzymane', healthGiven: 'leczenie dane', healthRestored: 'leczenie otrzymane' };
+    const METRICS = Object.keys(METRIC);
+    const KIND = { blow: 'zwykły cios', step: 'krok', lost: 'tura utracona' };
+    const nameOf = (i) => i == null ? 'nikt' : people[i].name;
+    const capStyle = (i) => 'background:' + (i == null ? '#5d656d' : people[i].hue);
+    const what = (T) => {
+      let w = T.kind === 'skill' ? '„' + T.skill + '”' : KIND[T.kind] || T.kind;
+      if (T.target != null && T.target !== T.who) w += ' → ' + nameOf(T.target);
+      return w;
+    };
+    const turnLine = (T) => nameOf(T.who) + ' · jej ' + T.own + '. tura · ' + what(T) + (T.dmg > 0 ? ' · ' + fmt(T.dmg) : '');
+    const fallenBy = (i, s) => death[i] != null && death[i] <= s;
+    const valueAt = (m, i, s) => s < 0 ? 0 : cum[m][i][s];
+    const deltaAt = (m, i, s) => valueAt(m, i, s) - valueAt(m, i, s - 1);
+    const T = turns[pin];
+
+    // Whom the side filter shows, ours first.
+    const sideOk = (p) => st.side === 'all' || (st.side === 'ours' ? p.ours : !p.ours);
+    const visible = people.filter(sideOk).sort((a, b) => (a.ours === b.ours ? 0 : a.ours ? -1 : 1) || valueAt('damageDealt', b.i, N - 1) - valueAt('damageDealt', a.i, N - 1));
+
+    // The line: geometry shared by every variant.
+    const LG = 130;
+    const CW = W - 28 - LG;
+    const x = (s) => LG + (s / N) * CW;
+    const laneH = 13;
+    const LINE_H = { a: 44, b: 96, c: Math.max(44, visible.length * laneH + 6), d: 44 };
+    const chartH = LINE_H[line];
+    const svgPaths = [];
+    const lanes = [];
+    const legend = [];
+    const rect = (x0, y0, w, h) => 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'h' + Math.max(0.6, w).toFixed(1) + 'v' + h.toFixed(1) + 'h' + (-Math.max(0.6, w)).toFixed(1) + 'Z';
+    const lx = (s) => (s / N) * CW;
+    let pinFrom = pin;
+    let pinTo = pin;
+    if (line === 'a') {
+      const groups = {};
+      turns.forEach((t) => {
+        const key = (t.who == null ? '#5d656d' : people[t.who].hue) + '|' + t.kind;
+        groups[key] = groups[key] || [];
+        groups[key].push(rect(lx(t.s), t.kind === 'lost' ? 18 : 4, lx(1) - 0.4, t.kind === 'lost' ? 12 : 26));
+      });
+      const OPACITY = { skill: 1, blow: 0.55, step: 0.35, lost: 0.25 };
+      Object.keys(groups).forEach((key) => {
+        const [ink, kind] = key.split('|');
+        svgPaths.push({ d: groups[key].join(''), style: 'fill:' + (kind === 'lost' ? '#c3c9cf' : ink) + ';opacity:' + OPACITY[kind] });
+      });
+      lanes.push({ t: 'Tury po kolei', style: 'position:absolute;left:0;top:10px;font-size:12px;color:#979fa8;display:flex;gap:6px;align-items:center', capStyle: 'display:none' });
+      legend.push({ t: 'pełny: umiejętność', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:#c3c9cf' });
+      legend.push({ t: 'blady: zwykły cios', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:#c3c9cf;opacity:.5' });
+      legend.push({ t: 'niski: tura utracona', style: 'display:inline-block;width:14px;height:5px;border-radius:1px;background:#c3c9cf;opacity:.3' });
+      legend.push({ t: 'kolor: profesja', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:linear-gradient(90deg,#157cd0 0 33%,#bb4a7f 33% 66%,#c2502b 66%)' });
+    }
+    if (line === 'b') {
+      const sideSum = (ours, s) => people.filter((p) => p.ours === ours).reduce((n, p) => n + valueAt(metric, p.i, s), 0);
+      const top = Math.max(1, sideSum(true, N - 1), sideSum(false, N - 1));
+      [true, false].forEach((ours) => {
+        let d = 'M0 ' + chartH;
+        for (let s = 0; s < N; s++) {
+          const y = chartH - 4 - (sideSum(ours, s) / top) * (chartH - 10);
+          d += 'L' + lx(s).toFixed(1) + ' ' + y.toFixed(1) + 'L' + lx(s + 1).toFixed(1) + ' ' + y.toFixed(1);
+        }
+        svgPaths.push({ d, style: 'fill:none;stroke-width:2;stroke:' + (ours ? '#6bb5ff' : '#ed9c00') + (ours ? '' : ';stroke-dasharray:5 3') });
+      });
+      lanes.push({ t: 'My ' + fmt(sideSum(true, pin)), style: 'position:absolute;left:0;top:18px;font-size:12px;color:#cfe6ff;display:flex;gap:6px;align-items:center', capStyle: 'background:#6bb5ff' });
+      lanes.push({ t: 'Oni ' + fmt(sideSum(false, pin)), style: 'position:absolute;left:0;top:44px;font-size:12px;color:#ffd27a;display:flex;gap:6px;align-items:center', capStyle: 'background:#ed9c00' });
+      lanes.push({ t: METRIC[metric].toLowerCase() + ', narastająco', style: 'position:absolute;left:0;top:70px;font-size:11px;color:#979fa8', capStyle: 'display:none' });
+      legend.push({ t: 'My: linia ciągła', style: 'display:inline-block;width:18px;height:2px;background:#6bb5ff' });
+      legend.push({ t: 'Oni: przerywana', style: 'display:inline-block;width:18px;height:0;border-top:2px dashed #ed9c00' });
+    }
+    if (line === 'c') {
+      visible.forEach((p, k) => {
+        const y0 = 3 + k * laneH;
+        let d = '';
+        for (let s = 0; s < N; s++) {
+          const v = hp[p.i][s];
+          if (v == null) continue;
+          const h = Math.max(0.8, (v / 100) * (laneH - 3));
+          d += rect(lx(s), y0 + (laneH - 3) - h, lx(1), h);
+        }
+        svgPaths.push({ d, style: 'fill:' + p.hue + ';opacity:.75' });
+        svgPaths.push({ d: 'M0 ' + (y0 + laneH - 2.5) + 'H' + CW, style: 'stroke:#232b33;stroke-width:1' });
+        lanes.push({ t: p.name, style: 'position:absolute;left:0;top:' + (y0 - 2) + 'px;width:124px;font-size:11px;line-height:' + laneH + 'px;color:#c3c9cf;display:flex;gap:5px;align-items:center;white-space:nowrap;overflow:hidden', capStyle: capStyle(p.i) + ';height:9px' });
+      });
+      legend.push({ t: 'wysokość: życie w procentach, gdzie gra je podała', style: 'display:inline-block;width:14px;height:10px;border-radius:1px;background:#c3c9cf;opacity:.75' });
+    }
+    if (line === 'd') {
+      calls.forEach((c, k) => {
+        svgPaths.push({ d: rect(lx(c.from) + 0.5, 6, lx(c.to + 1) - lx(c.from) - 1, 24), style: 'fill:' + (k % 2 ? '#2b353f' : '#232b33') });
+        if (pin >= c.from && pin <= c.to) { pinFrom = c.from; pinTo = c.to; }
+      });
+      let ticks = '';
+      turns.forEach((t) => { ticks += rect(lx(t.s), 26, 0.8, 4); });
+      svgPaths.push({ d: ticks, style: 'fill:#979fa8;opacity:.6' });
+      svgPaths.push({ d: rect(lx(pinFrom), 6, lx(pinTo + 1) - lx(pinFrom), 24), style: 'fill:#1d3a55' });
+      lanes.push({ t: 'Kroki gry', style: 'position:absolute;left:0;top:10px;font-size:12px;color:#979fa8', capStyle: 'display:none' });
+      legend.push({ t: 'pas: to, co przyszło od gry naraz', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:#2b353f;box-shadow:inset 0 0 0 1px #5d656d' });
+      legend.push({ t: 'kreska: tura w nim', style: 'display:inline-block;width:2px;height:10px;background:#979fa8' });
+    }
+    const deathMarks = [];
+    people.forEach((p) => {
+      if (death[p.i] == null) return;
+      if (line === 'c' && !sideOk(p)) return;
+      const k = visible.indexOf(p);
+      const top = line === 'c' && k >= 0 ? 3 + k * laneH + 5 : (line === 'b' ? chartH - 8 : 38);
+      deathMarks.push({ style: 'left:' + (x(death[p.i]) + 2) + 'px;top:' + top + 'px', t: 'poległa: ' + p.name + ' · #' + (death[p.i] + 1) });
+    });
+    const step = N > 200 ? 50 : N > 80 ? 20 : 10;
+    const xlabs = [];
+    if (line === 'd') {
+      const every = Math.max(1, Math.ceil(calls.length / 12));
+      calls.forEach((c, k) => {
+        if (k % every) return;
+        xlabs.push({ t: c.game == null ? 'krok ' + (k + 1) : 'tura gry ' + c.game, style: 'left:' + x(c.from + (c.to - c.from + 1) / 2) + 'px;top:' + (chartH + 1) + 'px' });
+      });
+    } else {
+      for (let s = 0; s < N; s += step) xlabs.push({ t: '#' + (s + 1), style: 'left:' + x(s) + 'px;top:' + (chartH + 1) + 'px' });
+    }
+    const turnAtX = (e) => {
+      const box = e.currentTarget.getBoundingClientRect();
+      const ratio = (e.clientX - box.left) / Math.max(1, box.width);
+      return Math.max(0, Math.min(N - 1, Math.floor(ratio * N)));
+    };
+    const snap = (s) => {
+      if (line !== 'd') return s;
+      const c = calls.find((k) => s >= k.from && s <= k.to);
+      return c ? c.to : s;
+    };
+    const hoverTurn = st.hover;
+    const hoverText = hoverTurn == null ? 'Kliknij linię, żeby przypiąć turę' : (line === 'd' ? 'koniec kroku · ' : '') + '#' + (snap(hoverTurn) + 1) + ' · ' + turnLine(turns[snap(hoverTurn)]);
+
+    // Pinned turn: the header and the steps.
+    const gameWord = T.game == null ? 'gra nie podała numeru tury' : 'tura gry ' + T.game;
+    const pinHead = 'Po turze #' + (pin + 1);
+    const pinText = turnLine(T) + ' · ' + gameWord;
+    const nextDeath = people.map((p) => death[p.i]).filter((s) => s != null && s > pin).sort((a, b) => a - b)[0];
+    const prevDeath = people.map((p) => death[p.i]).filter((s) => s != null && s < pin).sort((a, b) => b - a)[0];
+    const callIndex = calls.findIndex((c) => pin >= c.from && pin <= c.to);
+    const go = (s) => () => set({ pin: Math.max(0, Math.min(N - 1, s)) });
+    const navs = line === 'd'
+      ? [
+        { t: '⇤', aria: 'Pierwszy krok', pick: go(calls[0].to) },
+        { t: '‹ krok', aria: 'Poprzedni krok gry', pick: go(calls[Math.max(0, callIndex - 1)].to) },
+        { t: 'krok ›', aria: 'Następny krok gry', pick: go(calls[Math.min(calls.length - 1, callIndex + 1)].to) },
+        { t: 'Koniec ⇥', aria: 'Koniec walki', pick: go(N - 1) },
+      ]
+      : [
+        { t: '⇤', aria: 'Pierwsza tura', pick: go(0) },
+        { t: '‹', aria: 'Poprzednia tura', pick: go(pin - 1) },
+        { t: '›', aria: 'Następna tura', pick: go(pin + 1) },
+        { t: 'Koniec ⇥', aria: 'Koniec walki', pick: go(N - 1) },
+      ];
+    if (prevDeath != null) navs.splice(1, 0, { t: '‹ ✕', aria: 'Poprzednia śmierć: #' + (prevDeath + 1), pick: go(prevDeath) });
+    if (nextDeath != null) navs.push({ t: '✕ ›', aria: 'Następna śmierć: #' + (nextDeath + 1), pick: go(nextDeath) });
+
+    // Tabs: Ranking first and new; the rest as built in 0.25.0.
+    const TABS = [['ranking', 'Ranking'], ['przeglad', 'Przegląd'], ['umiejetnosci', 'Umiejętności'], ['efekty', 'Efekty'], ['odnowienia', 'Odnowienia'], ['tury', 'Tury'], ['postac', 'Postać']];
+    const tabs = TABS.map(([k, t]) => ({ t, cls: 'tab' + (st.tab === k ? ' on' : '') + (k === 'ranking' ? ' new' : ''), pick: () => set({ tab: k }) }));
+    const sides = [['all', 'Wszyscy'], ['ours', 'My'], ['theirs', 'Oni']].map(([k, t]) => ({ t, cls: 's' + (st.side === k ? ' on' : ''), pick: () => set({ side: k }) }));
+    const isOtherTab = st.tab !== 'ranking';
+    const otherTitle = (TABS.find((t) => t[0] === st.tab) || ['', ''])[1];
+
+    // The ranking after the pinned turn.
+    const metrics = METRICS.map((m) => ({ t: METRIC[m], cls: 'vb' + (m === metric ? ' on' : ''), pick: () => set({ metric: m }) }));
+    const groupsOf = () => {
+      if (st.side !== 'all') return [{ ours: st.side === 'ours', list: visible }];
+      return [{ ours: true, list: visible.filter((p) => p.ours) }, { ours: false, list: visible.filter((p) => !p.ours) }].filter((g) => g.list.length);
+    };
+    const rankIn = (list, s) => {
+      const order = list.slice().sort((a, b) => valueAt(metric, b.i, s) - valueAt(metric, a.i, s));
+      const at = {};
+      order.forEach((p, k) => { at[p.i] = k + 1; });
+      return at;
+    };
+    const groups = groupsOf().map((g) => {
+      const now = rankIn(g.list, pin);
+      const before = rankIn(g.list, pin - 1);
+      const endTop = Math.max(1, ...g.list.map((p) => valueAt(metric, p.i, N - 1)));
+      const nowTop = Math.max(1, ...g.list.map((p) => valueAt(metric, p.i, pin)));
+      const order = rank === 'b'
+        ? g.list.slice().sort((a, b) => valueAt(metric, b.i, N - 1) - valueAt(metric, a.i, N - 1))
+        : g.list.slice().sort((a, b) => now[a.i] - now[b.i]);
+      const total = g.list.reduce((n, p) => n + valueAt(metric, p.i, pin), 0);
+      const rows = order.map((p) => {
+        const v = valueAt(metric, p.i, pin);
+        const dv = deltaAt(metric, p.i, pin);
+        const end = valueAt(metric, p.i, N - 1);
+        const fallen = fallenBy(p.i, pin);
+        const move = before[p.i] - now[p.i];
+        const bar = rank === 'b' ? v / endTop : v / nowTop;
+        const row = {
+          cls: 'rk' + (st.who === p.i || (st.who == null && T.who === p.i) ? ' on' : ''),
+          pick: () => set({ who: p.i }),
+          rank: rank === 'b' ? '' : now[p.i] + '.',
+          move: '', moveStyle: 'display:none',
+          name: p.name, nameStyle: 'position:relative;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis' + (fallen ? ';color:#979fa8;text-decoration:line-through' : ''),
+          capStyle: capStyle(p.i),
+          sub: fallen ? '✕ #' + (death[p.i] + 1) : '',
+          delta: '', deltaStyle: 'display:none',
+          value: fmt(v),
+          barStyle: 'position:absolute;left:0;top:3px;bottom:3px;border-radius:2px;width:' + (bar * 100).toFixed(1) + '%;background:' + p.hue + ';opacity:.28',
+          ghostStyle: 'display:none',
+        };
+        if (rank === 'b') {
+          row.ghostStyle = 'position:absolute;left:0;top:3px;bottom:3px;border-radius:2px;width:' + ((end / endTop) * 100).toFixed(1) + '%;box-shadow:inset 0 0 0 1px ' + p.hue + ';opacity:.7';
+          row.sub = (fallen ? '✕ #' + (death[p.i] + 1) + ' · ' : '') + 'koniec ' + fmt(end);
+        }
+        if (rank === 'c') {
+          row.move = move > 0 ? '▲' + move : move < 0 ? '▼' + (-move) : '';
+          row.moveStyle = 'position:relative;width:30px;flex:none;font-size:12px;font-variant-numeric:tabular-nums;color:' + (move > 0 ? '#7fd9a8' : '#ffb3a8');
+          row.delta = dv > 0 ? '+' + fmt(dv) : '';
+          row.deltaStyle = dv > 0 ? 'position:relative;font-size:12px;line-height:18px;padding:0 6px;border-radius:3px;background:#12332a;color:#7fd9a8;font-variant-numeric:tabular-nums' : 'display:none';
+        }
+        if (rank === 'd') {
+          row.barStyle = 'position:absolute;left:0;top:2px;bottom:2px;width:' + (bar * 100).toFixed(1) + '%;background:' + p.hue + ';opacity:.28';
+        }
+        return row;
+      });
+      return { t: g.ours ? 'My' : 'Oni', s: METRIC_LOW[metric] + ' razem ' + fmt(total), rows };
+    });
+    // The table: four figures at once, sorted by the chosen one.
+    const cols = [['name', 'Postać']].concat(METRICS.map((m) => [m, METRIC[m]])).map(([k, t]) => ({
+      t: t + (k === metric ? ' ▾' : ''), cls: k === metric ? 'on' : '', pick: () => { if (k !== 'name') set({ metric: k }); },
+    }));
+    const tableRows = [];
+    groupsOf().forEach((g) => {
+      if (st.side === 'all') tableRows.push({ style: 'background:#131a20', cells: [{ t: g.ours ? 'My' : 'Oni', s: '', style: 'font-weight:600;padding-top:6px', capStyle: 'display:none' }].concat(METRICS.map((m) => ({ t: fmt(g.list.reduce((n, p) => n + valueAt(m, p.i, pin), 0)), s: '', style: 'color:#979fa8', capStyle: 'display:none' }))) });
+      g.list.slice().sort((a, b) => valueAt(metric, b.i, pin) - valueAt(metric, a.i, pin)).forEach((p) => {
+        const fallen = fallenBy(p.i, pin);
+        tableRows.push({
+          style: (T.who === p.i ? 'background:#1b232a;' : '') + (fallen ? 'color:#979fa8' : ''),
+          cells: [{ t: p.name + (fallen ? '  ✕ #' + (death[p.i] + 1) : ''), s: '', style: 'max-width:260px;overflow:hidden;text-overflow:ellipsis', capStyle: capStyle(p.i) }].concat(METRICS.map((m) => {
+            const dv = deltaAt(m, p.i, pin);
+            return { t: fmt(valueAt(m, p.i, pin)), s: dv > 0 ? '+' + fmt(dv) : '', style: m === metric ? 'font-weight:600' : '', capStyle: 'display:none' };
+          })),
+        });
+      });
+    });
+    const RANK_NOTES = {
+      a: 'A · tabela: cztery ekrany panelu naraz, bo okno jest szerokie. Zielone „+” to tylko ta jedna tura. Klik w nagłówek sortuje.',
+      b: 'B · paski na tle końca walki: obrys to wynik na koniec, wypełnienie stan po tej turze. Kolejność stoi w miejscu, więc przy przewijaniu rosną paski, a nie skaczą wiersze.',
+      c: 'C · ranking z ruchem: kolejność po tej turze, strzałka to zmiana miejsca wobec tury poprzedniej, zielone „+” to wkład tej tury.',
+      d: 'D · jak w panelu: ten sam wiersz i ten sam pasek, tylko przypięty do tury. Punkt odniesienia dla A–C.',
+    };
+
+    // What the pinned turn changed.
+    const changes = [];
+    people.forEach((p) => METRICS.forEach((m) => {
+      const dv = deltaAt(m, p.i, pin);
+      if (dv > 0) changes.push({ t: p.name + ' · ' + METRIC_LOW[m], v: '+' + fmt(dv), capStyle: capStyle(p.i), n: dv });
+    }));
+    changes.sort((a, b) => b.n - a.n);
+    const changeNote = changes.length === 0 ? 'Ta tura nie ruszyła rankingu.' : changes.length > 6 ? 'I jeszcze ' + (changes.length - 6) + ' mniejszych zmian.' : '';
+
+    // The board: everyone as they stood after the pinned turn.
+    const statusAt = (i, s) => {
+      const own = ownAt[i][s];
+      if (own === 0) return [];
+      return statuses[i].filter((l) => l.marks[own - 1] === '2' || l.marks[own - 1] === '1').map((l) => ({ bit: l.bit, sure: l.marks[own - 1] === '2' }));
+    };
+    const board = groupsOf().map((g) => ({
+      t: g.ours ? 'My' : 'Oni',
+      cards: g.list.map((p) => {
+        const v = hp[p.i][pin];
+        const fallen = fallenBy(p.i, pin);
+        return {
+          name: p.name, prof: (p.prof || '') + (p.level ? ' · ' + p.level : ''), capStyle: capStyle(p.i),
+          hp: fallen ? '✕ #' + (death[p.i] + 1) : v == null ? '—' : Math.round(v) + '%',
+          hpStyle: 'height:100%;border-radius:3px;width:' + (fallen ? 0 : v == null ? 0 : v) + '%;background:' + p.hue,
+          chips: statusAt(p.i, pin).map((x) => ({ t: (STATUS[x.bit] || '[' + x.bit + ']') + (x.sure ? '' : ' ?'), style: STATUS_INK[x.bit] ? 'box-shadow:inset 0 0 0 1px ' + STATUS_INK[x.bit] : 'box-shadow:inset 0 0 0 1px #d26100' })),
+          figures: 'zadane ' + fmt(valueAt('damageDealt', p.i, pin)),
+          style: 'display:block;width:100%;background:#0f161d;border-radius:6px;padding:6px 8px;' + (T.who === p.i ? 'box-shadow:inset 0 0 0 1px #838a93;' : '') + (fallen ? 'opacity:.55' : ''),
+          pick: () => set({ who: p.i }),
+        };
+      }),
+    }));
+
+    // The inspector: the pinned turn, and where everyone stood after it.
+    const who = T.who;
+    const own = T.own;
+    const cdRows = (cooldowns[who] || []).map((l) => {
+      const part = l.parts.find((x) => x[1] <= own && own <= x[2]);
+      if (!part) return null;
+      const PART = { ready: 'gotowa', used: 'użyta teraz', early: 'użyta przed końcem odnowienia', waiting: 'gotowa za ' + (part[2] - own + 1) };
+      return { t: l.skill, v: PART[part[0]] || part[0], capStyle: 'background:#5d656d', vStyle: 'color:' + (part[0] === 'ready' ? '#ffd27a' : '#c3c9cf') + ';white-space:nowrap' };
+    }).filter((r) => r);
+    const onHer = statusAt(who, pin).map((x) => ({ t: STATUS[x.bit] || '[' + x.bit + ']', v: x.sure ? 'stoi' : 'zmienił się w tej paczce', capStyle: 'background:' + (STATUS_INK[x.bit] || '#d26100'), vStyle: 'color:#c3c9cf' }));
+    const lifeRows = visible.map((p) => {
+      const v = hp[p.i][pin];
+      const fallen = fallenBy(p.i, pin);
+      return { t: p.name, v: fallen ? '✕ poległa #' + (death[p.i] + 1) : v == null ? '—' : Math.round(v) + '%', capStyle: capStyle(p.i), vStyle: 'font-variant-numeric:tabular-nums;color:' + (fallen ? '#ffb3a8' : '#c3c9cf') };
+    });
+    const insp = {
+      title: '#' + (pin + 1) + ' · ' + nameOf(who),
+      sub: 'jej ' + own + '. tura · ' + gameWord,
+      capStyle: capStyle(who),
+      facts: [
+        { k: 'Zrobiła', v: T.kind === 'skill' ? T.skill : KIND[T.kind] },
+        { k: 'W kogo', v: T.target == null ? '—' : nameOf(T.target) },
+        { k: 'Obrażenia w turze', v: fmt(T.dmg) },
+        { k: 'Poległych dotąd', v: String(people.filter((p) => fallenBy(p.i, pin)).length) },
+      ],
+      sections: [
+        { h: 'Życie po tej turze', rows: lifeRows },
+        { h: 'Na niej stoi', rows: onHer.length ? onHer : [{ t: 'nic', v: '', capStyle: 'background:#232b33', vStyle: '' }] },
+        { h: 'Jej odnowienia', rows: cdRows.length ? cdRows : [{ t: 'żadnej umiejętności z jednym odnowieniem', v: '', capStyle: 'background:#232b33', vStyle: '' }] },
+      ],
+    };
+
+    // Layout.
+    const switchesOn = props.switches === true || props.switches === 'true';
+    const pinX = line === 'd' ? x(pinFrom) : x(pin);
+    const pinW = line === 'd' ? Math.max(2, x(pinTo + 1) - x(pinFrom)) : Math.max(2, CW / N);
+    const LINE_TITLE = { a: 'Linia tur · A', b: 'Linia tur · B', c: 'Linia tur · C', d: 'Linia tur · D' };
+    const SW = (list, cur, key) => list.map(([k, t]) => ({ t, cls: 'vb' + (cur === k ? ' on' : ''), pick: () => set({ [key]: k, hover: null }) }));
+    return {
+      rootStyle: 'width:' + W + 'px;height:' + H + 'px;padding:0',
+      isWaiting: false,
+      isReady: true,
+      winStyle: 'width:' + W + 'px;height:' + H + 'px;background:#0f161d;border:1px solid #232b33;border-radius:8px;overflow:hidden;display:flex;flex-direction:column',
+      fightLabel: F.label,
+      lineTitle: LINE_TITLE[line],
+      pinHead,
+      pinText,
+      navs,
+      chartStyle: 'position:relative;height:' + (chartH + 16) + 'px;margin-top:4px',
+      svgStyle: 'position:absolute;left:' + LG + 'px;top:0;width:' + CW + 'px;height:' + chartH + 'px;overflow:visible',
+      lanes,
+      paths: svgPaths,
+      deaths: deathMarks,
+      xlabs,
+      hasRule: hoverTurn != null,
+      ruleStyle: 'position:absolute;top:0;width:1px;height:' + chartH + 'px;background:#e3e7ea;opacity:.6;pointer-events:none;z-index:4;left:' + (hoverTurn == null ? 0 : x(snap(hoverTurn) + 0.5)) + 'px',
+      pinStyle: 'position:absolute;top:-2px;height:' + (chartH + 4) + 'px;left:' + pinX + 'px;width:' + pinW + 'px;box-shadow:0 0 0 1.5px #6bb5ff;border-radius:2px;pointer-events:none;z-index:4' + (line === 'd' ? '' : ';background:rgb(107 181 255/35%)'),
+      hovStyle: 'position:absolute;left:' + LG + 'px;top:0;width:' + CW + 'px;height:' + chartH + 'px;cursor:crosshair;z-index:5',
+      move: (e) => { const s = turnAtX(e); if (s !== st.hover) set({ hover: s }); },
+      leave: () => set({ hover: null }),
+      click: (e) => set({ pin: snap(turnAtX(e)) }),
+      legend,
+      hoverText,
+      tabs,
+      sides,
+      hasSwitches: switchesOn,
+      lineSwitch: SW([['a', 'A pasek'], ['b', 'B krzywe'], ['c', 'C życie'], ['d', 'D kroki gry']], line, 'line'),
+      rankSwitch: SW([['a', 'A tabela'], ['b', 'B koniec w tle'], ['c', 'C z ruchem'], ['d', 'D jak panel']], rank, 'rank'),
+      viewSwitch: SW([['ranking', 'Ranking'], ['board', 'Plansza']], view, 'view'),
+      isOtherTab,
+      otherTitle,
+      isRanking: !isOtherTab && view === 'ranking',
+      isBoard: !isOtherTab && view === 'board',
+      isRankingOrBoard: !isOtherTab,
+      rankTitle: 'Ranking po turze #' + (pin + 1),
+      rankSub: pin === N - 1 ? 'koniec walki: te same liczby, co w panelu' : 'narastająco, od pierwszej tury do tej',
+      metrics: rank === 'a' ? [] : metrics,
+      isTable: rank === 'a',
+      isRows: rank !== 'a',
+      cols,
+      tableRows,
+      groupsStyle: 'display:grid;gap:14px;grid-template-columns:repeat(' + (rank === 'd' ? 1 : groups.length) + ',minmax(0,1fr))' + (rank === 'd' ? ';max-width:360px' : ''),
+      groups,
+      rankNote: RANK_NOTES[rank],
+      boardTitle: 'Plansza po turze #' + (pin + 1),
+      board,
+      changeTitle: 'Tura #' + (pin + 1) + ' w rankingu',
+      changes: changes.slice(0, 6),
+      changeNote,
+      insp,
+    };
+  }
+}
+</script>
+</body>
+</html>

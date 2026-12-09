@@ -1,0 +1,271 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-09T14:10:00Z"
+ },
+ "title": "Linia tur",
+ "launch": {
+  "view": "canvas",
+  "page": "okno"
+ },
+ "pages": [
+  {
+   "id": "okno",
+   "name": "Okno"
+  },
+  {
+   "id": "linia",
+   "name": "Linia"
+  },
+  {
+   "id": "ranking",
+   "name": "Ranking"
+  },
+  {
+   "id": "stan",
+   "name": "Stan tury"
+  },
+  {
+   "id": "silnik",
+   "name": "Silnik"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "okno",
+   "title": "Main — okno z linią tur nad zakładkami i rankingiem po turze (Hildur, koniec walki)",
+   "is_interactive": true
+  },
+  "Linia-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "linia",
+   "title": "Linia A · pasek tur w kolorach profesji (Hildur, #151)",
+   "is_interactive": true
+  },
+  "Linia-B.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "linia",
+   "title": "Linia B · narastające krzywe My / Oni (Amaimon, #201)",
+   "is_interactive": true
+  },
+  "Linia-C.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "linia",
+   "title": "Linia C · pasy życia każdej postaci (Hildur, #121)",
+   "is_interactive": true
+  },
+  "Linia-D.dc.html": {
+   "x": 0,
+   "y": 1100,
+   "w": 1360,
+   "h": 980,
+   "page": "linia",
+   "title": "Linia D · kroki gry, przypięcie na końcu kroku (Amaimon)",
+   "is_interactive": true
+  },
+  "Linia-D-pvp.dc.html": {
+   "x": 1440,
+   "y": 1100,
+   "w": 1360,
+   "h": 980,
+   "page": "linia",
+   "title": "Linia D w PvP · 43 tury w 3 krokach gry",
+   "is_interactive": true
+  },
+  "Ranking-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "ranking",
+   "title": "Ranking A · tabela czterech miar naraz (Hildur, #151)",
+   "is_interactive": true
+  },
+  "Ranking-B.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "ranking",
+   "title": "Ranking B · stan po turze na tle końca walki",
+   "is_interactive": true
+  },
+  "Ranking-C.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "ranking",
+   "title": "Ranking C · kolejność po turze i ruch miejsc",
+   "is_interactive": true
+  },
+  "Ranking-D.dc.html": {
+   "x": 4320,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "ranking",
+   "title": "Ranking D · jak w panelu, przypięty do tury",
+   "is_interactive": true
+  },
+  "Stan-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "stan",
+   "title": "Stan A · Inspektor po turze, w której ktoś poległ (Amaimon, #316)",
+   "is_interactive": true
+  },
+  "Stan-B.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "stan",
+   "title": "Stan B · plansza: każda postać po tej turze",
+   "is_interactive": true
+  },
+  "Linia.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "silnik",
+   "title": "Silnik — Linia.dc.html, osadzany przez wszystkie arkusze",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Linia-A.dc.html",
+  "Linia-B.dc.html",
+  "Linia-C.dc.html",
+  "Linia-D.dc.html",
+  "Linia-D-pvp.dc.html",
+  "Ranking-A.dc.html",
+  "Ranking-B.dc.html",
+  "Ranking-C.dc.html",
+  "Ranking-D.dc.html",
+  "Stan-A.dc.html",
+  "Stan-B.dc.html",
+  "Linia.dc.html"
+ ],
+ "notes": {
+  "t-okno": {
+   "x": 0,
+   "y": -300,
+   "text": "Linia tur i ranking po turze",
+   "page": "okno",
+   "kind": "title1",
+   "maxW": 2900
+  },
+  "n-jak": {
+   "x": 1440,
+   "y": 0,
+   "text": "Jak to działa\n\nLinia nad zakładkami przypina jedną turę dla całego okna. Ranking (nowa, pierwsza zakładka) i Inspektor pokazują stan po niej. Pozostałe zakładki zostają jak w 0.25.0, a ich wykresy stawiają znacznik przy tej samej turze.\n\nDomyślnie przypięty jest koniec walki, czyli te same liczby, co w panelu. ⇤ ‹ › Koniec ⇥ idą turą, ‹ ✕ i ✕ › skaczą do śmierci. Nad rankingiem są przełączniki wariantów linii, rankingu i widoku.",
+   "page": "okno",
+   "w": 460,
+   "fill": "blue"
+  },
+  "n-teraz": {
+   "x": 1960,
+   "y": 0,
+   "text": "Teraz (0.25.0)\n\nOkno ma oś tur na każdym wykresie i przypina turę w Inspektorze: kto, co, w kogo, życie po turze. Ranking ma tylko z całej walki, a ranking panelu stoi osobno.\n\nWcześniejsza runda: płótno „szczegóły walki”.",
+   "page": "okno",
+   "w": 420
+  },
+  "n-skad": {
+   "x": 1440,
+   "y": 640,
+   "text": "Skąd liczby\n\ndesign/linia-tur/measure.ts, 2026-12-09, trzy nagrania: Hildur 08-06, Amaimon 09-21 i PvP 08-12. Tury liczy replayFightTurns na znacznikach paczek, jak runtime. Ranking po turze to tallyFightStatistics na zdarzeniach do końca tej tury, a leczenie stron jest wymierzone na całej walce, jak w panelu.\n\nAsercja: ranking po ostatniej turze to liczby panelu, co do punktu, w każdej z trzech walk. Żaden wynik nie maleje z turą.",
+   "page": "okno",
+   "w": 460,
+   "fill": "green"
+  },
+  "t-linia": {
+   "x": 0,
+   "y": -300,
+   "text": "Linia: cztery sposoby",
+   "page": "linia",
+   "kind": "title1",
+   "maxW": 4240
+  },
+  "n-linia": {
+   "x": 2880,
+   "y": 1100,
+   "text": "A: pasek, jedna kreska na turę w kolejności zapisu. Kolor to profesja, a jasność i wysokość mówią, czym była tura. Najgęstszy, ale nic nie mówi o wyniku.\n\nB: krzywe narastające stron My i Oni dla wybranej miary. Widać, kiedy walka się przechyla.\n\nC: pasy życia każdej postaci i ✕ śmierci. Widać, kto kiedy był nisko.\n\nD: kroki gry, czyli to, co gra przysłała naraz. Klik przypina koniec kroku, bo tylko tam maska efektów i życie są pewne. W PvP 08-12 to 3 kroki na 43 tury, a gra nie podała numeru tury, więc przypiąć można tylko 3 miejsca. Hildur ma 102 kroki, Amaimon 126.",
+   "page": "linia",
+   "w": 520
+  },
+  "t-ranking": {
+   "x": 0,
+   "y": -300,
+   "text": "Ranking po turze: cztery sposoby",
+   "page": "ranking",
+   "kind": "title1",
+   "maxW": 5680
+  },
+  "n-ranking": {
+   "x": 0,
+   "y": 1100,
+   "text": "A: cztery ekrany panelu naraz (zadane, otrzymane, leczenie dane i otrzymane), bo okno jest szerokie. „+” pod liczbą to tylko ta jedna tura.\n\nB: wypełnienie to stan po turze, obrys to koniec walki. Kolejność stoi, więc przewijanie zmienia paski, a nie przestawia wierszy.\n\nC: kolejność po turze. Strzałka to zmiana miejsca wobec poprzedniej tury, zielone „+” to wkład tej tury.\n\nD: wiersz panelu, przypięty do tury. To punkt odniesienia.",
+   "page": "ranking",
+   "w": 560
+  },
+  "t-stan": {
+   "x": 0,
+   "y": -300,
+   "text": "Stan po kliknięciu",
+   "page": "stan",
+   "kind": "title1",
+   "maxW": 2800
+  },
+  "n-stan": {
+   "x": 2880,
+   "y": 0,
+   "text": "A: Inspektor po prawej. Pokazuje turę, życie wszystkich po niej, efekty na postaci, która miała turę, i jej odnowienia. Ranking zostaje w środku.\n\nB: plansza w środku. Każda postać ma życie, efekty i to, co dotąd zadała, a obok jest Inspektor. Bliżej tego, co widać w oknie walki gry.\n\nŻycie przed pierwszym odczytem to „—”, bo gra go nie podała. Efekt, który zmienił się w środku paczki, ma znak zapytania.",
+   "page": "stan",
+   "w": 460
+  },
+  "t-odmowy": {
+   "x": 0,
+   "y": 1200,
+   "text": "Czego runda nie robi",
+   "page": "okno",
+   "kind": "title1",
+   "maxW": 2900
+  },
+  "n-odmowy": {
+   "x": 0,
+   "y": 1500,
+   "text": "• Nie ma licznika tur walki. Nagłówek mówi „Po turze #N”, nigdy „z 289” (CONTEXT.md, Turn).\n• Nie ma udziału na turę ani tempa. „+X” to wkład jednej tury, a nic nie jest dzielone przez tury.\n• Kolor nigdy nie stoi sam. A ma też jasność i wysokość, B linię ciągłą i przerywaną, a poległa postać ma ✕ i przekreślenie.\n• Nie ma żywej walki. Okno otwiera się tylko dla zakończonej (ADR 0058).\n• Nie ma prozy gry. Nazwy umiejętności są tymi, które gra przysyła w walce.",
+   "page": "okno",
+   "w": 640,
+   "fill": "red"
+  },
+  "n-otwarte": {
+   "x": 720,
+   "y": 1500,
+   "text": "Otwarte\n\nHildur: w 4 z 289 tur wzrost zadanych przez postać w jej turze różni się od obrażeń tury, które liczy rdzeń (fight-turns.ts). Ranking liczy wszystko, co ta postać zadała w tej turze, a rdzeń tylko jej ciosy. Przyczyna nie jest ustalona. W Amaimonie i PvP wszystkie tury się zgadzają.",
+   "page": "okno",
+   "w": 520,
+   "fill": "orange"
+  }
+ },
+ "designSystems": []
+}
