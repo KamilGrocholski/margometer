@@ -16974,6 +16974,11 @@ suite's material.
 - `TODO.md`
 - `deno.json`
 - `deno.lock`
+- `design/linia-tur/Dziesiec-Linia-C.dc.html`
+- `design/linia-tur/Dziesiec-Main.dc.html`
+- `design/linia-tur/Dziesiec-Przebieg.dc.html`
+- `design/linia-tur/Dziesiec-Ranking-B.dc.html`
+- `design/linia-tur/Dziesiec-Stan-B.dc.html`
 - `design/linia-tur/Linia-A.dc.html`
 - `design/linia-tur/Linia-B.dc.html`
 - `design/linia-tur/Linia-C.dc.html`
@@ -16981,6 +16986,14 @@ suite's material.
 - `design/linia-tur/Linia-D.dc.html`
 - `design/linia-tur/Linia.dc.html`
 - `design/linia-tur/Main.dc.html`
+- `design/linia-tur/Podswietlenie-Postac.dc.html`
+- `design/linia-tur/Podswietlenie-Tura.dc.html`
+- `design/linia-tur/Podswietlenie-Wiersz.dc.html`
+- `design/linia-tur/Przebieg-A.dc.html`
+- `design/linia-tur/Przebieg-B.dc.html`
+- `design/linia-tur/Przebieg-C.dc.html`
+- `design/linia-tur/Przebieg-My.dc.html`
+- `design/linia-tur/Przebieg-Oni.dc.html`
 - `design/linia-tur/README.md`
 - `design/linia-tur/Ranking-A.dc.html`
 - `design/linia-tur/Ranking-B.dc.html`
@@ -16988,6 +17001,9 @@ suite's material.
 - `design/linia-tur/Ranking-D.dc.html`
 - `design/linia-tur/Stan-A.dc.html`
 - `design/linia-tur/Stan-B.dc.html`
+- `design/linia-tur/Zestaw-Dziesiec.dc.html`
+- `design/linia-tur/Zestaw-Przebieg.dc.html`
+- `design/linia-tur/Zestaw-Ranking.dc.html`
 - `design/linia-tur/canvas.json`
 - `design/linia-tur/measure.ts`
 - `design/linia-tur/measured.json`

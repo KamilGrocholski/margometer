@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Podświetlenie — wiersz wykresu pod kursorem</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#11161b}
+</style>
+</helmet>
+<div style="width:1360px;height:980px;background:#11161b;font-family:system-ui,sans-serif;color:#e3e7ea">
+<dc-import name="Linia" line="b" tab="przebieg" chart="a" fight="hildur" turn="150" hover-figure="damageTaken" hint-size="1360px,980px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -5,6 +5,10 @@
  * with the casts sized over the whole fight, as the panel sizes them. Written to `measured.json`,
  * which the canvas loads. Run by hand; it overwrites the dated snapshot, so take a copy first.
  *
+ * A fight `deno task fight:fabricate` made, where one stands at its path, is walked the same way
+ * and written beside it under `fabricated/`, which git does not carry: its figures are invented,
+ * and the canvas draws it only to show how twenty combatants fit.
+ *
  *     deno run --no-lock -A design/linia-tur/measure.ts
  */
 import { assert, assertStrictEquals } from "@std/assert";
@@ -15,7 +19,8 @@ import { addEventTurns, lookupTurnOpener, NO_TURN_STANDING } from "#/src/core/tu
 import { BATTLE_EVENT } from "#/src/core/battle-event.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
-import { PROFESSION_WORD_BY_KEY } from "#/src/ui/panel-words.ts";
+import { LEGENDARY_BONUS_WORD_BY_KEY, PROFESSION_WORD_BY_KEY } from "#/src/ui/panel-words.ts";
+import { countLegendaryBonuses } from "#/src/core/legendary-standing.ts";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const FIGHTS = [
@@ -34,15 +39,40 @@ const FIGHTS = [
         label: "PvP tancerz vs wojownik · 2026-08-12",
         file: "captures/2026-08-12-experimental-tancerz-vs-wojownik-1781609507010-none.json",
     },
+    {
+        key: "dziesiec",
+        label: "10 vs 10 · walka zmyślona, tylko do układu",
+        file: "fabricated/10v10-linia.json",
+    },
 ];
-const METRICS = ["damageDealt", "damageTaken", "healthGiven", "healthRestored"] as const;
+const FABRICATED_PREFIX = "fabricated/";
+const FABRICATED_OUTPUT = "fabricated/linia-tur-measured.json";
+const METRICS = [
+    "damageDealt",
+    "damageTaken",
+    "healthGiven",
+    "healthRestored",
+    "damageDealtAbsorbed",
+    "damagePrevented",
+    "blowsCritical",
+] as const;
 const tables = {
     cooldownsBySkillId: indexCooldownsBySkillId(FROZEN_SKILL_COOLDOWNS.skills),
     statusNames: FROZEN_STATUS_BITS.bits,
 };
 const out: Record<string, unknown> = {};
+const outFabricated: Record<string, unknown> = {};
 
 for (const spec of FIGHTS) {
+    const isFabricated = spec.file.startsWith(FABRICATED_PREFIX);
+    if (isFabricated) {
+        try {
+            Deno.statSync(ROOT + spec.file);
+        } catch {
+            console.log(spec.key, "skipped:", spec.file, "is not there");
+            continue;
+        }
+    }
     const started = performance.now();
     const fight = readRecordingFile(ROOT + spec.file);
     const steps = replayRecordedSteps(fight);
@@ -126,10 +156,36 @@ for (const spec of FIGHTS) {
             : row[turnIndex - 1]!;
         if (row[turnIndex]! - before === turn.damageDealt) openerAgrees += 1;
     }
+    // The legendary bonuses each turn fired: the core's count over that turn's events alone.
+    const legendary: [number, number, string, number][] = [];
+    const legendaryWhole = new Map<string, number>();
+    for (const [turnIndex] of turns.entries()) {
+        const start = turnStarts[turnIndex]!;
+        const end = turnStarts[turnIndex + 1] ?? events.length;
+        const tally = countLegendaryBonuses(events.slice(start, end));
+        for (const [holderId, countByKey] of tally.byHolderId) {
+            for (const [key, count] of countByKey) {
+                legendary.push([turnIndex, holderId, key, count]);
+                const whole = `${holderId} ${key}`;
+                legendaryWhole.set(whole, (legendaryWhole.get(whole) ?? 0) + count);
+            }
+        }
+    }
+    {
+        const tally = countLegendaryBonuses(events.slice(turnStarts[0] ?? 0));
+        let checked = 0;
+        for (const [holderId, countByKey] of tally.byHolderId) {
+            for (const [key, count] of countByKey) {
+                assertStrictEquals(legendaryWhole.get(`${holderId} ${key}`), count, `${key} by turn`);
+                checked += 1;
+            }
+        }
+        assertStrictEquals(checked, legendaryWhole.size, "no bonus is counted in a turn alone");
+    }
     const beforeFirstDealt = [...beforeFirst.byCombatantId.values()]
         .reduce((total, figures) => total + figures.damageDealt + figures.healthGiven, 0);
 
-    out[spec.key] = {
+    (isFabricated ? outFabricated : out)[spec.key] = {
         label: spec.label,
         file: spec.file,
         readerSide: view.readerSide,
@@ -160,6 +216,12 @@ for (const spec of FIGHTS) {
             ];
         }),
         cumulative,
+        legendary,
+        legendaryWords: Object.fromEntries(
+            [...new Set(legendary.map((row) => row[2]))].map((
+                key,
+            ) => [key, LEGENDARY_BONUS_WORD_BY_KEY.get(key) ?? null]),
+        ),
         health: fightTurns.healthReadings.map((
             reading,
         ) => [reading.turnIndex, reading.combatantId, reading.healthPercent]),
@@ -190,6 +252,8 @@ for (const spec of FIGHTS) {
         `${openerAgrees}/${turns.length}`,
         "figures before the first turn",
         beforeFirstDealt,
+        "legendary firings",
+        legendary.reduce((total, row) => total + row[3], 0),
         "calls with a game turn",
         gameTurnByStep.filter((ordinal) => ordinal !== null).length,
         "ms",
@@ -197,3 +261,6 @@ for (const spec of FIGHTS) {
     );
 }
 Deno.writeTextFileSync(new URL("./measured.json", import.meta.url), JSON.stringify(out));
+if (Object.keys(outFabricated).length > 0) {
+    Deno.writeTextFileSync(ROOT + FABRICATED_OUTPUT, JSON.stringify(outFabricated));
+}

@@ -58,7 +58,7 @@ body{margin:0;background:#11161b}
 <sc-for list="{{navs}}" as="n" hint-placeholder-count="6"><button class="nav" aria-label="{{n.aria}}" title="{{n.aria}}" onClick="{{n.pick}}">{{n.t}}</button></sc-for>
 </div>
 <div style="{{chartStyle}}">
-<sc-for list="{{lanes}}" as="l" hint-placeholder-count="0"><span style="{{l.style}}"><i class="cap" style="{{l.capStyle}}"></i>{{l.t}}</span></sc-for>
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="0"><button style="{{l.style}}" onClick="{{l.pick}}" onMouseEnter="{{l.enter}}" onMouseLeave="{{l.leave}}"><i class="cap" style="{{l.capStyle}}"></i>{{l.t}}</button></sc-for>
 <svg style="{{svgStyle}}" aria-hidden="true"><sc-for list="{{paths}}" as="p" hint-placeholder-count="0"><path d="{{p.d}}" style="{{p.style}}"></path></sc-for></svg>
 <sc-for list="{{deaths}}" as="d" hint-placeholder-count="0"><span class="x" style="{{d.style}}" title="{{d.t}}"></span></sc-for>
 <sc-for list="{{xlabs}}" as="l" hint-placeholder-count="0"><span class="xl" style="{{l.style}}">{{l.t}}</span></sc-for>
@@ -66,7 +66,7 @@ body{margin:0;background:#11161b}
 <span style="{{pinStyle}}"></span>
 <button aria-label="Linia tur: kliknij turę, żeby przypiąć stan po niej" style="{{hovStyle}}" onMouseMove="{{move}}" onMouseLeave="{{leave}}" onClick="{{click}}"></button>
 </div>
-<div style="display:flex;gap:14px;align-items:center;min-height:20px;color:#979fa8;font-size:12px;padding-left:130px">
+<div style="display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;min-height:20px;color:#979fa8;font-size:12px;padding-left:130px">
 <sc-for list="{{legend}}" as="g" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:6px"><i style="{{g.style}}"></i>{{g.t}}</span></sc-for>
 <span style="flex:1"></span><span style="color:#c3c9cf">{{hoverText}}</span>
 </div>
@@ -89,16 +89,35 @@ body{margin:0;background:#11161b}
 <sc-if value="{{isOtherTab}}" hint-placeholder-val="{{ false }}">
 <section class="blk"><div style="font-weight:600;margin-bottom:6px">{{otherTitle}}</div><p style="margin:0;color:#979fa8;font-size:12px">Ta zakładka zostaje taka, jak w 0.25.0. Linia nad zakładkami przypina w niej tę samą turę: wykres stawia znacznik przy niej, a Inspektor pokazuje jej stan.</p></section>
 </sc-if>
+<sc-if value="{{isCourse}}" hint-placeholder-val="{{ false }}">
+<section class="blk">
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap">
+<span style="font-weight:600">{{course.title}}</span><span style="color:#979fa8;font-size:12px">{{course.sub}}</span>
+<span style="flex:1"></span>
+<sc-for list="{{course.variants}}" as="v" hint-placeholder-count="3"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.t}}</button></sc-for>
+</div>
+<div style="{{course.boxStyle}}">
+<sc-for list="{{course.rows}}" as="r" hint-placeholder-count="8"><div style="{{r.style}}"><button style="{{r.labelStyle}}" onClick="{{r.pick}}" onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}"><span style="font-weight:600;font-size:12px;line-height:15px">{{r.t}}</span><span style="color:#979fa8;font-size:11px;line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.s}}</span></button><svg style="{{r.svgStyle}}" aria-hidden="true"><sc-for list="{{r.paths}}" as="p" hint-placeholder-count="0"><path d="{{p.d}}" style="{{p.style}}"></path></sc-for></svg></div></sc-for>
+<sc-for list="{{course.xlabs}}" as="l" hint-placeholder-count="0"><span class="xl" style="{{l.style}}">{{l.t}}</span></sc-for>
+<span style="{{course.pinStyle}}"></span>
+<sc-if value="{{course.hasRule}}" hint-placeholder-val="{{ false }}"><span style="{{course.ruleStyle}}"></span></sc-if>
+<button aria-label="Przebieg walki: kliknij turę, żeby przypiąć stan po niej" style="{{course.hovStyle}}" onMouseMove="{{course.move}}" onMouseLeave="{{course.leave}}" onClick="{{course.click}}"></button>
+</div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:6px;color:#c3c9cf;font-size:12px"><sc-for list="{{course.legend}}" as="g" hint-placeholder-count="2"><span style="display:inline-flex;align-items:center;gap:6px"><i style="{{g.style}}"></i>{{g.t}}</span></sc-for></div>
+<div style="margin-top:6px;background:#0f161d;border-radius:3px;padding:4px 8px;font-size:12px;color:#c3c9cf;min-height:26px"><span style="color:#979fa8">{{course.readoutLead}}</span> {{course.readout}}</div>
+<p style="margin:6px 0 0;color:#979fa8;font-size:12px">{{course.note}}</p>
+</section>
+</sc-if>
 <sc-if value="{{isRanking}}" hint-placeholder-val="{{ true }}">
 <section class="blk">
 <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap">
 <span style="font-weight:600">{{rankTitle}}</span><span style="color:#979fa8;font-size:12px">{{rankSub}}</span>
 <span style="flex:1"></span>
-<sc-for list="{{metrics}}" as="m" hint-placeholder-count="4"><button class="{{m.cls}}" onClick="{{m.pick}}">{{m.t}}</button></sc-for>
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="4"><button class="{{m.cls}}" onClick="{{m.pick}}" onMouseEnter="{{m.enter}}" onMouseLeave="{{m.leave}}">{{m.t}}</button></sc-for>
 </div>
 <sc-if value="{{isTable}}" hint-placeholder-val="{{ false }}">
-<table class="tt"><thead><tr><sc-for list="{{cols}}" as="c" hint-placeholder-count="5"><th><button class="{{c.cls}}" style="padding:4px 8px;width:100%;text-align:inherit" onClick="{{c.pick}}">{{c.t}}</button></th></sc-for></tr></thead>
-<tbody><sc-for list="{{tableRows}}" as="r" hint-placeholder-count="6"><tr style="{{r.style}}"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5"><td style="{{c.style}}"><i class="cap" style="{{c.capStyle}}"></i> {{c.t}}<span style="display:block;font-size:11px;line-height:13px;color:#7fd9a8">{{c.s}}</span></td></sc-for></tr></sc-for></tbody></table>
+<table class="tt"><thead><tr><sc-for list="{{cols}}" as="c" hint-placeholder-count="5"><th><button class="{{c.cls}}" style="padding:4px 8px;width:100%;text-align:inherit" onClick="{{c.pick}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{c.leave}}">{{c.t}}</button></th></sc-for></tr></thead>
+<tbody><sc-for list="{{tableRows}}" as="r" hint-placeholder-count="6"><tr style="{{r.style}}" onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5"><td style="{{c.style}}"><i class="cap" style="{{c.capStyle}}"></i><span style="{{c.markStyle}}">{{c.mark}}</span> {{c.t}}<span style="display:block;font-size:11px;line-height:13px;color:#7fd9a8">{{c.s}}</span></td></sc-for></tr></sc-for></tbody></table>
 </sc-if>
 <sc-if value="{{isRows}}" hint-placeholder-val="{{ true }}">
 <div style="{{groupsStyle}}">
@@ -106,13 +125,14 @@ body{margin:0;background:#11161b}
 <div style="min-width:0">
 <div style="display:flex;align-items:baseline;gap:8px;padding:0 8px 4px;border-bottom:1px solid #232b33;margin-bottom:4px"><span style="font-weight:600">{{g.t}}</span><span style="color:#979fa8;font-size:12px">{{g.s}}</span></div>
 <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="5">
-<button class="{{r.cls}}" onClick="{{r.pick}}">
+<button class="{{r.cls}}" style="{{r.rowStyle}}" onClick="{{r.pick}}" onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}">
 <span style="{{r.barStyle}}"></span><span style="{{r.ghostStyle}}"></span>
 <span style="position:relative;width:22px;color:#979fa8;font-variant-numeric:tabular-nums;flex:none">{{r.rank}}</span>
 <span style="{{r.moveStyle}}">{{r.move}}</span>
 <i class="cap" style="{{r.capStyle}};position:relative"></i>
 <span style="{{r.nameStyle}}">{{r.name}}</span>
 <span style="position:relative;color:#979fa8;font-size:12px;white-space:nowrap">{{r.sub}}</span>
+<span style="{{r.roleStyle}}">{{r.role}}</span>
 <span style="{{r.deltaStyle}}">{{r.delta}}</span>
 <span style="position:relative;font-weight:600;font-variant-numeric:tabular-nums;min-width:64px;text-align:right">{{r.value}}</span>
 </button>
@@ -131,10 +151,10 @@ body{margin:0;background:#11161b}
 <sc-for list="{{board}}" as="g" hint-placeholder-count="2">
 <div style="min-width:0">
 <div style="color:#979fa8;font-size:12px;margin-bottom:4px">{{g.t}}</div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<div style="{{g.gridStyle}}">
 <sc-for list="{{g.cards}}" as="c" hint-placeholder-count="4">
-<button style="{{c.style}}" onClick="{{c.pick}}">
-<div style="display:flex;align-items:center;gap:8px"><i class="cap" style="{{c.capStyle}}"></i><span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.name}}</span><span style="color:#979fa8;font-size:12px">{{c.prof}}</span><span style="flex:1"></span><span style="font-variant-numeric:tabular-nums;font-weight:600">{{c.hp}}</span></div>
+<button style="{{c.style}}" onClick="{{c.pick}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{c.leave}}">
+<div style="display:flex;align-items:center;gap:8px"><i class="cap" style="{{c.capStyle}}"></i><span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.name}}</span><span style="color:#979fa8;font-size:12px">{{c.prof}}</span><span style="{{c.roleStyle}}">{{c.role}}</span><span style="flex:1"></span><span style="font-variant-numeric:tabular-nums;font-weight:600">{{c.hp}}</span></div>
 <div style="height:6px;border-radius:3px;background:#232b33;margin:5px 0 5px;overflow:hidden"><div style="{{c.hpStyle}}"></div></div>
 <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:12px;color:#c3c9cf"><sc-for list="{{c.chips}}" as="h" hint-placeholder-count="1"><span class="tag" style="{{h.style}}">{{h.t}}</span></sc-for><span style="flex:1"></span><span style="color:#979fa8">{{c.figures}}</span></div>
 </button>
@@ -153,16 +173,17 @@ body{margin:0;background:#11161b}
 </section>
 </sc-if>
 </main>
-<aside style="width:330px;flex:none;border-left:1px solid #232b33;background:#131a20;display:flex;flex-direction:column;overflow:auto;padding:12px 14px;gap:8px">
+<aside style="width:330px;flex:none;border-left:1px solid #232b33;background:#131a20;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;scrollbar-gutter:stable;padding:12px 14px;gap:8px">
 <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#979fa8">Inspektor</span><span style="font-size:11px;color:#979fa8;margin-left:auto">stan po turze</span></div>
-<div style="display:flex;align-items:flex-start;gap:8px"><i class="cap" style="{{insp.capStyle}};height:34px;width:4px"></i><div style="min-width:0"><div style="font-size:16px;line-height:22px;font-weight:600">{{insp.title}}</div><div style="color:#979fa8;font-size:12px">{{insp.sub}}</div></div></div>
+<p style="margin:0;padding:5px 8px;border-radius:3px;background:#1b232a;font-size:12px;line-height:16px;height:42px;flex:none;box-sizing:border-box;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:#e3e7ea">{{insp.focusText}}</p>
+<div style="display:flex;align-items:flex-start;gap:8px"><i class="cap" style="{{insp.capStyle}};height:34px;width:4px"></i><div style="min-width:0;flex:1"><div style="font-size:16px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{insp.title}}</div><div style="color:#979fa8;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{insp.sub}}</div></div></div>
 <div style="display:flex;flex-direction:column">
-<sc-for list="{{insp.facts}}" as="f" hint-placeholder-count="4"><div style="display:flex;gap:10px;padding:3px 0;border-bottom:1px solid #1b232a;font-size:12px"><span style="color:#979fa8;flex:none;width:120px">{{f.k}}</span><span style="font-variant-numeric:tabular-nums">{{f.v}}</span></div></sc-for>
+<sc-for list="{{insp.facts}}" as="f" hint-placeholder-count="4"><div style="display:flex;gap:10px;padding:3px 0;border-bottom:1px solid #1b232a;font-size:12px"><span style="color:#979fa8;flex:none;width:120px">{{f.k}}</span><span style="font-variant-numeric:tabular-nums;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{f.v}}</span></div></sc-for>
 </div>
 <sc-for list="{{insp.sections}}" as="s" hint-placeholder-count="2">
 <div>
-<div style="color:#979fa8;font-size:12px;margin:4px 0">{{s.h}}</div>
-<sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3"><div class="irow"><i class="cap" style="{{r.capStyle}}"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.t}}</span><span style="{{r.vStyle}}">{{r.v}}</span></div></sc-for>
+<div style="color:#979fa8;font-size:12px;line-height:16px;margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.h}}</div>
+<div style="{{s.boxStyle}}"><sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3"><button class="irow" style="{{s.rowStyle}};{{r.rowStyle}}" onClick="{{r.pick}}" onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}"><i class="cap" style="{{r.capStyle}}"></i><span style="width:11px;flex:none;font-size:10px;color:#e3e7ea">{{r.mark}}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.t}}</span><span style="{{r.vStyle}}">{{r.v}}</span></button></sc-for></div>
 </div>
 </sc-for>
 </aside>
@@ -171,18 +192,24 @@ body{margin:0;background:#11161b}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"line":{"editor":"enum","default":"a","options":["a","b","c","d"]},"rank":{"editor":"enum","default":"a","options":["a","b","c","d"]},"view":{"editor":"enum","default":"ranking","options":["ranking","board"]},"fight":{"editor":"enum","default":"hildur","options":["hildur","amaimon","pvp"]},"turn":{"editor":"int","default":-1},"metric":{"editor":"enum","default":"damageDealt","options":["damageDealt","damageTaken","healthGiven","healthRestored"]},"switches":{"editor":"boolean","default":false},"width":{"editor":"int","default":1360},"height":{"editor":"int","default":980},"$preview":{"width":1360,"height":980}}'>
+<script type="text/x-dc" data-dc-script data-props='{"line":{"editor":"enum","default":"a","options":["a","b","c","d"]},"rank":{"editor":"enum","default":"a","options":["a","b","c","d"]},"view":{"editor":"enum","default":"ranking","options":["ranking","board"]},"fight":{"editor":"enum","default":"hildur","options":["hildur","amaimon","pvp","dziesiec"]},"turn":{"editor":"int","default":-1},"metric":{"editor":"enum","default":"damageDealt","options":["damageDealt","damageTaken","healthGiven","healthRestored"]},"switches":{"editor":"boolean","default":false},"tab":{"editor":"enum","default":"ranking","options":["ranking","przebieg"]},"chart":{"editor":"enum","default":"a","options":["a","b","c"]},"side":{"editor":"enum","default":"all","options":["all","ours","theirs"]},"focus":{"editor":"int","default":-1},"preset":{"editor":"enum","default":"","options":["","zestaw"]},"hoverTurn":{"editor":"int","default":-1},"hoverFigure":{"editor":"enum","default":"","options":["","damageDealt","damageTaken","healthGiven","damageDealtAbsorbed","damagePrevented","blowsCritical"]},"width":{"editor":"int","default":1360},"height":{"editor":"int","default":980},"$preview":{"width":1360,"height":980}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { fights: null, failed: false, pin: null, hover: null, line: null, rank: null, view: null, metric: null, side: 'all', tab: 'ranking', who: null };
+    this.state = { fights: null, failed: false, pin: null, hover: null, line: null, rank: null, view: null, metric: null, side: props.side || 'all', tab: props.tab || 'ranking', chart: null, chover: null, who: null, hf: null, pf: null, hm: null };
+    // A sheet can open with something in focus already, since a still frame holds no pointer.
+    const asked = (value) => { const n = parseInt(value, 10); return Number.isFinite(n) && n >= 0 ? n : null; };
+    this.state.pf = asked(props.focus);
+    this.state.chover = asked(props.hoverTurn);
+    this.state.hm = props.hoverFigure || null;
     this.cache = {};
   }
 
   componentDidMount() {
-    fetch('/_blob/17610ce06d81b32fb7408148af14e795')
-      .then((response) => response.json())
-      .then((fights) => this.setState({ fights }))
+    // The recordings, then the fight fabricated/ holds: invented, there only to show twenty fit.
+    const read = (url) => fetch(url).then((response) => response.json());
+    Promise.all([read('/_blob/96c97c7ebb2b9b7a9505ae171991265f'), read('/_blob/8107696ab5811f01938c10362d223b31').catch(() => ({}))])
+      .then(([recorded, fabricated]) => this.setState({ fights: { ...recorded, ...fabricated } }))
       .catch(() => this.setState({ failed: true }));
   }
 
@@ -223,7 +250,20 @@ class Component extends DCLogic {
       const last = calls[calls.length - 1];
       if (last && last.call === T.call) { last.to = T.s; } else calls.push({ call: T.call, from: T.s, to: T.s, game: T.game });
     });
-    this.cache[key] = { F, N, people, idx, turns, ownAt, hp, death, statuses, cooldowns, cum, calls };
+    // Each side's running total of every figure, and the bonuses each turn fired.
+    const sideCum = {};
+    Object.keys(cum).forEach((m) => {
+      sideCum[m] = [[], []];
+      for (let s = 0; s < N; s++) {
+        let ours = 0;
+        let theirs = 0;
+        people.forEach((p) => { if (p.ours) ours += cum[m][p.i][s]; else theirs += cum[m][p.i][s]; });
+        sideCum[m][0].push(ours);
+        sideCum[m][1].push(theirs);
+      }
+    });
+    const legendary = (F.legendary || []).map((r) => ({ s: r[0], who: idx[r[1]], key: r[2], n: r[3] })).filter((r) => r.who != null);
+    this.cache[key] = { F, N, people, idx, turns, ownAt, hp, death, statuses, cooldowns, cum, calls, sideCum, legendary };
     return this.cache[key];
   }
 
@@ -237,8 +277,9 @@ class Component extends DCLogic {
     }
     const fightKey = st.fights[props.fight] ? props.fight : 'hildur';
     const D = this.derive(st.fights[fightKey], fightKey);
-    const { F, N, people, turns, ownAt, hp, death, statuses, cooldowns, cum, calls } = D;
+    const { F, N, people, turns, ownAt, hp, death, statuses, cooldowns, cum, calls, sideCum, legendary } = D;
     const set = (patch) => this.setState(patch);
+    const isSet = props.preset === 'zestaw';
     const line = st.line || props.line || 'a';
     const rank = st.rank || props.rank || 'a';
     const view = st.view || props.view || 'ranking';
@@ -256,7 +297,8 @@ class Component extends DCLogic {
     const STATUS = { speed_up: 'przyspieszenie', swow_down: 'spowolnienie', poisoned: 'zatrucie', fire: 'podpalenie', shock: 'porażenie', wound: 'głęboka rana' };
     const STATUS_INK = { speed_up: '#0095b9', swow_down: '#753fbb' };
     const METRIC = { damageDealt: 'Zadane', damageTaken: 'Otrzymane', healthGiven: 'Leczenie dane', healthRestored: 'Leczenie otrzymane' };
-    const METRIC_LOW = { damageDealt: 'zadane', damageTaken: 'otrzymane', healthGiven: 'leczenie dane', healthRestored: 'leczenie otrzymane' };
+    const METRIC_LOW = { damageDealt: 'zadane', damageTaken: 'otrzymane', healthGiven: 'leczenie dane', healthRestored: 'leczenie otrzymane', damageDealtAbsorbed: 'wchłonięte', damagePrevented: 'zablokowane', blowsCritical: 'ciosy krytyczne' };
+    const FIGURE_WORD = { ...METRIC, damageDealtAbsorbed: 'Wchłonięte', damagePrevented: 'Zablokowane', blowsCritical: 'Ciosy krytyczne' };
     const METRICS = Object.keys(METRIC);
     const KIND = { blow: 'zwykły cios', step: 'krok', lost: 'tura utracona' };
     const nameOf = (i) => i == null ? 'nikt' : people[i].name;
@@ -272,6 +314,28 @@ class Component extends DCLogic {
     const deltaAt = (m, i, s) => valueAt(m, i, s) - valueAt(m, i, s - 1);
     const T = turns[pin];
 
+    // Focus: a person, or a turn under the pointer. Hovering sets it for a moment, a click on a
+    // person pins it; whatever relates to it keeps its outline and the rest fades.
+    const hoveredTurn = st.hover != null ? st.hover : st.chover;
+    const focus = st.hf != null ? { kind: 'person', i: st.hf } : hoveredTurn != null ? { kind: 'turn', s: hoveredTurn } : st.pf != null ? { kind: 'person', i: st.pf } : null;
+    const roleOf = (i) => {
+      if (!focus) return null;
+      if (focus.kind === 'person') return i === focus.i ? 'person' : null;
+      const t = turns[focus.s];
+      if (i === t.who) return 'src';
+      if (t.target != null && i === t.target) return 'dst';
+      return null;
+    };
+    const dimmed = (i) => focus != null && roleOf(i) == null;
+    const personFocus = focus && focus.kind === 'person' ? focus.i : null;
+    const metricShown = st.hm || metric;
+    const noop = () => {};
+    const personHandlers = (i) => ({ enter: () => set({ hf: i }), leave: () => set({ hf: null }), pick: () => set({ pf: st.pf === i ? null : i, hf: null }) });
+    const ROLE_WORD = { src: 'kto', dst: 'w kogo', person: '' };
+    const MARK_OF = { src: '▶', dst: '◎', person: '' };
+    const ROLE_RING = { src: 'box-shadow:inset 0 0 0 1.5px #e3e7ea', dst: 'box-shadow:inset 0 0 0 1.5px #e3e7ea;outline:1px dashed #e3e7ea;outline-offset:-4px', person: 'box-shadow:inset 0 0 0 1.5px #e3e7ea' };
+    const roleTagStyle = (r) => r === 'src' || r === 'dst' ? 'position:relative;font-size:11px;line-height:16px;padding:0 5px;border-radius:3px;white-space:nowrap;' + (r === 'src' ? 'background:#e3e7ea;color:#0f161d' : 'box-shadow:inset 0 0 0 1px #e3e7ea;color:#e3e7ea') : 'display:none';
+
     // Whom the side filter shows, ours first.
     const sideOk = (p) => st.side === 'all' || (st.side === 'ours' ? p.ours : !p.ours);
     const visible = people.filter(sideOk).sort((a, b) => (a.ours === b.ours ? 0 : a.ours ? -1 : 1) || valueAt('damageDealt', b.i, N - 1) - valueAt('damageDealt', a.i, N - 1));
@@ -280,7 +344,7 @@ class Component extends DCLogic {
     const LG = 130;
     const CW = W - 28 - LG;
     const x = (s) => LG + (s / N) * CW;
-    const laneH = 13;
+    const laneH = visible.length > 12 ? 11 : 13;
     const LINE_H = { a: 44, b: 96, c: Math.max(44, visible.length * laneH + 6), d: 44 };
     const chartH = LINE_H[line];
     const svgPaths = [];
@@ -293,25 +357,37 @@ class Component extends DCLogic {
     if (line === 'a') {
       const groups = {};
       turns.forEach((t) => {
-        const key = (t.who == null ? '#5d656d' : people[t.who].hue) + '|' + t.kind;
+        const ours = t.who != null && people[t.who].ours;
+        const shown = t.who != null && sideOk(people[t.who]) && (personFocus == null || t.who === personFocus);
+        const key = (t.who == null ? '#5d656d' : people[t.who].hue) + '|' + t.kind + '|' + (shown ? 1 : 0);
+        const top = ours ? 3 : 18;
         groups[key] = groups[key] || [];
-        groups[key].push(rect(lx(t.s), t.kind === 'lost' ? 18 : 4, lx(1) - 0.4, t.kind === 'lost' ? 12 : 26));
+        groups[key].push(rect(lx(t.s), t.kind === 'lost' ? top + 8 : top, lx(1) - 0.4, t.kind === 'lost' ? 5 : 13));
       });
-      const OPACITY = { skill: 1, blow: 0.55, step: 0.35, lost: 0.25 };
+      const OPACITY = { skill: 1, blow: 0.55, step: 0.35, lost: 0.3 };
       Object.keys(groups).forEach((key) => {
-        const [ink, kind] = key.split('|');
-        svgPaths.push({ d: groups[key].join(''), style: 'fill:' + (kind === 'lost' ? '#c3c9cf' : ink) + ';opacity:' + OPACITY[kind] });
+        const [ink, kind, shown] = key.split('|');
+        svgPaths.push({ d: groups[key].join(''), style: 'fill:' + (kind === 'lost' ? '#c3c9cf' : ink) + ';opacity:' + (shown === '1' ? OPACITY[kind] : 0.1) });
       });
-      lanes.push({ t: 'Tury po kolei', style: 'position:absolute;left:0;top:10px;font-size:12px;color:#979fa8;display:flex;gap:6px;align-items:center', capStyle: 'display:none' });
+      svgPaths.push({ d: 'M0 16.5H' + CW, style: 'stroke:#5d656d;stroke-width:1' });
+      if (isSet) {
+        let marks = '';
+        calls.forEach((c, k) => { if (k > 0) marks += rect(lx(c.from) - 0.4, -3, 0.8, 4); });
+        svgPaths.push({ d: marks, style: 'fill:#979fa8;opacity:.7' });
+        legend.push({ t: 'kreska nad paskiem: granica kroku gry', style: 'display:inline-block;width:2px;height:8px;background:#979fa8' });
+      }
+      lanes.push({ t: 'My', style: 'position:absolute;left:0;top:1px;font-size:12px;color:#cfe6ff;display:flex;gap:6px;align-items:center', capStyle: 'background:#6bb5ff' });
+      lanes.push({ t: 'Oni', style: 'position:absolute;left:0;top:16px;font-size:12px;color:#ffd27a;display:flex;gap:6px;align-items:center', capStyle: 'background:#ed9c00' });
+      legend.push({ t: 'nad kreską: My · pod: Oni', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:linear-gradient(#6bb5ff 0 45%,transparent 45% 55%,#ed9c00 55%)' });
       legend.push({ t: 'pełny: umiejętność', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:#c3c9cf' });
       legend.push({ t: 'blady: zwykły cios', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:#c3c9cf;opacity:.5' });
       legend.push({ t: 'niski: tura utracona', style: 'display:inline-block;width:14px;height:5px;border-radius:1px;background:#c3c9cf;opacity:.3' });
       legend.push({ t: 'kolor: profesja', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:linear-gradient(90deg,#157cd0 0 33%,#bb4a7f 33% 66%,#c2502b 66%)' });
     }
     if (line === 'b') {
-      const sideSum = (ours, s) => people.filter((p) => p.ours === ours).reduce((n, p) => n + valueAt(metric, p.i, s), 0);
+      const sideSum = (ours, s) => people.filter((p) => p.ours === ours).reduce((n, p) => n + valueAt(metricShown, p.i, s), 0);
       const top = Math.max(1, sideSum(true, N - 1), sideSum(false, N - 1));
-      [true, false].forEach((ours) => {
+      [true, false].filter((ours) => st.side === 'all' || (st.side === 'ours') === ours).forEach((ours) => {
         let d = 'M0 ' + chartH;
         for (let s = 0; s < N; s++) {
           const y = chartH - 4 - (sideSum(ours, s) / top) * (chartH - 10);
@@ -321,7 +397,16 @@ class Component extends DCLogic {
       });
       lanes.push({ t: 'My ' + fmt(sideSum(true, pin)), style: 'position:absolute;left:0;top:18px;font-size:12px;color:#cfe6ff;display:flex;gap:6px;align-items:center', capStyle: 'background:#6bb5ff' });
       lanes.push({ t: 'Oni ' + fmt(sideSum(false, pin)), style: 'position:absolute;left:0;top:44px;font-size:12px;color:#ffd27a;display:flex;gap:6px;align-items:center', capStyle: 'background:#ed9c00' });
-      lanes.push({ t: METRIC[metric].toLowerCase() + ', narastająco', style: 'position:absolute;left:0;top:70px;font-size:11px;color:#979fa8', capStyle: 'display:none' });
+      if (personFocus != null) {
+        let d = 'M0 ' + (chartH - 4);
+        for (let s = 0; s < N; s++) {
+          const y = chartH - 4 - (valueAt(metricShown, personFocus, s) / top) * (chartH - 10);
+          d += 'L' + lx(s).toFixed(1) + ' ' + y.toFixed(1) + 'L' + lx(s + 1).toFixed(1) + ' ' + y.toFixed(1);
+        }
+        svgPaths.push({ d, style: 'fill:none;stroke-width:2;stroke:#e3e7ea' });
+        legend.push({ t: people[personFocus].name + ': linia biała', style: 'display:inline-block;width:18px;height:2px;background:#e3e7ea' });
+      }
+      lanes.push({ t: FIGURE_WORD[metricShown].toLowerCase() + ', narastająco', style: 'position:absolute;left:0;top:70px;font-size:11px;color:#979fa8', capStyle: 'display:none' });
       legend.push({ t: 'My: linia ciągła', style: 'display:inline-block;width:18px;height:2px;background:#6bb5ff' });
       legend.push({ t: 'Oni: przerywana', style: 'display:inline-block;width:18px;height:0;border-top:2px dashed #ed9c00' });
     }
@@ -335,9 +420,11 @@ class Component extends DCLogic {
           const h = Math.max(0.8, (v / 100) * (laneH - 3));
           d += rect(lx(s), y0 + (laneH - 3) - h, lx(1), h);
         }
-        svgPaths.push({ d, style: 'fill:' + p.hue + ';opacity:.75' });
+        const role = roleOf(p.i);
+        svgPaths.push({ d, style: 'fill:' + p.hue + ';opacity:' + (dimmed(p.i) ? 0.18 : 0.8) });
+        if (role) svgPaths.push({ d: rect(0, y0 - 1, CW, laneH - 1), style: 'fill:none;stroke:#e3e7ea;stroke-width:1' + (role === 'dst' ? ';stroke-dasharray:3 2' : '') });
         svgPaths.push({ d: 'M0 ' + (y0 + laneH - 2.5) + 'H' + CW, style: 'stroke:#232b33;stroke-width:1' });
-        lanes.push({ t: p.name, style: 'position:absolute;left:0;top:' + (y0 - 2) + 'px;width:124px;font-size:11px;line-height:' + laneH + 'px;color:#c3c9cf;display:flex;gap:5px;align-items:center;white-space:nowrap;overflow:hidden', capStyle: capStyle(p.i) + ';height:9px' });
+        lanes.push({ t: (role === 'src' ? '▶ ' : role === 'dst' ? '◎ ' : '') + p.name, style: 'position:absolute;left:0;top:' + (y0 - 2) + 'px;width:124px;font-size:11px;line-height:' + laneH + 'px;color:' + (role ? '#e3e7ea;font-weight:700' : dimmed(p.i) ? '#5d656d' : '#c3c9cf') + ';display:flex;gap:5px;align-items:center;white-space:nowrap;overflow:hidden', capStyle: capStyle(p.i) + ';height:9px', ...personHandlers(p.i) });
       });
       legend.push({ t: 'wysokość: życie w procentach, gdzie gra je podała', style: 'display:inline-block;width:14px;height:10px;border-radius:1px;background:#c3c9cf;opacity:.75' });
     }
@@ -347,20 +434,23 @@ class Component extends DCLogic {
         if (pin >= c.from && pin <= c.to) { pinFrom = c.from; pinTo = c.to; }
       });
       let ticks = '';
-      turns.forEach((t) => { ticks += rect(lx(t.s), 26, 0.8, 4); });
-      svgPaths.push({ d: ticks, style: 'fill:#979fa8;opacity:.6' });
+      let mine = '';
+      turns.forEach((t) => { if (personFocus != null && t.who === personFocus) mine += rect(lx(t.s), 22, 1.4, 8); else ticks += rect(lx(t.s), 26, 0.8, 4); });
+      svgPaths.push({ d: ticks, style: 'fill:#979fa8;opacity:' + (personFocus == null ? 0.6 : 0.25) });
+      if (mine) svgPaths.push({ d: mine, style: 'fill:#e3e7ea' });
       svgPaths.push({ d: rect(lx(pinFrom), 6, lx(pinTo + 1) - lx(pinFrom), 24), style: 'fill:#1d3a55' });
       lanes.push({ t: 'Kroki gry', style: 'position:absolute;left:0;top:10px;font-size:12px;color:#979fa8', capStyle: 'display:none' });
       legend.push({ t: 'pas: to, co przyszło od gry naraz', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:#2b353f;box-shadow:inset 0 0 0 1px #5d656d' });
       legend.push({ t: 'kreska: tura w nim', style: 'display:inline-block;width:2px;height:10px;background:#979fa8' });
     }
+    lanes.forEach((l) => { if (!l.pick) { l.pick = noop; l.enter = noop; l.leave = noop; } });
     const deathMarks = [];
     people.forEach((p) => {
       if (death[p.i] == null) return;
       if (line === 'c' && !sideOk(p)) return;
       const k = visible.indexOf(p);
       const top = line === 'c' && k >= 0 ? 3 + k * laneH + 5 : (line === 'b' ? chartH - 8 : 38);
-      deathMarks.push({ style: 'left:' + (x(death[p.i]) + 2) + 'px;top:' + top + 'px', t: 'poległa: ' + p.name + ' · #' + (death[p.i] + 1) });
+      deathMarks.push({ style: 'left:' + (x(death[p.i]) + 2) + 'px;top:' + top + 'px' + (dimmed(p.i) ? ';opacity:.25' : ''), t: 'poległa: ' + p.name + ' · #' + (death[p.i] + 1) });
     });
     const step = N > 200 ? 50 : N > 80 ? 20 : 10;
     const xlabs = [];
@@ -411,14 +501,15 @@ class Component extends DCLogic {
     if (nextDeath != null) navs.push({ t: '✕ ›', aria: 'Następna śmierć: #' + (nextDeath + 1), pick: go(nextDeath) });
 
     // Tabs: Ranking first and new; the rest as built in 0.25.0.
-    const TABS = [['ranking', 'Ranking'], ['przeglad', 'Przegląd'], ['umiejetnosci', 'Umiejętności'], ['efekty', 'Efekty'], ['odnowienia', 'Odnowienia'], ['tury', 'Tury'], ['postac', 'Postać']];
-    const tabs = TABS.map(([k, t]) => ({ t, cls: 'tab' + (st.tab === k ? ' on' : '') + (k === 'ranking' ? ' new' : ''), pick: () => set({ tab: k }) }));
+    const TABS = [['ranking', 'Ranking'], ['przebieg', 'Przebieg'], ['przeglad', 'Przegląd'], ['umiejetnosci', 'Umiejętności'], ['efekty', 'Efekty'], ['odnowienia', 'Odnowienia'], ['tury', 'Tury'], ['postac', 'Postać']];
+    const tabs = TABS.map(([k, t]) => ({ t, cls: 'tab' + (st.tab === k ? ' on' : '') + (k === 'ranking' || k === 'przebieg' ? ' new' : ''), pick: () => set({ tab: k }) }));
     const sides = [['all', 'Wszyscy'], ['ours', 'My'], ['theirs', 'Oni']].map(([k, t]) => ({ t, cls: 's' + (st.side === k ? ' on' : ''), pick: () => set({ side: k }) }));
-    const isOtherTab = st.tab !== 'ranking';
+    const isOtherTab = st.tab !== 'ranking' && st.tab !== 'przebieg';
+    const isCourse = st.tab === 'przebieg';
     const otherTitle = (TABS.find((t) => t[0] === st.tab) || ['', ''])[1];
 
     // The ranking after the pinned turn.
-    const metrics = METRICS.map((m) => ({ t: METRIC[m], cls: 'vb' + (m === metric ? ' on' : ''), pick: () => set({ metric: m }) }));
+    const metrics = METRICS.map((m) => ({ t: METRIC[m], cls: 'vb' + (m === metric ? ' on' : ''), pick: () => set({ metric: m }), enter: () => set({ hm: m }), leave: () => set({ hm: null }) }));
     const groupsOf = () => {
       if (st.side !== 'all') return [{ ours: st.side === 'ours', list: visible }];
       return [{ ours: true, list: visible.filter((p) => p.ours) }, { ours: false, list: visible.filter((p) => !p.ours) }].filter((g) => g.list.length);
@@ -446,8 +537,11 @@ class Component extends DCLogic {
         const move = before[p.i] - now[p.i];
         const bar = rank === 'b' ? v / endTop : v / nowTop;
         const row = {
-          cls: 'rk' + (st.who === p.i || (st.who == null && T.who === p.i) ? ' on' : ''),
-          pick: () => set({ who: p.i }),
+          cls: 'rk' + (focus == null && T.who === p.i ? ' on' : ''),
+          ...personHandlers(p.i),
+          rowStyle: roleOf(p.i) ? ROLE_RING[roleOf(p.i)] : dimmed(p.i) ? 'opacity:.38' : '',
+          role: ROLE_WORD[roleOf(p.i)] || '',
+          roleStyle: roleTagStyle(roleOf(p.i)),
           rank: rank === 'b' ? '' : now[p.i] + '.',
           move: '', moveStyle: 'display:none',
           name: p.name, nameStyle: 'position:relative;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis' + (fallen ? ';color:#979fa8;text-decoration:line-through' : ''),
@@ -473,22 +567,24 @@ class Component extends DCLogic {
         }
         return row;
       });
-      return { t: g.ours ? 'My' : 'Oni', s: METRIC_LOW[metric] + ' razem ' + fmt(total), rows };
+      return { t: g.ours ? 'My' : 'Oni', s: (METRIC_LOW[metric] || metric) + ' razem ' + fmt(total), rows };
     });
     // The table: four figures at once, sorted by the chosen one.
     const cols = [['name', 'Postać']].concat(METRICS.map((m) => [m, METRIC[m]])).map(([k, t]) => ({
       t: t + (k === metric ? ' ▾' : ''), cls: k === metric ? 'on' : '', pick: () => { if (k !== 'name') set({ metric: k }); },
+      enter: () => { if (k !== 'name') set({ hm: k }); }, leave: () => set({ hm: null }),
     }));
     const tableRows = [];
     groupsOf().forEach((g) => {
-      if (st.side === 'all') tableRows.push({ style: 'background:#131a20', cells: [{ t: g.ours ? 'My' : 'Oni', s: '', style: 'font-weight:600;padding-top:6px', capStyle: 'display:none' }].concat(METRICS.map((m) => ({ t: fmt(g.list.reduce((n, p) => n + valueAt(m, p.i, pin), 0)), s: '', style: 'color:#979fa8', capStyle: 'display:none' }))) });
+      if (st.side === 'all') tableRows.push({ style: 'background:#131a20', enter: noop, leave: noop, cells: [{ t: g.ours ? 'My' : 'Oni', s: '', mark: '', markStyle: 'display:none', style: 'font-weight:600;padding-top:6px', capStyle: 'display:none' }].concat(METRICS.map((m) => ({ t: fmt(g.list.reduce((n, p) => n + valueAt(m, p.i, pin), 0)), s: '', mark: '', markStyle: 'display:none', style: 'color:#979fa8', capStyle: 'display:none' }))) });
       g.list.slice().sort((a, b) => valueAt(metric, b.i, pin) - valueAt(metric, a.i, pin)).forEach((p) => {
         const fallen = fallenBy(p.i, pin);
         tableRows.push({
-          style: (T.who === p.i ? 'background:#1b232a;' : '') + (fallen ? 'color:#979fa8' : ''),
-          cells: [{ t: p.name + (fallen ? '  ✕ #' + (death[p.i] + 1) : ''), s: '', style: 'max-width:260px;overflow:hidden;text-overflow:ellipsis', capStyle: capStyle(p.i) }].concat(METRICS.map((m) => {
+          style: (roleOf(p.i) ? 'background:#1b232a;' + ROLE_RING[roleOf(p.i)] + ';' : dimmed(p.i) ? 'opacity:.38;' : focus == null && T.who === p.i ? 'background:#1b232a;' : '') + (fallen ? 'color:#979fa8' : ''),
+          enter: () => set({ hf: p.i }), leave: () => set({ hf: null }),
+          cells: [{ t: p.name + (fallen ? '  ✕ #' + (death[p.i] + 1) : ''), s: '', mark: MARK_OF[roleOf(p.i)] || '', markStyle: 'display:inline-block;width:12px;font-size:10px', style: 'max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', capStyle: capStyle(p.i) }].concat(METRICS.map((m) => {
             const dv = deltaAt(m, p.i, pin);
-            return { t: fmt(valueAt(m, p.i, pin)), s: dv > 0 ? '+' + fmt(dv) : '', style: m === metric ? 'font-weight:600' : '', capStyle: 'display:none' };
+            return { t: fmt(valueAt(m, p.i, pin)), s: dv > 0 ? '+' + fmt(dv) : '', style: (m === metric ? 'font-weight:600;' : '') + (m === metricShown && m !== metric ? 'background:#1b232a' : ''), mark: '', markStyle: 'display:none', capStyle: 'display:none' };
           })),
         });
       });
@@ -517,6 +613,7 @@ class Component extends DCLogic {
     };
     const board = groupsOf().map((g) => ({
       t: g.ours ? 'My' : 'Oni',
+      gridStyle: 'display:grid;gap:6px;grid-template-columns:repeat(' + (people.length > 12 ? 4 : 3) + ',minmax(0,1fr))',
       cards: g.list.map((p) => {
         const v = hp[p.i][pin];
         const fallen = fallenBy(p.i, pin);
@@ -526,8 +623,10 @@ class Component extends DCLogic {
           hpStyle: 'height:100%;border-radius:3px;width:' + (fallen ? 0 : v == null ? 0 : v) + '%;background:' + p.hue,
           chips: statusAt(p.i, pin).map((x) => ({ t: (STATUS[x.bit] || '[' + x.bit + ']') + (x.sure ? '' : ' ?'), style: STATUS_INK[x.bit] ? 'box-shadow:inset 0 0 0 1px ' + STATUS_INK[x.bit] : 'box-shadow:inset 0 0 0 1px #d26100' })),
           figures: 'zadane ' + fmt(valueAt('damageDealt', p.i, pin)),
-          style: 'display:block;width:100%;background:#0f161d;border-radius:6px;padding:6px 8px;' + (T.who === p.i ? 'box-shadow:inset 0 0 0 1px #838a93;' : '') + (fallen ? 'opacity:.55' : ''),
-          pick: () => set({ who: p.i }),
+          style: 'display:block;width:100%;background:#0f161d;border-radius:6px;padding:6px 8px;' + (roleOf(p.i) ? ROLE_RING[roleOf(p.i)] + ';' : focus == null && T.who === p.i ? 'box-shadow:inset 0 0 0 1px #838a93;' : '') + (dimmed(p.i) ? 'opacity:.35' : fallen ? 'opacity:.55' : ''),
+          ...personHandlers(p.i),
+          role: ROLE_WORD[roleOf(p.i)] || '',
+          roleStyle: roleTagStyle(roleOf(p.i)),
         };
       }),
     }));
@@ -545,8 +644,15 @@ class Component extends DCLogic {
     const lifeRows = visible.map((p) => {
       const v = hp[p.i][pin];
       const fallen = fallenBy(p.i, pin);
-      return { t: p.name, v: fallen ? '✕ poległa #' + (death[p.i] + 1) : v == null ? '—' : Math.round(v) + '%', capStyle: capStyle(p.i), vStyle: 'font-variant-numeric:tabular-nums;color:' + (fallen ? '#ffb3a8' : '#c3c9cf') };
+      return { t: p.name, mark: MARK_OF[roleOf(p.i)] || '', v: fallen ? '✕ poległa #' + (death[p.i] + 1) : v == null ? '—' : Math.round(v) + '%', capStyle: capStyle(p.i), vStyle: 'font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;text-align:right;min-width:42px;color:' + (fallen ? '#ffb3a8' : '#c3c9cf'), rowStyle: roleOf(p.i) ? ROLE_RING[roleOf(p.i)] : dimmed(p.i) ? 'opacity:.38' : '', ...personHandlers(p.i) };
     });
+    const rankRows = visible.slice().sort((a, b) => valueAt(metricShown, b.i, pin) - valueAt(metricShown, a.i, pin)).map((p) => {
+      const dv = deltaAt(metricShown, p.i, pin);
+      return { t: p.name, mark: MARK_OF[roleOf(p.i)] || '', v: fmt(valueAt(metricShown, p.i, pin)) + (dv > 0 ? '  +' + fmt(dv) : ''), capStyle: capStyle(p.i), vStyle: 'font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;width:118px;text-align:right;color:' + (p.ours ? '#cfe6ff' : '#ffd27a'), rowStyle: roleOf(p.i) ? ROLE_RING[roleOf(p.i)] : dimmed(p.i) ? 'opacity:.38' : '', ...personHandlers(p.i) };
+    });
+    const isCourseTab = st.tab === 'przebieg';
+    const twoColumns = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4px';
+    const tightRow = 'min-height:22px;padding:1px 4px;gap:5px';
     const insp = {
       title: '#' + (pin + 1) + ' · ' + nameOf(who),
       sub: 'jej ' + own + '. tura · ' + gameWord,
@@ -558,11 +664,232 @@ class Component extends DCLogic {
         { k: 'Poległych dotąd', v: String(people.filter((p) => fallenBy(p.i, pin)).length) },
       ],
       sections: [
-        { h: 'Życie po tej turze', rows: lifeRows },
-        { h: 'Na niej stoi', rows: onHer.length ? onHer : [{ t: 'nic', v: '', capStyle: 'background:#232b33', vStyle: '' }] },
-        { h: 'Jej odnowienia', rows: cdRows.length ? cdRows : [{ t: 'żadnej umiejętności z jednym odnowieniem', v: '', capStyle: 'background:#232b33', vStyle: '' }] },
+        isCourseTab
+          ? { h: 'Ranking po turze #' + (pin + 1) + ': ' + FIGURE_WORD[metricShown].toLowerCase() + (st.hm ? ' (wiersz pod kursorem)' : ''), rows: rankRows, boxStyle: rankRows.length > 12 ? twoColumns : '', rowStyle: rankRows.length > 12 ? tightRow : '' }
+          : { h: 'Życie po tej turze', rows: lifeRows, boxStyle: lifeRows.length > 12 ? twoColumns : '', rowStyle: lifeRows.length > 12 ? tightRow : '' },
+        { h: 'Na niej stoi', rows: onHer.length ? onHer : [{ t: 'nic', v: '', capStyle: 'background:#232b33', vStyle: '' }], boxStyle: '', rowStyle: '' },
+        { h: 'Jej odnowienia', rows: cdRows.length ? cdRows : [{ t: 'żadnej umiejętności z jednym odnowieniem', v: '', capStyle: 'background:#232b33', vStyle: '' }], boxStyle: '', rowStyle: '' },
       ],
     };
+
+    insp.sections = insp.sections.map((sec) => ({ ...sec, rows: sec.rows.map((r) => ({ rowStyle: '', mark: '', pick: noop, enter: noop, leave: noop, ...r })) }));
+    insp.focusText = focus == null
+      ? 'Najedź na postać, turę albo wiersz wykresu. Klik w postać ją przypina.'
+      : focus.kind === 'person'
+        ? 'W centrum: ' + people[focus.i].name + (st.pf === focus.i ? ' (przypięta, klik zdejmuje)' : '')
+        : 'W centrum: tura #' + (focus.s + 1) + ' · ▶ kto: ' + nameOf(turns[focus.s].who) + (turns[focus.s].target != null && turns[focus.s].target !== turns[focus.s].who ? ' · ◎ w kogo: ' + nameOf(turns[focus.s].target) : '');
+
+    // Przebieg: every figure on one axis of turns, the two sides told apart by place, ink and line.
+    const course = (() => {
+      const variant = st.chart || props.chart || 'a';
+      const MW = W - 384;
+      const PG = 150;
+      const PW = MW - PG;
+      const px = (s) => (s / N) * PW;
+      const showOurs = st.side !== 'theirs';
+      const showTheirs = st.side !== 'ours';
+      const both = showOurs && showTheirs;
+      const sides = [showOurs ? 0 : null, showTheirs ? 1 : null].filter((k) => k != null);
+      const INK = ['#6bb5ff', '#ed9c00'];
+      const SERIES = [
+        { m: 'damageDealt', t: 'Zadane', s: 'obrażenia, które strona zadała', h: 74 },
+        { m: 'damageTaken', t: 'Otrzymane', s: 'obrażenia, które strona przyjęła', h: 74 },
+        { m: 'healthGiven', t: 'Leczenie', s: 'życie, które strona oddała', h: 58 },
+        { m: 'damageDealtAbsorbed', t: 'Wchłonięte', s: 'zadane, które zjadła osłona celu', h: 46 },
+        { m: 'damagePrevented', t: 'Zablokowane', s: 'zatrzymane blokiem, liczone na blokującym', h: 46 },
+        { m: 'blowsCritical', t: 'Ciosy krytyczne', s: 'ile ich było', h: 40 },
+      ];
+      const at = (m, k, s) => s < 0 ? 0 : sideCum[m][k][s];
+      // The pieces the axis is cut into: every turn, or every step the game sent.
+      const pieces = variant === 'c' ? calls.map((c) => ({ from: c.from, to: c.to })) : turns.map((t) => ({ from: t.s, to: t.s }));
+      const rows = [];
+      const rowsMeta = [];
+      let y = 0;
+      const mineAt = (m, c) => personFocus == null ? 0 : valueAt(m, personFocus, c.to) - valueAt(m, personFocus, c.from - 1);
+      const mySide = personFocus == null ? null : people[personFocus].ours ? 0 : 1;
+      SERIES.forEach((S) => {
+        const any = sides.some((k) => at(S.m, k, N - 1) > 0);
+        if (!any) {
+          rows.push({ t: S.t, s: 'nic w tej walce', style: 'position:absolute;left:0;right:0;top:' + y + 'px;height:22px;border-bottom:1px solid #1b232a', labelStyle: 'position:absolute;left:0;top:2px;width:' + (PG - 8) + 'px;display:flex;gap:6px;align-items:baseline;white-space:nowrap;overflow:hidden', svgStyle: 'display:none', paths: [] });
+          y += 22;
+          return;
+        }
+        const h = S.h;
+        const paths = [];
+        if (variant === 'b') {
+          const top = Math.max(1, ...sides.map((k) => at(S.m, k, N - 1)));
+          sides.forEach((k) => {
+            let d = 'M0 ' + (h - 3);
+            for (let s = 0; s < N; s++) {
+              const yy = h - 3 - (at(S.m, k, s) / top) * (h - 8);
+              d += 'L' + px(s).toFixed(1) + ' ' + yy.toFixed(1) + 'L' + px(s + 1).toFixed(1) + ' ' + yy.toFixed(1);
+            }
+            paths.push({ d, style: 'fill:none;stroke-width:2;stroke:' + INK[k] + (k === 1 ? ';stroke-dasharray:5 3' : '') + (personFocus != null ? ';opacity:.45' : '') });
+          });
+          if (personFocus != null && sides.indexOf(mySide) >= 0) {
+            let d = 'M0 ' + (h - 3);
+            for (let s = 0; s < N; s++) {
+              const yy = h - 3 - (valueAt(S.m, personFocus, s) / top) * (h - 8);
+              d += 'L' + px(s).toFixed(1) + ' ' + yy.toFixed(1) + 'L' + px(s + 1).toFixed(1) + ' ' + yy.toFixed(1);
+            }
+            paths.push({ d, style: 'fill:none;stroke-width:2;stroke:#e3e7ea' });
+          }
+        } else {
+          const mid = both ? h / 2 : h - 3;
+          const room = both ? h / 2 - 3 : h - 6;
+          const amounts = sides.map((k) => pieces.map((c) => at(S.m, k, c.to) - at(S.m, k, c.from - 1)));
+          const top = Math.max(1, ...amounts.map((list) => Math.max(0, ...list)));
+          sides.forEach((k, j) => {
+            let d = '';
+            pieces.forEach((c, q) => {
+              const v = amounts[j][q];
+              if (v <= 0) return;
+              const bh = Math.max(1, (v / top) * room);
+              const x0 = px(c.from);
+              const w = Math.max(0.8, px(c.to + 1) - x0 - (variant === 'c' ? 1 : 0.3));
+              d += rect(x0, k === 0 || !both ? mid - bh : mid, w, bh);
+            });
+            paths.push({ d, style: 'fill:' + INK[k] + ';opacity:' + (personFocus != null ? 0.3 : k === 0 ? 0.9 : 0.75) });
+            // The person in focus: her own part of her side's bar, from the same line outward.
+            if (personFocus != null && k === mySide) {
+              let mine = '';
+              pieces.forEach((c) => {
+                const v = mineAt(S.m, c);
+                if (v <= 0) return;
+                const bh = Math.max(1, (v / top) * room);
+                const x0 = px(c.from);
+                const w = Math.max(0.8, px(c.to + 1) - x0 - (variant === 'c' ? 1 : 0.3));
+                mine += rect(x0, k === 0 || !both ? mid - bh : mid, w, bh);
+              });
+              paths.push({ d: mine, style: 'fill:#e3e7ea' });
+            }
+          });
+          if (both) paths.push({ d: 'M0 ' + mid + 'H' + PW, style: 'stroke:#5d656d;stroke-width:1' });
+        }
+        const said = personFocus != null
+          ? people[personFocus].name + ' ' + fmt(valueAt(S.m, personFocus, pin)) + ' (do #' + (pin + 1) + ')'
+          : sides.map((k) => (k === 0 ? 'My ' : 'Oni ') + fmt(at(S.m, k, pin))).join(' · ') + ' (do #' + (pin + 1) + ')';
+        const isShown = S.m === metricShown;
+        rowsMeta.push({ top: y, h, m: S.m });
+        rows.push({ t: (isShown ? '▸ ' : '') + S.t, s: said, pick: () => set({ metric: S.m }), enter: () => set({ hm: S.m }), leave: () => set({ hm: null }), style: 'position:absolute;left:0;right:0;top:' + y + 'px;height:' + h + 'px;border-bottom:1px solid #1b232a' + (isShown ? ';background:#18212a' : ''), labelStyle: 'position:absolute;left:0;top:4px;width:' + (PG - 8) + 'px;display:flex;flex-direction:column', svgStyle: 'position:absolute;left:' + PG + 'px;top:0;width:' + PW + 'px;height:' + h + 'px;overflow:visible', paths });
+        y += h;
+      });
+      // Legendary bonuses: one lane a bonus, our firings in its upper half, theirs in the lower.
+      const keys = [...new Set(legendary.map((r) => r.key))];
+      const WORDS = F.legendaryWords || {};
+      keys.forEach((key) => {
+        const h = 18;
+        const paths = [];
+        const fired = [0, 0];
+        let mineMarks = '';
+        sides.forEach((k) => {
+          let d = '';
+          legendary.forEach((r) => {
+            if (r.key !== key) return;
+            if ((people[r.who].ours ? 0 : 1) !== k) return;
+            if (r.s <= pin) fired[k] += r.n;
+            const mark = rect(px(r.s), k === 0 || !both ? 2 : 9.5, Math.max(1.5, px(1)), both ? 6.5 : 13);
+            if (personFocus != null && r.who === personFocus) mineMarks += mark; else d += mark;
+          });
+          paths.push({ d, style: 'fill:' + INK[k] + (personFocus != null ? ';opacity:.25' : '') });
+        });
+        if (mineMarks) paths.push({ d: mineMarks, style: 'fill:#e3e7ea' });
+        if (both) paths.push({ d: 'M0 9H' + PW, style: 'stroke:#232b33;stroke-width:1' });
+        const said = sides.map((k) => (k === 0 ? 'My ' : 'Oni ') + fired[k]).join(' · ');
+        rows.push({ t: WORDS[key] || '[' + key + ']', s: said, style: 'position:absolute;left:0;right:0;top:' + y + 'px;height:' + h + 'px;border-bottom:1px solid #1b232a', labelStyle: 'position:absolute;left:0;top:1px;width:' + (PG - 8) + 'px;display:flex;gap:6px;align-items:baseline;white-space:nowrap;overflow:hidden;font-size:11px', svgStyle: 'position:absolute;left:' + PG + 'px;top:0;width:' + PW + 'px;height:' + h + 'px', paths });
+        y += h;
+      });
+      if (keys.length === 0) {
+        rows.push({ t: 'Bonusy legendarne', s: 'żaden nie odpalił', style: 'position:absolute;left:0;right:0;top:' + y + 'px;height:22px;border-bottom:1px solid #1b232a', labelStyle: 'position:absolute;left:0;top:2px;width:' + (PG - 8) + 'px;display:flex;gap:6px;align-items:baseline;white-space:nowrap', svgStyle: 'display:none', paths: [] });
+        y += 22;
+      }
+      // Deaths and lost turns, on the same axis.
+      {
+        const h = 20;
+        const paths = [];
+        sides.forEach((k) => {
+          let d = '';
+          turns.forEach((t) => {
+            if (t.kind !== 'lost' || t.who == null) return;
+            if ((people[t.who].ours ? 0 : 1) !== k) return;
+            d += rect(px(t.s), k === 0 || !both ? 3 : 11, 1.5, 6);
+          });
+          paths.push({ d, style: 'fill:#c3c9cf;opacity:.6' });
+        });
+        people.forEach((p) => {
+          if (death[p.i] == null) return;
+          if (!sideOk(p)) return;
+          const cx = px(death[p.i] + 0.5);
+          const cy = p.ours || !both ? 6 : 14;
+          paths.push({ d: 'M' + (cx - 4) + ' ' + (cy - 4) + 'l8 8M' + (cx + 4) + ' ' + (cy - 4) + 'l-8 8', style: 'stroke:' + (roleOf(p.i) ? '#e3e7ea' : p.ours ? INK[0] : INK[1]) + ';stroke-width:2' + (dimmed(p.i) ? ';opacity:.25' : '') });
+        });
+        rows.push({ t: 'Śmierci i tury utracone', s: '✕ śmierć · kreska: tura utracona', style: 'position:absolute;left:0;right:0;top:' + y + 'px;height:' + h + 'px', labelStyle: 'position:absolute;left:0;top:1px;width:' + (PG - 8) + 'px;display:flex;flex-direction:column;font-size:11px;line-height:13px', svgStyle: 'position:absolute;left:' + PG + 'px;top:0;width:' + PW + 'px;height:' + h + 'px;overflow:visible', paths });
+        y += h;
+      }
+      rows.forEach((r) => { if (!r.pick) { r.pick = noop; r.enter = noop; r.leave = noop; } });
+      const H2 = y;
+      const xl = [];
+      if (variant === 'c') {
+        const every = Math.max(1, Math.ceil(calls.length / 10));
+        calls.forEach((c, k) => { if (k % every === 0) xl.push({ t: c.game == null ? 'krok ' + (k + 1) : 'tura gry ' + c.game, style: 'left:' + (PG + px(c.from)) + 'px;top:' + (H2 + 2) + 'px' }); });
+      } else {
+        for (let s = 0; s < N; s += step) xl.push({ t: '#' + (s + 1), style: 'left:' + (PG + px(s)) + 'px;top:' + (H2 + 2) + 'px' });
+      }
+      const pieceOf = (s) => pieces.find((c) => s >= c.from && s <= c.to) || { from: s, to: s };
+      const pinned = pieceOf(pin);
+      const hov = st.chover;
+      const hovPiece = hov == null ? null : pieceOf(hov);
+      const readoutOf = (c) => {
+        const parts = [];
+        sides.forEach((k) => {
+          const bits = SERIES.map((S) => {
+            const v = at(S.m, k, c.to) - at(S.m, k, c.from - 1);
+            return v > 0 ? S.t.toLowerCase() + ' ' + fmt(v) : null;
+          }).filter((b) => b);
+          const fired = legendary.filter((r) => r.s >= c.from && r.s <= c.to && (people[r.who].ours ? 0 : 1) === k).map((r) => (WORDS[r.key] || r.key) + (r.n > 1 ? ' ×' + r.n : ''));
+          parts.push((k === 0 ? 'My: ' : 'Oni: ') + (bits.concat(fired).join(', ') || 'nic'));
+        });
+        const head = c.from === c.to ? '#' + (c.from + 1) : '#' + (c.from + 1) + '–#' + (c.to + 1) + (turns[c.from].game == null ? '' : ', tura gry ' + turns[c.from].game);
+        return head + ' · ' + parts.join(' · ');
+      };
+      const turnAt = (e) => {
+        const box = e.currentTarget.getBoundingClientRect();
+        return Math.max(0, Math.min(N - 1, Math.floor(((e.clientX - box.left) / Math.max(1, box.width)) * N)));
+      };
+      const VARIANT_NOTE = {
+        a: 'A · słupek na każdą turę: ile w niej przybyło. Przy „Wszyscy” My rośniemy w górę od kreski, Oni w dół.',
+        b: 'B · narastająco: My linią ciągłą, Oni przerywaną. Kształt całej walki w jednym rzucie oka.',
+        c: 'C · po krokach gry: słupek to wszystko, co gra przysłała naraz, tak szeroki, jak wiele tur w nim było.',
+      };
+      return {
+        title: 'Przebieg walki',
+        sub: 'wszystko na jednej osi tur; klik przypina turę dla całego okna',
+        variants: (isSet ? [['a', 'Po turach'], ['b', 'Narastająco']] : [['a', 'A po turach'], ['b', 'B narastająco'], ['c', 'C po krokach gry']]).map(([k, t]) => ({ t, cls: 'vb' + (variant === k ? ' on' : ''), pick: () => set({ chart: k, chover: null }) })),
+        boxStyle: 'position:relative;height:' + (H2 + 18) + 'px',
+        rows,
+        xlabs: xl,
+        pinStyle: 'position:absolute;top:0;height:' + H2 + 'px;left:' + (PG + px(pinned.from)) + 'px;width:' + Math.max(2, px(pinned.to + 1) - px(pinned.from)) + 'px;box-shadow:0 0 0 1.5px #6bb5ff;background:rgb(107 181 255/14%);pointer-events:none;z-index:3',
+        hasRule: hovPiece != null,
+        ruleStyle: 'position:absolute;top:0;height:' + H2 + 'px;width:1px;background:#e3e7ea;opacity:.6;pointer-events:none;z-index:3;left:' + (hovPiece == null ? 0 : PG + px((hovPiece.from + hovPiece.to + 1) / 2)) + 'px',
+        hovStyle: 'position:absolute;left:' + PG + 'px;top:0;width:' + PW + 'px;height:' + H2 + 'px;cursor:crosshair;z-index:4',
+        move: (e) => {
+          const s = turnAt(e);
+          const box = e.currentTarget.getBoundingClientRect();
+          const yy = e.clientY - box.top;
+          const row = rowsMeta.find((r) => yy >= r.top && yy < r.top + r.h);
+          const m = row ? row.m : st.hm;
+          if (s !== st.chover || m !== st.hm) set({ chover: s, hm: m });
+        },
+        leave: () => set({ chover: null, hm: null }),
+        click: (e) => set({ pin: pieceOf(turnAt(e)).to }),
+        readout: hovPiece == null ? readoutOf(pinned) : readoutOf(hovPiece),
+        readoutLead: hovPiece == null ? 'Przypięta:' : 'Pod kursorem:',
+        legend: both
+          ? [{ t: 'My: niebieski, nad kreską, linia ciągła', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:#6bb5ff' }, { t: 'Oni: pomarańczowy, pod kreską, linia przerywana', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:#ed9c00;opacity:.75' }]
+          : [{ t: st.side === 'ours' ? 'tylko My' : 'tylko Oni', style: 'display:inline-block;width:14px;height:10px;border-radius:2px;background:' + (st.side === 'ours' ? INK[0] : INK[1]) }],
+        note: isSet ? VARIANT_NOTE[variant].slice(4) : VARIANT_NOTE[variant],
+      };
+    })();
 
     // Layout.
     const switchesOn = props.switches === true || props.switches === 'true';
@@ -576,7 +903,7 @@ class Component extends DCLogic {
       isReady: true,
       winStyle: 'width:' + W + 'px;height:' + H + 'px;background:#0f161d;border:1px solid #232b33;border-radius:8px;overflow:hidden;display:flex;flex-direction:column',
       fightLabel: F.label,
-      lineTitle: LINE_TITLE[line],
+      lineTitle: isSet ? 'Linia tur' : LINE_TITLE[line],
       pinHead,
       pinText,
       navs,
@@ -602,10 +929,12 @@ class Component extends DCLogic {
       rankSwitch: SW([['a', 'A tabela'], ['b', 'B koniec w tle'], ['c', 'C z ruchem'], ['d', 'D jak panel']], rank, 'rank'),
       viewSwitch: SW([['ranking', 'Ranking'], ['board', 'Plansza']], view, 'view'),
       isOtherTab,
+      isCourse,
+      course,
       otherTitle,
-      isRanking: !isOtherTab && view === 'ranking',
-      isBoard: !isOtherTab && view === 'board',
-      isRankingOrBoard: !isOtherTab,
+      isRanking: st.tab === 'ranking' && view === 'ranking',
+      isBoard: st.tab === 'ranking' && view === 'board',
+      isRankingOrBoard: st.tab === 'ranking',
       rankTitle: 'Ranking po turze #' + (pin + 1),
       rankSub: pin === N - 1 ? 'koniec walki: te same liczby, co w panelu' : 'narastająco, od pierwszej tury do tej',
       metrics: rank === 'a' ? [] : metrics,
@@ -613,9 +942,9 @@ class Component extends DCLogic {
       isRows: rank !== 'a',
       cols,
       tableRows,
-      groupsStyle: 'display:grid;gap:14px;grid-template-columns:repeat(' + (rank === 'd' ? 1 : groups.length) + ',minmax(0,1fr))' + (rank === 'd' ? ';max-width:360px' : ''),
+      groupsStyle: 'display:grid;gap:14px;grid-template-columns:repeat(' + groups.length + ',minmax(0,' + (rank === 'd' ? '360px' : '1fr') + '))',
       groups,
-      rankNote: RANK_NOTES[rank],
+      rankNote: isSet ? 'Cztery ekrany panelu naraz, po przypiętej turze. Zielone „+” to tylko ta jedna tura. Klik w nagłówek sortuje, najechanie na wiersz podświetla postać.' : RANK_NOTES[rank],
       boardTitle: 'Plansza po turze #' + (pin + 1),
       board,
       changeTitle: 'Tura #' + (pin + 1) + ' w rankingu',

@@ -7,12 +7,24 @@
  "title": "Linia tur",
  "launch": {
   "view": "canvas",
-  "page": "okno"
+  "page": "zestaw"
  },
  "pages": [
   {
+   "id": "zestaw",
+   "name": "Zestaw"
+  },
+  {
    "id": "okno",
    "name": "Okno"
+  },
+  {
+   "id": "przebieg",
+   "name": "Przebieg"
+  },
+  {
+   "id": "podswietlenia",
+   "name": "Podświetlenia"
   },
   {
    "id": "linia",
@@ -25,6 +37,10 @@
   {
    "id": "stan",
    "name": "Stan tury"
+  },
+  {
+   "id": "dziesiec",
+   "name": "10 na 10"
   },
   {
    "id": "silnik",
@@ -148,6 +164,150 @@
    "page": "silnik",
    "title": "Silnik — Linia.dc.html, osadzany przez wszystkie arkusze",
    "is_interactive": true
+  },
+  "Dziesiec-Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "dziesiec",
+   "title": "10 na 10 · okno z przełącznikami (walka zmyślona, #251)",
+   "is_interactive": true
+  },
+  "Dziesiec-Linia-C.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "dziesiec",
+   "title": "10 na 10 · linia C: pasy życia dwudziestu postaci",
+   "is_interactive": true
+  },
+  "Dziesiec-Ranking-B.dc.html": {
+   "x": 0,
+   "y": 1100,
+   "w": 1360,
+   "h": 980,
+   "page": "dziesiec",
+   "title": "10 na 10 · linia B i ranking B, My obok Oni",
+   "is_interactive": true
+  },
+  "Dziesiec-Stan-B.dc.html": {
+   "x": 1440,
+   "y": 1100,
+   "w": 1360,
+   "h": 980,
+   "page": "dziesiec",
+   "title": "10 na 10 · plansza: dwadzieścia kart po turze",
+   "is_interactive": true
+  },
+  "Przebieg-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "przebieg",
+   "title": "Przebieg A · słupek na turę, My w górę, Oni w dół (Hildur)",
+   "is_interactive": true
+  },
+  "Przebieg-B.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "przebieg",
+   "title": "Przebieg B · narastająco, My ciągła, Oni przerywana (Amaimon)",
+   "is_interactive": true
+  },
+  "Przebieg-C.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "przebieg",
+   "title": "Przebieg C · po krokach gry, z linią D (Hildur)",
+   "is_interactive": true
+  },
+  "Przebieg-My.dc.html": {
+   "x": 0,
+   "y": 1100,
+   "w": 1360,
+   "h": 980,
+   "page": "przebieg",
+   "title": "Przebieg A · tylko My",
+   "is_interactive": true
+  },
+  "Przebieg-Oni.dc.html": {
+   "x": 1440,
+   "y": 1100,
+   "w": 1360,
+   "h": 980,
+   "page": "przebieg",
+   "title": "Przebieg A · tylko Oni",
+   "is_interactive": true
+  },
+  "Dziesiec-Przebieg.dc.html": {
+   "x": 2880,
+   "y": 1100,
+   "w": 1360,
+   "h": 980,
+   "page": "dziesiec",
+   "title": "10 na 10 · przebieg po turach",
+   "is_interactive": true
+  },
+  "Podswietlenie-Postac.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "podswietlenia",
+   "title": "1 · Postać: Gracz 3 przypięty, Przebieg A (Hildur)",
+   "is_interactive": true
+  },
+  "Podswietlenie-Tura.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "podswietlenia",
+   "title": "2 · Tura #201 pod kursorem: ▶ kto i ◎ w kogo (Amaimon)",
+   "is_interactive": true
+  },
+  "Podswietlenie-Wiersz.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "podswietlenia",
+   "title": "3 · Wiersz „Otrzymane” pod kursorem: ranking i linia B idą za nim (Hildur)",
+   "is_interactive": true
+  },
+  "Zestaw-Ranking.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "zestaw",
+   "title": "Zestaw · zakładka Ranking: linia A, tabela czterech miar, Inspektor (Hildur, #151)",
+   "is_interactive": true
+  },
+  "Zestaw-Przebieg.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "zestaw",
+   "title": "Zestaw · zakładka Przebieg: po turach, z przełącznikiem na narastająco",
+   "is_interactive": true
+  },
+  "Zestaw-Dziesiec.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "zestaw",
+   "title": "Zestaw · 10 na 10 (walka zmyślona), zakładka Przebieg",
+   "is_interactive": true
   }
  },
  "order": [
@@ -163,6 +323,22 @@
   "Ranking-D.dc.html",
   "Stan-A.dc.html",
   "Stan-B.dc.html",
+  "Dziesiec-Main.dc.html",
+  "Dziesiec-Linia-C.dc.html",
+  "Dziesiec-Ranking-B.dc.html",
+  "Dziesiec-Stan-B.dc.html",
+  "Przebieg-A.dc.html",
+  "Przebieg-B.dc.html",
+  "Przebieg-C.dc.html",
+  "Przebieg-My.dc.html",
+  "Przebieg-Oni.dc.html",
+  "Dziesiec-Przebieg.dc.html",
+  "Podswietlenie-Postac.dc.html",
+  "Podswietlenie-Tura.dc.html",
+  "Podswietlenie-Wiersz.dc.html",
+  "Zestaw-Ranking.dc.html",
+  "Zestaw-Przebieg.dc.html",
+  "Zestaw-Dziesiec.dc.html",
   "Linia.dc.html"
  ],
  "notes": {
@@ -265,6 +441,93 @@
    "page": "okno",
    "w": 520,
    "fill": "orange"
+  },
+  "t-dziesiec": {
+   "x": 0,
+   "y": -300,
+   "text": "10 na 10: dwadzieścia postaci",
+   "page": "dziesiec",
+   "kind": "title1",
+   "maxW": 2800
+  },
+  "n-dziesiec": {
+   "x": 2880,
+   "y": 0,
+   "page": "dziesiec",
+   "w": 480,
+   "fill": "red",
+   "text": "Walka zmyślona, nie nagranie\n\nŻadne nagranie w captures/ nie ma walki 10 na 10. Ta pochodzi z narzędzia repozytorium: deno task fight:fabricate --rounds 25 --out fabricated/10v10-linia.json (2026-12-09). Imiona, liczby i przebieg wymyślił skrypt. Ta strona pokazuje tylko, jak dwadzieścia postaci mieści się w linii, rankingu, Inspektorze i na planszy. Nic z tych liczb nie mówi o grze.\n\nGit nie niesie ani tej walki, ani jej liczb: leżą w fabricated/, a płótno ma je jako osobny zasób.\n\nW tej walce nikt nie pada (najniższe życie to 64%), więc znaczniki ✕ widać tylko na stronach z nagraniami."
+  },
+  "n-dziesiec-uklad": {
+   "x": 2880,
+   "y": 700,
+   "page": "dziesiec",
+   "w": 480,
+   "text": "Co zmienia dwadzieścia\n\n• Linia C ma 20 pasów, każdy ma 11 px zamiast 13.\n• Ranking stawia My i Oni obok siebie, po dziesięć wierszy.\n• Tabela A ma 22 wiersze i z blokiem „Tura w rankingu” przewija się w oknie.\n• Inspektor pokazuje życie w dwóch kolumnach, po dziesięć.\n• Plansza ma cztery karty w rzędzie zamiast trzech."
+  },
+  "t-przebieg": {
+   "x": 0,
+   "y": -300,
+   "text": "Przebieg: cała walka na jednym wykresie",
+   "page": "przebieg",
+   "kind": "title1",
+   "maxW": 4240
+  },
+  "n-przebieg": {
+   "x": 2880,
+   "y": 1100,
+   "page": "przebieg",
+   "w": 520,
+   "fill": "blue",
+   "text": "Zakładka Przebieg\n\nJedna oś tur, a na niej kolejno: zadane, otrzymane, leczenie, obrażenia wchłonięte przez osłonę, zablokowane, ciosy krytyczne, każdy bonus legendarny osobno, śmierci i tury utracone. Klik przypina turę dla całego okna, tak jak linia u góry. Najechanie mówi, co ta tura przyniosła każdej stronie.\n\nWszyscy / My / Oni działa na każdym wierszu. Przy „Wszyscy” strony różnią się trzema rzeczami naraz, nie samym kolorem:\n• miejscem: My nad kreską, Oni pod nią (A, C i pasy bonusów);\n• kolorem: My niebieski, Oni pomarańczowy;\n• linią: My ciągła, Oni przerywana (B).\nPrzy „My” albo „Oni” zostaje jedna strona na całej wysokości wiersza.\n\nPasek tur u góry (linia A) też jest podzielony: tury naszych nad kreską, przeciwników pod nią."
+  },
+  "n-przebieg-skad": {
+   "x": 0,
+   "y": 2200,
+   "page": "przebieg",
+   "w": 560,
+   "fill": "green",
+   "text": "Skąd liczby\n\nKażdy wiersz to liczba rdzenia, ta sama, którą liczy panel: zadane, otrzymane, leczenie dane, wchłonięte (damageDealtAbsorbed, liczone na zadającym), zablokowane (damagePrevented, liczone na blokującym) i ciosy krytyczne (blowsCritical). Bonusy liczy countLegendaryBonuses na zdarzeniach jednej tury. Asercja w measure.ts: suma odpaleń ze wszystkich tur równa się liczeniu rdzenia z całej walki.\n\nSłupek to przyrost w jednej turze, nic nie jest dzielone przez tury."
+  },
+  "t-podswietlenia": {
+   "x": 0,
+   "y": -300,
+   "text": "Podświetlenia: jedna rzecz w centrum uwagi",
+   "page": "podswietlenia",
+   "kind": "title1",
+   "maxW": 4240
+  },
+  "n-podswietlenia": {
+   "x": 0,
+   "y": 1100,
+   "page": "podswietlenia",
+   "w": 620,
+   "fill": "blue",
+   "text": "Jak to działa\n\nW całym oknie jest jedna rzecz w centrum uwagi. Najechanie ustawia ją na chwilę, klik w postać ją przypina, a drugi klik zdejmuje. Co z nią związane, dostaje biały obrys, a reszta przygasa, więc podświetlenie nie stoi na samym kolorze. Inspektor mówi u góry, co jest w centrum.\n\n1 · Postać (wiersz rankingu, karta planszy, pas życia w linii C, wiersz w Inspektorze): jej tury na pasku tur i krokach gry, jej biała część w słupkach Przebiegu, jej biała linia w wariantach narastających, jej odpalenia bonusów, jej ✕. Reszta przygasa.\n\n2 · Tura (najechanie na linię albo na Przebieg): ▶ kto ją miał (pełny obrys i znacznik „kto”) i ◎ w kogo szła (obrys przerywany i „w kogo”), w rankingu, w tabeli, na planszy, w pasach życia i w Inspektorze.\n\n3 · Wiersz wykresu (najechanie na wiersz Przebiegu albo nagłówek tabeli czy przycisk miary): ranking w Inspektorze i linia B przechodzą na tę miarę, dopóki kursor tam jest. Klik w podpis wiersza ją przypina, także dla zakładki Ranking."
+  },
+  "n-podswietlenia-nie": {
+   "x": 700,
+   "y": 1100,
+   "page": "podswietlenia",
+   "w": 520,
+   "fill": "red",
+   "text": "Czego podświetlenie nie mówi\n\n• Efekt nie wskazuje, kto go rzucił. Z rzucenia nie da się pewnie wskazać rzucającego (develop ADR 0061), a z czterech powiązań umiejętność → efekt jedno nie trzyma się na nagraniach.\n• Śmierć nie mówi, kto zabił, tylko w czyjej turze ktoś padł.\n• „W kogo” to cel, który tura podała. Obrażenia rozlane na kilku nie mają tu kilku celów."
+  },
+  "t-zestaw": {
+   "x": 0,
+   "y": -300,
+   "text": "Zestaw: linia A, Przebieg A/B, Ranking A, Inspektor, podświetlenia",
+   "page": "zestaw",
+   "kind": "title1",
+   "maxW": 4240
+  },
+  "n-zestaw": {
+   "x": 0,
+   "y": 1100,
+   "page": "zestaw",
+   "w": 640,
+   "fill": "blue",
+   "text": "Co tu jest\n\n• Linia tur A nad zakładkami, z cienkimi kreskami granic kroków gry nad paskiem. Klik przypina dowolną turę, nie tylko koniec kroku.\n• Dwie nowe zakładki: Ranking (tabela czterech miar naraz) i Przebieg (słupek na turę, przełącznik na narastająco). Reszta zakładek jak w 0.25.0.\n• Inspektor po prawej: przypięta tura, życie wszystkich po niej, efekty i odnowienia tej, która ją miała. Na Przebiegu zamiast życia stoi ranking miary pod kursorem.\n• Podświetlenia: postać (najechanie albo klik), tura (najechanie na linię lub Przebieg: ▶ kto, ◎ w kogo) i wiersz wykresu (najechanie zmienia miarę rankingu w Inspektorze).\n• Wszyscy / My / Oni działa wszędzie. Przy „Wszyscy” My są nad kreską i na niebiesko, Oni pod kreską i na pomarańczowo.\n\nZ wariantów odpadły: linie B, C i D, rankingi B, C i D, plansza i Przebieg po krokach gry. Zostają na swoich stronach do porównania."
   }
  },
  "designSystems": []
