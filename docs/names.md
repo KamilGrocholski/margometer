@@ -7865,8 +7865,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `actors` — `tests/core/npc-heal-rule.test.ts`
 - `actorsByTargetId` — `tests/core/injure-rule.test.ts`
 - `addOn` — `tests/repository/captured-fight-register.test.ts`
-- `added` — `tests/core/figure-course.test.ts`, `tests/runtime/defect-ledger.test.ts`,
-  `tests/runtime/panel-frame.test.ts`
+- `added` — in 4 files: `tests/`
 - `addon` — `tests/tools/preview-page.test.ts`
 - `adds` — `tests/tools/turn-reading.test.ts`
 - `admitted` — `tests/runtime/fight-file.test.ts`
@@ -8070,11 +8069,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/repository/type-assertions.test.ts`
 - `cause` — `tests/simulation.ts`
 - `caveat` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-words.test.ts`
-- `cell` — in 6 files: `tests/`
+- `cell` — in 7 files: `tests/`
 - `cellBoxes` — `tests/e2e/panel-size.spec.ts`
 - `cellClosing` — `tests/markdown-document.ts`
 - `cellOpening` — `tests/markdown-document.ts`
-- `cells` — in 13 files: `tests/`
+- `cells` — in 14 files: `tests/`
 - `centred` — `tests/tools/preview-page.test.ts`
 - `chainLink` — `tests/repository/purity.test.ts`
 - `change` — `tests/core/fight-statistics.test.ts`, `tests/ui/panel-screen.test.ts`
@@ -8549,7 +8548,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `heard` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/turn-count.test.ts`,
   `tests/ui/panel-content.test.ts`
 - `height` — `tests/ui/panel-look.test.ts`, `tests/userscript-entry.test.ts`
-- `heights` — `tests/tools/card-height.test.ts`, `tests/ui/panel-details.test.ts`
+- `heights` — `tests/e2e/panel-details.spec.ts`, `tests/tools/card-height.test.ts`,
+  `tests/ui/panel-details.test.ts`
 - `held` — in 47 files: `tests/`
 - `heldAt` — `tests/ui/panel-element.test.ts`
 - `heldPlace` — `tests/e2e/panel-drag.spec.ts`
@@ -10901,7 +10901,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `catchClause` — `tests/repository/broad-catches.test.ts`
 - `category` — `tests/runtime/carried-tooltip.test.ts`
 - `cause` — `tests/tools/decoding-status.test.ts`
-- `cell` — in 9 files: `tests/`
+- `cell` — in 10 files: `tests/`
 - `cellSelector` — `tests/e2e/panel-helper.spec.ts`
 - `cells` — in 4 files: `tests/`
 - `chain` — `tests/repository/purity.test.ts`
@@ -11278,12 +11278,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `rootDirectory` — `tests/e2e/build-once.ts`, `tests/e2e/panel-page.ts`
 - `roster` — in 5 files: `tests/`
 - `route` — `tests/e2e/panel-camera.ts`, `tests/e2e/panel-fixture.ts`
-- `row` — in 23 files: `tests/`
+- `row` — in 24 files: `tests/`
 - `rowIndex` — `tests/tools/skill-table.test.ts`, `tests/ui/panel-element.test.ts`
 - `rowKey` — `tests/tools/turn-reading.test.ts`
 - `rowPoints` — `tests/ui/panel-content.test.ts`
 - `rowSelector` — `tests/e2e/panel-card.spec.ts`
-- `rows` — in 5 files: `tests/`
+- `rows` — in 6 files: `tests/`
 - `rule` — `tests/repository/documents.test.ts`, `tests/ui/panel-look.test.ts`
 - `rules` — `tests/repository/name-shapes.test.ts`, `tests/ui/panel-look.test.ts`,
   `tests/verb-purities.ts`
@@ -14252,6 +14252,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `hasSpentLastheal` — `tests/ui/panel-words.test.ts`
 - `hasStoreMadeRoom` — `tests/runtime/panel-frame.test.ts`, `tests/runtime/shelf-keeper.test.ts`
 - `hasStoreRefused` — `tests/runtime/panel-frame.test.ts`, `tests/runtime/shelf-keeper.test.ts`
+- `hasText` — `tests/e2e/panel-details.spec.ts`
 - `hasThrownIntoMargonem` — `tests/simulation.ts`
 - `hash` — `tests/tools/preview-state.test.ts`
 - `heading` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`,

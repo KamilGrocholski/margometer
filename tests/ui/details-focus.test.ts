@@ -2,10 +2,10 @@
  * The centre of the details window, set by the pointer with no frame (ADR 0061): a person pointed
  * at keeps their rows and their turns, a turn keeps whoever took it and whom it went at, a figure's
  * row ranks the inspector by that figure, and the pointer leaving the window stands it on what was
- * pinned again.
+ * pinned again. The ranking's rows hold one line whatever turn is pinned, so none of it moves.
  */
 
-import { assertExists, assertNotStrictEquals, assertStrictEquals } from "@std/assert";
+import { assert, assertExists, assertNotStrictEquals, assertStrictEquals } from "@std/assert";
 import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
@@ -179,3 +179,22 @@ function readRankings(elements: readonly FakeElement[]): FakeElement[] {
 function isShown(section: FakeElement): boolean {
     return section.className !== CLASS.detailsSectionHidden;
 }
+
+Deno.test("what a turn added stands before its figure, on the figure's own line", () => {
+    const fight = readDetailsFight(DUEL);
+    const turnIndex = fight.fightTurns.turns.findIndex((turn) => turn.damageDealt > 0);
+    assert(turnIndex >= 0, "the duel has a turn that dealt damage");
+    const { elements } = renderDetailsWindow(fight, { ...RANKING, turnIndex });
+    const cells = elements.filter((element) =>
+        element.className.startsWith(CLASS.detailsTableCell) &&
+        element.children.length > 0
+    );
+    assert(cells.length > 0, "the table draws its figures");
+    for (const cell of cells) {
+        assertStrictEquals(cell.children.length, 2, "a figure and what the turn added");
+        assertStrictEquals(cell.children[0]?.className, CLASS.detailsAdded, "added first");
+        assertStrictEquals(cell.children[1]?.className, "", "the figure last, at the edge");
+    }
+    const added = cells.filter((cell) => (cell.children[0]?.textContent ?? "").length > 0);
+    assert(added.length > 0, "and the turn added something somewhere");
+});

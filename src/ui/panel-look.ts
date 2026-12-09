@@ -1561,8 +1561,8 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `text-overflow:ellipsis;white-space:nowrap;}` +
         `.${CLASS.detailsTableCell}{flex:none;` +
         `width:${TABLE_CELL_WIDTH_LETTERS * tokens.fontPixels}px;display:flex;` +
-        `flex-direction:column;text-align:right;font-variant-numeric:tabular-nums;` +
-        `white-space:nowrap;}` +
+        `justify-content:flex-end;align-items:baseline;gap:${wide};` +
+        `font-variant-numeric:tabular-nums;white-space:nowrap;}` +
         `.${CLASS.detailsTableCell}.${CLASS.detailsChosen}{font-weight:600;}` +
         `.${CLASS.detailsAdded}{font-size:${tokens.fontSmallPixels}px;` +
         `color:var(${VARIABLE_PREFIX}ours);}` +

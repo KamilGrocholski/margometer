@@ -1665,8 +1665,10 @@ function renderDetailsBlock(
                 );
                 const figure = renderText(document, "span", "", cell.figure);
                 const added = renderText(document, "span", CLASS.detailsAdded, cell.added);
-                figures.append(figure);
+                // What the turn added stands before the figure, on its line: the row keeps one
+                // height whatever the turn pinned, and the figure the column's right edge.
                 figures.append(added);
+                figures.append(figure);
                 line.append(figures);
                 parts.push(figures, figure, added);
             }

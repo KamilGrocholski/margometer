@@ -71,6 +71,13 @@ test("a turn pressed is pinned and inspected, and the line says the turn pointed
     await expect(panel.at(`${TURN_COLUMN}.details-chosen`), "the turn is pinned").toHaveCount(1);
     await expect(panel.at(`${INSPECTOR} .details-heading`).first(), "and inspected")
         .toContainText("#4");
+    await panel.at(`${WINDOW} [data-details-tab="ranking"]`).click();
+    await expect(panel.at(`${WINDOW} .details-added`).filter({ hasText: "+" }), "the turn added")
+        .not.toHaveCount(0);
+    const heights = await panel.at(RANKING_ROW).evaluateAll((rows) =>
+        rows.map((row) => Math.round(row.getBoundingClientRect().height))
+    );
+    expect(new Set(heights).size, "and every row of the ranking keeps one height").toBe(1);
     await panel.expectHonest("a turn pinned");
 });
 
