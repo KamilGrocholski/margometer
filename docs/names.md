@@ -5880,6 +5880,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `carriedStatuses` — `src/core/carried-status.ts`
 - `cast` — `src/core/aura-standing.ts`, `src/core/carried-figure.ts`
 - `castReach` — `src/core/aura-standing.ts`
+- `castSize` — `src/core/fight-statistics.ts`
 - `caster` — `src/core/carried-figure.ts`
 - `casterId` — `src/core/combatant-health.ts`, `src/core/fight-statistics.ts`
 - `casterSide` — `src/core/combatant-health.ts`
@@ -8829,7 +8830,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `misnamed` — `tests/repository/names.test.ts`
 - `misplaced` — `tests/repository/declaration-order.test.ts`
 - `missed` — `tests/repository/skill-durations.test.ts`
-- `missing` — in 8 files: `tests/`
+- `missing` — in 9 files: `tests/`
 - `misspelt` — `tests/repository/import-paths.test.ts`
 - `mixed` — `tests/ports/margonem-client-build.test.ts`, `tests/tools/turn-count.test.ts`
 - `module` — `tests/ui/panel-look.test.ts`
@@ -14871,6 +14872,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `total_turns` — `tests/ports/warrior-entries.test.ts`
 - `totals` — `tests/runtime/fight-file.test.ts`, `tests/runtime/panel-frame.test.ts`,
   `tests/ui/panel-content.test.ts`
+- `totalsByFigure` — `tests/core/figure-course.test.ts`
 - `track` — `tests/repository/design-tokens.test.ts`
 - `tracked` — `tests/repository/name-register.test.ts`
 - `translate` — `tests/panel-view.ts`, `tests/ui/panel-card.test.ts`

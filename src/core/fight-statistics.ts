@@ -1295,13 +1295,18 @@ export function replayFigureCourse(
     return { totalsByFigure, legendaryFirings };
 }
 
-/** The course ends where the figures do: its last totals are the fight's, row by row. */
+/**
+ * The course ends where the figures do: every figure follows one cast, and its last totals are the
+ * fight's, row by row.
+ */
 export function verifyFigureCourse(
     course: Readonly<FigureCourse>,
     statistics: Readonly<FightStatistics>,
 ): void {
+    const castSize = course.totalsByFigure[COURSE_FIGURE.damageDealt].size;
     for (const figure of COURSE_FIGURES) {
         const totalsById = course.totalsByFigure[figure];
+        assert(totalsById.size === castSize, "every figure follows the same cast");
         for (const [combatantId, totals] of totalsById) {
             const total = statistics.byCombatantId.get(combatantId)?.[figure] ?? 0;
             assert(totals.at(-1) === total, "a course ends on the figures of the whole fight");

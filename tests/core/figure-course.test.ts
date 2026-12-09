@@ -9,6 +9,7 @@ import { assert, assertEquals, assertStrictEquals, assertThrows } from "@std/ass
 import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import {
+    COURSE_FIGURE,
     COURSE_FIGURES,
     type FigureCourse,
     replayFigureCourse,
@@ -139,7 +140,7 @@ Deno.test("no turn walks no event, and one turn holds every event before and aft
     }
 });
 
-Deno.test("a course whose last totals are not the fight's is refused", () => {
+Deno.test("a course that is short, or leaves a figure out, is refused", () => {
     const recording = replayRecordingCourse(DUEL);
     assert(recording !== null, "the duel is a finished fight");
     const { reading, fightTurns } = recording;
@@ -152,6 +153,21 @@ Deno.test("a course whose last totals are not the fight's is refused", () => {
         [...reading.view.roster.byId.keys()],
     );
     assertThrows(() => verifyFigureCourse(shortened, reading.figures.statistics));
+    const course = replayFigureCourse(
+        reading.view.events,
+        reading.figures.sideHealByEvent,
+        fightTurns.turns.map((turn) => turn.eventIndex),
+        [...reading.view.roster.byId.keys()],
+    );
+    verifyFigureCourse(course, reading.figures.statistics);
+    const missing = {
+        ...course,
+        totalsByFigure: { ...course.totalsByFigure, [COURSE_FIGURE.blowsCritical]: new Map() },
+    };
+    assertThrows(
+        () => verifyFigureCourse(missing, reading.figures.statistics),
+        "a figure the course left out is refused, though nothing it holds disagrees",
+    );
 });
 
 Deno.test("what a turn adds to its taker's damage dealt is what the turn itself dealt", () => {
