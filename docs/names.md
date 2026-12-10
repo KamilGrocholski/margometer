@@ -1262,7 +1262,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `presentCombatantRow` — `src/ui/panel-element.ts`
 - `presentCooldownInspector` — `src/ui/panel-details.ts`
 - `presentCooldownWords` — `src/ui/panel-details.ts`
-- `presentCooldownsBlock` — `src/ui/panel-details.ts`
 - `presentCourseBlock` — `src/ui/panel-details.ts`
 - `presentCourseRow` — `src/ui/panel-details.ts`
 - `presentCrumbCard` — `src/ui/panel-element.ts`
@@ -6424,7 +6423,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isCollapsed` — `src/runtime/margometer-runtime.ts`
 - `isOpening` — `src/runtime/live-fight.ts`
 - `isOpeningApart` — `src/runtime/live-fight.ts`
-- `isOwnTab` — `src/runtime/margometer-runtime.ts`
 - `isSame` — `src/runtime/panel-frame.ts`
 - `isShelfEmpty` — `src/runtime/panel-frame.ts`
 - `isTallied` — `src/runtime/margometer-runtime.ts`
@@ -6619,7 +6617,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `cast` — `src/ui/panel-element.ts`
 - `castName` — `src/ui/panel-element.ts`
 - `caster` — `src/ui/panel-helper.ts`
-- `casters` — `src/ui/panel-details.ts`
 - `caveatElement` — `src/ui/panel-element.ts`
 - `ceiling` — `src/ui/panel-look.ts`
 - `cell` — `src/ui/panel-element.ts`
@@ -6951,7 +6948,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `outside` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`
 - `own` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`
 - `ownIndex` — `src/ui/panel-details.ts`
-- `ownLanes` — `src/ui/panel-details.ts`
 - `ownTurn` — `src/ui/panel-details.ts`
 - `ownTurns` — `src/ui/panel-details.ts`
 - `pair` — `src/ui/panel-element.ts`
@@ -8365,6 +8361,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/ui/panel-words.test.ts`
 - `elementsWithin` — `tests/fake-document.ts`
 - `elsewhere` — in 7 files: `tests/`
+- `elsewhereLabels` — `tests/ui/panel-details.test.ts`
 - `elsewhereLane` — `tests/ui/panel-details.test.ts`
 - `emptied` — `tests/core/granted-blow-rule.test.ts`, `tests/core/injure-rule.test.ts`
 - `empty` — in 11 files: `tests/`
@@ -9200,6 +9197,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `reader` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/preview-server.test.ts`
 - `readerId` — `tests/ui/panel-details.test.ts`
 - `readerIds` — `tests/ui/panel-details.test.ts`
+- `readerLabels` — `tests/ui/panel-details.test.ts`
 - `readerOutcome` — `tests/repository/captured-fight-register.test.ts`
 - `readerSide` — in 7 files: `tests/`
 - `reading` — in 31 files: `tests/`
@@ -12470,9 +12468,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `controls` — `src/ui/panel-details.ts`
 - `cooldown` — `src/ui/panel-details.ts`, `src/ui/panel-words.ts`
 - `cooldownByLevel` — `src/ui/panel-words.ts`
-- `cooldowns` — `src/ui/panel-details.ts`
-- `cooldownsHeading` — `src/ui/panel-words.ts`
-- `cooldownsSub` — `src/ui/panel-words.ts`
 - `count` — `src/ui/panel-element.ts`
 - `course` — `src/ui/panel-details.ts`
 - `courseCumulativeSub` — `src/ui/panel-words.ts`
@@ -13153,7 +13148,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `swow_down` — `src/ui/panel-words.ts`
 - `t` — `src/ui/panel-words.ts`
 - `tab` — `src/ui/panel-details.ts`, `src/ui/panel-intent.ts`
-- `tabCooldowns` — `src/ui/panel-words.ts`
 - `tabCourse` — `src/ui/panel-words.ts`
 - `tabEffects` — `src/ui/panel-words.ts`
 - `tabOverview` — `src/ui/panel-words.ts`
@@ -15189,30 +15183,29 @@ Each `as const` object of a module, by its keys.
 - `DETAILS_NOTES` — `src/ui/panel-words.ts`: `unread`, `notOver`, `pickHint`, `auras`,
   `computedTrack`, `statedTrack`, `byLevel`, `earlyUse`, `noGaps`, `noCooldowns`, `perOwnTurn`
 - `DETAILS_TAB` — `src/ui/panel-details.ts`: `ranking`, `course`, `overview`, `skills`, `effects`,
-  `cooldowns`, `turns`, `person`
+  `turns`, `person`
 - `DETAILS_WORDS` — `src/ui/panel-words.ts`: `title`, `open`, `openHint`, `barOpen`, `barAhead`,
-  `barClosed`, `tabRanking`, `tabCourse`, `tabOverview`, `tabSkills`, `tabEffects`, `tabCooldowns`,
-  `tabTurns`, `tabPerson`, `sideEveryone`, `sideReader`, `sideOpposing`, `readoutIdle`,
-  `readoutFollowing`, `pinned`, `ownTurn`, `ownTurns`, `turnSkill`, `turnBlow`, `turnStep`,
-  `turnLost`, `figuresHeading`, `figuresSub`, `combatants`, `skillUses`, `distinct`, `gaps`,
-  `longest`, `none`, `nobody`, `waitedReady`, `waitedReadySub`, `neverUsed`, `neverUsedSub`,
-  `fallen`, `courseHeading`, `courseSub`, `standoutHeading`, `standoutSub`, `without`,
-  `waitedReadyRow`, `neverUsedRow`, `usedBy`, `skillsHeading`, `skillsSub`, `cooldown`,
-  `cooldownByLevel`, `notUsed`, `effectsHeading`, `effectsSub`, `nothingCarried`,
-  `cooldownsHeading`, `cooldownsSub`, `health`, `gameStated`, `turnsHeading`, `turnsSub`,
-  `logHeading`, `logSub`, `first`, `last`, `afterTurn`, `fightEnd`, `steps`, `stepBorder`, `side`,
-  `rankingHeading`, `rankingSub`, `sortedDown`, `person`, `restored`, `absorbed`, `prevented`,
-  `critical`, `shapeTurns`, `shapeCumulative`, `shapePeople`, `courseTabHeading`, `courseTurnsSub`,
-  `courseCumulativeSub`, `coursePeopleSub`, `untilTurn`, `legendary`, `lifeAfter`, `previous`,
-  `next`, `backTen`, `forwardTen`, `death`, `lost`, `personSub`, `level`, `dealt`, `taken`, `given`,
-  `wholeFight`, `turnsTaken`, `lostTurns`, `statusesOn`, `readyUnused`, `readyUnusedSub`,
-  `legendUsed`, `legendEarly`, `legendWaiting`, `legendReady`, `legendStood`, `legendShifted`,
-  `legendGap`, `inspector`, `inspectTurn`, `inspectPerson`, `inspectSkill`, `inspectStatus`,
-  `inspectGap`, `inspectCooldown`, `did`, `target`, `damage`, `healthAfter`, `onHer`,
-  `herCooldowns`, `ready`, `readyIn`, `usedNow`, `sinceUse`, `firstUse`, `tableCooldown`,
-  `tableSilent`, `gameAgrees`, `of`, `herSkills`, `carried`, `fell`, `no`, `users`,
-  `sameProfessionUnused`, `stood`, `absent`, `span`, `allSkills`, `openPerson`, `showTrack`,
-  `showLog`, `showSkill`, `statusUnnamed`
+  `barClosed`, `tabRanking`, `tabCourse`, `tabOverview`, `tabSkills`, `tabEffects`, `tabTurns`,
+  `tabPerson`, `sideEveryone`, `sideReader`, `sideOpposing`, `readoutIdle`, `readoutFollowing`,
+  `pinned`, `ownTurn`, `ownTurns`, `turnSkill`, `turnBlow`, `turnStep`, `turnLost`,
+  `figuresHeading`, `figuresSub`, `combatants`, `skillUses`, `distinct`, `gaps`, `longest`, `none`,
+  `nobody`, `waitedReady`, `waitedReadySub`, `neverUsed`, `neverUsedSub`, `fallen`, `courseHeading`,
+  `courseSub`, `standoutHeading`, `standoutSub`, `without`, `waitedReadyRow`, `neverUsedRow`,
+  `usedBy`, `skillsHeading`, `skillsSub`, `cooldown`, `cooldownByLevel`, `notUsed`,
+  `effectsHeading`, `effectsSub`, `nothingCarried`, `health`, `gameStated`, `turnsHeading`,
+  `turnsSub`, `logHeading`, `logSub`, `first`, `last`, `afterTurn`, `fightEnd`, `steps`,
+  `stepBorder`, `side`, `rankingHeading`, `rankingSub`, `sortedDown`, `person`, `restored`,
+  `absorbed`, `prevented`, `critical`, `shapeTurns`, `shapeCumulative`, `shapePeople`,
+  `courseTabHeading`, `courseTurnsSub`, `courseCumulativeSub`, `coursePeopleSub`, `untilTurn`,
+  `legendary`, `lifeAfter`, `previous`, `next`, `backTen`, `forwardTen`, `death`, `lost`,
+  `personSub`, `level`, `dealt`, `taken`, `given`, `wholeFight`, `turnsTaken`, `lostTurns`,
+  `statusesOn`, `readyUnused`, `readyUnusedSub`, `legendUsed`, `legendEarly`, `legendWaiting`,
+  `legendReady`, `legendStood`, `legendShifted`, `legendGap`, `inspector`, `inspectTurn`,
+  `inspectPerson`, `inspectSkill`, `inspectStatus`, `inspectGap`, `inspectCooldown`, `did`,
+  `target`, `damage`, `healthAfter`, `onHer`, `herCooldowns`, `ready`, `readyIn`, `usedNow`,
+  `sinceUse`, `firstUse`, `tableCooldown`, `tableSilent`, `gameAgrees`, `of`, `herSkills`,
+  `carried`, `fell`, `no`, `users`, `sameProfessionUnused`, `stood`, `absent`, `span`, `allSkills`,
+  `openPerson`, `showTrack`, `showLog`, `showSkill`, `statusUnnamed`
 - `EVENT_TYPE` — `src/ui/panel-document.ts`: `press`, `back`, `move`, `leave`, `release`, `cancel`
 - `FIGHT_CARD_WORDS` — `src/ui/panel-words.ts`: `when`, `world`, `character`, `profession`
 - `FOCUS_ROLE` — `src/ui/panel-look.ts`: `none`, `person`, `source`, `target`
@@ -16329,7 +16322,6 @@ suite's material.
 - `":"` — `INSPECT_SEPARATOR`
 - `"band"` — `MARK_SHAPE`
 - `"cooldown"` — `INSPECTED`
-- `"cooldowns"` — `DETAILS_TAB`
 - `"course"` — `DETAILS_TAB`
 - `"cross"` — `MARK_SHAPE`
 - `"cumulative"` — `COURSE_SHAPE`
@@ -17453,6 +17445,7 @@ suite's material.
 - `docs/adr/0061-a-finished-fights-details-open-on-its-ranking-under-a-line-of-its-turns.md`
 - `docs/adr/0062-each-person-s-course-is-a-line-and-the-turn-pinned-wears-the-details-colour.md`
 - `docs/adr/0063-the-course-by-person-ranks-once-and-the-line-of-turns-is-not-zoomed.md`
+- `docs/adr/0064-a-person-s-cooldowns-stand-on-their-own-tab-which-no-other-repeats.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`

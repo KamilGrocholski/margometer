@@ -5,7 +5,13 @@
  * inspector target written on a mark reads back as itself.
  */
 
-import { assert, assertEquals, assertExists, assertStrictEquals } from "@std/assert";
+import {
+    assert,
+    assertArrayIncludes,
+    assertEquals,
+    assertExists,
+    assertStrictEquals,
+} from "@std/assert";
 import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
@@ -108,19 +114,21 @@ Deno.test("the overview draws one course row a person shown, and the side narrow
     assert(theirs.every((name) => sides.get(name) !== readerSide), "theirs are not");
 });
 
-Deno.test("the cooldown tab opens on the reader, whose track the game's statements set", () => {
+Deno.test("the person tab opens on the reader, whose track the game's statements set", () => {
     const fight = readDetailsFight(AMAIMON);
     const stated = fight.fightTurns.cooldownLanes.filter((lane) => lane.statementsRead > 0);
     const readerIds = new Set(stated.map((lane) => lane.combatantId));
     assertStrictEquals(readerIds.size, 1, "the game states one person's cooldowns, the reader's");
     const [readerId] = readerIds;
-    const details = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.cooldowns });
+    const details = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.person });
     const [block] = details.blocks;
     assertExists(block, "the tab draws its block");
     const chosen = block.choosers.flatMap((chooser) => chooser.controls)
         .filter((control) => control.isChosen);
     assertEquals(chosen.map((control) => control.stated), [`${readerId}`], "the reader first");
     assertStrictEquals(block.note, DETAILS_NOTES.statedTrack, "and says the game set it");
+    const readerLabels = block.chart?.rows.map((row) => row.label) ?? [];
+    assertArrayIncludes(readerLabels, [DETAILS_WORDS.gameStated], "with a row of where it did");
     assert(
         stated.some((lane) => lane.source === COOLDOWN_SOURCE.game),
         "where the game's statement stood for the table",
@@ -131,10 +139,13 @@ Deno.test("the cooldown tab opens on the reader, whose track the game's statemen
     assertExists(elsewhereLane, "somebody else used a skill");
     const elsewhere = presentDetails(fight, {
         ...OPENED,
-        tab: DETAILS_TAB.cooldowns,
+        tab: DETAILS_TAB.person,
         combatantId: elsewhereLane.combatantId,
     });
     assertStrictEquals(elsewhere.blocks[0]?.note, DETAILS_NOTES.computedTrack, "anyone else's");
+    const elsewhereLabels = elsewhere.blocks[0]?.chart?.rows.map((row) => row.label) ?? [];
+    assert(elsewhereLabels.length > 0, "is drawn");
+    assert(!elsewhereLabels.includes(DETAILS_WORDS.gameStated), "with nothing the game stated");
 });
 
 Deno.test("a pinned turn is what the inspector says, and every turn has its line", () => {
@@ -418,20 +429,19 @@ Deno.test("the course alone pins the turn under the pointer, in each of its shap
 
 Deno.test("a person is chosen under their side's word, and the log stands the pinned turn mid-way", () => {
     const fight = readDetailsFight(AMAIMON);
-    for (const tab of [DETAILS_TAB.cooldowns, DETAILS_TAB.person]) {
-        const choosers = presentDetails(fight, { ...OPENED, tab }).blocks[0]?.choosers ?? [];
-        assertStrictEquals(choosers.length, 2, `${tab}: a line a side`);
-        for (const chooser of choosers) {
-            const sides = new Set(
-                chooser.controls.map((control) =>
-                    fight.view.roster.byId.get(Number(control.stated))?.side
-                ),
-            );
-            assertStrictEquals(sides.size, 1, `${tab}: ${chooser.label} holds one side`);
-        }
-        const ours = presentDetails(fight, { ...OPENED, tab, side: SIDE_CHOICE.reader });
-        assertStrictEquals(ours.blocks[0]?.choosers.length, 1, `${tab}: one side shown, one line`);
+    const tab = DETAILS_TAB.person;
+    const choosers = presentDetails(fight, { ...OPENED, tab }).blocks[0]?.choosers ?? [];
+    assertStrictEquals(choosers.length, 2, "a line a side");
+    for (const chooser of choosers) {
+        const sides = new Set(
+            chooser.controls.map((control) =>
+                fight.view.roster.byId.get(Number(control.stated))?.side
+            ),
+        );
+        assertStrictEquals(sides.size, 1, `${chooser.label} holds one side`);
     }
+    const ours = presentDetails(fight, { ...OPENED, tab, side: SIDE_CHOICE.reader });
+    assertStrictEquals(ours.blocks[0]?.choosers.length, 1, "one side shown, one line");
     const middle = Math.floor(fight.fightTurns.turns.length / 2);
     const log = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns, turnIndex: middle })
         .blocks[0]?.list ?? [];

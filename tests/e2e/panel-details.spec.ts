@@ -25,7 +25,7 @@ test("a fight that ended opens its details from the shelf, over the game", async
     await openDetails(panel);
     const window = panel.at(WINDOW);
     await expect(window, "the window stands").toBeVisible();
-    await expect(panel.at(`${WINDOW} ${TAB}`), "with a tab for each view").toHaveCount(8);
+    await expect(panel.at(`${WINDOW} ${TAB}`), "with a tab for each view").toHaveCount(7);
     await expect(panel.at(`${WINDOW} .details-chosen${TAB}`), "opened on the ranking")
         .toHaveAttribute("data-details-tab", "ranking");
     await expect(panel.at(`${WINDOW} ${RANKING_ROW}`), "which ranks everybody").not.toHaveCount(0);

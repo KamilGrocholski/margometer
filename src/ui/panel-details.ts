@@ -48,7 +48,6 @@ export const DETAILS_TAB = {
     overview: "overview",
     skills: "skills",
     effects: "effects",
-    cooldowns: "cooldowns",
     turns: "turns",
     person: "person",
 } as const;
@@ -98,7 +97,7 @@ export interface DetailsChoice {
     /** The turn pinned, as its place in the record's order, from none. */
     turnIndex: number | null;
     inspected: Inspected | null;
-    /** Whose track the cooldown and person tabs show; null is the inspector's default person. */
+    /** Whose track the person tab shows; null is the inspector's default person. */
     combatantId: number | null;
     /** The skill opened onto its users on the skills tab. */
     skillName: string | null;
@@ -366,7 +365,6 @@ const TAB_WORDS: Record<DetailsTab, string> = {
     overview: DETAILS_WORDS.tabOverview,
     skills: DETAILS_WORDS.tabSkills,
     effects: DETAILS_WORDS.tabEffects,
-    cooldowns: DETAILS_WORDS.tabCooldowns,
     turns: DETAILS_WORDS.tabTurns,
     person: DETAILS_WORDS.tabPerson,
 };
@@ -619,7 +617,7 @@ function isSideShown(
     return (side === readerSide) === (sideChoice === SIDE_CHOICE.reader);
 }
 
-/** Whose track a person's tabs show: the one chosen, else the reader, else their side's busiest. */
+/** Whose track the person tab shows: the one chosen, else the reader, else their side's busiest. */
 function lookupChosenCombatantId(
     fight: Readonly<DetailsFight>,
     choice: Readonly<DetailsChoice>,
@@ -774,7 +772,6 @@ function presentDetailsBlocks(reading: Readonly<DetailsReading>): DetailsBlock[]
     if (tab === DETAILS_TAB.overview) return presentOverviewBlocks(reading);
     if (tab === DETAILS_TAB.skills) return [presentSkillsBlock(reading)];
     if (tab === DETAILS_TAB.effects) return [presentEffectsBlock(reading)];
-    if (tab === DETAILS_TAB.cooldowns) return [presentCooldownsBlock(reading)];
     if (tab === DETAILS_TAB.turns) return presentTurnsBlocks(reading);
     return [presentPersonBlock(reading)];
 }
@@ -1780,45 +1777,160 @@ function composeStatusRuns(
     return runs;
 }
 
-/** One person's cooldowns on their own turns, with what the game itself stated beside them. */
-function presentCooldownsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
-    const lanes = reading.fight.fightTurns.cooldownLanes;
-    const casters = reading.visible.filter((combatant) =>
-        lanes.some((lane) => lane.combatantId === combatant.id)
+/** The turns around the one pinned, a line each, which the line over the tabs steps along. */
+function presentTurnsBlocks(reading: Readonly<DetailsReading>): DetailsBlock[] {
+    const pinned = reading.pinnedIndex;
+    const fromIndex = Math.max(
+        0,
+        Math.min(pinned - LOG_ROWS_BEFORE, reading.turns.length - LOG_ROWS),
     );
-    const choosers = presentPersonChoosers(reading, casters);
-    const combatant = reading.combatants.find((candidate) => candidate.id === reading.chosenId);
-    if (combatant === undefined) {
-        return composeBlock(DETAILS_WORDS.cooldownsHeading, DETAILS_WORDS.cooldownsSub, {
-            choosers,
-            note: DETAILS_NOTES.noCooldowns,
+    const log: DetailsListRow[] = [];
+    for (const [offset, turn] of reading.turns.slice(fromIndex, fromIndex + LOG_ROWS).entries()) {
+        const turnIndex = fromIndex + offset;
+        const combatant = reading.fight.view.roster.byId.get(turn.combatantId);
+        log.push({
+            who: `#${turnIndex + 1} ${reading.names.get(turn.combatantId) ?? ""}`,
+            what: `${DETAILS_WORDS.ownTurn} ${turn.ownTurn}${ROW_SEPARATOR}${
+                presentTurnWhat(reading, turn)
+            }`,
+            amount: turn.damageDealt > 0 ? formatFigure(turn.damageDealt) : "",
+            tag: presentDeathTag(reading, turnIndex),
+            colour: lookupColourForProfession(combatant?.profession ?? null),
+            inspect: null,
+            turnIndex,
+            isChosen: turnIndex === reading.choice.turnIndex,
         });
     }
-    const ownLanes = lanes.filter((lane) => lane.combatantId === combatant.id);
+    return [composeBlock(DETAILS_WORDS.logHeading, DETAILS_WORDS.logSub, { list: log })];
+}
+
+function composeTurnControl(label: string, turnIndex: number): DetailsControl {
+    return { label, isChosen: false, mark: DETAILS_MARK.turn, stated: `${turnIndex}` };
+}
+
+/** What a turn was, and at whom, in a phrase. */
+function presentTurnWhat(reading: Readonly<DetailsReading>, turn: Readonly<FightTurn>): string {
+    const what = turn.skillName === null ? TURN_KIND_WORDS[turn.kind] : `„${turn.skillName}”`;
+    if (turn.targetId === null) return what;
+    const target = reading.names.get(turn.targetId);
+    if (target === undefined) return what;
+    return `${what} → ${target}`;
+}
+
+function presentDeathTag(reading: Readonly<DetailsReading>, turnIndex: number): string {
+    const fallen: string[] = [];
+    for (
+        const [combatantId, deathTurnIndex] of reading.fight.fightTurns.deathTurnIndexByCombatantId
+    ) {
+        if (deathTurnIndex !== turnIndex) continue;
+        fallen.push(`✕ ${reading.names.get(combatantId) ?? ""}`);
+    }
+    return fallen.join(ROW_SEPARATOR);
+}
+
+/** One person over the whole fight, on their own turns: figures, then everything on one axis. */
+function presentPersonBlock(reading: Readonly<DetailsReading>): DetailsBlock {
+    const choosers = presentPersonChoosers(reading, reading.visible);
+    const combatant = reading.combatants.find((candidate) => candidate.id === reading.chosenId);
+    if (combatant === undefined) {
+        return composeBlock(DETAILS_WORDS.tabPerson, "", { choosers });
+    }
+    const figures = reading.fight.statistics.byCombatantId.get(combatant.id);
+    const turnIndexes = reading.turnIndexesByCombatantId.get(combatant.id) ?? [];
+    const lost = turnIndexes.filter((turnIndex) =>
+        reading.turns[turnIndex]?.kind === TURN_KIND.lost
+    );
+    const lanes = reading.fight.fightTurns.cooldownLanes.filter((lane) =>
+        lane.combatantId === combatant.id
+    );
+    const statuses = reading.fight.fightTurns.statusLanes.filter((lane) =>
+        lane.combatantId === combatant.id
+    );
+    const uses = lanes.reduce(
+        (total, lane) =>
+            total + lane.stretches.filter((stretch) =>
+                stretch.part !== COOLDOWN_PART.ready &&
+                stretch.part !== COOLDOWN_PART.waiting
+            ).length,
+        0,
+    );
+    const readyTurns = lanes.reduce(
+        (total, lane) =>
+            total + lane.stretches.filter((stretch) => stretch.part === COOLDOWN_PART.ready)
+                .reduce((sum, stretch) => sum + calculateSpanLength(stretch), 0),
+        0,
+    );
+    const tiles: DetailsTile[] = [
+        {
+            label: DETAILS_WORDS.turnsTaken,
+            figure: formatFigure(turnIndexes.length),
+            sub: `${DETAILS_WORDS.lostTurns} ${lost.length}`,
+        },
+        {
+            label: DETAILS_WORDS.skillUses,
+            figure: formatFigure(uses),
+            sub: `${lanes.length} ${DETAILS_WORDS.distinct}`,
+        },
+        {
+            label: DETAILS_WORDS.dealt,
+            figure: formatFigure(figures?.damageDealt ?? 0),
+            sub: DETAILS_WORDS.wholeFight,
+        },
+        {
+            label: DETAILS_WORDS.given,
+            figure: formatFigure(figures?.healthGiven ?? 0),
+            sub: DETAILS_WORDS.wholeFight,
+        },
+        {
+            label: DETAILS_WORDS.readyUnused,
+            figure: formatCountedNoun(readyTurns, COUNTED_NOUN_WORDS.turns),
+            sub: DETAILS_WORDS.readyUnusedSub,
+        },
+        {
+            label: DETAILS_WORDS.statusesOn,
+            figure: formatFigure(statuses.length),
+            sub: statuses.map((lane) => presentStatusWord(reading, lane.bit)).join(", "),
+        },
+    ];
     const rows: ChartRow[] = [
         presentOwnHealthRow(reading, combatant),
         presentOwnTurnsRow(reading, combatant),
     ];
-    for (const lane of ownLanes) rows.push(presentLaneRow(reading, combatant, lane, true));
-    const stated = ownLanes.filter((lane) => lane.statementsRead > 0);
+    for (const lane of lanes) rows.push(presentLaneRow(reading, combatant, lane, true));
+    const stated = lanes.filter((lane) => lane.statementsRead > 0);
     if (stated.length > 0) rows.push(presentStatedRow(reading, combatant, stated));
+    for (const lane of statuses) rows.push(presentStatusRow(reading, combatant, lane, true));
     let note: string;
-    if (ownLanes.length === 0) note = DETAILS_NOTES.noCooldowns;
+    if (lanes.length === 0) note = DETAILS_NOTES.noCooldowns;
     else if (stated.length > 0) note = DETAILS_NOTES.statedTrack;
     else note = DETAILS_NOTES.computedTrack;
-    return composeBlock(
-        `${combatant.name}: ${DETAILS_WORDS.cooldownsHeading}`,
-        DETAILS_WORDS.cooldownsSub,
-        {
-            choosers,
-            chart: composeOwnChart(reading, combatant, rows),
-            legend: COOLDOWN_LEGEND,
-            note,
-        },
-    );
+    return composeBlock(presentPersonTitle(reading, combatant), DETAILS_WORDS.personSub, {
+        choosers,
+        tiles,
+        chart: composeOwnChart(reading, combatant, rows),
+        legend: [...COOLDOWN_LEGEND, ...STATUS_LEGEND],
+        note,
+    });
 }
 
-/** The people a person's tabs can show, a line of controls a side, each choosing one. */
+function presentPersonTitle(
+    reading: Readonly<DetailsReading>,
+    combatant: Readonly<Combatant>,
+): string {
+    const parts = [combatant.name];
+    const profession = combatant.profession === null
+        ? undefined
+        : PROFESSION_WORD_BY_KEY.get(combatant.profession);
+    if (profession !== undefined) parts.push(profession);
+    if (combatant.level !== null) parts.push(`${DETAILS_WORDS.level} ${combatant.level}`);
+    const side = combatant.side === reading.fight.view.readerSide
+        ? DETAILS_WORDS.sideReader
+        : DETAILS_WORDS.sideOpposing;
+    parts.push(side);
+    return parts.join(ROW_SEPARATOR);
+}
+
+/** The people the person tab can show, a line of controls a side, each choosing one. */
 function presentPersonChoosers(
     reading: Readonly<DetailsReading>,
     combatants: readonly Combatant[],
@@ -1969,152 +2081,6 @@ function presentStatedRow(
         marks,
         lines: [],
     };
-}
-
-/** The turns around the one pinned, a line each, which the line over the tabs steps along. */
-function presentTurnsBlocks(reading: Readonly<DetailsReading>): DetailsBlock[] {
-    const pinned = reading.pinnedIndex;
-    const fromIndex = Math.max(
-        0,
-        Math.min(pinned - LOG_ROWS_BEFORE, reading.turns.length - LOG_ROWS),
-    );
-    const log: DetailsListRow[] = [];
-    for (const [offset, turn] of reading.turns.slice(fromIndex, fromIndex + LOG_ROWS).entries()) {
-        const turnIndex = fromIndex + offset;
-        const combatant = reading.fight.view.roster.byId.get(turn.combatantId);
-        log.push({
-            who: `#${turnIndex + 1} ${reading.names.get(turn.combatantId) ?? ""}`,
-            what: `${DETAILS_WORDS.ownTurn} ${turn.ownTurn}${ROW_SEPARATOR}${
-                presentTurnWhat(reading, turn)
-            }`,
-            amount: turn.damageDealt > 0 ? formatFigure(turn.damageDealt) : "",
-            tag: presentDeathTag(reading, turnIndex),
-            colour: lookupColourForProfession(combatant?.profession ?? null),
-            inspect: null,
-            turnIndex,
-            isChosen: turnIndex === reading.choice.turnIndex,
-        });
-    }
-    return [composeBlock(DETAILS_WORDS.logHeading, DETAILS_WORDS.logSub, { list: log })];
-}
-
-function composeTurnControl(label: string, turnIndex: number): DetailsControl {
-    return { label, isChosen: false, mark: DETAILS_MARK.turn, stated: `${turnIndex}` };
-}
-
-/** What a turn was, and at whom, in a phrase. */
-function presentTurnWhat(reading: Readonly<DetailsReading>, turn: Readonly<FightTurn>): string {
-    const what = turn.skillName === null ? TURN_KIND_WORDS[turn.kind] : `„${turn.skillName}”`;
-    if (turn.targetId === null) return what;
-    const target = reading.names.get(turn.targetId);
-    if (target === undefined) return what;
-    return `${what} → ${target}`;
-}
-
-function presentDeathTag(reading: Readonly<DetailsReading>, turnIndex: number): string {
-    const fallen: string[] = [];
-    for (
-        const [combatantId, deathTurnIndex] of reading.fight.fightTurns.deathTurnIndexByCombatantId
-    ) {
-        if (deathTurnIndex !== turnIndex) continue;
-        fallen.push(`✕ ${reading.names.get(combatantId) ?? ""}`);
-    }
-    return fallen.join(ROW_SEPARATOR);
-}
-
-/** One person over the whole fight, on their own turns: figures, then everything on one axis. */
-function presentPersonBlock(reading: Readonly<DetailsReading>): DetailsBlock {
-    const choosers = presentPersonChoosers(reading, reading.visible);
-    const combatant = reading.combatants.find((candidate) => candidate.id === reading.chosenId);
-    if (combatant === undefined) {
-        return composeBlock(DETAILS_WORDS.tabPerson, "", { choosers });
-    }
-    const figures = reading.fight.statistics.byCombatantId.get(combatant.id);
-    const turnIndexes = reading.turnIndexesByCombatantId.get(combatant.id) ?? [];
-    const lost = turnIndexes.filter((turnIndex) =>
-        reading.turns[turnIndex]?.kind === TURN_KIND.lost
-    );
-    const lanes = reading.fight.fightTurns.cooldownLanes.filter((lane) =>
-        lane.combatantId === combatant.id
-    );
-    const statuses = reading.fight.fightTurns.statusLanes.filter((lane) =>
-        lane.combatantId === combatant.id
-    );
-    const uses = lanes.reduce(
-        (total, lane) =>
-            total + lane.stretches.filter((stretch) =>
-                stretch.part !== COOLDOWN_PART.ready &&
-                stretch.part !== COOLDOWN_PART.waiting
-            ).length,
-        0,
-    );
-    const readyTurns = lanes.reduce(
-        (total, lane) =>
-            total + lane.stretches.filter((stretch) => stretch.part === COOLDOWN_PART.ready)
-                .reduce((sum, stretch) => sum + calculateSpanLength(stretch), 0),
-        0,
-    );
-    const tiles: DetailsTile[] = [
-        {
-            label: DETAILS_WORDS.turnsTaken,
-            figure: formatFigure(turnIndexes.length),
-            sub: `${DETAILS_WORDS.lostTurns} ${lost.length}`,
-        },
-        {
-            label: DETAILS_WORDS.skillUses,
-            figure: formatFigure(uses),
-            sub: `${lanes.length} ${DETAILS_WORDS.distinct}`,
-        },
-        {
-            label: DETAILS_WORDS.dealt,
-            figure: formatFigure(figures?.damageDealt ?? 0),
-            sub: DETAILS_WORDS.wholeFight,
-        },
-        {
-            label: DETAILS_WORDS.given,
-            figure: formatFigure(figures?.healthGiven ?? 0),
-            sub: DETAILS_WORDS.wholeFight,
-        },
-        {
-            label: DETAILS_WORDS.readyUnused,
-            figure: formatCountedNoun(readyTurns, COUNTED_NOUN_WORDS.turns),
-            sub: DETAILS_WORDS.readyUnusedSub,
-        },
-        {
-            label: DETAILS_WORDS.statusesOn,
-            figure: formatFigure(statuses.length),
-            sub: statuses.map((lane) => presentStatusWord(reading, lane.bit)).join(", "),
-        },
-    ];
-    const rows: ChartRow[] = [
-        presentOwnHealthRow(reading, combatant),
-        presentOwnTurnsRow(reading, combatant),
-    ];
-    for (const lane of lanes) rows.push(presentLaneRow(reading, combatant, lane, true));
-    for (const lane of statuses) rows.push(presentStatusRow(reading, combatant, lane, true));
-    return composeBlock(presentPersonTitle(reading, combatant), DETAILS_WORDS.personSub, {
-        choosers,
-        tiles,
-        chart: composeOwnChart(reading, combatant, rows),
-        legend: [...COOLDOWN_LEGEND, ...STATUS_LEGEND],
-    });
-}
-
-function presentPersonTitle(
-    reading: Readonly<DetailsReading>,
-    combatant: Readonly<Combatant>,
-): string {
-    const parts = [combatant.name];
-    const profession = combatant.profession === null
-        ? undefined
-        : PROFESSION_WORD_BY_KEY.get(combatant.profession);
-    if (profession !== undefined) parts.push(profession);
-    if (combatant.level !== null) parts.push(`${DETAILS_WORDS.level} ${combatant.level}`);
-    const side = combatant.side === reading.fight.view.readerSide
-        ? DETAILS_WORDS.sideReader
-        : DETAILS_WORDS.sideOpposing;
-    parts.push(side);
-    return parts.join(ROW_SEPARATOR);
 }
 
 /** What hovering each turn says: its place, who, their own count, what, at whom, and damage. */

@@ -48,6 +48,8 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
   pokazuje strzałką kolumnę, po której sortuje, a zakładka „Tury” pokazuje po dziesięć tur przed i
   po wybranej.
 - **Zmiana** — Okno szczegółów zamyka się już tylko krzyżykiem, a nie prawym przyciskiem myszy.
+- **Zmiana** — W oknie szczegółów zakładka „Odnowienia” weszła do zakładki „Postać”, która pokazuje
+  też, gdzie gra sama podała odnowienie.
 
 ## [0.25.0] — 2026-12-08
 

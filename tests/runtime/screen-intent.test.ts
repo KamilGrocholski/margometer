@@ -138,9 +138,9 @@ Deno.test("the details window opens on a fight's ranking, and every choice in it
 
     executeScreenIntent(screen, { kind: PANEL_INTENT.choosePerson, combatantId: PERSON });
     assertStrictEquals(screen.details?.tab, DETAILS_TAB.person, "a person goes to their tab");
-    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsTab, tab: DETAILS_TAB.cooldowns });
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsTab, tab: DETAILS_TAB.effects });
     executeScreenIntent(screen, { kind: PANEL_INTENT.choosePerson, combatantId: OTHER });
-    assertStrictEquals(screen.details?.tab, DETAILS_TAB.cooldowns, "but keeps a person's own tab");
+    assertStrictEquals(screen.details?.tab, DETAILS_TAB.person, "from whichever tab they were in");
     assertStrictEquals(screen.details?.combatantId, OTHER, "on whoever was chosen");
 
     assertStrictEquals(executeScreenIntent(screen, { kind: PANEL_INTENT.closeDetails }), true, "x");

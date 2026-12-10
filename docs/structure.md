@@ -132,6 +132,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0061-a-finished-fights-details-open-on-its-ranking-under-a-line-of-its-turns.md`             | a finished fight's details open on its ranking under a line of its turns, a pressed turn standing for every tab and a hover centring without a frame                 |
 | `docs/adr/0062-each-person-s-course-is-a-line-and-the-turn-pinned-wears-the-details-colour.md`         | each person's course a line of their own, and the turn pinned in the details colour                                                                                  |
 | `docs/adr/0063-the-course-by-person-ranks-once-and-the-line-of-turns-is-not-zoomed.md`                 | the course by person ranked once, in its list, and no zoomed line of turns                                                                                           |
+| `docs/adr/0064-a-person-s-cooldowns-stand-on-their-own-tab-which-no-other-repeats.md`                  | a person's cooldowns on their own tab, which no other repeats                                                                                                        |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |

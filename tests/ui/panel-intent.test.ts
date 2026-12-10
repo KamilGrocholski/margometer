@@ -79,9 +79,9 @@ Deno.test("every mark the panel writes states the intent the runtime is handed",
             openedAt: 1786000000000,
         }],
         [PANEL_MARK.detailsClose, "", { kind: PANEL_INTENT.closeDetails }],
-        [PANEL_MARK.detailsTab, DETAILS_TAB.cooldowns, {
+        [PANEL_MARK.detailsTab, DETAILS_TAB.effects, {
             kind: PANEL_INTENT.detailsTab,
-            tab: DETAILS_TAB.cooldowns,
+            tab: DETAILS_TAB.effects,
         }],
         [PANEL_MARK.detailsSide, SIDE_CHOICE.opposing, {
             kind: PANEL_INTENT.detailsSide,

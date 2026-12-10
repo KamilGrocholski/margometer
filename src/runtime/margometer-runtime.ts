@@ -982,18 +982,14 @@ function executeDetailsIntent(screen: ScreenState, intent: PanelIntent): boolean
             assert(intent.turnIndex >= 0, "a turn is pinned by its place in the record, from none");
             screen.details = { ...details, turnIndex: intent.turnIndex, inspected: null };
             return true;
-        case PANEL_INTENT.choosePerson: {
-            // A person's own tabs keep their tab; from any other, the person's tab is where they are.
-            const isOwnTab = details.tab === DETAILS_TAB.cooldowns ||
-                details.tab === DETAILS_TAB.person;
+        case PANEL_INTENT.choosePerson:
             screen.details = {
                 ...details,
-                tab: isOwnTab ? details.tab : DETAILS_TAB.person,
+                tab: DETAILS_TAB.person,
                 combatantId: intent.combatantId,
                 inspected: { kind: INSPECTED.person, combatantId: intent.combatantId },
             };
             return true;
-        }
         case PANEL_INTENT.detailsFigure:
             screen.details = { ...details, figure: intent.figure };
             return true;
