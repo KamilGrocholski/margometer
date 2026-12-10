@@ -2144,6 +2144,7 @@ function presentInspector(reading: Readonly<DetailsReading>): InspectorContent {
     const inspector = lookupInspector(reading);
     const tab = reading.choice.tab;
     if (tab === DETAILS_TAB.course) {
+        if (reading.choice.courseShape === COURSE_SHAPE.people) return inspector;
         const rankings = COURSE_CHART_FIGURES.map((figure) =>
             presentRankingSection(reading, figure)
         );

@@ -302,7 +302,10 @@ Deno.test("each person's figure is a line of their own, and the list under it ra
             courseShape: COURSE_SHAPE.people,
             figure,
         };
-        const block = presentDetails(fight, choice).blocks[0];
+        const details = presentDetails(fight, choice);
+        const block = details.blocks[0];
+        const rankings = details.inspector.sections.filter((section) => section.figure !== null);
+        assertStrictEquals(rankings.length, 0, `${figure}: the list is the one ranking`);
         const rows = block?.chart?.rows ?? [];
         assertStrictEquals(rows.length, 1, `${figure}: one plot for everybody`);
         const lines = rows[0]?.lines ?? [];

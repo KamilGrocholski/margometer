@@ -9184,7 +9184,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ranked` — `tests/ui/panel-content.test.ts`, `tests/ui/panel-details.test.ts`
 - `ranking` — `tests/ui/panel-details.test.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/panel-screen.test.ts`
-- `rankings` — `tests/ui/details-focus.test.ts`
+- `rankings` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`
 - `ranks` — `tests/ui/panel-element.test.ts`
 - `ratio` — `tests/ui/panel-look.test.ts`
 - `raw` — `tests/core/fight-decoder.test.ts`
@@ -17452,6 +17452,7 @@ suite's material.
 - `docs/adr/0060-a-chart-on-the-panel-s-bar-opens-the-fight-s-details-in-a-colour-of-its-own.md`
 - `docs/adr/0061-a-finished-fights-details-open-on-its-ranking-under-a-line-of-its-turns.md`
 - `docs/adr/0062-each-person-s-course-is-a-line-and-the-turn-pinned-wears-the-details-colour.md`
+- `docs/adr/0063-the-course-by-person-ranks-once-and-the-line-of-turns-is-not-zoomed.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`
