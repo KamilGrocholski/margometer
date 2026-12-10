@@ -38,7 +38,7 @@ Quotable, and each one settles a real argument.
   no `alert`, `confirm`, `prompt`, modal, overlay, stolen focus or sound. Detail appears on demand
   and disappears the same way. **One exception, by size and layer**: the details window a kept fight
   opens from the shelf covers part of the game and stands over its windows, and still dims nothing,
-  takes no focus and closes on its own control or a right-click (ADR 0058, ADR 0059).
+  takes no focus and closes on its own control alone (ADR 0058, ADR 0059, ADR 0062).
 - **The Section Is Its Own Size Rule.** A failure replaces its own section in place. It never blanks
   the panel and never resizes what still drew.
 - **The Frame Is Not A Screen Rule.** A screenshot is a crop of a real screen. Two halves, held by

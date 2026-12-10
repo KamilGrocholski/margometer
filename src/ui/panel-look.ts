@@ -268,6 +268,9 @@ export const CLASS = {
     detailsRowIndented: "details-row-indented",
     detailsRowTall: "details-row-tall",
     detailsRowThin: "details-row-thin",
+    detailsRowBare: "details-row-bare",
+    detailsChooser: "details-chooser",
+    detailsChooserLabel: "details-chooser-label",
     /** A row drawing one figure as a line a person, and each of those lines. */
     detailsRowPlot: "details-row-plot",
     detailsSeries: "details-series",
@@ -287,6 +290,7 @@ export const CLASS = {
     detailsLine: "details-line",
     detailsTable: "details-table",
     detailsTableRow: "details-table-row",
+    detailsTableHead: "details-table-head",
     detailsTableHeading: "details-table-heading",
     detailsTableName: "details-table-name",
     detailsTableCell: "details-table-cell",
@@ -434,9 +438,10 @@ const ROW_INK_DROP_PIXELS = 1;
 const BAR_TINT = 0.55;
 /**
  * A figure's column of the ranking's table, in letters of the body type: its widest heading,
- * „Leczenie otrzymane”, ran 121px at 13px in Chrome 154 over Hildur (2026-12-09).
+ * „Leczenie otrzymane”, ran 121px at 13px in Chrome 154 over Hildur (2026-12-09), and the arrow
+ * of the column sorted by stands after it.
  */
-const TABLE_CELL_WIDTH_LETTERS = 10;
+const TABLE_CELL_WIDTH_LETTERS = 12;
 /**
  * How high a lost turn stands, against a taken one's whole band and half-row tick: low enough that
  * the stub reads as a turn that did not happen in a column a few pixels wide.
@@ -1514,6 +1519,9 @@ function composeDetailsRules(tokens: TypeTokens): string {
         // The sides are a filter and not a view, so a rule stands between them and the tabs.
         `.${CLASS.detailsTabs}+.${CLASS.detailsTabs}{padding-left:${wide};border-left:${rule};}` +
         `.${CLASS.detailsControls}{display:flex;flex-wrap:wrap;gap:${half};margin:${small} 0;}` +
+        `.${CLASS.detailsChooser}{align-items:center;}` +
+        `.${CLASS.detailsChooserLabel}{flex:none;min-width:${tokens.fontPixels * 3}px;` +
+        `color:${quiet};}` +
         `.${CLASS.detailsControl}{display:inline-flex;align-items:center;justify-content:center;` +
         `box-sizing:border-box;min-width:${TARGET_PIXELS_MINIMUM}px;` +
         `min-height:${TARGET_PIXELS_MINIMUM}px;padding:0 ${small};border:${rule};` +
@@ -1563,6 +1571,12 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsRowThin} .${CLASS.detailsLabel},` +
         `.${CLASS.detailsRowThin} .${CLASS.detailsLabel}>*{overflow:visible;}` +
         `.${CLASS.detailsRowPlot}{min-height:calc(${PLOT_ROWS} * ${rowHeight});}` +
+        `.${CLASS.detailsRowBare}{min-height:0;padding-top:${half};}` +
+        // Over the turns' columns, which would take a press on its words for a turn.
+        `.${CLASS.detailsRowBare} .${CLASS.detailsLabel}{position:relative;z-index:2;` +
+        `flex:1 1 auto;width:auto;` +
+        `flex-direction:row;align-items:baseline;justify-content:flex-start;gap:${small};}` +
+        `.${CLASS.detailsRowBare} .${CLASS.detailsTrack}{display:none;}` +
         `.${CLASS.detailsSeries}{position:absolute;top:0;bottom:0;left:0;right:0;` +
         `pointer-events:none;background:no-repeat 0 0/100% 100%;}` +
         `.${CLASS.detailsLabel}{flex:none;width:${labelWidth}px;display:flex;` +
@@ -1648,6 +1662,7 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `justify-content:flex-end;align-items:baseline;gap:${wide};` +
         `font-variant-numeric:tabular-nums;white-space:nowrap;}` +
         `.${CLASS.detailsTableCell}.${CLASS.detailsChosen}{font-weight:600;}` +
+        `.${CLASS.detailsTableHead} .${CLASS.detailsChosen}{color:${text};}` +
         `.${CLASS.detailsAdded}{font-size:${tokens.fontSmallPixels}px;color:${details};}` +
         `.${CLASS.detailsFallen}{font-size:${tokens.fontSmallPixels}px;}` +
         // What the centre does not touch goes quiet rather than faint: a faded word would fall

@@ -117,7 +117,8 @@ Deno.test("the cooldown tab opens on the reader, whose track the game's statemen
     const details = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.cooldowns });
     const [block] = details.blocks;
     assertExists(block, "the tab draws its block");
-    const chosen = block.controls.filter((control) => control.isChosen);
+    const chosen = block.choosers.flatMap((chooser) => chooser.controls)
+        .filter((control) => control.isChosen);
     assertEquals(chosen.map((control) => control.stated), [`${readerId}`], "the reader first");
     assertStrictEquals(block.note, DETAILS_NOTES.statedTrack, "and says the game set it");
     assert(
@@ -410,4 +411,41 @@ Deno.test("the course alone pins the turn under the pointer, in each of its shap
             }
         }
     }
+});
+
+Deno.test("a person is chosen under their side's word, and the log stands the pinned turn mid-way", () => {
+    const fight = readDetailsFight(AMAIMON);
+    for (const tab of [DETAILS_TAB.cooldowns, DETAILS_TAB.person]) {
+        const choosers = presentDetails(fight, { ...OPENED, tab }).blocks[0]?.choosers ?? [];
+        assertStrictEquals(choosers.length, 2, `${tab}: a line a side`);
+        for (const chooser of choosers) {
+            const sides = new Set(
+                chooser.controls.map((control) =>
+                    fight.view.roster.byId.get(Number(control.stated))?.side
+                ),
+            );
+            assertStrictEquals(sides.size, 1, `${tab}: ${chooser.label} holds one side`);
+        }
+        const ours = presentDetails(fight, { ...OPENED, tab, side: SIDE_CHOICE.reader });
+        assertStrictEquals(ours.blocks[0]?.choosers.length, 1, `${tab}: one side shown, one line`);
+    }
+    const middle = Math.floor(fight.fightTurns.turns.length / 2);
+    const log = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns, turnIndex: middle })
+        .blocks[0]?.list ?? [];
+    const place = log.findIndex((row) => row.isChosen);
+    assertStrictEquals(place, (log.length - 1) / 2, "as many turns before the pinned as after");
+    assert(log.length > 20, "and twenty around it");
+});
+
+Deno.test("the ranking says which way it sorts, and the course says it follows the pointer", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const ranking = presentDetails(fight, RANKING);
+    const marked = (ranking.blocks[0]?.table?.columns ?? []).filter((column) =>
+        column.label.endsWith(DETAILS_WORDS.sortedDown)
+    );
+    assertStrictEquals(marked.length, 1, "one column carries the arrow");
+    assert(marked[0]?.isChosen, "the column sorted by");
+    assertStrictEquals(ranking.readoutIdle, DETAILS_WORDS.readoutIdle, "a press pins elsewhere");
+    const course = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.course });
+    assertStrictEquals(course.readoutIdle, DETAILS_WORDS.readoutFollowing, "the course follows");
 });

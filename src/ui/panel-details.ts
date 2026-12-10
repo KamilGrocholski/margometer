@@ -243,10 +243,17 @@ export interface DetailsTable {
     rows: readonly DetailsTableRow[];
 }
 
+/** A line of controls choosing among one side's people, under that side's word. */
+export interface DetailsChooser {
+    label: string;
+    controls: readonly DetailsControl[];
+}
+
 export interface DetailsBlock {
     title: string;
     subtitle: string;
     controls: readonly DetailsControl[];
+    choosers: readonly DetailsChooser[];
     tiles: readonly DetailsTile[];
     chart: DetailsChart | null;
     table: DetailsTable | null;
@@ -344,8 +351,9 @@ export const COURSE_SHAPES = Object.values(COURSE_SHAPE);
 const INSPECTED_KINDS = Object.values(INSPECTED);
 const INSPECT_SEPARATOR = ":";
 const PERCENT_WHOLE = 100;
-const LOG_ROWS = 18;
-const LOG_ROWS_BEFORE = 6;
+/** Ten turns either side of the one pinned: 21 rows stand in the window at its smallest type. */
+const LOG_ROWS = 21;
+const LOG_ROWS_BEFORE = 10;
 const STANDOUT_ROWS = 4;
 const TURNS_STEP_LONG = 10;
 /** The tick spacing by the turns an axis holds: past each bound, the next spacing. */
@@ -528,7 +536,9 @@ export function presentDetails(
         focusByTurn,
         inspector: presentInspector(reading),
         readouts: presentReadouts(reading),
-        readoutIdle: DETAILS_WORDS.readoutIdle,
+        readoutIdle: choice.tab === DETAILS_TAB.course
+            ? DETAILS_WORDS.readoutFollowing
+            : DETAILS_WORDS.readoutIdle,
     };
 }
 
@@ -780,7 +790,9 @@ function presentRankingBlock(reading: Readonly<DetailsReading>): DetailsBlock {
         ? reading.choice.figure
         : COURSE_FIGURE.damageDealt;
     const columns = RANKING_FIGURES.map((figure) => ({
-        label: FIGURE_WORDS[figure],
+        label: figure === sortFigure
+            ? `${FIGURE_WORDS[figure]} ${DETAILS_WORDS.sortedDown}`
+            : FIGURE_WORDS[figure],
         isChosen: figure === sortFigure,
         mark: DETAILS_MARK.figure,
         stated: figure,
@@ -1203,6 +1215,7 @@ function composeBlock(
         title,
         subtitle,
         controls: parts.controls ?? [],
+        choosers: parts.choosers ?? [],
         tiles: parts.tiles ?? [],
         chart: parts.chart ?? null,
         table: parts.table ?? null,
@@ -1773,11 +1786,11 @@ function presentCooldownsBlock(reading: Readonly<DetailsReading>): DetailsBlock 
     const casters = reading.visible.filter((combatant) =>
         lanes.some((lane) => lane.combatantId === combatant.id)
     );
-    const controls = presentPersonControls(reading, casters);
+    const choosers = presentPersonChoosers(reading, casters);
     const combatant = reading.combatants.find((candidate) => candidate.id === reading.chosenId);
     if (combatant === undefined) {
         return composeBlock(DETAILS_WORDS.cooldownsHeading, DETAILS_WORDS.cooldownsSub, {
-            controls,
+            choosers,
             note: DETAILS_NOTES.noCooldowns,
         });
     }
@@ -1797,7 +1810,7 @@ function presentCooldownsBlock(reading: Readonly<DetailsReading>): DetailsBlock 
         `${combatant.name}: ${DETAILS_WORDS.cooldownsHeading}`,
         DETAILS_WORDS.cooldownsSub,
         {
-            controls,
+            choosers,
             chart: composeOwnChart(reading, combatant, rows),
             legend: COOLDOWN_LEGEND,
             note,
@@ -1805,17 +1818,25 @@ function presentCooldownsBlock(reading: Readonly<DetailsReading>): DetailsBlock 
     );
 }
 
-/** The people a person's tabs can show, as controls choosing one. */
-function presentPersonControls(
+/** The people a person's tabs can show, a line of controls a side, each choosing one. */
+function presentPersonChoosers(
     reading: Readonly<DetailsReading>,
     combatants: readonly Combatant[],
-): DetailsControl[] {
-    return combatants.map((combatant) => ({
-        label: combatant.name,
-        isChosen: combatant.id === reading.chosenId,
-        mark: DETAILS_MARK.person,
-        stated: `${combatant.id}`,
-    }));
+): DetailsChooser[] {
+    const choosers: DetailsChooser[] = [];
+    for (const side of reading.sides) {
+        const controls = combatants
+            .filter((combatant) => combatant.side === side)
+            .map((combatant) => ({
+                label: combatant.name,
+                isChosen: combatant.id === reading.chosenId,
+                mark: DETAILS_MARK.person,
+                stated: `${combatant.id}`,
+            }));
+        if (controls.length === 0) continue;
+        choosers.push({ label: presentSideWord(reading, side), controls });
+    }
+    return choosers;
 }
 
 /** The axis of one person's own turns, a column each, each pinning the turn it was. */
@@ -2003,10 +2024,10 @@ function presentDeathTag(reading: Readonly<DetailsReading>, turnIndex: number): 
 
 /** One person over the whole fight, on their own turns: figures, then everything on one axis. */
 function presentPersonBlock(reading: Readonly<DetailsReading>): DetailsBlock {
-    const controls = presentPersonControls(reading, reading.visible);
+    const choosers = presentPersonChoosers(reading, reading.visible);
     const combatant = reading.combatants.find((candidate) => candidate.id === reading.chosenId);
     if (combatant === undefined) {
-        return composeBlock(DETAILS_WORDS.tabPerson, "", { controls });
+        return composeBlock(DETAILS_WORDS.tabPerson, "", { choosers });
     }
     const figures = reading.fight.statistics.byCombatantId.get(combatant.id);
     const turnIndexes = reading.turnIndexesByCombatantId.get(combatant.id) ?? [];
@@ -2072,7 +2093,7 @@ function presentPersonBlock(reading: Readonly<DetailsReading>): DetailsBlock {
     for (const lane of lanes) rows.push(presentLaneRow(reading, combatant, lane, true));
     for (const lane of statuses) rows.push(presentStatusRow(reading, combatant, lane, true));
     return composeBlock(presentPersonTitle(reading, combatant), DETAILS_WORDS.personSub, {
-        controls,
+        choosers,
         tiles,
         chart: composeOwnChart(reading, combatant, rows),
         legend: [...COOLDOWN_LEGEND, ...STATUS_LEGEND],

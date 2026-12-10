@@ -44,6 +44,10 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
   wielokropkiem.
 - **Zmiana** — W oknie szczegółów turę wybiera kliknięcie w dowolne miejsce wykresu, a nie tylko w
   wąski słupek, i okno nie przewija się już na górę po każdym kliknięciu.
+- **Zmiana** — W oknie szczegółów postaci do wyboru stoją w dwóch rzędach, My i Oni, ranking
+  pokazuje strzałką kolumnę, po której sortuje, a zakładka „Tury” pokazuje po dziesięć tur przed i
+  po wybranej.
+- **Zmiana** — Okno szczegółów zamyka się już tylko krzyżykiem, a nie prawym przyciskiem myszy.
 
 ## [0.25.0] — 2026-12-08
 

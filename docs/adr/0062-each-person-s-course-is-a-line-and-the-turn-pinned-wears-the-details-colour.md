@@ -73,6 +73,16 @@ the game's steps, which holds a few ticks a fight, is a strip half a row high.
 **A jump says where it goes as the steps do**, the arrow on its side: `‹ zgon #N` and `zgon #N ›`,
 either way to a fall and to a lost turn.
 
+**A heading with nothing of its own to draw stands as a line of words**, with no track empty across
+the chart: on _Przebieg_ and _Efekty_ every group opened on one, a row high. **A person is chosen
+under their side's word**, a line a side, and **the ranking's sorted column carries an arrow**.
+**The log stands ten turns either side of the one pinned.** **The line under the window says on
+_Przebieg_ that the pointer pins**, since no press is asked there.
+
+**The window closes on its own control alone, and no longer on a press of the other button inside
+it**, which ADR 0058 gave it, as the maintainer asked. The menu stays stopped. **A ranking's column
+is as wide as its heading with the arrow**, so the heading chosen stands inside its column.
+
 **The chosen tab is underlined, the sides' filter stands behind a rule from the tabs, a cut name
 ends in an ellipsis, and a person's six tiles stand on one row.**
 

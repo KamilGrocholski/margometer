@@ -163,16 +163,16 @@ Pairs: `-webkit-user-select: none` · `align-items: baseline` · `align-items: c
 `border-top: solid` · `box-shadow: inset` · `box-shadow: none` · `box-sizing: border-box` ·
 `color: inherit` · `cursor: help` · `cursor: move` · `cursor: nwse-resize` · `cursor: pointer` ·
 `display: block` · `display: flex` · `display: inline-flex` · `display: none` · `flex: auto` ·
-`flex: none` · `flex-direction: column` · `flex-wrap: wrap` · `font: sans-serif` · `font: system-ui`
-· `font-style: italic` · `font-variant-numeric: tabular-nums` · `justify-content: center` ·
-`justify-content: flex-end` · `justify-content: space-between` · `margin: auto` ·
-`margin-left: auto` · `mask-image: transparent` · `max-width: none` · `overflow: hidden` ·
-`overflow: visible` · `overflow-wrap: break-word` · `overflow-x: hidden` · `overflow-y: auto` ·
-`pointer-events: auto` · `pointer-events: none` · `position: absolute` · `position: fixed` ·
-`position: relative` · `position: sticky` · `scrollbar-width: none` · `text-align: center` ·
-`text-align: right` · `text-overflow: ellipsis` · `text-transform: uppercase` · `top: auto` ·
-`touch-action: none` · `user-select: none` · `white-space: nowrap` · `white-space: pre` ·
-`width: max-content`
+`flex: none` · `flex-direction: column` · `flex-direction: row` · `flex-wrap: wrap` ·
+`font: sans-serif` · `font: system-ui` · `font-style: italic` · `font-variant-numeric: tabular-nums`
+· `justify-content: center` · `justify-content: flex-end` · `justify-content: flex-start` ·
+`justify-content: space-between` · `margin: auto` · `margin-left: auto` · `mask-image: transparent`
+· `max-width: none` · `overflow: hidden` · `overflow: visible` · `overflow-wrap: break-word` ·
+`overflow-x: hidden` · `overflow-y: auto` · `pointer-events: auto` · `pointer-events: none` ·
+`position: absolute` · `position: fixed` · `position: relative` · `position: sticky` ·
+`scrollbar-width: none` · `text-align: center` · `text-align: right` · `text-overflow: ellipsis` ·
+`text-transform: uppercase` · `top: auto` · `touch-action: none` · `user-select: none` ·
+`white-space: nowrap` · `white-space: pre` · `width: auto` · `width: max-content`
 
 Functions: `calc` · `clamp` · `host`, the selector `:host()` that lifts the host while a details
 window is open, first in Chrome 54, Firefox 63 and Safari 10 (read 2026-12-08) · `linear-gradient` ·

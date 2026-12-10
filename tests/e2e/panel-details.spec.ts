@@ -2,7 +2,7 @@
  * The details window a kept fight opens from its shelf row (ADR 0058): it opens over the game on
  * its ranking, every tab draws, a turn pressed is pinned and inspected, the line under it says the
  * turn the pointer is over, what the pointer is over is centred on without the inspector moving
- * (ADR 0061), and the window closes on its control and on a press of the other button inside it.
+ * (ADR 0061), and the window closes on its control and not on a press of the other button (ADR 0062).
  */
 
 import { expect, type PanelHandle, test } from "./panel-fixture.ts";
@@ -116,7 +116,9 @@ test("a press anywhere on a chart pins the turn under it, selects nothing, and t
     await expect.poll(() => main.evaluate((element) => element.scrollTop), "scrolled down")
         .toBeGreaterThan(0);
     const scrolled = await main.evaluate((element) => element.scrollTop);
-    const track = panel.at(`${WINDOW} .details-main .details-row:not(.details-axis) .details-track`)
+    const track = panel.at(
+        `${WINDOW} .details-main .details-row:not(.details-axis):not(.details-row-bare) .details-track`,
+    )
         .nth(6);
     const box = await track.boundingBox();
     expect(box, "a track stands to press").not.toBeNull();
@@ -152,8 +154,17 @@ test("a press anywhere on a chart pins the turn under it, selects nothing, and t
 test("the course pins the turn under the pointer with no press", async ({ panel }) => {
     await openDetails(panel);
     await panel.at(`${WINDOW} [data-details-tab="course"]`).click();
+    // A figure's heading draws nothing of its own, and stands as a line of words over its sides.
+    const bare = await panel.at(`${WINDOW} .details-main .details-row-bare`).first().boundingBox();
+    const side = await panel.at(`${WINDOW} .details-main .details-row-indented`).first()
+        .boundingBox();
+    expect(bare?.height ?? 0, "a heading is shorter than a side's row").toBeLessThan(
+        (side?.height ?? 0) / 2,
+    );
     const heading = panel.at(`${WINDOW} .details-line .details-heading`).first();
-    const track = panel.at(`${WINDOW} .details-main .details-row:not(.details-axis) .details-track`)
+    const track = panel.at(
+        `${WINDOW} .details-main .details-row:not(.details-axis):not(.details-row-bare) .details-track`,
+    )
         .first();
     const box = await track.boundingBox();
     expect(box, "a track stands to point at").not.toBeNull();
@@ -166,18 +177,53 @@ test("the course pins the turn under the pointer with no press", async ({ panel 
     await panel.expectHonest("the course following the pointer");
 });
 
-test("the window closes on its control, and on the other button inside it", async ({ panel }) => {
+test("a heading pressed sorts the ranking by its figure, and no heading changes its width", async ({ panel }) => {
     await openDetails(panel);
+    const headings = panel.at(`${WINDOW} .details-table-head .details-press`);
+    await expect(headings, "a heading a figure").toHaveCount(4);
+    const count = await headings.count();
+    const readWidths = () =>
+        headings.evaluateAll((cells) =>
+            cells.map((cell) => [Math.round(cell.getBoundingClientRect().width), cell.scrollWidth])
+        );
+    const standing = await readWidths();
+    for (let index = 0; index < count; index += 1) {
+        await headings.nth(index).click();
+        await expect(panel.at(`${WINDOW} .details-table-head .details-chosen`), "one is chosen")
+            .toHaveCount(1);
+        expect(await headings.nth(index).getAttribute("class"), "the heading pressed")
+            .toContain("details-chosen");
+        expect(await readWidths(), "and every heading keeps its width, its words inside it")
+            .toEqual(standing);
+        const figures = await panel.at(`${WINDOW} ${RANKING_ROW}`).evaluateAll(
+            (rows, place) =>
+                rows.map((row) => {
+                    const cell = row.querySelectorAll(".details-table-cell")[place];
+                    const digits = [...(cell?.lastChild?.textContent ?? "")]
+                        .filter((character) => character >= "0" && character <= "9");
+                    return Number(digits.join(""));
+                }),
+            index,
+        );
+        expect(figures[0] ?? 0, "the first row ranks highest by it").toBeGreaterThanOrEqual(
+            Math.max(...figures.slice(1, 5)),
+        );
+    }
+    await panel.expectHonest("the ranking sorted by every heading");
+});
+
+test("the window closes on its control, and not on the other button inside it", async ({ panel }) => {
+    await openDetails(panel);
+    await panel.at(TURN_COLUMN).nth(3).click({ force: true });
+    await panel.at(`${WINDOW} .details-main`).click({ button: "right" });
+    await expect(panel.at(WINDOW), "the other button inside it leaves it open").toBeVisible();
+    await expect(panel.at(`${TURN_COLUMN}.details-chosen`), "on the turn pinned").toHaveCount(1);
+    await expect(panel.at(".list .row[data-fight]"), "and the panel under it where it was")
+        .not.toHaveCount(0);
+
     await panel.at("[data-details-close]").click();
     await expect(panel.at(WINDOW), "the control closes it").toBeHidden();
     await expect(panel.at(".list .row[data-fight]"), "and the shelf stays open").not.toHaveCount(0);
-
-    await panel.at(`.list .row ${OPEN}`).first().click();
-    await expect(panel.at(WINDOW), "it opens again").toBeVisible();
-    await panel.at(`${WINDOW} .details-main`).click({ button: "right" });
-    await expect(panel.at(WINDOW), "the other button inside it closes it").toBeHidden();
-    await expect(panel.at(".list .row[data-fight]"), "and leaves the shelf where it was")
-        .not.toHaveCount(0);
 });
 
 test.describe("the chart on the panel's bar", () => {

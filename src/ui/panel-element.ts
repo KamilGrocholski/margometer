@@ -1243,12 +1243,9 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
         // whole root.
         addGuardedListener(root, EVENT_TYPE.back, PANEL_LISTENER.back, (event) => {
             event.preventDefault?.();
-            // The details window's own way out, and only its own: the panel under it stays where
-            // the reader left it.
-            if (detailsWindow.contains(event.target)) {
-                options.onIntent({ kind: PANEL_INTENT.closeDetails });
-                return;
-            }
+            // The details window is closed by its own control alone (ADR 0062), and its menu is
+            // stopped as the panel's is.
+            if (detailsWindow.contains(event.target)) return;
             // A press stating no target is nobody's window, and keeps the panel's meaning.
             if (helperWindow.contains(event.target)) return;
             options.onIntent({ kind: PANEL_INTENT.close });
@@ -1658,6 +1655,14 @@ function renderDetailsBlock(
     if (block.controls.length > 0) {
         element.append(renderDetailsControls(document, block.controls));
     }
+    // A line a side, its word first, so whose a name is reads before the name.
+    for (const chooser of block.choosers) {
+        const line = renderDetailsControls(document, chooser.controls);
+        line.className = `${CLASS.detailsControls} ${CLASS.detailsChooser}`;
+        const said = renderText(document, "span", CLASS.detailsChooserLabel, chooser.label);
+        line.replaceChildren(said, ...Array.from(line.children));
+        element.append(line);
+    }
     if (block.tiles.length > 0) {
         const tiles = renderElement(document, "div", CLASS.detailsTiles);
         for (const tile of block.tiles) {
@@ -1679,7 +1684,7 @@ function renderDetailsBlock(
         const header = renderElement(
             document,
             "div",
-            `${CLASS.detailsTableRow} ${CLASS.detailsQuiet}`,
+            `${CLASS.detailsTableRow} ${CLASS.detailsTableHead} ${CLASS.detailsQuiet}`,
         );
         header.append(renderText(document, "span", CLASS.detailsTableName, table.heading));
         for (const column of table.columns) {
@@ -1863,6 +1868,11 @@ function renderDetailsChart(
             row.isIndented ? CLASS.detailsRowIndented : "",
             DETAILS_ROW_SIZE_CLASSES[row.size],
             row.lines.length > 0 ? CLASS.detailsRowPlot : "",
+            // A heading over the rows under it with nothing of its own to draw stands as a line
+            // of words, and no track empty across the chart.
+            row.isHeading
+                ? (row.marks.length + row.lines.length === 0 ? CLASS.detailsRowBare : "")
+                : "",
         ].filter((modifier) => modifier.length > 0);
         const line = renderElement(document, "div", [CLASS.detailsRow, ...modifiers].join(" "));
         const pressed = row.inspect === null ? "" : ` ${CLASS.detailsPress}`;
