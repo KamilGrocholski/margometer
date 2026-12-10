@@ -81,7 +81,9 @@ import {
     CARD_VARIABLES,
     type CardColumns,
     CLASS,
+    composeBarColour,
     composeBarIconClass,
+    composeDetailsLineImage,
     composeDetailsMarkClass,
     composeOptionsStepClass,
     composeStyleSheet,
@@ -828,6 +830,8 @@ const BACK_MARK = "‹ ";
 const GRIP_MARK = "⠿ ";
 /** The button a press has to be to open anything. A press that states none is that button. */
 const PRIMARY_BUTTON = 0;
+/** The primary button alone held down, as a move states what is held: a mask, not a number. */
+const PRIMARY_BUTTONS_HELD = 1;
 /**
  * How far a hand may travel between a press and its release and still be held still: under Blink's
  * bound for starting a drag, which 4 in either axis crosses (`kDragThresholdX`/`Y` in
@@ -1250,6 +1254,17 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
             const said = turnIndex === null ? undefined : detailsReadouts.get(turnIndex);
             detailsReadout.textContent = said ?? detailsReadoutIdle;
             renderDetailsHover(detailsHover, detailsWindow, target);
+            // A hand held down from a turn pins each turn it crosses after, so a turn a few
+            // pixels wide is found by sliding to it rather than by aiming at it.
+            const press = pressed;
+            if (press === null) return;
+            if (press.intent.kind !== PANEL_INTENT.pinTurn) return;
+            if (event.buttons !== PRIMARY_BUTTONS_HELD) return;
+            if (turnIndex === null) return;
+            if (turnIndex === press.intent.turnIndex) return;
+            const crossed = { kind: PANEL_INTENT.pinTurn, turnIndex };
+            pressed = { intent: crossed, pointer: readPointerFromEvent(event) };
+            options.onIntent(crossed);
         }, options.onFailure);
         // What closes the card. `pointerleave` does not bubble and a shadow root is not on the
         // composed path of one dispatched to an element, so the one listener would never see it;
@@ -1651,11 +1666,31 @@ function renderDetailsBlock(
             if (row.colour !== null) {
                 line.setAttribute(STYLE_ATTRIBUTE, `border-left-color:${formatColour(row.colour)}`);
             }
-            const fallen = row.isFallen ? ` ${CLASS.detailsFallen}` : "";
-            const said = row.sub.length > 0 ? `${row.label} ${row.sub}` : row.label;
-            const name = renderText(document, "span", `${CLASS.detailsTableName}${fallen}`, said);
+            // The name stays in the plain ink when its bearer fell, and the fall is the quiet
+            // word after it: a whole ranking gone grey at a fight's end said nothing a row did not.
+            const name = renderElement(document, "span", CLASS.detailsTableName);
+            const label = renderText(document, "span", "", row.label);
+            const fallen = renderText(
+                document,
+                "span",
+                row.isFallen ? CLASS.detailsFallen : "",
+                row.sub.length > 0 ? ` ${row.sub}` : "",
+            );
+            name.append(label);
+            name.append(fallen);
+            // The bar of the figure sorted by, behind the name, as a ranking row's stands.
+            if (row.sharePercent !== null) {
+                if (row.colour !== null) {
+                    const bar = formatColour(composeBarColour(row.colour));
+                    const reach = formatDecimal(row.sharePercent, DETAILS_PLACES);
+                    name.setAttribute(
+                        STYLE_ATTRIBUTE,
+                        `background:linear-gradient(90deg,${bar} ${reach}%,transparent ${reach}%)`,
+                    );
+                }
+            }
             line.append(name);
-            const parts = [line, name];
+            const parts = [line, name, label, fallen];
             for (const cell of row.cells) {
                 const chosen = cell.isChosen ? ` ${CLASS.detailsChosen}` : "";
                 const figures = renderElement(
@@ -1708,6 +1743,8 @@ function renderDetailsBlock(
             } else if (row.turnIndex !== null) {
                 setRowMarks([line, ...cells], DETAILS_MARK.turn, `${row.turnIndex}`);
             }
+            const personId = lookupInspectedPerson(row.inspect);
+            if (personId !== null) addFocusElement(register.rowsByPerson, personId, line);
             list.append(line);
         }
         element.append(list);
@@ -1781,6 +1818,7 @@ function renderDetailsChart(
             row.isHeading ? CLASS.detailsRowHeading : "",
             row.isIndented ? CLASS.detailsRowIndented : "",
             row.isTall ? CLASS.detailsRowTall : "",
+            row.lines.length > 0 ? CLASS.detailsRowPlot : "",
         ].filter((modifier) => modifier.length > 0);
         const line = renderElement(document, "div", [CLASS.detailsRow, ...modifiers].join(" "));
         const pressed = row.inspect === null ? "" : ` ${CLASS.detailsPress}`;
@@ -1834,6 +1872,18 @@ function renderDetailsChart(
                 }
             }
             track.append(drawn);
+        }
+        // A layer a person's line, which the centre falls on as it falls on their rows.
+        for (const series of row.lines) {
+            const layer = renderElement(document, "span", CLASS.detailsSeries);
+            const image = composeDetailsLineImage(
+                series.colour,
+                series.isBroken,
+                series.heightsPercent,
+            );
+            layer.setAttribute(STYLE_ATTRIBUTE, `background-image:${image}`);
+            addFocusElement(register.rowsByPerson, series.combatantId, layer);
+            track.append(layer);
         }
         if (pinnedPercent !== null) {
             const pin = renderElement(document, "span", CLASS.detailsPin);

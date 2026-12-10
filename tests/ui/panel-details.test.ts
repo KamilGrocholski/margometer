@@ -265,7 +265,9 @@ Deno.test("every turn of a duel pins, and the line steps from it to the next", (
 
 Deno.test("the course draws each figure against its tallest, and ranks the inspector by each", () => {
     const fight = readDetailsFight(AMAIMON);
-    for (const courseShape of COURSE_SHAPES) {
+    const sideShapes = COURSE_SHAPES.filter((courseShape) => courseShape !== COURSE_SHAPE.people);
+    assertStrictEquals(sideShapes.length, 2, "two shapes draw a row a side");
+    for (const courseShape of sideShapes) {
         const details = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.course, courseShape });
         const rows = details.blocks[0]?.chart?.rows ?? [];
         const dealt = rows.filter((row) =>
@@ -283,4 +285,44 @@ Deno.test("the course draws each figure against its tallest, and ranks the inspe
         ranking.inspector.sections[0]?.heading.startsWith(DETAILS_WORDS.lifeAfter) === true,
         "the ranking's inspector says everybody's health after the turn first",
     );
+});
+
+Deno.test("each person's figure is a line of their own, and the list under it ranks them", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const turnCount = fight.fightTurns.turns.length;
+    const readerSide = fight.view.readerSide;
+    assertExists(readerSide, "the recording names the reader's side");
+    for (const figure of [COURSE_FIGURE.damageDealt, COURSE_FIGURE.damageTaken]) {
+        const choice: DetailsChoice = {
+            ...OPENED,
+            tab: DETAILS_TAB.course,
+            courseShape: COURSE_SHAPE.people,
+            figure,
+        };
+        const block = presentDetails(fight, choice).blocks[0];
+        const rows = block?.chart?.rows ?? [];
+        assertStrictEquals(rows.length, 1, `${figure}: one plot for everybody`);
+        const lines = rows[0]?.lines ?? [];
+        assertStrictEquals(rows[0]?.figure, figure, `${figure}: the plot is the figure chosen`);
+        assertStrictEquals(lines.length, block?.list.length, `${figure}: a line a person listed`);
+        assert(lines.length > 2, `${figure}: more people than sides`);
+        for (const line of lines) {
+            assertStrictEquals(line.heightsPercent.length, turnCount, "a point a turn");
+            const side = fight.view.roster.byId.get(line.combatantId)?.side;
+            assertStrictEquals(line.isBroken, side !== readerSide, "the other side is broken");
+        }
+        const heights = lines.flatMap((line) => line.heightsPercent);
+        assertStrictEquals(Math.max(...heights), 100, `${figure}: the highest reaches the top`);
+        assert(heights.every((height) => height >= 0), `${figure}: no line runs under nothing`);
+        // A figure is grouped by a space the words module chooses, so its digits are what is read.
+        const totals = (block?.list ?? []).map((row) =>
+            Number(
+                [...row.amount].filter((character) => character >= "0" && character <= "9")
+                    .join(""),
+            )
+        );
+        assert(totals.some((total) => total > 0), `${figure}: somebody stood above nothing`);
+        const ranked = [...totals].sort((left, right) => right - left);
+        assertEquals(totals, ranked, `${figure}: the list ranks by where each stood`);
+    }
 });

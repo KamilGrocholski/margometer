@@ -8,6 +8,7 @@
  */
 
 import { clampNumber } from "#/libs/number-range.ts";
+import { formatDecimal } from "#/libs/number-text.ts";
 import type { VocabularyWord } from "#/libs/vocabulary.ts";
 import {
     PANEL_WINDOW,
@@ -265,6 +266,9 @@ export const CLASS = {
     detailsRowHeading: "details-row-heading",
     detailsRowIndented: "details-row-indented",
     detailsRowTall: "details-row-tall",
+    /** A row drawing one figure as a line a person, and each of those lines. */
+    detailsRowPlot: "details-row-plot",
+    detailsSeries: "details-series",
     detailsLabel: "details-label",
     detailsTrack: "details-track",
     detailsMark: "details-mark",
@@ -431,6 +435,19 @@ const BAR_TINT = 0.55;
  * „Leczenie otrzymane”, ran 121px at 13px in Chrome 154 over Hildur (2026-12-09).
  */
 const TABLE_CELL_WIDTH_LETTERS = 10;
+/** How many rows a line a person stands over: eleven lines at a row each, and air above them. */
+const PLOT_ROWS = 14;
+/**
+ * A person's line the centre does not touch. A line prints no word, so the contrast a faded word
+ * would fall under binds nothing here, and a quiet ink of one grey would erase who each line is.
+ */
+const SERIES_RECEDED = 0.2;
+/** The units a line is drawn in, across and down, near the plot's own shape so a break stays one. */
+const PLOT_UNITS_ACROSS = 1000;
+const PLOT_UNITS_DOWN = 400;
+const PLOT_STROKE_PIXELS = 2;
+const PERCENT_WHOLE = 100;
+const PLOT_BREAK_UNITS = "8 5";
 /**
  * Pure black, and only ever as a mask. A `mask-image` reads alpha and throws the hue away, so
  * this is not a colour anybody sees — it is the opaque end of a gradient, named because a raw hex
@@ -710,6 +727,34 @@ export function composeDetailsMarkClass(shape: MarkShape, tone: MarkTone): strin
 
 export function composeDetailsToneClass(tone: MarkTone): string {
     return `${DETAILS_TONE_PREFIX}${tone}`;
+}
+
+/**
+ * A person's line as the image its layer of the plot wears, from nothing before the first turn to
+ * where they stood after each: a picture, because the panel is handed a document that makes
+ * elements of one kind, and an icon on the bar is drawn the same way.
+ */
+export function composeDetailsLineImage(
+    colour: Colour,
+    isBroken: boolean,
+    heightsPercent: readonly number[],
+): string {
+    const count = Math.max(1, heightsPercent.length);
+    const points = [`0,${PLOT_UNITS_DOWN}`];
+    for (const [turnIndex, heightPercent] of heightsPercent.entries()) {
+        const across = (turnIndex + 1) / count * PLOT_UNITS_ACROSS;
+        const down = PLOT_UNITS_DOWN -
+            clampNumber(heightPercent, 0, PERCENT_WHOLE) / PERCENT_WHOLE *
+                PLOT_UNITS_DOWN;
+        points.push(`${formatDecimal(across, 1)},${formatDecimal(down, 1)}`);
+    }
+    const broken = isBroken ? ` stroke-dasharray='${PLOT_BREAK_UNITS}'` : "";
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' ` +
+        `viewBox='0 0 ${PLOT_UNITS_ACROSS} ${PLOT_UNITS_DOWN}' preserveAspectRatio='none'>` +
+        `<polyline fill='none' stroke='${formatColour(colour)}' ` +
+        `stroke-width='${PLOT_STROKE_PIXELS}' vector-effect='non-scaling-stroke' ` +
+        `stroke-linejoin='round'${broken} points='${points.join(" ")}'/></svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
 export function composeStyleSheet(step: TypeStep): string {
@@ -1402,9 +1447,14 @@ function composeHelperRules(tokens: TypeTokens): string {
  * says how. A mark prints no word, so a fill dimmed is no ink dimmed.
  */
 function composeDetailsRules(tokens: TypeTokens): string {
-    const [text, quiet, suspect, defect] = ["text", "quiet", "suspect", "defect"].map((name) =>
-        `var(${VARIABLE_PREFIX}${name})`
-    );
+    const [text, quiet, suspect, defect, details] = [
+        "text",
+        "quiet",
+        "suspect",
+        "defect",
+        "details",
+    ]
+        .map((name) => `var(${VARIABLE_PREFIX}${name})`);
     const [surface, raised, track, border] = ["surface", "raised", "track", "border"].map((name) =>
         `var(${VARIABLE_PREFIX}${name})`
     );
@@ -1437,6 +1487,9 @@ function composeDetailsRules(tokens: TypeTokens): string {
     ].map((toneName) => `.${composeDetailsToneClass(toneName)}`);
     const inset = 2 * PLACE.insetPixels;
     const labelWidth = Math.round(tokens.inspectorWidthPixels / 2);
+    // Six tiles to a row across the main column at every step of type, where a label's width
+    // wrapped the sixth.
+    const tileWidth = Math.round(tokens.inspectorWidthPixels / 3);
     return `:host(.${CLASS.detailsStanding}){z-index:${PLACE.detailsLayer};}` +
         `.${CLASS.details}{position:fixed;box-sizing:border-box;` +
         `left:0;right:0;top:0;bottom:0;margin:auto;z-index:${LAYER.details};` +
@@ -1455,6 +1508,8 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsSubtitle}{flex:0 1 auto;min-width:0;overflow:hidden;` +
         `text-overflow:ellipsis;color:${quiet};}` +
         `.${CLASS.detailsTabs}{flex:none;display:flex;gap:${half};margin-left:${wide};}` +
+        // The sides are a filter and not a view, so a rule stands between them and the tabs.
+        `.${CLASS.detailsTabs}+.${CLASS.detailsTabs}{padding-left:${wide};border-left:${rule};}` +
         `.${CLASS.detailsControls}{display:flex;flex-wrap:wrap;gap:${half};margin:${small} 0;}` +
         `.${CLASS.detailsControl}{display:inline-flex;align-items:center;justify-content:center;` +
         `box-sizing:border-box;min-width:${TARGET_PIXELS_MINIMUM}px;` +
@@ -1462,7 +1517,8 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `border-radius:${radiusSmall};color:${quiet};background:${surface};cursor:pointer;` +
         `white-space:nowrap;}` +
         `.${CLASS.detailsControl}:hover{color:${text};}` +
-        `.${CLASS.detailsControl}.${CLASS.detailsChosen}{color:${text};background:${track};}` +
+        `.${CLASS.detailsControl}.${CLASS.detailsChosen}{color:${text};background:${track};` +
+        `box-shadow:inset 0 -${ROW_SIDE_WIDTH_PIXELS}px 0 ${text};}` +
         `.${CLASS.detailsClose}{margin-left:auto;}` +
         `.${CLASS.detailsBody}{flex:1 1 auto;min-height:0;display:flex;}` +
         `.${CLASS.detailsMain},.${CLASS.detailsInspector}{min-height:0;overflow-y:auto;` +
@@ -1480,7 +1536,7 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `font-weight:400;color:${quiet};}` +
         `.${CLASS.detailsNote}{margin-top:${small};}` +
         `.${CLASS.detailsTiles}{display:flex;flex-wrap:wrap;gap:${small};}` +
-        `.${CLASS.detailsTile}{flex:1 1 ${labelWidth}px;display:flex;flex-direction:column;` +
+        `.${CLASS.detailsTile}{flex:1 1 ${tileWidth}px;display:flex;flex-direction:column;` +
         `padding:${small} ${wide};background:${raised};border:${rule};` +
         `border-radius:${radiusSmall};}` +
         `.${CLASS.detailsFigure}{font-weight:600;font-variant-numeric:tabular-nums;}` +
@@ -1488,9 +1544,13 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `margin-top:${small};}` +
         `.${CLASS.detailsRow}{display:flex;gap:${small};min-height:${rowHeight};}` +
         `.${CLASS.detailsRowTall}{min-height:calc(2 * ${rowHeight});}` +
+        `.${CLASS.detailsRowPlot}{min-height:calc(${PLOT_ROWS} * ${rowHeight});}` +
+        `.${CLASS.detailsSeries}{position:absolute;top:0;bottom:0;left:0;right:0;` +
+        `pointer-events:none;background:no-repeat 0 0/100% 100%;}` +
         `.${CLASS.detailsLabel}{flex:none;width:${labelWidth}px;display:flex;` +
         `flex-direction:column;justify-content:center;overflow:hidden;white-space:nowrap;` +
         `text-overflow:ellipsis;line-height:${tokens.lineHeightTitlePixels}px;}` +
+        `.${CLASS.detailsLabel}>*{overflow:hidden;text-overflow:ellipsis;}` +
         `.${CLASS.detailsRowHeading} .${CLASS.detailsLabel}{font-weight:600;}` +
         `.${CLASS.detailsRowIndented} .${CLASS.detailsLabel}{box-sizing:border-box;` +
         `padding-left:${wide};}` +
@@ -1502,9 +1562,10 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `color:${quiet};pointer-events:none;}` +
         `.${CLASS.detailsColumn}{position:absolute;top:0;bottom:0;cursor:pointer;}` +
         `.${CLASS.detailsColumn}:hover{background:${border};}` +
-        `.${CLASS.detailsColumn}.${CLASS.detailsChosen}{background:${quiet};}` +
-        `.${CLASS.detailsPin}{position:absolute;top:0;bottom:0;width:${RULE_WIDTH_PIXELS}px;` +
-        `background:${text};pointer-events:none;}` +
+        `.${CLASS.detailsColumn}.${CLASS.detailsChosen}{background:${details};}` +
+        `.${CLASS.detailsPin}{position:absolute;top:0;bottom:0;width:${ROW_SIDE_WIDTH_PIXELS}px;` +
+        `margin-left:-${RULE_WIDTH_PIXELS}px;background:${details};pointer-events:none;` +
+        `z-index:1;}` +
         `${mark}{position:absolute;top:0;bottom:0;box-sizing:border-box;display:flex;` +
         `align-items:center;justify-content:center;` +
         `font-size:${tokens.fontSmallPixels}px;line-height:1;color:${quiet};` +
@@ -1550,7 +1611,8 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsInspector} .${CLASS.detailsHeading}{display:block;white-space:nowrap;` +
         `overflow:hidden;text-overflow:ellipsis;}` +
         `.${CLASS.detailsSectionHidden}{display:none;}` +
-        `.${CLASS.detailsLine}{flex:none;padding:${region};border-bottom:${rule};}` +
+        `.${CLASS.detailsLine}{flex:none;padding:${region};border-bottom:${rule};` +
+        `${NO_SELECTION}}` +
         `.${CLASS.detailsLine} .${CLASS.detailsBlock}{margin-bottom:0;}` +
         `.${CLASS.detailsTable}{display:flex;flex-direction:column;gap:${half};}` +
         `.${CLASS.detailsTableRow}{display:flex;align-items:center;gap:${small};` +
@@ -1564,8 +1626,7 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `justify-content:flex-end;align-items:baseline;gap:${wide};` +
         `font-variant-numeric:tabular-nums;white-space:nowrap;}` +
         `.${CLASS.detailsTableCell}.${CLASS.detailsChosen}{font-weight:600;}` +
-        `.${CLASS.detailsAdded}{font-size:${tokens.fontSmallPixels}px;` +
-        `color:var(${VARIABLE_PREFIX}ours);}` +
+        `.${CLASS.detailsAdded}{font-size:${tokens.fontSmallPixels}px;color:${details};}` +
         `.${CLASS.detailsFallen}{color:${quiet};}` +
         // What the centre does not touch goes quiet rather than faint: a faded word would fall
         // under the contrast its ink is held to.
@@ -1573,7 +1634,13 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `[${DETAILS_FOCUS.element}="${FOCUS_ROLE.person}"],` +
         `[${DETAILS_FOCUS.element}="${FOCUS_ROLE.source}"]{box-shadow:${focusRing};}` +
         `[${DETAILS_FOCUS.element}="${FOCUS_ROLE.target}"]{` +
-        `box-shadow:inset 0 0 0 ${RULE_WIDTH_PIXELS}px ${text};}`;
+        `box-shadow:inset 0 0 0 ${RULE_WIDTH_PIXELS}px ${text};}` +
+        // A line is centred on by standing over the rest, which recede, and never by a ring
+        // around the whole plot it fills.
+        `.${CLASS.detailsSeries}[${DETAILS_FOCUS.element}]{box-shadow:none;}` +
+        `[${DETAILS_FOCUS.window}="on"] .${CLASS.detailsSeries}[${DETAILS_FOCUS.element}=""]{` +
+        `opacity:${SERIES_RECEDED};}` +
+        `.${CLASS.detailsSeries}[${DETAILS_FOCUS.element}="${FOCUS_ROLE.person}"]{z-index:1;}`;
 }
 
 /**

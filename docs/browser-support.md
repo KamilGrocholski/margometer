@@ -156,21 +156,22 @@ Properties: `align-items` · `align-self` · `all` · `background` · `border` �
 
 Pairs: `-webkit-user-select: none` · `align-items: baseline` · `align-items: center` ·
 `align-items: flex-start` · `align-self: center` · `align-self: flex-start` · `align-self: stretch`
-· `all: initial` · `background: currentColor` · `background: transparent` · `border: currentColor` ·
-`border: dashed` · `border: dotted` · `border: none` · `border: solid` · `border-bottom: none` ·
-`border-bottom: solid` · `border-left: currentColor` · `border-left: none` · `border-left: solid` ·
-`border-top: dashed` · `border-top: solid` · `box-shadow: inset` · `box-sizing: border-box` ·
-`color: inherit` · `cursor: help` · `cursor: move` · `cursor: nwse-resize` · `cursor: pointer` ·
-`display: block` · `display: flex` · `display: inline-flex` · `display: none` · `flex: auto` ·
-`flex: none` · `flex-direction: column` · `flex-wrap: wrap` · `font: sans-serif` · `font: system-ui`
-· `font-style: italic` · `font-variant-numeric: tabular-nums` · `justify-content: center` ·
-`justify-content: flex-end` · `justify-content: space-between` · `margin: auto` ·
-`margin-left: auto` · `mask-image: transparent` · `max-width: none` · `overflow: hidden` ·
-`overflow-wrap: break-word` · `overflow-x: hidden` · `overflow-y: auto` · `pointer-events: none` ·
-`position: absolute` · `position: fixed` · `position: relative` · `position: sticky` ·
-`scrollbar-width: none` · `text-align: center` · `text-align: right` · `text-overflow: ellipsis` ·
-`text-transform: uppercase` · `top: auto` · `touch-action: none` · `user-select: none` ·
-`white-space: nowrap` · `white-space: pre` · `width: max-content`
+· `all: initial` · `background: currentColor` · `background: no-repeat` · `background: transparent`
+· `border: currentColor` · `border: dashed` · `border: dotted` · `border: none` · `border: solid` ·
+`border-bottom: none` · `border-bottom: solid` · `border-left: currentColor` · `border-left: none` ·
+`border-left: solid` · `border-top: dashed` · `border-top: solid` · `box-shadow: inset` ·
+`box-shadow: none` · `box-sizing: border-box` · `color: inherit` · `cursor: help` · `cursor: move` ·
+`cursor: nwse-resize` · `cursor: pointer` · `display: block` · `display: flex` ·
+`display: inline-flex` · `display: none` · `flex: auto` · `flex: none` · `flex-direction: column` ·
+`flex-wrap: wrap` · `font: sans-serif` · `font: system-ui` · `font-style: italic` ·
+`font-variant-numeric: tabular-nums` · `justify-content: center` · `justify-content: flex-end` ·
+`justify-content: space-between` · `margin: auto` · `margin-left: auto` · `mask-image: transparent`
+· `max-width: none` · `overflow: hidden` · `overflow-wrap: break-word` · `overflow-x: hidden` ·
+`overflow-y: auto` · `pointer-events: none` · `position: absolute` · `position: fixed` ·
+`position: relative` · `position: sticky` · `scrollbar-width: none` · `text-align: center` ·
+`text-align: right` · `text-overflow: ellipsis` · `text-transform: uppercase` · `top: auto` ·
+`touch-action: none` · `user-select: none` · `white-space: nowrap` · `white-space: pre` ·
+`width: max-content`
 
 Functions: `calc` · `clamp` · `host`, the selector `:host()` that lifts the host while a details
 window is open, first in Chrome 54, Firefox 63 and Safari 10 (read 2026-12-08) · `linear-gradient` ·

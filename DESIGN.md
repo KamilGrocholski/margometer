@@ -79,15 +79,15 @@ nowhere: the pair is what proves the tint keeps every hue readable.
 
 ### Signals
 
-| Token            | Value     | Means                                                         |
-| ---------------- | --------- | ------------------------------------------------------------- |
-| `ours`           | `#00d083` | The reader's own side.                                        |
-| `theirs`         | `#ff8685` | The other side.                                               |
-| `suspect`        | `#ed9c00` | A figure that may be short.                                   |
-| `caveat`         | `#6bb5ff` | A figure answering a narrower question than its label.        |
-| `defect`         | `#ed78ff` | What the panel itself could not do.                           |
-| `details`        | `#f5e050` | The chart on the bar, where a press opens a fight's details.  |
-| `SIGNAL.unknown` | `#9299a0` | Desaturated on purpose: unknown is the absence of a category. |
+| Token            | Value     | Means                                                                                     |
+| ---------------- | --------- | ----------------------------------------------------------------------------------------- |
+| `ours`           | `#00d083` | The reader's own side.                                                                    |
+| `theirs`         | `#ff8685` | The other side.                                                                           |
+| `suspect`        | `#ed9c00` | A figure that may be short.                                                               |
+| `caveat`         | `#6bb5ff` | A figure answering a narrower question than its label.                                    |
+| `defect`         | `#ed78ff` | What the panel itself could not do.                                                       |
+| `details`        | `#f5e050` | The chart on the bar, where a press opens a fight's details, and in them the turn pinned. |
+| `SIGNAL.unknown` | `#9299a0` | Desaturated on purpose: unknown is the absence of a category.                             |
 
 `ours` and `theirs` are **not** green-good and red-bad: they are two sides, and the panel takes no
 view on which one the reader should be pleased about. **They are this sheet's names and nothing
@@ -236,6 +236,10 @@ options, the shelf and the hand-over have no state to say, so their marks read t
 opens a fight's details: the fight drawn has ended and is kept. While it goes on, the chart stands
 in the quiet ink of the rest, states no fight, and its card says the details come once the fight
 ends, so a reader learns the window is there before it can open. **ADR 0060.**
+
+**Inside the details window the same colour marks the turn pinned**: the pin, the pinned column, and
+the `+` that says what that turn added beside a figure. It says the details there as it does on the
+bar, and neither side wears it, so what a turn added reads alike on everybody's row. **ADR 0062.**
 
 **Every control is one box with its icon drawn in the middle**, on both bars, a little wider than
 tall. The icon is a shape and never a glyph: a glyph's ink stands where its face draws it, which is

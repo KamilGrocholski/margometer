@@ -38,7 +38,9 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 
 - **Nowość** — Okno szczegółów otwiera się na rankingu, nad którym biegnie linia tur: kliknięta tura
   pokazuje walkę taką, jaka była po niej, a nowa zakładka „Przebieg” rysuje obrażenia, leczenie i
-  krytyki tura po turze.
+  krytyki tura po turze, dla każdej ze stron albo każdej postaci osobną linią.
+- **Zmiana** — W oknie szczegółów wybrana zakładka jest podkreślona, za długie nazwy umiejętności
+  kończą się wielokropkiem, a kafelki postaci mieszczą się w jednym rzędzie.
 
 ## [0.25.0] — 2026-12-08
 

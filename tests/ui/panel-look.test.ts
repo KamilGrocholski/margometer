@@ -568,6 +568,9 @@ function readPaintedInks(
         if (BAR_FILLS.includes(dimmed)) continue;
         // A mark of the details window prints no word: a faint one is a fill drawn back.
         if (dimmed === composeDetailsToneClass(MARK_TONE.faint)) continue;
+        // Nor does a person's line, an empty layer wearing its picture: one the centre does not
+        // touch recedes, and the class is read with the mark that says so.
+        if (dimmed.split("[")[0] === CLASS.detailsSeries) continue;
         assert(
             inked.has(dimmed),
             `.${dimmed}: drawn at ${opacity} in an ink no rule names`,

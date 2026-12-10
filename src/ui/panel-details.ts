@@ -82,8 +82,11 @@ export const DETAILS_MARK = {
 } as const;
 export type DetailsMark = VocabularyWord<typeof DETAILS_MARK>;
 
-/** How the course tab draws a figure: what each turn added, or what it stood at after each. */
-export const COURSE_SHAPE = { turns: "turns", cumulative: "cumulative" } as const;
+/**
+ * How the course tab draws a figure: what each turn added or what it stood at after each, a row a
+ * side, or what it stood at after each, a line a person.
+ */
+export const COURSE_SHAPE = { turns: "turns", cumulative: "cumulative", people: "people" } as const;
 export type CourseShape = VocabularyWord<typeof COURSE_SHAPE>;
 
 /** What a reader chose in the window, which the runtime holds beside the panel's own screen. */
@@ -157,6 +160,17 @@ export interface ChartRow {
     /** The figure the row draws, which pointing at it ranks the inspector by. */
     figure: CourseFigure | null;
     marks: readonly ChartMark[];
+    /** A line a person over the whole axis, where the row draws one figure for everybody. */
+    lines: readonly ChartLine[];
+}
+
+/** One person's figure after every turn, as a share of the highest anybody on the row reached. */
+export interface ChartLine {
+    combatantId: number;
+    colour: Colour;
+    /** The other side's line is broken, so the side is said by more than the ink. */
+    isBroken: boolean;
+    heightsPercent: readonly number[];
 }
 
 export interface ChartTick {
@@ -206,6 +220,8 @@ export interface DetailsTableRow {
     label: string;
     sub: string;
     colour: Colour | null;
+    /** The figure sorted by against the highest of anybody shown, as the panel's bars stand. */
+    sharePercent: number | null;
     inspect: string | null;
     isHeading: boolean;
     isFallen: boolean;
@@ -390,13 +406,22 @@ const FIGURE_WORDS: Record<CourseFigure, string> = {
     damagePrevented: DETAILS_WORDS.prevented,
     blowsCritical: DETAILS_WORDS.critical,
 };
+/** Every figure the course follows, of which a line a person draws one at a time. */
+const PEOPLE_FIGURES: readonly CourseFigure[] = [
+    ...RANKING_FIGURES,
+    COURSE_FIGURE.damageDealtAbsorbed,
+    COURSE_FIGURE.damagePrevented,
+    COURSE_FIGURE.blowsCritical,
+];
 const COURSE_SHAPE_WORDS: Record<CourseShape, string> = {
     turns: DETAILS_WORDS.shapeTurns,
     cumulative: DETAILS_WORDS.shapeCumulative,
+    people: DETAILS_WORDS.shapePeople,
 };
 const COURSE_SHAPE_SUBS: Record<CourseShape, string> = {
     turns: DETAILS_WORDS.courseTurnsSub,
     cumulative: DETAILS_WORDS.courseCumulativeSub,
+    people: DETAILS_WORDS.coursePeopleSub,
 };
 const TURN_LINE_LEGEND: readonly LegendEntry[] = [
     { shape: MARK_SHAPE.band, tone: MARK_TONE.solid, label: DETAILS_WORDS.turnSkill },
@@ -650,6 +675,7 @@ function presentSideTurnRow(reading: Readonly<DetailsReading>, side: number): Ch
         inspect: null,
         figure: null,
         marks,
+        lines: [],
     };
 }
 
@@ -672,6 +698,7 @@ function presentStepRow(reading: Readonly<DetailsReading>): ChartRow {
         inspect: null,
         figure: null,
         marks,
+        lines: [],
     };
 }
 
@@ -715,6 +742,10 @@ function presentRankingBlock(reading: Readonly<DetailsReading>): DetailsBlock {
         mark: DETAILS_MARK.figure,
         stated: figure,
     }));
+    let top = 1;
+    for (const combatant of reading.visible) {
+        top = Math.max(top, getFigureAfter(course, sortFigure, combatant.id, pinned));
+    }
     const rows: DetailsTableRow[] = [];
     for (const side of reading.sides) {
         const members = reading.visible.filter((combatant) => combatant.side === side);
@@ -723,6 +754,7 @@ function presentRankingBlock(reading: Readonly<DetailsReading>): DetailsBlock {
                 label: presentSideWord(reading, side),
                 sub: "",
                 colour: lookupSideColour(reading, side),
+                sharePercent: null,
                 inspect: null,
                 isHeading: true,
                 isFallen: false,
@@ -745,6 +777,10 @@ function presentRankingBlock(reading: Readonly<DetailsReading>): DetailsBlock {
                 label: combatant.name,
                 sub: isFallen ? `✕ #${(deathTurnIndex ?? 0) + 1}` : "",
                 colour: lookupColourForProfession(combatant.profession),
+                sharePercent: calculatePercent(
+                    getFigureAfter(course, sortFigure, combatant.id, pinned),
+                    top,
+                ),
                 inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
                 isHeading: false,
                 isFallen,
@@ -827,6 +863,7 @@ function presentCourseBlock(reading: Readonly<DetailsReading>): DetailsBlock {
         mark: DETAILS_MARK.shape,
         stated: candidate,
     }));
+    if (shape === COURSE_SHAPE.people) return presentPeopleCourseBlock(reading, controls);
     const rows: ChartRow[] = [];
     for (const figure of COURSE_CHART_FIGURES) {
         const series = reading.sides.map((side) => calculateSideSeries(reading, figure, side));
@@ -841,6 +878,7 @@ function presentCourseBlock(reading: Readonly<DetailsReading>): DetailsBlock {
             inspect: null,
             figure,
             marks: [],
+            lines: [],
         });
         for (const [sideIndex, side] of reading.sides.entries()) {
             rows.push({
@@ -853,6 +891,7 @@ function presentCourseBlock(reading: Readonly<DetailsReading>): DetailsBlock {
                 inspect: null,
                 figure,
                 marks: presentSeriesMarks(reading, series[sideIndex] ?? [], top, side),
+                lines: [],
             });
         }
     }
@@ -860,6 +899,77 @@ function presentCourseBlock(reading: Readonly<DetailsReading>): DetailsBlock {
     return composeBlock(DETAILS_WORDS.courseTabHeading, COURSE_SHAPE_SUBS[shape], {
         controls,
         chart: composeGlobalChart(reading, rows),
+    });
+}
+
+/**
+ * One figure, a line a person, on one axis of turns: where each stood after every turn, against
+ * the highest anybody shown reached, the reader's side whole and the other broken. The list under
+ * it ranks everybody by where they stood after the turn pinned, and pointing at one of them centres
+ * the window on their line.
+ */
+function presentPeopleCourseBlock(
+    reading: Readonly<DetailsReading>,
+    shapeControls: readonly DetailsControl[],
+): DetailsBlock {
+    const pinned = reading.pinnedIndex;
+    const course = reading.fight.course;
+    const figure = reading.choice.figure;
+    const figureControls = PEOPLE_FIGURES.map((candidate) => ({
+        label: FIGURE_WORDS[candidate],
+        isChosen: candidate === figure,
+        mark: DETAILS_MARK.figure,
+        stated: candidate,
+    }));
+    let top = 1;
+    for (const combatant of reading.visible) {
+        const totals = course.totalsByFigure[figure].get(combatant.id) ?? [];
+        for (const total of totals) top = Math.max(top, total);
+    }
+    const readerSide = reading.fight.view.readerSide ?? reading.sides[0];
+    const lines = reading.visible.map((combatant) => ({
+        combatantId: combatant.id,
+        colour: lookupColourForProfession(combatant.profession),
+        isBroken: combatant.side !== readerSide,
+        heightsPercent: (course.totalsByFigure[figure].get(combatant.id) ?? []).map((total) =>
+            calculatePercent(total, top)
+        ),
+    }));
+    const plot: ChartRow = {
+        label: FIGURE_WORDS[figure],
+        sub: `${DETAILS_WORDS.untilTurn} #${pinned + 1}`,
+        colour: null,
+        isHeading: false,
+        isIndented: false,
+        isTall: false,
+        inspect: null,
+        figure,
+        marks: [],
+        lines,
+    };
+    const inspected = reading.choice.inspected;
+    const ranked = [...reading.visible].sort((left, right) =>
+        calculateFigureOrder(course, figure, pinned, left.id, right.id)
+    );
+    const list = ranked.map((combatant) => {
+        const added = calculateFigureAdded(course, figure, combatant.id, pinned);
+        return {
+            who: combatant.name,
+            what: presentSideWord(reading, combatant.side),
+            amount: formatFigure(getFigureAfter(course, figure, combatant.id, pinned)),
+            tag: added > 0 ? `+${formatFigure(added)}` : "",
+            colour: lookupColourForProfession(combatant.profession),
+            inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
+            turnIndex: null,
+            isChosen: inspected?.kind === INSPECTED.person
+                ? inspected.combatantId === combatant.id
+                : false,
+        };
+    });
+    return composeBlock(DETAILS_WORDS.courseTabHeading, DETAILS_WORDS.coursePeopleSub, {
+        controls: [...shapeControls, ...figureControls],
+        chart: composeGlobalChart(reading, [plot]),
+        list,
     });
 }
 
@@ -918,6 +1028,7 @@ function presentLegendaryRows(reading: Readonly<DetailsReading>): ChartRow[] {
         inspect: null,
         figure: null,
         marks: [],
+        lines: [],
     }];
     for (const side of reading.sides) {
         const marks: ChartMark[] = [];
@@ -945,6 +1056,7 @@ function presentLegendaryRows(reading: Readonly<DetailsReading>): ChartRow[] {
             inspect: null,
             figure: null,
             marks,
+            lines: [],
         });
     }
     const deaths: ChartMark[] = [];
@@ -968,6 +1080,7 @@ function presentLegendaryRows(reading: Readonly<DetailsReading>): ChartRow[] {
         inspect: null,
         figure: null,
         marks: deaths,
+        lines: [],
     });
     return rows;
 }
@@ -1098,6 +1211,7 @@ function presentCourseRow(
         inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
         figure: null,
         marks,
+        lines: [],
     };
 }
 
@@ -1355,6 +1469,7 @@ function presentSkillsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
             inspect: encodeInspected({ kind: INSPECTED.skill, skillName }),
             figure: null,
             marks,
+            lines: [],
         });
         if (reading.choice.skillName !== skillName) continue;
         for (const user of users) {
@@ -1373,6 +1488,7 @@ function presentSkillsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
                 inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
                 figure: null,
                 marks: [composeSpanMark(0, PERCENT_WHOLE, MARK_TONE.quiet, null, null)],
+                lines: [],
             });
         }
     }
@@ -1466,6 +1582,7 @@ function presentLaneRow(
         inspect: encodeInspected({ kind: INSPECTED.skill, skillName: lane.skillName }),
         figure: null,
         marks,
+        lines: [],
     };
 }
 
@@ -1512,6 +1629,7 @@ function presentEffectsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
             inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
             figure: null,
             marks: [],
+            lines: [],
         });
         for (const lane of lanes) rows.push(presentStatusRow(reading, combatant, lane, false));
     }
@@ -1563,6 +1681,7 @@ function presentStatusRow(
         inspect: null,
         figure: null,
         marks,
+        lines: [],
     };
 }
 
@@ -1687,6 +1806,7 @@ function presentOwnHealthRow(
         inspect: null,
         figure: null,
         marks,
+        lines: [],
     };
 }
 
@@ -1722,6 +1842,7 @@ function presentOwnTurnsRow(
         inspect: null,
         figure: null,
         marks,
+        lines: [],
     };
 }
 
@@ -1759,6 +1880,7 @@ function presentStatedRow(
         inspect: null,
         figure: null,
         marks,
+        lines: [],
     };
 }
 
