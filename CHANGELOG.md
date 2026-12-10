@@ -44,9 +44,12 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
   wielokropkiem.
 - **Zmiana** — W oknie szczegółów turę wybiera kliknięcie w dowolne miejsce wykresu, a nie tylko w
   wąski słupek, i okno nie przewija się już na górę po każdym kliknięciu.
-- **Zmiana** — W oknie szczegółów postaci do wyboru stoją w dwóch rzędach, My i Oni, ranking
-  pokazuje strzałką kolumnę, po której sortuje, a zakładka „Tury” pokazuje po dziesięć tur przed i
-  po wybranej.
+- **Zmiana** — W oknie szczegółów postaci do wyboru stoją w dwóch rzędach, My i Oni, a ranking
+  pokazuje strzałką kolumnę, po której sortuje.
+- **Zmiana** — Zakładka „Tury” w oknie szczegółów pokazuje całą walkę do przewinięcia, a każda tura
+  mówi, kto w niej oberwał i ile, kogo uleczono, kto padł i czy tura przepadła — obrażenia na
+  czerwono, leczenie na zielono, resztę dymek po najechaniu — i sama przewija się do tury wybranej
+  na linii tur.
 - **Zmiana** — Okno szczegółów zamyka się już tylko krzyżykiem, a nie prawym przyciskiem myszy.
 - **Zmiana** — W oknie szczegółów zakładka „Odnowienia” weszła do zakładki „Postać”, która pokazuje
   też, gdzie gra sama podała odnowienie.

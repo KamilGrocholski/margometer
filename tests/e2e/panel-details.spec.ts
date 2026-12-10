@@ -2,7 +2,8 @@
  * The details window a kept fight opens from its shelf row (ADR 0058): it opens over the game on
  * its ranking, every tab draws, a turn pressed is pinned and inspected, the line under it says the
  * turn the pointer is over, what the pointer is over is centred on without the inspector moving
- * (ADR 0061), and the window closes on its control and not on a press of the other button (ADR 0062).
+ * (ADR 0061), the log holds every turn and tells each on a card (ADR 0065), and the window closes
+ * on its control and not on a press of the other button (ADR 0062).
  */
 
 import { expect, type PanelHandle, test } from "./panel-fixture.ts";
@@ -210,6 +211,47 @@ test("a heading pressed sorts the ranking by its figure, and no heading changes 
         );
     }
     await panel.expectHonest("the ranking sorted by every heading");
+});
+
+test("the log holds every turn, a pin on the line scrolls to it, and a row tells its turn on a card", async ({ panel }) => {
+    await openDetails(panel);
+    await panel.at(`${WINDOW} [data-details-tab="turns"]`).click();
+    const rows = panel.at(`${WINDOW} .details-log-row`);
+    const columns = panel.at(`${WINDOW} .details-line ${TURN_COLUMN}`);
+    const turnCount = await columns.count();
+    await expect(rows, "a row a turn of the line").toHaveCount(turnCount);
+    // A part the row has no room for is hidden whole and counted, never cut at the edge.
+    const cut = await panel.at(`${WINDOW} .details-log-parts`).evaluateAll((all) =>
+        all.filter((parts) => {
+            const edge = parts.getBoundingClientRect().right;
+            return [...parts.children].some((cell) =>
+                getComputedStyle(cell).display !== "none" &&
+                cell.getBoundingClientRect().right > edge + 1
+            );
+        }).length
+    );
+    expect(cut, "no row shows a part past its edge").toBe(0);
+
+    await columns.nth(turnCount - 3).click({ force: true });
+    const pinned = panel.at(`${WINDOW} .details-log-row.details-chosen`);
+    await expect(pinned, "the turn pinned on the line is marked in the log").toHaveCount(1);
+    const main = await panel.at(`${WINDOW} .details-main`).boundingBox();
+    const row = await pinned.boundingBox();
+    expect(main, "the main column stands").not.toBeNull();
+    expect(row, "and the pinned row in it").not.toBeNull();
+    const [column, shown] = [main ?? { y: 0, height: 0 }, row ?? { y: 0, height: 0 }];
+    expect(shown.y, "the log scrolled down to the pinned row").toBeGreaterThanOrEqual(column.y);
+    expect(shown.y + shown.height, "and holds it whole").toBeLessThanOrEqual(
+        column.y + column.height + 1,
+    );
+
+    await rows.first().hover();
+    await expect(panel.at(`${WINDOW} .details-tip.details-tip-shown`), "the card tells the turn")
+        .toContainText("#1 ");
+    await panel.at(`${WINDOW} .details-bar`).hover();
+    await expect(panel.at(`${WINDOW} .details-tip.details-tip-shown`), "and goes off the log")
+        .toHaveCount(0);
+    await panel.expectHonest("the log of turns");
 });
 
 test("the window closes on its control, and not on the other button inside it", async ({ panel }) => {

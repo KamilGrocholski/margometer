@@ -137,7 +137,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `get` — strong
 
-- `get` — in 6 files: `tests/`
+- `get` — in 7 files: `tests/`
 - `getAirAround` — `tests/ui/panel-look.test.ts`
 - `getAllComments` — `tests/source-tree.ts`
 - `getAnswers` — `src/runtime/shelf-keeper.ts`, `tests/runtime/panel-frame.test.ts`
@@ -401,6 +401,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupEndedState` — `src/core/charged-skill.ts`
 - `lookupErrorClasses` — `tests/repository/throws.test.ts`
 - `lookupEventBreaches` — `tests/repository/event-entries.test.ts`
+- `lookupFallenIds` — `src/ui/panel-details.ts`
 - `lookupFetchingTagLiterals` — `tools/build-userscript.ts`
 - `lookupFightReader` — `src/runtime/panel-frame.ts`
 - `lookupFirstDifference` — `tests/repository/name-register.test.ts`
@@ -421,6 +422,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupKeyMeaning` — `src/core/protocol-key.ts`
 - `lookupKeyReach` — `src/core/protocol-key.ts`
 - `lookupKindOrderFaults` — `tests/repository/changelog.test.ts`
+- `lookupLaidOut` — `tests/ui/details-focus.test.ts`
 - `lookupLayer` — `tests/repository/name-register.test.ts`
 - `lookupLayerReach` — `tests/repository/layers.test.ts`
 - `lookupLegendColour` — `src/ui/panel-details.ts`
@@ -432,6 +434,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupMisnamedFile` — `tests/repository/names.test.ts`
 - `lookupMisspeltImports` — `tests/repository/import-paths.test.ts`
 - `lookupModuleStates` — `tests/repository/purity.test.ts`
+- `lookupMoved` — `tests/ui/panel-details.test.ts`
 - `lookupNamedCombatantId` — `src/core/fight-decoder.ts`
 - `lookupNamedReference` — `libs/html-text.ts`
 - `lookupNewestFight` — `src/runtime/fight-state.ts`
@@ -444,6 +447,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupPersonElements` — `src/ui/panel-element.ts`
 - `lookupPersonRow` — `tests/ui/details-focus.test.ts`
 - `lookupPinnedCase` — `src/ui/panel-content.ts`
+- `lookupPlace` — `tests/ui/details-focus.test.ts`
 - `lookupPlaceholders` — `tests/repository/name-shapes.test.ts`
 - `lookupProcEnd` — `tests/ui/blow-vocabulary.test.ts`
 - `lookupProvokedIds` — `src/core/aura-standing.ts`
@@ -491,6 +495,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupTagEnd` — `libs/html-text.ts`
 - `lookupTagsCreated` — `tools/build-userscript.ts`
 - `lookupThrows` — `tests/repository/throws.test.ts`
+- `lookupTip` — `tests/ui/details-focus.test.ts`
 - `lookupTopDeclaration` — `tests/repository/nesting-depth.test.ts`
 - `lookupTurnLostBy` — `src/core/fight-decoder.ts`
 - `lookupTurnOpener` — `src/core/turn-clock.ts`
@@ -1108,6 +1113,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `countHeld` — `tests/ui/helper-window.test.ts`, `tests/ui/panel-helper.test.ts`
 - `countLegendaryBonuses` — `src/core/legendary-standing.ts`
 - `countListRows` — `tests/runtime/margometer-runtime.test.ts`
+- `countMoved` — `tests/ui/panel-details.test.ts`
 - `countOccurrences` — `tools/help-article.ts`
 - `countPairingsClearing` — `tests/ui/panel-look.test.ts`
 - `countParametersRead` — `src/core/fight-decoder.ts`
@@ -1159,6 +1165,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `calculateLargestFigure` — `src/ui/panel-content.ts`
 - `calculateLuminance` — `src/ui/panel-look.ts`
 - `calculateMessagesLost` — `src/core/fight-session.ts`
+- `calculateMoved` — `src/ui/panel-details.ts`
+- `calculatePartsShown` — `src/ui/panel-element.ts`
 - `calculatePercent` — `src/ui/panel-details.ts`
 - `calculatePlaceForClosing` — `src/ui/panel-content.ts`
 - `calculateRankedOrder` — `src/ui/ranked-order.ts`
@@ -1173,7 +1181,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `calculateSmallHealth` — `tools/fabricated-fight.ts`
 - `calculateSpanLength` — `src/ui/panel-details.ts`
 - `calculateStruckShare` — `tools/shout-holding.ts`
+- `calculateTipPlace` — `src/ui/panel-element.ts`
+- `calculateTopShowingRow` — `src/ui/panel-element.ts`
 - `calculateTurnDamage` — `src/core/fight-turns.ts`
+- `calculateTurnFigures` — `src/ui/panel-details.ts`
 - `calculateTurnVerdict` — `tools/turn-count.ts`
 - `calculateTurnsLeft` — `src/core/fight-turns.ts`
 - `calculateWindowRight` — `src/ui/panel-drag.ts`
@@ -1265,7 +1276,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `presentCourseBlock` — `src/ui/panel-details.ts`
 - `presentCourseRow` — `src/ui/panel-details.ts`
 - `presentCrumbCard` — `src/ui/panel-element.ts`
-- `presentDeathTag` — `src/ui/panel-details.ts`
 - `presentDetails` — `src/ui/panel-details.ts`
 - `presentDetailsBlocks` — `src/ui/panel-details.ts`
 - `presentDetailsForFrame` — `src/runtime/panel-frame.ts`
@@ -1335,6 +1345,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `presentTooltipRows` — `src/ui/panel-words.ts`
 - `presentTurnInspector` — `src/ui/panel-details.ts`
 - `presentTurnLine` — `src/ui/panel-details.ts`
+- `presentTurnLogRow` — `src/ui/panel-details.ts`
+- `presentTurnParts` — `src/ui/panel-details.ts`
+- `presentTurnTip` — `src/ui/panel-details.ts`
 - `presentTurnWhat` — `src/ui/panel-details.ts`
 - `presentTurnsBlocks` — `src/ui/panel-details.ts`
 - `presentUnnamedCut` — `tools/drill-report.ts`
@@ -1344,6 +1357,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `presentUnnamedRow` — `src/ui/panel-element.ts`
 - `presentUnreadShelfRow` — `src/runtime/panel-frame.ts`
 - `presentUntouchedCard` — `tests/ui/panel-card.test.ts`
+- `presentWho` — `src/ui/panel-details.ts`
 
 ### `render` — none
 
@@ -1366,6 +1380,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `renderDetailsFigure` — `src/ui/panel-element.ts`
 - `renderDetailsFocus` — `src/ui/panel-element.ts`
 - `renderDetailsHover` — `src/ui/panel-element.ts`
+- `renderDetailsTip` — `src/ui/panel-element.ts`
 - `renderDetailsWindow` — `tests/ui/details-focus.test.ts`
 - `renderDirectionStrips` — `src/ui/panel-element.ts`
 - `renderElement` — `src/ui/panel-element.ts`
@@ -1662,7 +1677,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `createCardRegister` — `src/ui/panel-element.ts`
 - `createCombatantFigures` — `src/core/fight-statistics.ts`
 - `createDetailsFocusRegister` — `src/ui/panel-element.ts`
-- `createElement` — in 4 files: `src/`, `src/ui/`, `tests/`
+- `createElement` — in 5 files: `src/`, `src/ui/`, `tests/`
 - `createEnvelopeFailure` — `src/ports/payload-envelope.ts`
 - `createFabricatedCombatant` — `tools/fabricated-fight.ts`
 - `createFabricatedCombatants` — `tools/fabricated-fight.ts`
@@ -1891,6 +1906,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeKeysAddingTurn` — `tools/turn-reading.ts`
 - `composeKindAbsorbed` — `src/core/fight-statistics.ts`
 - `composeKindsAbsorbed` — `src/core/fight-statistics.ts`
+- `composeLaidOutDocument` — `tests/ui/details-focus.test.ts`
 - `composeLandingPage` — `tests/tools/preview-site.test.ts`
 - `composeLastheal` — `tests/core/legendary-standing.test.ts`
 - `composeLayeredLines` — `tests/repository/name-register.test.ts`
@@ -1918,6 +1934,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeNameForPart` — `src/ui/panel-screen.ts`
 - `composeNameRegister` — `tests/repository/name-register.test.ts`
 - `composeNamed` — `tests/ui/card-window.test.ts`
+- `composeNarrowDocument` — `tests/ui/details-focus.test.ts`
 - `composeNotesForOpenedRow` — `tests/ui/panel-element.test.ts`
 - `composeOne` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `composeOneCombatantRoster` — `tests/core/fight-statistics.test.ts`
@@ -2176,6 +2193,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isOutsidePictures` — `tools/panel-giving-way.ts`
 - `isOwnNode` — `tests/repository/handed-callbacks.test.ts`
 - `isPanelIntentSame` — `src/ui/panel-intent.ts`
+- `isPart` — `tests/ui/details-focus.test.ts`
 - `isPascalCase` — `tests/repository/names.test.ts`
 - `isPastBoundInCaller` — `tests/repository/called-once.test.ts`
 - `isPastItsTurn` — `src/core/charged-skill.ts`
@@ -2878,6 +2896,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 ### `row` — not in N2's table
 
 - `row` — `tests/ui/panel-words.test.ts`
+- `rowAt` — `tests/ui/details-focus.test.ts`
 
 ### `rows` — not in N2's table
 
@@ -3438,6 +3457,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `DetailsTableCell` — `src/ui/panel-details.ts`
 - `DetailsTableRow` — `src/ui/panel-details.ts`
 - `DetailsTile` — `src/ui/panel-details.ts`
+- `DetailsTip` — `src/ui/panel-element.ts`
 - `ElementCut` — `src/ui/panel-content.ts`
 - `ElementRow` — `src/ui/panel-content.ts`
 - `FightCardContent` — `src/ui/panel-content.ts`
@@ -3463,6 +3483,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `InspectorSection` — `src/ui/panel-details.ts`
 - `IntentReading` — `src/ui/panel-intent.ts`
 - `KeptUnread` — `src/ui/panel-element.ts`
+- `LaidOutBox` — `src/ui/panel-element.ts`
 - `LegendEntry` — `src/ui/panel-details.ts`
 - `ListDrawing` — `src/ui/panel-element.ts`
 - `MarkShape` — `src/ui/panel-details.ts`
@@ -3548,10 +3569,15 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `StandingTurn` — `src/ui/panel-helper.ts`
 - `StandingTurnState` — `src/ui/panel-helper.ts`
 - `StorageChoice` — `src/ui/panel-choice.ts`
+- `TipPlace` — `src/ui/panel-element.ts`
 - `TooltipContent` — `src/ui/panel-words.ts`
 - `TooltipStatus` — `src/ui/panel-words.ts`
 - `TranslateLabel` — `src/ui/panel-words.ts`
+- `TurnFigures` — `src/ui/panel-details.ts`
 - `TurnFocus` — `src/ui/panel-details.ts`
+- `TurnLogRow` — `src/ui/panel-details.ts`
+- `TurnPart` — `src/ui/panel-details.ts`
+- `TurnPartTone` — `src/ui/panel-details.ts`
 - `TypeStep` — `src/ui/panel-choice.ts`
 - `TypeTokens` — `src/ui/panel-look.ts`
 - `UndrawnReport` — `src/ui/panel-element.ts`
@@ -4349,8 +4375,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `LIST_ROWS_SIZED_MINIMUM` — `src/ui/panel-look.ts`
 - `LIVE_FIGHT_MARK` — `src/ui/panel-intent.ts`
 - `LIVE_FIGHT_WORDS` — `src/ui/panel-words.ts`
-- `LOG_ROWS` — `src/ui/panel-details.ts`
-- `LOG_ROWS_BEFORE` — `src/ui/panel-details.ts`
+- `LOG_MORE_WIDTH_LETTERS` — `src/ui/panel-look.ts`
+- `LOG_OPENER_WIDTH_LETTERS` — `src/ui/panel-look.ts`
+- `LOG_OWN_WIDTH_LETTERS` — `src/ui/panel-look.ts`
+- `LOG_WHAT_WIDTH_LETTERS` — `src/ui/panel-look.ts`
 - `LOST_HEIGHT_PERCENT` — `src/ui/panel-look.ts`
 - `LOST_TICK_HEIGHT_PERCENT` — `src/ui/panel-look.ts`
 - `LOW_CHANNEL` — `src/ui/panel-look.ts`
@@ -4402,7 +4430,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `PANEL_WINDOWS` — `src/ui/panel-choice.ts`
 - `PANEL_WORDS` — `src/ui/panel-words.ts`
 - `PEOPLE_FIGURES` — `src/ui/panel-details.ts`
-- `PERCENT_WHOLE` — `src/ui/panel-details.ts`, `src/ui/panel-look.ts`
+- `PERCENT_WHOLE` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`, `src/ui/panel-look.ts`
 - `PINNED_CASE` — `src/ui/panel-content.ts`
 - `PINNED_CASES` — `src/ui/panel-content.ts`
 - `PINNED_PLACING` — `src/ui/panel-content.ts`
@@ -4499,14 +4527,18 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `THOUSAND_SEPARATOR` — `src/ui/panel-words.ts`
 - `TICK_SPACINGS` — `src/ui/panel-details.ts`
 - `TICK_SPACING_WIDEST` — `src/ui/panel-details.ts`
+- `TIP_VARIABLES` — `src/ui/panel-look.ts`
 - `TITLE_LETTER_SPACING_EM` — `src/ui/panel-look.ts`
 - `TOOLTIP_WORDS` — `src/ui/panel-words.ts`
 - `TOP_VARIABLES` — `src/ui/panel-look.ts`
 - `TURNS_STEP_LONG` — `src/ui/panel-details.ts`
+- `TURN_GLYPH` — `src/ui/panel-details.ts`
 - `TURN_KIND_TONES` — `src/ui/panel-details.ts`
 - `TURN_KIND_WORDS` — `src/ui/panel-details.ts`
 - `TURN_LINE_LEGEND` — `src/ui/panel-details.ts`
 - `TURN_MARK` — `src/ui/panel-words.ts`
+- `TURN_PART_CLASSES` — `src/ui/panel-look.ts`
+- `TURN_PART_TONE` — `src/ui/panel-details.ts`
 - `TURN_STATE_WORDS` — `src/ui/panel-words.ts`
 - `TWO_DIGITS` — `src/ui/panel-words.ts`
 - `TYPE_STEP` — `src/ui/panel-choice.ts`
@@ -5357,6 +5389,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `NAME_LENGTH_MAXIMUM` — `tests/repository/browser-support.test.ts`
 - `NAME_MARK` — `tests/source-tree.ts`
 - `NAME_ON_ONE_LINE` — `tests/ui/card-window.test.ts`
+- `NARROW_PARTS` — `tests/ui/details-focus.test.ts`
+- `NARROW_PART_PIXELS` — `tests/ui/details-focus.test.ts`
 - `NEGATIVE_HEAL` — `tests/core/fight-decoder.test.ts`
 - `NEITHER_END` — `tests/ui/panel-content.test.ts`
 - `NESTED_KIND` — `tests/tools/drill-report.test.ts`
@@ -5539,6 +5573,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ROW_MARK_CELLS` — `tests/ui/panel-element.test.ts`
 - `ROW_OPENER` — `tests/register-table.ts`, `tests/repository/captured-fight-register.test.ts`,
   `tests/tools/turn-reading.test.ts`
+- `ROW_PITCH_PIXELS` — `tests/ui/details-focus.test.ts`
 - `RULES_IN_A_SHEET` — `tests/style-sheet.ts`
 - `RULES_PATH` — `tests/repository/documents.test.ts`, `tests/verb-purities.ts`
 - `RULE_CLOSER` — `tests/repository/documents.test.ts`
@@ -5735,6 +5770,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `VERSION_OPENER` — `tests/e2e/build-once.ts`
 - `VIEWPORT` — `tests/ui/panel-gesture.test.ts`, `tests/ui/view-failure.test.ts`
 - `VIEWPORT_WIDTH` — `tests/tools/panel-shots.test.ts`
+- `VIEW_HEIGHT_PIXELS` — `tests/ui/details-focus.test.ts`
 - `VISIBLE_LEAST` — `tests/e2e/panel-drag.spec.ts`
 - `WARRIOR_FIELDS` — `tests/recorded-fights.ts`
 - `WEAKENED_WOUND` — `tests/core/fight-decoder.test.ts`
@@ -6569,6 +6605,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `after` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`
 - `air` — `src/ui/panel-look.ts`
 - `all` — `src/ui/panel-details.ts`
+- `amount` — `src/ui/panel-details.ts`
 - `answer` — `src/ui/panel-element.ts`
 - `apartCase` — `src/ui/panel-content.ts`
 - `apartCases` — `src/ui/panel-content.ts`
@@ -6658,7 +6695,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `cooldowns` — `src/ui/panel-details.ts`
 - `corner` — `src/ui/panel-drag.ts`
 - `costs` — `src/ui/panel-element.ts`
-- `count` — `src/ui/panel-look.ts`
+- `count` — `src/ui/panel-details.ts`, `src/ui/panel-look.ts`
 - `countBySide` — `src/ui/panel-content.ts`
 - `counted` — `src/ui/panel-element.ts`, `src/ui/panel-words.ts`
 - `counter` — `src/ui/panel-element.ts`
@@ -6674,7 +6711,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `cut` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`
 - `cutPart` — `src/ui/panel-element.ts`
 - `cuts` — `src/ui/panel-content.ts`
-- `damage` — `src/ui/panel-details.ts`
+- `damage` — `src/ui/panel-look.ts`
 - `day` — `src/ui/panel-words.ts`
 - `deathTurnIndex` — `src/ui/panel-details.ts`
 - `deaths` — `src/ui/panel-details.ts`
@@ -6685,9 +6722,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `detailsDrawn` — `src/ui/panel-element.ts`
 - `detailsHover` — `src/ui/panel-element.ts`
 - `detailsKey` — `src/ui/panel-element.ts`
+- `detailsPinnedDrawn` — `src/ui/panel-element.ts`
 - `detailsReadout` — `src/ui/panel-element.ts`
 - `detailsReadoutIdle` — `src/ui/panel-element.ts`
 - `detailsReadouts` — `src/ui/panel-element.ts`
+- `detailsTip` — `src/ui/panel-element.ts`
 - `detailsWindow` — `src/ui/panel-element.ts`
 - `detailsWords` — `src/ui/panel-element.ts`
 - `diamond` — `src/ui/panel-look.ts`
@@ -6723,6 +6762,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `failure` — `src/ui/panel-element.ts`
 - `faint` — `src/ui/panel-look.ts`
 - `fallen` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`
+- `fallenIds` — `src/ui/panel-details.ts`
 - `fields` — `src/ui/panel-details.ts`
 - `fight` — `src/ui/panel-element.ts`, `src/ui/panel-intent.ts`
 - `fightTurns` — `src/ui/panel-details.ts`
@@ -6750,9 +6790,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `followed` — `src/ui/panel-element.ts`
 - `frame` — `src/ui/panel-element.ts`
 - `from` — `src/ui/panel-drag.ts`, `src/ui/panel-words.ts`
-- `fromIndex` — `src/ui/panel-details.ts`
 - `fromTurnIndex` — `src/ui/panel-details.ts`
-- `gap` — `src/ui/panel-details.ts`, `src/ui/panel-drag.ts`, `src/ui/panel-look.ts`
+- `gap` — in 4 files: `src/ui/`
 - `gapPixels` — `src/ui/panel-look.ts`
 - `gaps` — `src/ui/panel-details.ts`
 - `given` — `src/ui/panel-content.ts`, `src/ui/panel-words.ts`
@@ -6773,6 +6812,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `headcount` — `src/ui/panel-element.ts`
 - `header` — `src/ui/panel-element.ts`
 - `heading` — `src/ui/panel-element.ts`
+- `heal` — `src/ui/panel-look.ts`
+- `healedIds` — `src/ui/panel-details.ts`
 - `heals` — `src/ui/panel-words.ts`
 - `healthPercent` — `src/ui/panel-details.ts`
 - `healths` — `src/ui/panel-details.ts`
@@ -6796,6 +6837,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `helperRight` — `src/ui/panel-drag.ts`
 - `helperWindow` — `src/ui/panel-element.ts`
 - `here` — `src/ui/panel-element.ts`
+- `hidden` — `src/ui/panel-element.ts`
 - `hint` — `src/ui/panel-element.ts`
 - `holder` — `src/ui/panel-element.ts`, `src/ui/panel-helper.ts`
 - `holding` — `src/ui/panel-element.ts`
@@ -6817,6 +6859,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isContent` — `src/ui/panel-element.ts`
 - `isCounted` — `src/ui/panel-content.ts`
 - `isDamage` — `src/ui/panel-content.ts`
+- `isDownward` — `src/ui/panel-element.ts`
 - `isEnd` — `src/ui/panel-details.ts`
 - `isFallen` — `src/ui/panel-details.ts`
 - `isMeterCollapsed` — `src/ui/panel-element.ts`
@@ -6826,6 +6869,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isPressed` — `src/ui/panel-element.ts`
 - `isRefused` — `src/ui/panel-element.ts`
 - `isRegionKept` — `src/ui/panel-element.ts`
+- `isRightward` — `src/ui/panel-element.ts`
 - `isSameTab` — `src/ui/panel-element.ts`
 - `isShown` — `src/ui/panel-element.ts`
 - `isSized` — `src/ui/panel-element.ts`
@@ -6874,12 +6918,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `listRowsLeast` — `src/ui/panel-look.ts`
 - `listed` — `src/ui/panel-content.ts`
 - `lit` — `src/ui/panel-element.ts`
-- `log` — `src/ui/panel-details.ts`
+- `log` — `src/ui/panel-element.ts`
 - `longest` — `src/ui/panel-details.ts`
 - `longestGap` — `src/ui/panel-details.ts`
 - `lookupCard` — `src/ui/panel-element.ts`
 - `losses` — `src/ui/panel-details.ts`
-- `lost` — `src/ui/panel-details.ts`, `src/ui/panel-look.ts`
+- `lost` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`, `src/ui/panel-look.ts`
 - `luminance` — `src/ui/panel-look.ts`
 - `main` — `src/ui/panel-element.ts`
 - `mark` — in 4 files: `src/ui/`
@@ -6902,6 +6946,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `minute` — `src/ui/panel-words.ts`
 - `modifiers` — `src/ui/panel-element.ts`
 - `month` — `src/ui/panel-words.ts`
+- `more` — `src/ui/panel-element.ts`
+- `moved` — `src/ui/panel-details.ts`
 - `name` — in 6 files: `src/ui/`
 - `nameLength` — `src/ui/panel-element.ts`
 - `named` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`
@@ -6918,7 +6964,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `noun` — `src/ui/panel-element.ts`
 - `now` — `src/ui/panel-helper.ts`
 - `offhand` — `src/ui/panel-element.ts`
-- `offset` — `src/ui/panel-details.ts`
 - `offsetRead` — `src/ui/panel-drag.ts`
 - `oldest` — `src/ui/panel-element.ts`
 - `onDark` — `src/ui/panel-look.ts`
@@ -6969,12 +7014,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pinWords` — `src/ui/panel-element.ts`
 - `pinned` — in 4 files: `src/ui/`
 - `pinnedApart` — `src/ui/panel-content.ts`
+- `pinnedBefore` — `src/ui/panel-element.ts`
 - `pinnedCase` — `src/ui/panel-content.ts`
 - `pinnedCases` — `src/ui/panel-content.ts`
 - `pinnedColumn` — `src/ui/panel-details.ts`
 - `pinnedFigures` — `src/ui/panel-content.ts`
 - `pinnedKey` — `src/ui/panel-element.ts`
 - `pinnedPercent` — `src/ui/panel-element.ts`
+- `pinnedRow` — `src/ui/panel-element.ts`
 - `pip` — `src/ui/panel-element.ts`
 - `pips` — `src/ui/panel-element.ts`
 - `place` — `src/ui/panel-element.ts`
@@ -7037,6 +7084,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `root` — `src/ui/panel-element.ts`
 - `rounded` — `src/ui/panel-drag.ts`, `src/ui/panel-words.ts`
 - `row` — in 4 files: `src/ui/`
+- `rowBottom` — `src/ui/panel-element.ts`
 - `rowContent` — `src/ui/panel-element.ts`
 - `rowCost` — `src/ui/panel-drag.ts`, `src/ui/panel-look.ts`
 - `rowElement` — `src/ui/panel-element.ts`
@@ -7152,6 +7200,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tileWidth` — `src/ui/panel-look.ts`
 - `tiles` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`
 - `time` — `src/ui/panel-element.ts`
+- `tip` — `src/ui/panel-details.ts`
 - `title` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`
 - `tokens` — `src/ui/panel-drag.ts`, `src/ui/panel-element.ts`
 - `tone` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`
@@ -7168,6 +7217,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `turnIndex` — in 4 files: `src/ui/`
 - `turnIndexes` — `src/ui/panel-details.ts`
 - `turnIndexesByCombatantId` — `src/ui/panel-details.ts`
+- `turnLog` — `src/ui/panel-details.ts`
+- `turnPart` — `src/ui/panel-element.ts`
 - `turns` — `src/ui/panel-details.ts`
 - `turnsCell` — `src/ui/panel-element.ts`
 - `turnsLeft` — `src/ui/panel-element.ts`
@@ -8135,7 +8186,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `checked` — in 5 files: `tests/`
 - `child` — in 4 files: `tests/`
 - `childIndex` — `tests/fake-document.ts`
-- `choice` — in 9 files: `tests/`
+- `choice` — in 10 files: `tests/`
 - `chooser` — `tests/ui/panel-details.test.ts`
 - `choosers` — `tests/ui/panel-details.test.ts`
 - `chosen` — `tests/e2e/panel-details.spec.ts`, `tests/ui/panel-details.test.ts`
@@ -8176,7 +8227,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `colourless` — `tests/ui/panel-element.test.ts`
 - `colours` — `tests/ui/panel-look.test.ts`
 - `column` — `tests/e2e/panel-details.spec.ts`, `tests/ui/panel-details.test.ts`
-- `columns` — `tests/ui/card-window.test.ts`
+- `columns` — `tests/e2e/panel-details.spec.ts`, `tests/ui/card-window.test.ts`
 - `combatant` — in 7 files: `tests/`
 - `combatantEntry` — `tests/ports/payload-envelope.test.ts`
 - `combatantId` — in 12 files: `tests/`
@@ -8215,7 +8266,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `cornerAcross` — `tests/e2e/panel-targets.spec.ts`
 - `cornerDown` — `tests/e2e/panel-targets.spec.ts`
 - `corners` — `tests/e2e/panel-drag.spec.ts`
-- `count` — in 13 files: `tests/`
+- `count` — in 14 files: `tests/`
 - `countByKey` — `tests/core/figure-course.test.ts`
 - `counted` — in 14 files: `tests/`
 - `counters` — `tests/ui/panel-card.test.ts`
@@ -8227,16 +8278,17 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `cramped` — `tests/runtime/shelf.test.ts`, `tests/ui/panel-drag.test.ts`
 - `createElement` — `tests/fake-window.ts`, `tests/runtime/margometer-runtime.test.ts`,
   `tests/ui/view-failure.test.ts`
-- `created` — `tests/fake-document.ts`, `tests/ui/view-failure.test.ts`
+- `created` — `tests/fake-document.ts`, `tests/ui/details-focus.test.ts`,
+  `tests/ui/view-failure.test.ts`
 - `critical` — `tests/core/message-grammar.test.ts`
-- `crowded` — in 4 files: `tests/`
+- `crowded` — in 6 files: `tests/`
 - `crumb` — `tests/e2e/panel-options.spec.ts`, `tests/ui/panel-element.test.ts`
 - `crumbs` — `tests/ui/panel-element.test.ts`
 - `currentLine` — `tests/tools/margonem-readings.test.ts`
 - `currentState` — `tests/tools/margonem-readings.test.ts`
 - `curse` — `tests/core/protocol-key.test.ts`
 - `cursor` — `tests/e2e/panel-targets.spec.ts`
-- `cut` — in 8 files: `tests/`
+- `cut` — in 9 files: `tests/`
 - `cutIndex` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `cutSentences` — `tests/e2e/panel-helper.spec.ts`
 - `cycle` — `tests/libs/json-text.test.ts`, `tests/ports/fight-capture.test.ts`
@@ -8314,7 +8366,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `distinct` — `tests/core/combatant-roster.test.ts`
 - `distribution` — `tests/tools/card-height.test.ts`
 - `docblock` — `tests/repository/comment-share.test.ts`
-- `document` — in 14 files: `tests/`
+- `document` — in 15 files: `tests/`
 - `documented` — `tests/tools/aura-lifetime.test.ts`, `tests/tools/aura-standing.test.ts`
 - `documents` — `tests/repository/documents.test.ts`
 - `doesCarryUnsizedShare` — `tests/core/health-witness.test.ts`
@@ -8336,6 +8388,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `drawnAnswer` — `tests/e2e/panel-options.spec.ts`
 - `drawnBar` — `tests/ui/panel-element.test.ts`
 - `drawnChart` — `tests/ui/panel-element.test.ts`
+- `drawnCount` — `tests/ui/details-focus.test.ts`
 - `drawnPin` — `tests/runtime/margometer-runtime.test.ts`
 - `dressed` — `tests/tools/preview-page.test.ts`
 - `drill` — in 5 files: `tests/`
@@ -8347,8 +8400,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `earliestSection` — `tests/repository/changelog.test.ts`
 - `early` — `tests/repository/changelog.test.ts`, `tests/ui/panel-element.test.ts`
 - `east` — `tests/ports/margonem-engine-place.test.ts`
-- `edge` — `tests/e2e/panel-options.spec.ts`, `tests/e2e/panel-targets.spec.ts`,
-  `tests/tools/preview-state.test.ts`
+- `edge` — in 4 files: `tests/`
 - `edited` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/frozen-files.test.ts`
 - `edition` — `tests/tools/build-userscript.test.ts`
 - `editions` — `tests/tools/preview-server.test.ts`
@@ -8401,7 +8453,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `exact` — `tests/core/combatant-health.test.ts`
 - `exceeded` — `tests/core/message-grammar.test.ts`
 - `excluded` — `tests/repository/documents.test.ts`
-- `expected` — in 6 files: `tests/`
+- `expected` — in 7 files: `tests/`
 - `explained` — `tests/tools/drill-report.test.ts`
 - `exported` — `tests/repository/names.test.ts`
 - `extra` — `tests/core/turn-clock.test.ts`
@@ -8415,7 +8467,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `failures` — in 10 files: `tests/`
 - `fakeElement` — `tests/fake-document.ts`
 - `faked` — `tests/fake-window.ts`
-- `fallen` — `tests/fake-window.ts`, `tests/runtime-world.ts`
+- `fallen` — `tests/fake-window.ts`, `tests/runtime-world.ts`, `tests/ui/panel-details.test.ts`
 - `family` — `tests/tools/frozen-files.test.ts`
 - `far` — `tests/tools/help-article.test.ts`
 - `faulted` — `tests/simulation.test.ts`
@@ -8518,13 +8570,15 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `functions` — in 6 files: `tests/`
 - `further` — `tests/core/message-grammar.test.ts`
 - `game` — `tests/repository/layers.test.ts`, `tests/tools/preview-page.test.ts`
-- `gap` — `tests/core/fight-turns.test.ts`, `tests/e2e/panel-card.spec.ts`
+- `gap` — `tests/core/fight-turns.test.ts`, `tests/e2e/panel-card.spec.ts`,
+  `tests/ui/details-focus.test.ts`
 - `gaps` — `tests/core/fight-turns.test.ts`
 - `gesture` — `tests/e2e/panel-camera.ts`
 - `getShelf` — `tests/runtime/shelf-keeper.test.ts`
 - `given` — in 5 files: `tests/`
 - `givenFlags` — `tests/tools/panel-giving-way.test.ts`
 - `giver` — `tests/core/fight-statistics.test.ts`, `tests/ui/panel-content.test.ts`
+- `giverCount` — `tests/ui/panel-details.test.ts`
 - `glued` — `tests/core/fight-decoder.test.ts`
 - `glyph` — `tests/e2e/panel-type.spec.ts`
 - `goFile` — `tests/repository/control-flow.test.ts`
@@ -8573,7 +8627,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `headings` — in 4 files: `tests/`
 - `heal` — `tests/core/combatant-health.test.ts`, `tests/core/last-heal-rule.test.ts`,
   `tests/core/legendary-standing.test.ts`
+- `healParts` — `tests/ui/panel-details.test.ts`
 - `healed` — in 5 files: `tests/`
+- `healedIds` — `tests/ui/panel-details.test.ts`
+- `healedNames` — `tests/ui/panel-details.test.ts`
+- `healedRow` — `tests/ui/panel-details.test.ts`
 - `healer` — `tests/core/fight-statistics.test.ts`, `tests/ui/panel-content.test.ts`,
   `tests/ui/panel-element.test.ts`
 - `healing` — `tests/ui/panel-content.test.ts`, `tests/ui/panel-element.test.ts`,
@@ -8607,6 +8665,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `hereKept` — `tests/ui/panel-look.test.ts`
 - `hereRules` — `tests/ui/panel-look.test.ts`
 - `hero` — in 4 files: `tests/`
+- `hidden` — `tests/ui/details-focus.test.ts`
 - `high` — `tests/ui/panel-look.test.ts`
 - `highest` — in 5 files: `tests/`
 - `highestAfter` — `tests/tools/shout-holding.test.ts`
@@ -8627,7 +8686,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `hue` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-look.test.ts`
 - `hues` — `tests/ui/panel-look.test.ts`
 - `huge` — `tests/runtime/shelf.test.ts`
-- `hurt` — `tests/core/combatant-health.test.ts`
+- `hurt` — `tests/core/combatant-health.test.ts`, `tests/ui/panel-details.test.ts`
 - `icon` — `tests/ui/panel-look.test.ts`
 - `id` — in 16 files: `tests/`
 - `identified` — `tests/core/fight-decoder.test.ts`
@@ -8686,6 +8745,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isInside` — `tests/tools/turn-count.test.ts`, `tests/tools/turn-reading.test.ts`
 - `isLiteral` — `tests/repository/regular-expressions.test.ts`
 - `isLocal` — `tests/userscript-entry.test.ts`
+- `isLost` — `tests/ui/panel-details.test.ts`
 - `isName` — `tests/core/skill-announcement-rule.test.ts`, `tests/ui/panel-words.test.ts`
 - `isPageSized` — `tests/ui/panel-gesture.test.ts`
 - `isPlayer` — `tests/repository/captured-fight-register.test.ts`
@@ -8744,7 +8804,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lane` — `tests/core/fight-turns.test.ts`
 - `large` — `tests/runtime/margometer-runtime.test.ts`, `tests/ui/panel-element.test.ts`
 - `largest` — in 4 files: `tests/`
-- `lastIndex` — `tests/ui/panel-details.test.ts`
+- `lastIndex` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`
 - `lastLine` — `tests/e2e/panel-options.spec.ts`
 - `lastMember` — `tests/core/last-heal-rule.test.ts`
 - `lastPort` — `tests/tools/panel-giving-way.test.ts`
@@ -8803,7 +8863,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `live` — in 6 files: `tests/`
 - `loading` — `tests/ports/margonem-engine-place.test.ts`
 - `local` — `tests/repository/purity.test.ts`, `tests/source-tree.ts`
-- `log` — `tests/ui/panel-details.test.ts`
+- `log` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`
 - `logged` — `tests/core/fight-decoder.test.ts`
 - `longCast` — `tests/e2e/panel-helper.spec.ts`
 - `longDrawn` — `tests/e2e/panel-helper.spec.ts`
@@ -8819,7 +8879,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lopsided` — `tests/ui/card-window.test.ts`
 - `losing` — `tests/tools/turn-reading.test.ts`
 - `losses` — `tests/ui/panel-details.test.ts`
-- `lost` — in 8 files: `tests/`
+- `lost` — in 9 files: `tests/`
 - `loud` — `tests/e2e/panel-fixture.ts`, `tests/runtime/live-fight.test.ts`
 - `low` — `tests/ui/panel-look.test.ts`
 - `lower` — `tests/repository/declaration-order.test.ts`, `tests/ui/panel-element.test.ts`,
@@ -8827,7 +8887,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lowest` — `tests/repository/captured-fight-register.test.ts`
 - `lowestInside` — `tests/tools/shout-holding.test.ts`
 - `made` — `tests/repository/cited-paths.test.ts`
-- `main` — `tests/e2e/panel-details.spec.ts`
+- `main` — `tests/e2e/panel-details.spec.ts`, `tests/ui/details-focus.test.ts`
 - `managerAt` — `tests/tools/preview-site.test.ts`
 - `manifest` — `tests/repository/name-register.test.ts`,
   `tests/tools/margonem-client-source.test.ts`, `tests/tools/skill-table.test.ts`
@@ -8870,8 +8930,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `methodFunction` — `tests/repository/event-entries.test.ts`
 - `metric` — in 7 files: `tests/`
 - `midStrike` — `tests/core/granted-blow-rule.test.ts`
-- `middle` — `tests/e2e/panel-type.spec.ts`, `tests/runtime/margometer-runtime.test.ts`,
-  `tests/ui/panel-details.test.ts`
+- `middle` — in 4 files: `tests/`
 - `middleAcross` — `tests/e2e/panel-targets.spec.ts`
 - `middleDown` — `tests/e2e/panel-targets.spec.ts`
 - `misnamed` — `tests/repository/names.test.ts`
@@ -8887,13 +8946,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `moments` — `tests/runtime/live-fight.test.ts`
 - `momentsWithTwo` — `tests/tools/aura-standing.test.ts`
 - `month` — `tests/ui/panel-words.test.ts`
+- `more` — `tests/ui/details-focus.test.ts`
 - `most` — `tests/core/injure-rule.test.ts`
 - `mounts` — `tests/runtime/margometer-runtime.test.ts`
-- `moved` — in 17 files: `tests/`
+- `moved` — in 18 files: `tests/`
 - `movedBySelector` — `tests/ui/panel-look.test.ts`
 - `much` — `tests/e2e/panel-card.spec.ts`
 - `mute` — `tests/tools/capture-intake.test.ts`
-- `name` — in 43 files: `tests/`
+- `name` — in 44 files: `tests/`
 - `nameCell` — `tests/ui/panel-element.test.ts`
 - `named` — in 31 files: `tests/`
 - `nameless` — in 4 files: `tests/`
@@ -8989,7 +9049,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `opacityByClass` — `tests/ui/panel-look.test.ts`
 - `opaqueDepth` — `tests/repository/browser-support.test.ts`
 - `open` — in 6 files: `tests/`
-- `opened` — in 29 files: `tests/`
+- `opened` — in 30 files: `tests/`
 - `openedAt` — `tests/runtime/margometer-runtime.test.ts`, `tests/runtime/shelf-keeper.test.ts`,
   `tests/ui/panel-element.test.ts`
 - `openedClass` — `tests/e2e/panel-camera.ts`
@@ -9068,7 +9128,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `partial` — `tests/ports/payload-envelope.test.ts`, `tests/runtime/shelf.test.ts`
 - `partly` — `tests/core/aura-standing.test.ts`
 - `partner` — `tests/runtime/carried-tooltip.test.ts`
-- `parts` — in 9 files: `tests/`
+- `parts` — in 10 files: `tests/`
 - `pass` — `tests/repository/name-register.test.ts`
 - `passed` — `tests/ports/margonem-client-build.test.ts`
 - `past` — in 20 files: `tests/`
@@ -9101,7 +9161,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `phrase` — `tests/repository/protocol-keys.test.ts`
 - `pictures` — `tests/repository/readmes.test.ts`
 - `pin` — in 6 files: `tests/`
-- `pinned` — in 10 files: `tests/`
+- `pinned` — in 12 files: `tests/`
 - `pinnedAt` — `tests/ui/panel-element.test.ts`
 - `pinnedCase` — `tests/ui/level-drawn.test.ts`, `tests/ui/panel-content.test.ts`,
   `tests/ui/panel-words.test.ts`
@@ -9113,7 +9173,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pinsByAction` — `tests/repository/workflows.test.ts`
 - `pips` — `tests/ui/helper-window.test.ts`
 - `pixels` — `tests/ui/panel-look.test.ts`
-- `place` — in 15 files: `tests/`
+- `place` — in 16 files: `tests/`
 - `placeName` — `tests/ui/panel-screen.test.ts`
 - `placed` — in 5 files: `tests/`
 - `placeholders` — `tests/repository/name-shapes.test.ts`
@@ -9268,7 +9328,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `response` — `tests/tools/preview-server.test.ts`
 - `rest` — in 6 files: `tests/`
 - `restIndex` — `tests/ui/panel-element.test.ts`
-- `restored` — in 5 files: `tests/`
+- `restored` — in 6 files: `tests/`
 - `retired` — `tests/repository/names.test.ts`
 - `reversed` — `tests/tools/develop-reports.test.ts`
 - `revision` — `tests/repository/cited-paths.test.ts`
@@ -9289,7 +9349,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `rowOther` — `tests/ui/panel-element.test.ts`
 - `rowRedrawn` — `tests/ui/panel-element.test.ts`
 - `rowValue` — `tests/e2e/panel-card.spec.ts`
-- `rows` — in 27 files: `tests/`
+- `rows` — in 29 files: `tests/`
 - `rowsBefore` — `tests/ui/panel-element.test.ts`
 - `rule` — in 5 files: `tests/`
 - `ruleNames` — `tests/repository/documents.test.ts`
@@ -9392,7 +9452,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `shoutStated` — `tests/userscript-entry.test.ts`
 - `shouted` — in 4 files: `tests/`
 - `shouts` — `tests/tools/aura-standing.test.ts`
-- `shown` — in 7 files: `tests/`
+- `shown` — in 8 files: `tests/`
 - `shownAfter` — `tests/ui/details-focus.test.ts`
 - `shownBefore` — `tests/ui/details-focus.test.ts`
 - `shut` — `tests/tools/drill-report.test.ts`, `tests/ui/panel-element.test.ts`,
@@ -9552,12 +9612,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tabs` — `tests/e2e/panel-details.spec.ts`
 - `tag` — `tests/tools/preview-site.test.ts`
 - `tail` — `tests/repository/protocol-keys.test.ts`
-- `taken` — in 10 files: `tests/`
+- `taken` — in 11 files: `tests/`
 - `takenByOpponent` — `tests/core/fight-statistics.test.ts`
 - `takenStrip` — `tests/ui/panel-element.test.ts`
 - `taker` — `tests/ui/panel-details.test.ts`
 - `taking` — `tests/repository/assertion-density.test.ts`
-- `tall` — `tests/e2e/panel-scroll.spec.ts`, `tests/ui/card-window.test.ts`
+- `tall` — `tests/e2e/panel-scroll.spec.ts`, `tests/ui/card-window.test.ts`,
+  `tests/ui/details-focus.test.ts`
 - `tallest` — `tests/ui/panel-drag.test.ts`
 - `tallied` — `tests/core/figure-course.test.ts`
 - `tally` — `tests/core/fight-decoder.test.ts`, `tests/core/legendary-standing.test.ts`,
@@ -9594,6 +9655,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `timers` — `tests/ports/browser-file.test.ts`
 - `tint` — `tests/ui/panel-look.test.ts`
 - `tints` — `tests/ui/panel-look.test.ts`
+- `tip` — `tests/ui/details-focus.test.ts`
 - `tips` — `tests/e2e/panel-tooltip.spec.ts`
 - `title` — `tests/repository/decisions.test.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/panel-words.test.ts`
@@ -9604,8 +9666,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `together` — `tests/ui/panel-content.test.ts`
 - `token` — `tests/repository/design-tokens.test.ts`, `tests/ui/panel-look.test.ts`
 - `tokens` — `tests/ui/panel-drag.test.ts`, `tests/ui/panel-look.test.ts`
-- `told` — in 4 files: `tests/`
+- `told` — in 5 files: `tests/`
 - `tolerance` — `tests/core/combatant-health.test.ts`, `tests/core/health-witness.test.ts`
+- `tone` — `tests/ui/panel-details.test.ts`
 - `tooMany` — `tests/runtime/margometer-runtime.test.ts`
 - `tooNarrow` — `tests/ui/card-window.test.ts`
 - `tool` — `tests/repository/documents.test.ts`
@@ -9634,12 +9697,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/ui/panel-words.test.ts`
 - `truncated` — `tests/tools/help-article.test.ts`, `tests/tools/margonem-client-source.test.ts`
 - `turn` — in 7 files: `tests/`
-- `turnCount` — `tests/ui/panel-details.test.ts`
+- `turnCount` — `tests/e2e/panel-details.spec.ts`, `tests/ui/panel-details.test.ts`
 - `turnIndex` — `tests/core/figure-course.test.ts`, `tests/ui/details-focus.test.ts`,
   `tests/ui/panel-details.test.ts`
 - `turnIndexes` — `tests/ui/panel-details.test.ts`
 - `turnStanding` — `tests/core/carried-figure.test.ts`
-- `turns` — in 6 files: `tests/`
+- `turns` — in 7 files: `tests/`
 - `turnsByCombatantId` — `tests/core/carried-figure.test.ts`, `tests/core/turn-clock.test.ts`
 - `turnsElapsed` — `tests/tools/shout-holding.test.ts`, `tests/ui/helper-window.test.ts`
 - `turnsLeft` — `tests/ui/helper-window.test.ts`
@@ -9690,7 +9753,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `unnamedCell` — `tests/ui/panel-element.test.ts`
 - `unnumbered` — `tests/ports/margonem-engine-warriors.test.ts`, `tests/tools/turn-count.test.ts`
 - `unpaired` — `tests/ui/panel-palette.test.ts`
-- `unpinned` — `tests/ui/panel-element.test.ts`
+- `unpinned` — `tests/ui/panel-details.test.ts`, `tests/ui/panel-element.test.ts`
 - `unplaced` — in 5 files: `tests/`
 - `unprinted` — `tests/ui/panel-words.test.ts`
 - `unread` — in 11 files: `tests/`
@@ -9715,6 +9778,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `updateData` — in 5 files: `tests/`
 - `updates` — `tests/recorded-fights.ts`, `tests/runtime/carried-tooltip.test.ts`,
   `tests/runtime/margometer-runtime.test.ts`
+- `upperLeft` — `tests/ui/details-focus.test.ts`
 - `upward` — `tests/repository/layers.test.ts`, `tests/ui/panel-look.test.ts`
 - `url` — `tests/tools/help-article.test.ts`
 - `used` — `tests/core/fight-decoder.test.ts`, `tests/repository/workflows.test.ts`,
@@ -9732,7 +9796,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/tools/turn-count.test.ts`
 - `version` — `tests/runtime/shelf.test.ts`, `tests/tools/build-userscript.test.ts`
 - `versions` — `tests/repository/browser-support.test.ts`
-- `view` — in 16 files: `tests/`
+- `view` — in 17 files: `tests/`
 - `viewportHeight` — `tests/ui/card-window.test.ts`
 - `visited` — `tests/fake-document.ts`
 - `visitors` — `tests/source-tree.ts`
@@ -9763,7 +9827,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `week` — `tests/tools/help-article.test.ts`
 - `where` — in 5 files: `tests/`
 - `which` — `tests/e2e/panel-drill.spec.ts`
-- `whole` — in 26 files: `tests/`
+- `whole` — in 27 files: `tests/`
 - `wholeFile` — `tests/repository/browser-globals.test.ts`
 - `wholePart` — `tests/ui/panel-content.test.ts`
 - `whom` — `tests/ui/panel-words.test.ts`
@@ -10202,7 +10266,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `addOnVersion` — `src/ui/panel-element.ts`
 - `after` — `src/ui/panel-drag.ts`
 - `alpha` — `src/ui/panel-look.ts`
-- `amount` — `src/ui/panel-words.ts`
+- `amount` — `src/ui/panel-details.ts`, `src/ui/panel-words.ts`
 - `amounts` — `src/ui/panel-words.ts`
 - `anchor` — `src/ui/panel-drag.ts`
 - `apartShares` — `src/ui/panel-content.ts`
@@ -10222,6 +10286,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `category` — `src/ui/panel-words.ts`
 - `cause` — `src/ui/panel-element.ts`, `src/ui/view-failure.ts`
 - `caveat` — `src/ui/panel-element.ts`, `src/ui/panel-words.ts`
+- `cell` — `src/ui/panel-element.ts`
 - `channel` — `src/ui/panel-palette.ts`
 - `characters` — `src/ui/panel-element.ts`
 - `charactersPerLine` — `src/ui/panel-element.ts`
@@ -10260,6 +10325,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `dragOptions` — `src/ui/panel-element.ts`
 - `drawing` — `src/ui/panel-look.ts`
 - `drawn` — `src/ui/panel-element.ts`
+- `edge` — `src/ui/panel-element.ts`
 - `element` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`, `src/ui/panel-words.ts`
 - `elementRow` — `src/ui/panel-content.ts`
 - `elementsByKey` — `src/ui/panel-element.ts`
@@ -10269,7 +10335,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fight` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`
 - `fightId` — `src/ui/panel-screen.ts`
 - `figure` — in 4 files: `src/ui/`
-- `figures` — `src/ui/panel-content.ts`
+- `figures` — `src/ui/panel-content.ts`, `src/ui/panel-details.ts`
 - `floor` — `src/ui/panel-element.ts`
 - `floors` — `src/ui/panel-element.ts`
 - `focusByTurn` — `src/ui/panel-element.ts`
@@ -10281,6 +10347,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `getCount` — `src/ui/panel-content.ts`
 - `getCut` — `src/ui/panel-content.ts`
 - `getTypeStep` — `src/ui/panel-element.ts`
+- `glyph` — `src/ui/panel-details.ts`
 - `grab` — `src/ui/panel-drag.ts`
 - `grabbed` — `src/ui/panel-drag.ts`
 - `grip` — `src/ui/panel-drag.ts`
@@ -10399,7 +10466,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pinnedRow` — `src/ui/panel-element.ts`
 - `place` — `src/ui/panel-drag.ts`, `src/ui/panel-words.ts`
 - `placement` — `src/ui/panel-drag.ts`, `src/ui/panel-element.ts`
-- `pointer` — `src/ui/panel-drag.ts`
+- `pointer` — `src/ui/panel-drag.ts`, `src/ui/panel-element.ts`
 - `pointerId` — `src/ui/panel-document.ts`, `src/ui/panel-drag.ts`
 - `points` — `src/ui/panel-words.ts`
 - `position` — `src/ui/panel-drag.ts`
@@ -10432,13 +10499,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `report` — `src/ui/panel-element.ts`
 - `reportLinesExceeded` — `src/ui/panel-element.ts`
 - `rest` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`
-- `right` — `src/ui/panel-details.ts`
+- `right` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`
 - `rightGroup` — `src/ui/panel-words.ts`
 - `rightId` — `src/ui/panel-details.ts`
 - `rightPart` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`
 - `rightRow` — `src/ui/panel-content.ts`
 - `rightSide` — `src/ui/panel-content.ts`
 - `rightSkill` — `src/ui/panel-content.ts`
+- `rights` — `src/ui/panel-element.ts`
 - `roles` — `src/ui/panel-element.ts`
 - `room` — `src/ui/panel-element.ts`
 - `root` — `src/ui/panel-drag.ts`, `src/ui/panel-element.ts`, `src/ui/panel-listener.ts`
@@ -10503,6 +10571,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `taken` — `src/ui/panel-words.ts`
 - `target` — `src/ui/panel-document.ts`, `src/ui/panel-element.ts`, `src/ui/panel-intent.ts`
 - `text` — `src/ui/panel-details.ts`, `src/ui/panel-document.ts`, `src/ui/panel-element.ts`
+- `tip` — `src/ui/panel-element.ts`
 - `title` — `src/ui/panel-details.ts`
 - `tokens` — `src/ui/panel-drag.ts`, `src/ui/panel-look.ts`
 - `tone` — `src/ui/panel-details.ts`, `src/ui/panel-look.ts`
@@ -10528,6 +10597,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `users` — `src/ui/panel-details.ts`
 - `uses` — `src/ui/panel-words.ts`
 - `variableValue` — `src/ui/panel-look.ts`
+- `view` — `src/ui/panel-element.ts`
 - `viewport` — `src/ui/panel-drag.ts`
 - `viewportHeight` — `src/ui/panel-look.ts`
 - `viewportWidth` — `src/ui/panel-look.ts`
@@ -10900,8 +10970,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `actorId` — in 6 files: `tests/`
 - `actorIds` — `tests/core/injure-rule.test.ts`
 - `addName` — `tests/repository/name-register.test.ts`
-- `after` — `tests/runtime/live-fight.test.ts`
-- `all` — `tests/e2e/panel-options.spec.ts`, `tests/ui/panel-content.test.ts`
+- `after` — `tests/runtime/live-fight.test.ts`, `tests/ui/panel-details.test.ts`
+- `all` — `tests/e2e/panel-details.spec.ts`, `tests/e2e/panel-options.spec.ts`,
+  `tests/ui/panel-content.test.ts`
 - `alpha` — `tests/ui/panel-look.test.ts`
 - `amount` — in 5 files: `tests/`
 - `announced` — `tests/core/injure-rule.test.ts`, `tests/ui/panel-content.test.ts`
@@ -10992,7 +11063,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `columns` — `tests/ui/card-window.test.ts`
 - `combatant` — in 10 files: `tests/`
 - `combatantFigures` — `tests/tools/fabricated-fight.test.ts`
-- `combatantId` — in 13 files: `tests/`
+- `combatantId` — in 14 files: `tests/`
 - `combatantIndex` — `tests/ui/panel-content.test.ts`
 - `comparison` — `tests/core/health-witness.test.ts`
 - `compose` — `tests/ui/card-window.test.ts`
@@ -11010,11 +11081,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `count` — in 32 files: `tests/`
 - `countClaim` — `tests/repository/protocol-keys.test.ts`
 - `courseShape` — `tests/ui/panel-details.test.ts`
+- `created` — `tests/ui/details-focus.test.ts`
 - `crumb` — `tests/ui/panel-element.test.ts`
 - `cutPart` — `tests/ui/panel-content.test.ts`
 - `date` — `tests/tools/frozen-files.test.ts`
 - `day` — `tests/ui/panel-words.test.ts`
 - `days` — `tests/tools/margonem-readings.test.ts`
+- `deathTurnIndex` — `tests/ui/panel-details.test.ts`
 - `decided` — `tests/tools/margonem-readings.test.ts`
 - `declaration` — in 7 files: `tests/`
 - `declarator` — `tests/repository/name-register.test.ts`
@@ -11082,7 +11155,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fight` — in 20 files: `tests/`
 - `fightTurns` — `tests/core/fight-turns.test.ts`
 - `fights` — `tests/runtime/shelf.test.ts`
-- `figure` — in 8 files: `tests/`
+- `figure` — in 9 files: `tests/`
 - `figureText` — `tests/core/last-heal-rule.test.ts`
 - `figures` — `tests/tools/turn-count.test.ts`, `tests/ui/panel-content.test.ts`
 - `file` — in 29 files: `tests/`
@@ -11133,7 +11206,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `here` — `tests/ui/panel-look.test.ts`
 - `hero` — `tests/runtime/margometer-runtime.test.ts`
 - `honesty` — `tests/e2e/panel-boot.spec.ts`
-- `host` — in 13 files: `tests/`
+- `host` — in 14 files: `tests/`
 - `hour` — `tests/ui/panel-words.test.ts`
 - `html` — `tests/e2e/panel-fixture.ts`
 - `hue` — `tests/ui/panel-look.test.ts`, `tests/ui/panel-palette.test.ts`
@@ -11190,7 +11263,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lengthMaximum` — `tests/runtime/shelf-keeper.test.ts`, `tests/runtime/shelf.test.ts`
 - `letter` — `tests/repository/captured-fight-register.test.ts`
 - `level` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-words.test.ts`
-- `line` — in 25 files: `tests/`
+- `line` — in 26 files: `tests/`
 - `lineIndex` — `tests/tools/develop-reports.test.ts`
 - `lines` — `tests/repository/comment-share.test.ts`, `tests/source-tree.ts`,
   `tests/tools/card-height.test.ts`
@@ -11265,8 +11338,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `parameter` — in 11 files: `tests/`
 - `parsed` — `tests/core/granted-blow-rule.test.ts`, `tests/core/last-heal-rule.test.ts`
 - `partRow` — `tests/ui/panel-content.test.ts`
-- `parts` — `tests/fake-window.ts`, `tests/ports/browser-clock.test.ts`,
-  `tests/ui/panel-content.test.ts`
+- `parts` — in 4 files: `tests/`
 - `past` — `tests/repository/changelog.test.ts`
 - `path` — in 28 files: `tests/`
 - `pathIndex` — `tests/tools/preview-server.test.ts`
@@ -11340,7 +11412,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `rootDirectory` — `tests/e2e/build-once.ts`, `tests/e2e/panel-page.ts`
 - `roster` — in 5 files: `tests/`
 - `route` — `tests/e2e/panel-camera.ts`, `tests/e2e/panel-fixture.ts`
-- `row` — in 24 files: `tests/`
+- `row` — in 25 files: `tests/`
 - `rowIndex` — `tests/tools/skill-table.test.ts`, `tests/ui/panel-element.test.ts`
 - `rowKey` — `tests/tools/turn-reading.test.ts`
 - `rowPoints` — `tests/ui/panel-content.test.ts`
@@ -11432,7 +11504,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `suspicion` — `tests/runtime/margometer-runtime.test.ts`
 - `suspicions` — `tests/ui/panel-element.test.ts`
 - `tables` — in 4 files: `tests/`
-- `tag` — `tests/fake-document.ts`, `tests/fake-window.ts`, `tests/ui/view-failure.test.ts`
+- `tag` — in 4 files: `tests/`
 - `tally` — `tests/core/fight-decoder.test.ts`
 - `target` — `tests/e2e/panel-targets.spec.ts`, `tests/fake-document.ts`, `tests/runtime-world.ts`
 - `targetId` — `tests/core/aura-standing.test.ts`, `tests/core/charged-skill.test.ts`,
@@ -11455,11 +11527,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/runtime/margonem-engine-search.test.ts`
 - `timestampText` — `tests/ports/browser-clock.test.ts`
 - `tint` — `tests/ui/panel-look.test.ts`
+- `tipLine` — `tests/ui/panel-details.test.ts`
 - `to` — `tests/core/last-heal-rule.test.ts`
 - `token` — `tests/ui/panel-look.test.ts`
 - `tokens` — `tests/repository/design-tokens.test.ts`
 - `tone` — `tests/ui/card-window.test.ts`
-- `top` — `tests/ui/panel-look.test.ts`
+- `top` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-look.test.ts`
 - `topItem` — `tests/repository/declaration-order.test.ts`
 - `total` — `tests/ui/panel-details.test.ts`, `tests/ui/share-column.test.ts`
 - `tracked` — `tests/repository/name-register.test.ts`
@@ -11468,6 +11541,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `trimmed` — `tests/core/aura-standing.test.ts`, `tests/repository/workflows.test.ts`
 - `turn` — `tests/core/figure-course.test.ts`, `tests/ui/details-focus.test.ts`
 - `turnIndex` — `tests/ui/panel-details.test.ts`
+- `turnPart` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`
 - `turns` — `tests/core/aura-standing.test.ts`, `tests/tools/skill-table.test.ts`,
   `tests/tools/turn-count.test.ts`
 - `turnsByCombatantId` — `tests/core/carried-figure.test.ts`
@@ -12356,6 +12430,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `absorbed` — `src/ui/panel-element.ts`, `src/ui/panel-words.ts`
 - `absorbm` — `src/ui/panel-words.ts`
 - `acdmg` — `src/ui/panel-words.ts`
+- `across` — `src/ui/panel-look.ts`
 - `actdmg` — `src/ui/panel-words.ts`
 - `actions` — `src/ui/panel-details.ts`
 - `actor` — `src/ui/panel-content.ts`, `src/ui/panel-words.ts`
@@ -12450,6 +12525,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `className` — `src/ui/panel-document.ts`, `src/ui/panel-element.ts`
 - `clearPixels` — `src/ui/panel-look.ts`
 - `click` — `src/ui/view-failure.ts`
+- `clientHeight` — `src/ui/panel-document.ts`
 - `clientX` — `src/ui/panel-document.ts`
 - `clientY` — `src/ui/panel-document.ts`
 - `close` — `src/ui/panel-details.ts`, `src/ui/panel-intent.ts`
@@ -12477,7 +12553,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `courseSub` — `src/ui/panel-words.ts`
 - `courseTabHeading` — `src/ui/panel-words.ts`
 - `courseTurnsSub` — `src/ui/panel-words.ts`
-- `critical` — `src/ui/panel-words.ts`
+- `critical` — `src/ui/panel-details.ts`, `src/ui/panel-look.ts`, `src/ui/panel-words.ts`
 - `critpierce` — `src/ui/panel-words.ts`
 - `cross` — `src/ui/panel-details.ts`
 - `crumb` — `src/ui/panel-element.ts`, `src/ui/panel-look.ts`, `src/ui/panel-words.ts`
@@ -12485,7 +12561,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `crumbHere` — `src/ui/panel-look.ts`
 - `cumulative` — `src/ui/panel-details.ts`
 - `cut` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`, `src/ui/panel-words.ts`
-- `damage` — `src/ui/panel-screen.ts`, `src/ui/panel-words.ts`
+- `damage` — in 5 files: `src/ui/`
 - `damageDealt` — in 4 files: `src/ui/`
 - `damageDealtAbsorbed` — `src/ui/panel-details.ts`
 - `damageDealtAbsorbedByDefence` — `src/ui/panel-content.ts`
@@ -12503,10 +12579,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `damageTakenFromNobodyByKind` — `src/ui/panel-content.ts`
 - `damageTakenRaw` — `src/ui/panel-content.ts`
 - `day` — `src/ui/panel-content.ts`
-- `dealt` — `src/ui/panel-words.ts`
+- `dealt` — `src/ui/panel-details.ts`, `src/ui/panel-words.ts`
 - `dealtTo` — `src/ui/panel-words.ts`
 - `dealtWithNoActor` — `src/ui/panel-content.ts`, `src/ui/panel-words.ts`
-- `death` — `src/ui/panel-words.ts`
+- `death` — `src/ui/panel-details.ts`, `src/ui/panel-look.ts`, `src/ui/panel-words.ts`
 - `defect` — `src/ui/panel-element.ts`, `src/ui/panel-look.ts`, `src/ui/panel-palette.ts`
 - `defects` — `src/ui/panel-element.ts`, `src/ui/panel-look.ts`, `src/ui/panel-words.ts`
 - `destroyed` — `src/ui/panel-words.ts`
@@ -12541,11 +12617,24 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `detailsLine` — `src/ui/panel-look.ts`
 - `detailsList` — `src/ui/panel-look.ts`
 - `detailsListRow` — `src/ui/panel-look.ts`
+- `detailsLog` — `src/ui/panel-look.ts`
+- `detailsLogHidden` — `src/ui/panel-look.ts`
+- `detailsLogLost` — `src/ui/panel-look.ts`
+- `detailsLogMore` — `src/ui/panel-look.ts`
+- `detailsLogOpener` — `src/ui/panel-look.ts`
+- `detailsLogOwn` — `src/ui/panel-look.ts`
+- `detailsLogParts` — `src/ui/panel-look.ts`
+- `detailsLogRow` — `src/ui/panel-look.ts`
+- `detailsLogWhat` — `src/ui/panel-look.ts`
 - `detailsMain` — `src/ui/panel-look.ts`
 - `detailsMark` — `src/ui/panel-look.ts`
 - `detailsNote` — `src/ui/panel-look.ts`
 - `detailsOpen` — `src/ui/panel-intent.ts`, `src/ui/panel-look.ts`
 - `detailsOpenedAt` — `src/ui/panel-element.ts`
+- `detailsPartCritical` — `src/ui/panel-look.ts`
+- `detailsPartDamage` — `src/ui/panel-look.ts`
+- `detailsPartDeath` — `src/ui/panel-look.ts`
+- `detailsPartHeal` — `src/ui/panel-look.ts`
 - `detailsPerson` — `src/ui/panel-intent.ts`
 - `detailsPin` — `src/ui/panel-look.ts`
 - `detailsPress` — `src/ui/panel-look.ts`
@@ -12575,6 +12664,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `detailsTick` — `src/ui/panel-look.ts`
 - `detailsTile` — `src/ui/panel-look.ts`
 - `detailsTiles` — `src/ui/panel-look.ts`
+- `detailsTip` — `src/ui/panel-look.ts`
+- `detailsTipShown` — `src/ui/panel-look.ts`
 - `detailsTitle` — `src/ui/panel-look.ts`
 - `detailsTrack` — `src/ui/panel-look.ts`
 - `detailsTurn` — `src/ui/panel-intent.ts`
@@ -12598,6 +12689,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `doesOpenPair` — `src/ui/panel-content.ts`
 - `doesOpenPart` — `src/ui/panel-content.ts`
 - `dot` — `src/ui/panel-details.ts`
+- `down` — `src/ui/panel-look.ts`
 - `drag` — `src/ui/view-failure.ts`
 - `drawing` — `src/ui/panel-element.ts`
 - `drawn` — `src/ui/panel-words.ts`
@@ -12617,6 +12709,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `expand` — `src/ui/panel-words.ts`
 - `facts` — `src/ui/panel-details.ts`
 - `faint` — `src/ui/panel-details.ts`
+- `fall` — `src/ui/panel-details.ts`
 - `fallen` — `src/ui/panel-words.ts`
 - `fell` — `src/ui/panel-words.ts`
 - `few` — `src/ui/panel-words.ts`
@@ -12663,7 +12756,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `gestureBackAnywhere` — `src/ui/panel-words.ts`
 - `getTypeStep` — `src/ui/panel-element.ts`
 - `getTypeTokens` — `src/ui/panel-drag.ts`
-- `given` — `src/ui/panel-screen.ts`, `src/ui/panel-words.ts`
+- `given` — `src/ui/panel-details.ts`, `src/ui/panel-screen.ts`, `src/ui/panel-words.ts`
 - `givenWithNoActor` — `src/ui/panel-content.ts`, `src/ui/panel-words.ts`
 - `grab` — `src/ui/panel-drag.ts`, `src/ui/view-failure.ts`
 - `grip` — `src/ui/panel-drag.ts`, `src/ui/panel-element.ts`, `src/ui/panel-look.ts`
@@ -12682,7 +12775,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `headerPlaceName` — `src/ui/panel-look.ts`
 - `headerPlaceTile` — `src/ui/panel-look.ts`
 - `heading` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`
-- `heal` — `src/ui/panel-words.ts`
+- `heal` — in 4 files: `src/ui/`
 - `heal_target` — `src/ui/panel-words.ts`
 - `healall_per` — `src/ui/panel-words.ts`
 - `healing` — `src/ui/panel-screen.ts`, `src/ui/panel-words.ts`
@@ -12697,7 +12790,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `healthRestoredToNobody` — `src/ui/panel-content.ts`
 - `healthSource` — `src/ui/panel-words.ts`
 - `healthsByCombatantId` — `src/ui/panel-details.ts`
-- `height` — `src/ui/panel-choice.ts`, `src/ui/panel-drag.ts`, `src/ui/panel-look.ts`
+- `height` — in 4 files: `src/ui/`
 - `heightMaximum` — `src/ui/panel-drag.ts`
 - `heightMinimum` — `src/ui/panel-drag.ts`
 - `heightPercent` — `src/ui/panel-details.ts`
@@ -12752,6 +12845,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isHelperCollapsed` — `src/ui/panel-screen.ts`
 - `isIndented` — `src/ui/panel-details.ts`
 - `isLive` — `src/ui/panel-content.ts`
+- `isLost` — `src/ui/panel-details.ts`
 - `isMeterCollapsed` — `src/ui/panel-element.ts`, `src/ui/panel-screen.ts`
 - `isNested` — `src/ui/panel-element.ts`
 - `isOnAuto` — `src/ui/panel-helper.ts`
@@ -12780,7 +12874,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `last` — `src/ui/panel-words.ts`
 - `layer` — `src/ui/panel-look.ts`
 - `leave` — `src/ui/panel-document.ts`, `src/ui/view-failure.ts`
-- `left` — `src/ui/panel-choice.ts`, `src/ui/panel-drag.ts`, `src/ui/panel-look.ts`
+- `left` — in 4 files: `src/ui/`
 - `legbon_holytouch_heal` — `src/ui/panel-words.ts`
 - `legbon_lastheal` — `src/ui/panel-words.ts`
 - `legend` — `src/ui/panel-details.ts`
@@ -12811,6 +12905,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `listener` — `src/ui/view-failure.ts`
 - `local` — `src/ui/panel-choice.ts`, `src/ui/panel-words.ts`
 - `logHeading` — `src/ui/panel-words.ts`
+- `logParts` — `src/ui/panel-element.ts`
 - `logSub` — `src/ui/panel-words.ts`
 - `longest` — `src/ui/panel-words.ts`
 - `lost` — `src/ui/panel-details.ts`, `src/ui/panel-words.ts`
@@ -12834,6 +12929,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `minute` — `src/ui/panel-content.ts`
 - `mode` — `src/ui/panel-document.ts`, `src/ui/panel-element.ts`
 - `month` — `src/ui/panel-content.ts`
+- `more` — `src/ui/panel-element.ts`, `src/ui/panel-words.ts`
 - `mount` — `src/ui/panel-words.ts`
 - `move` — `src/ui/panel-document.ts`, `src/ui/panel-drag.ts`, `src/ui/panel-intent.ts`
 - `name` — in 7 files: `src/ui/`
@@ -12865,7 +12961,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `now` — `src/ui/panel-words.ts`
 - `npc_heal` — `src/ui/panel-words.ts`
 - `of` — `src/ui/panel-words.ts`
+- `offsetHeight` — `src/ui/panel-document.ts`
+- `offsetLeft` — `src/ui/panel-document.ts`
 - `offsetPixels` — `src/ui/panel-drag.ts`
+- `offsetTop` — `src/ui/panel-document.ts`
+- `offsetWidth` — `src/ui/panel-document.ts`
 - `offsetX` — `src/ui/panel-document.ts`
 - `offsetY` — `src/ui/panel-document.ts`
 - `onAuto` — `src/ui/panel-helper.ts`, `src/ui/panel-words.ts`
@@ -12886,6 +12986,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `opened` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`
 - `openedAt` — `src/ui/panel-content.ts`, `src/ui/panel-details.ts`, `src/ui/panel-intent.ts`
 - `openedCombatantId` — `src/ui/panel-screen.ts`
+- `opener` — `src/ui/panel-details.ts`
 - `opposing` — in 4 files: `src/ui/`
 - `options` — in 4 files: `src/ui/`
 - `optionsAnswer` — `src/ui/panel-look.ts`
@@ -12921,7 +13022,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pairKinds` — `src/ui/panel-element.ts`
 - `panel` — `src/ui/panel-look.ts`
 - `part` — in 4 files: `src/ui/`
-- `parts` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`
+- `parts` — `src/ui/panel-content.ts`, `src/ui/panel-details.ts`, `src/ui/panel-element.ts`
 - `people` — `src/ui/panel-details.ts`
 - `perOwnTurn` — `src/ui/panel-words.ts`
 - `percent` — `src/ui/panel-details.ts`, `src/ui/panel-words.ts`
@@ -12936,6 +13037,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pinnedFigure` — `src/ui/panel-element.ts`
 - `pinnedId` — `src/ui/panel-element.ts`
 - `pinnedIndex` — `src/ui/panel-details.ts`
+- `pinnedRow` — `src/ui/panel-element.ts`
 - `pinnedTarget` — `src/ui/panel-element.ts`
 - `pipSizePixels` — `src/ui/panel-look.ts`
 - `place` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`
@@ -13010,7 +13112,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `rest` — `src/ui/panel-content.ts`
 - `restNote` — `src/ui/panel-words.ts`
 - `restOfKinds` — `src/ui/panel-words.ts`
-- `restored` — `src/ui/panel-words.ts`
+- `restored` — `src/ui/panel-details.ts`, `src/ui/panel-words.ts`
 - `restoredWithNoActor` — `src/ui/panel-content.ts`, `src/ui/panel-words.ts`
 - `right` — `src/ui/panel-drag.ts`, `src/ui/panel-look.ts`
 - `row` — in 5 files: `src/ui/`
@@ -13064,6 +13166,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `shelf` — `src/ui/panel-element.ts`, `src/ui/panel-intent.ts`, `src/ui/panel-look.ts`
 - `shelfAnswers` — `src/ui/panel-element.ts`
 - `shelfEmpty` — `src/ui/panel-words.ts`
+- `shiftAcrossPercent` — `src/ui/panel-element.ts`
+- `shiftDownPercent` — `src/ui/panel-element.ts`
 - `shifted` — `src/ui/panel-details.ts`
 - `shock` — `src/ui/panel-words.ts`
 - `showKept` — `src/ui/panel-intent.ts`
@@ -13160,7 +13264,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tableSilent` — `src/ui/panel-words.ts`
 - `tabs` — `src/ui/panel-details.ts`
 - `tag` — `src/ui/panel-details.ts`
-- `taken` — `src/ui/panel-words.ts`
+- `taken` — `src/ui/panel-details.ts`, `src/ui/panel-words.ts`
 - `takenFrom` — `src/ui/panel-words.ts`
 - `takenWithNoActor` — `src/ui/panel-content.ts`, `src/ui/panel-words.ts`
 - `takenWithNoTarget` — `src/ui/panel-content.ts`, `src/ui/panel-words.ts`
@@ -13178,11 +13282,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tile` — `src/ui/panel-words.ts`
 - `tiles` — `src/ui/panel-details.ts`
 - `time` — `src/ui/panel-words.ts`
+- `tip` — `src/ui/panel-details.ts`, `src/ui/panel-look.ts`
+- `tipsByTurn` — `src/ui/panel-element.ts`
 - `title` — in 4 files: `src/ui/`
 - `to` — `src/ui/panel-element.ts`
 - `toOwnTurn` — `src/ui/panel-details.ts`
 - `tone` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`
-- `top` — `src/ui/panel-choice.ts`, `src/ui/panel-drag.ts`, `src/ui/panel-look.ts`
+- `top` — in 4 files: `src/ui/`
 - `total` — `src/ui/panel-content.ts`, `src/ui/panel-element.ts`
 - `track` — `src/ui/panel-look.ts`
 - `translate` — `src/ui/panel-element.ts`, `src/ui/panel-words.ts`
@@ -13194,6 +13300,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `turnIndex` — `src/ui/panel-details.ts`, `src/ui/panel-element.ts`, `src/ui/panel-intent.ts`
 - `turnIndexesByCombatantId` — `src/ui/panel-details.ts`
 - `turnLine` — `src/ui/panel-details.ts`
+- `turnLog` — `src/ui/panel-details.ts`
 - `turnLost` — `src/ui/panel-words.ts`
 - `turnOrdinal` — `src/ui/panel-helper.ts`
 - `turnSkill` — `src/ui/panel-words.ts`
@@ -13248,7 +13355,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `who` — `src/ui/panel-details.ts`
 - `wholeFight` — `src/ui/panel-words.ts`
 - `wide` — `src/ui/panel-look.ts`
-- `width` — `src/ui/panel-choice.ts`, `src/ui/panel-drag.ts`, `src/ui/panel-look.ts`
+- `width` — in 4 files: `src/ui/`
 - `widthMaximum` — `src/ui/panel-drag.ts`
 - `widthMinimum` — `src/ui/panel-drag.ts`
 - `widthPercent` — `src/ui/panel-details.ts`
@@ -13267,6 +13374,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `world` — `src/ui/panel-content.ts`, `src/ui/panel-words.ts`
 - `wound` — `src/ui/panel-words.ts`
 - `written` — `src/ui/panel-drag.ts`
+- `x` — `src/ui/panel-element.ts`
+- `y` — `src/ui/panel-element.ts`
 
 ### `src/`
 
@@ -14068,7 +14177,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `clause` — `tests/tools/aura-lifetime.test.ts`
 - `clear` — `tests/e2e/panel-layer.spec.ts`
 - `cleared` — `tests/ports/browser-interval.test.ts`
-- `clientHeight` — `tests/e2e/panel-card.spec.ts`
+- `clientHeight` — `tests/e2e/panel-card.spec.ts`, `tests/fake-document.ts`
 - `clientWidth` — `tests/e2e/panel-card.spec.ts`, `tests/e2e/panel-helper.spec.ts`
 - `clientX` — in 4 files: `tests/`
 - `clientY` — in 4 files: `tests/`
@@ -14121,6 +14230,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `cwd` — `tests/e2e/build-once.ts`
 - `d` — `tests/ports/margonem-engine-hero.test.ts`, `tests/ports/margonem-engine-place.test.ts`,
   `tests/runtime/margometer-runtime.test.ts`
+- `damage` — `tests/repository/design-tokens.test.ts`, `tests/ui/panel-look.test.ts`
 - `damageByNeitherEnd` — `tests/ui/panel-content.test.ts`
 - `damageByNeitherEndByKind` — `tests/ui/panel-content.test.ts`
 - `damageDealt` — `tests/runtime/fight-file.test.ts`, `tests/ui/panel-card.test.ts`,
@@ -14338,7 +14448,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `heading` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`,
   `tests/ui/panel-look.test.ts`
 - `headings` — `tests/drawn-card.ts`
-- `heal` — `tests/core/last-heal-rule.test.ts`
+- `heal` — `tests/core/last-heal-rule.test.ts`, `tests/repository/design-tokens.test.ts`,
+  `tests/ui/panel-look.test.ts`
 - `heals` — `tests/core/legendary-standing.test.ts`
 - `health` — `tests/recorded-fights.ts`
 - `healthGiven` — `tests/runtime/fight-file.test.ts`, `tests/ui/panel-card.test.ts`,
@@ -14355,7 +14466,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `healthRestoredByNobodyByKey` — `tests/core/fight-statistics.test.ts`
 - `healthRestoredToNobody` — `tests/ui/panel-content.test.ts`
 - `healthSource` — `tests/ui/panel-words.test.ts`
-- `height` — in 20 files: `tests/`
+- `height` — in 22 files: `tests/`
 - `heightMaximum` — `tests/ui/panel-drag.test.ts`
 - `heightMinimum` — `tests/ui/panel-drag.test.ts`
 - `heightPixels` — `tests/ui/card-window.test.ts`
@@ -14471,7 +14582,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `late` — `tests/e2e/margonem-page.ts`
 - `leaves` — `tests/e2e/panel-crawler.ts`
 - `ledger` — `tests/runtime/defect-ledger.test.ts`
-- `left` — in 9 files: `tests/`
+- `left` — in 10 files: `tests/`
 - `legbon_lastheal` — `tests/core/legendary-standing.test.ts`
 - `legendary` — `tests/ui/panel-words.test.ts`
 - `legendaryBonuses` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-content.test.ts`
@@ -14504,6 +14615,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lostNames` — `tests/core/fight-statistics.test.ts`
 - `lvl` — in 4 files: `tests/`
 - `m` — in 10 files: `tests/`
+- `main` — `tests/ui/details-focus.test.ts`
 - `mana` — `tests/ports/fight-capture.test.ts`, `tests/ports/margonem-engine-warriors.test.ts`
 - `map` — `tests/ports/margonem-engine-place.test.ts`, `tests/runtime/margometer-runtime.test.ts`
 - `mapName` — in 5 files: `tests/`
@@ -14583,7 +14695,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `occurrences` — `tests/tools/protocol-key-shape.test.ts`
 - `offer` — `tests/tools/preview-page.test.ts`
 - `offered` — `tests/fake-window.ts`
+- `offsetHeight` — `tests/fake-document.ts`
+- `offsetLeft` — `tests/fake-document.ts`
 - `offsetPixels` — `tests/ui/card-window.test.ts`, `tests/ui/panel-drag.test.ts`
+- `offsetTop` — `tests/fake-document.ts`
+- `offsetWidth` — `tests/fake-document.ts`
 - `onBeforeCall` — `tests/ports/margonem-engine-battle.test.ts`
 - `onPageCall` — `tests/fake-window.ts`, `tests/simulation.ts`
 - `onPayload` — `tests/ports/margonem-engine-battle.test.ts`
@@ -14753,7 +14869,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `rootListeners` — `tests/fake-document.ts`
 - `roster` — in 22 files: `tests/`
 - `round` — `tests/libs/vocabulary.test.ts`
-- `row` — in 4 files: `tests/`
+- `row` — in 5 files: `tests/`
 - `rowHeight` — `tests/repository/design-tokens.test.ts`
 - `rowHeightPixels` — `tests/ui/panel-look.test.ts`
 - `rowOther` — `tests/ui/panel-element.test.ts`
@@ -14807,6 +14923,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `shelf` — in 4 files: `tests/`
 - `shelfAnswers` — `tests/shown-screen.ts`
 - `shelfEmpty` — `tests/ui/panel-words.test.ts`
+- `shiftAcrossPercent` — `tests/ui/details-focus.test.ts`
+- `shiftDownPercent` — `tests/ui/details-focus.test.ts`
 - `short` — `tests/tools/turn-count.test.ts`, `tests/ui/level-drawn.test.ts`
 - `shortDrawn` — `tests/e2e/panel-helper.spec.ts`
 - `shortWanted` — `tests/e2e/panel-helper.spec.ts`
@@ -14946,7 +15064,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tone` — `tests/ui/card-window.test.ts`
 - `tooltip` — in 4 files: `tests/`
 - `tooltips` — `tests/tools/preview-page.test.ts`
-- `top` — in 9 files: `tests/`
+- `top` — in 10 files: `tests/`
 - `total` — `tests/ui/panel-element.test.ts`, `tests/ui/share-column.test.ts`
 - `total_turns` — `tests/ports/warrior-entries.test.ts`
 - `totals` — `tests/runtime/fight-file.test.ts`, `tests/runtime/panel-frame.test.ts`,
@@ -15036,7 +15154,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `wersja` — `tests/tools/capture-intake.test.ts`
 - `where` — `tests/ui/share-column.test.ts`
 - `wholeFight` — `tests/ui/panel-words.test.ts`
-- `width` — in 17 files: `tests/`
+- `width` — in 18 files: `tests/`
 - `widthMaximum` — `tests/ui/panel-drag.test.ts`
 - `widthMinimum` — `tests/ui/panel-drag.test.ts`
 - `widthPixels` — `tests/ui/card-window.test.ts`, `tests/ui/panel-drag.test.ts`
@@ -15065,8 +15183,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `writer` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `written` — `tests/ports/margonem-engine-tooltip.test.ts`,
   `tests/runtime/margometer-runtime.test.ts`, `tests/runtime/panel-frame.test.ts`
-- `x` — in 18 files: `tests/`
-- `y` — in 17 files: `tests/`
+- `x` — in 19 files: `tests/`
+- `y` — in 18 files: `tests/`
 
 ## Vocabularies
 
@@ -15173,13 +15291,16 @@ Each `as const` object of a module, by its keys.
   `detailsSeries`, `detailsLabel`, `detailsTrack`, `detailsMark`, `detailsPin`, `detailsList`,
   `detailsListRow`, `detailsLegend`, `detailsNote`, `detailsFacts`, `detailsPress`, `detailsGrow`,
   `detailsLine`, `detailsTable`, `detailsTableRow`, `detailsTableHead`, `detailsTableHeading`,
-  `detailsTableName`, `detailsTableCell`, `detailsAdded`, `detailsFallen`, `detailsSectionHidden`
+  `detailsTableName`, `detailsTableCell`, `detailsAdded`, `detailsFallen`, `detailsLog`,
+  `detailsLogRow`, `detailsLogLost`, `detailsLogOpener`, `detailsLogOwn`, `detailsLogWhat`,
+  `detailsLogParts`, `detailsLogMore`, `detailsLogHidden`, `detailsPartDamage`, `detailsPartHeal`,
+  `detailsPartCritical`, `detailsPartDeath`, `detailsTip`, `detailsTipShown`, `detailsSectionHidden`
 - `COUNTED_NOUN_WORDS` — `src/ui/panel-words.ts`: `messages`, `heals`, `fights`, `combatants`,
   `turns`, `uses`
 - `COURSE_SHAPE` — `src/ui/panel-details.ts`: `turns`, `cumulative`, `people`
 - `DETAILS_FOCUS` — `src/ui/panel-look.ts`: `window`, `element`
 - `DETAILS_MARK` — `src/ui/panel-details.ts`: `open`, `close`, `tab`, `side`, `turn`, `person`,
-  `inspect`, `figure`, `shape`, `follow`
+  `inspect`, `figure`, `shape`, `follow`, `tip`
 - `DETAILS_NOTES` — `src/ui/panel-words.ts`: `unread`, `notOver`, `pickHint`, `auras`,
   `computedTrack`, `statedTrack`, `byLevel`, `earlyUse`, `noGaps`, `noCooldowns`, `perOwnTurn`
 - `DETAILS_TAB` — `src/ui/panel-details.ts`: `ranking`, `course`, `overview`, `skills`, `effects`,
@@ -15193,7 +15314,7 @@ Each `as const` object of a module, by its keys.
   `courseSub`, `standoutHeading`, `standoutSub`, `without`, `waitedReadyRow`, `neverUsedRow`,
   `usedBy`, `skillsHeading`, `skillsSub`, `cooldown`, `cooldownByLevel`, `notUsed`,
   `effectsHeading`, `effectsSub`, `nothingCarried`, `health`, `gameStated`, `turnsHeading`,
-  `turnsSub`, `logHeading`, `logSub`, `first`, `last`, `afterTurn`, `fightEnd`, `steps`,
+  `turnsSub`, `logHeading`, `logSub`, `more`, `first`, `last`, `afterTurn`, `fightEnd`, `steps`,
   `stepBorder`, `side`, `rankingHeading`, `rankingSub`, `sortedDown`, `person`, `restored`,
   `absorbed`, `prevented`, `critical`, `shapeTurns`, `shapeCumulative`, `shapePeople`,
   `courseTabHeading`, `courseTurnsSub`, `courseCumulativeSub`, `coursePeopleSub`, `untilTurn`,
@@ -15221,7 +15342,7 @@ Each `as const` object of a module, by its keys.
 - `HELPER_WORDS` — `src/ui/panel-words.ts`: `title`, `collapse`, `expand`, `now`, `nothingHappens`,
   `provocation`, `castSeparator`, `turnsLeft`, `chargedSkill`
 - `INSPECTED` — `src/ui/panel-details.ts`: `person`, `skill`, `status`, `cooldown`
-- `LAYER` — `src/ui/panel-look.ts`: `section`, `grip`, `helper`, `details`, `card`
+- `LAYER` — `src/ui/panel-look.ts`: `section`, `grip`, `helper`, `details`, `card`, `tip`
 - `LIVE_FIGHT_WORDS` — `src/ui/panel-words.ts`: `time`, `outcome`
 - `MARK_SHAPE` — `src/ui/panel-details.ts`: `band`, `diamond`, `tick`, `cross`, `dot`
 - `MARK_TONE` — `src/ui/panel-details.ts`: `solid`, `faint`, `stripes`, `gap`, `ready`, `early`,
@@ -15264,7 +15385,7 @@ Each `as const` object of a module, by its keys.
 - `SIDE_CHOICE` — `src/ui/panel-screen.ts`: `everyone`, `reader`, `opposing`
 - `SIDE_RELATION` — `src/ui/panel-content.ts`: `reader`, `opposing`, `nobody`
 - `SIGNAL` — `src/ui/panel-palette.ts`: `ours`, `theirs`, `suspect`, `caveat`, `defect`, `unknown`,
-  `details`
+  `details`, `damage`, `heal`
 - `SIZED_METER_VARIABLES` — `src/ui/panel-look.ts`: `listBasis`, `listRowsLeast`, `share`
 - `SIZE_GRIP` — `src/ui/panel-look.ts`: `sizePixels`
 - `SPACE_PIXELS` — `src/ui/panel-look.ts`: `half`, `small`, `regionDown`, `regionAcross`, `wide`
@@ -15273,7 +15394,11 @@ Each `as const` object of a module, by its keys.
 - `STORAGE_CHOICE` — `src/ui/panel-choice.ts`: `local`, `session`, `memory`
 - `SURFACE` — `src/ui/panel-look.ts`: `panel`, `raised`, `track`, `border`
 - `TEXT` — `src/ui/panel-look.ts`: `plain`, `quiet`, `inkDark`, `inkLight`
+- `TIP_VARIABLES` — `src/ui/panel-look.ts`: `across`, `down`
 - `TOOLTIP_WORDS` — `src/ui/panel-words.ts`: `provokedBy`, `provokedCount`, `spent`, `turnsTaken`
+- `TURN_GLYPH` — `src/ui/panel-details.ts`: `dealt`, `taken`, `given`, `restored`, `critical`,
+  `fall`
+- `TURN_PART_TONE` — `src/ui/panel-details.ts`: `damage`, `heal`, `critical`, `death`
 - `TYPE_STEP` — `src/ui/panel-choice.ts`: `small`, `medium`, `large`
 - `UNNAMED_END` — `src/ui/panel-content.ts`: `actor`, `target`
 
@@ -16319,12 +16444,15 @@ suite's material.
 
 ### `src/ui/panel-details.ts`
 
+- `"+"` — `TURN_GLYPH`
 - `":"` — `INSPECT_SEPARATOR`
 - `"band"` — `MARK_SHAPE`
 - `"cooldown"` — `INSPECTED`
 - `"course"` — `DETAILS_TAB`
+- `"critical"` — `TURN_PART_TONE`
 - `"cross"` — `MARK_SHAPE`
 - `"cumulative"` — `COURSE_SHAPE`
+- `"damage"` — `TURN_PART_TONE`
 - `"data-details"` — `DETAILS_MARK`
 - `"data-details-close"` — `DETAILS_MARK`
 - `"data-details-figure"` — `DETAILS_MARK`
@@ -16334,13 +16462,16 @@ suite's material.
 - `"data-details-shape"` — `DETAILS_MARK`
 - `"data-details-side"` — `DETAILS_MARK`
 - `"data-details-tab"` — `DETAILS_MARK`
+- `"data-details-tip"` — `DETAILS_MARK`
 - `"data-details-turn"` — `DETAILS_MARK`
+- `"death"` — `TURN_PART_TONE`
 - `"diamond"` — `MARK_SHAPE`
 - `"dot"` — `MARK_SHAPE`
 - `"early"` — `MARK_TONE`
 - `"effects"` — `DETAILS_TAB`
 - `"faint"` — `MARK_TONE`
 - `"gap"` — `MARK_TONE`
+- `"heal"` — `TURN_PART_TONE`
 - `"lost"` — `MARK_TONE`
 - `"overview"` — `DETAILS_TAB`
 - `"people"` — `COURSE_SHAPE`
@@ -16562,10 +16693,23 @@ suite's material.
 - `"details-line"` — `CLASS`
 - `"details-list"` — `CLASS`
 - `"details-list-row"` — `CLASS`
+- `"details-log"` — `CLASS`
+- `"details-log-hidden"` — `CLASS`
+- `"details-log-lost"` — `CLASS`
+- `"details-log-more"` — `CLASS`
+- `"details-log-opener"` — `CLASS`
+- `"details-log-own"` — `CLASS`
+- `"details-log-parts"` — `CLASS`
+- `"details-log-row"` — `CLASS`
+- `"details-log-what"` — `CLASS`
 - `"details-main"` — `CLASS`
 - `"details-mark"` — `CLASS`
 - `"details-note"` — `CLASS`
 - `"details-open"` — `CLASS`
+- `"details-part-critical"` — `CLASS`
+- `"details-part-damage"` — `CLASS`
+- `"details-part-death"` — `CLASS`
+- `"details-part-heal"` — `CLASS`
 - `"details-pin"` — `CLASS`
 - `"details-press"` — `CLASS`
 - `"details-quiet"` — `CLASS`
@@ -16592,6 +16736,8 @@ suite's material.
 - `"details-tick"` — `CLASS`
 - `"details-tile"` — `CLASS`
 - `"details-tiles"` — `CLASS`
+- `"details-tip"` — `CLASS`
+- `"details-tip-shown"` — `CLASS`
 - `"details-title"` — `CLASS`
 - `"details-tone-"` — `DETAILS_TONE_PREFIX`
 - `"details-track"` — `CLASS`
@@ -17446,6 +17592,7 @@ suite's material.
 - `docs/adr/0062-each-person-s-course-is-a-line-and-the-turn-pinned-wears-the-details-colour.md`
 - `docs/adr/0063-the-course-by-person-ranks-once-and-the-line-of-turns-is-not-zoomed.md`
 - `docs/adr/0064-a-person-s-cooldowns-stand-on-their-own-tab-which-no-other-repeats.md`
+- `docs/adr/0065-the-log-of-turns-holds-every-turn-and-inks-what-each-took-and-gave.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`

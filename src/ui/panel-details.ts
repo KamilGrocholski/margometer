@@ -79,6 +79,8 @@ export const DETAILS_MARK = {
     figure: "data-details-figure",
     shape: "data-details-shape",
     follow: "data-details-follow",
+    /** A row of the log, whose card tells its whole turn while the pointer is over it. */
+    tip: "data-details-tip",
 } as const;
 export type DetailsMark = VocabularyWord<typeof DETAILS_MARK>;
 
@@ -127,6 +129,15 @@ export const MARK_TONE = {
     quiet: "quiet",
 } as const;
 export type MarkTone = VocabularyWord<typeof MARK_TONE>;
+
+/** What one part of a turn's line in the log says happened, which its ink says with its sign. */
+export const TURN_PART_TONE = {
+    damage: "damage",
+    heal: "heal",
+    critical: "critical",
+    death: "death",
+} as const;
+export type TurnPartTone = VocabularyWord<typeof TURN_PART_TONE>;
 
 /** How high a chart row stands: a strip for a few marks, a row, or two for a person. */
 export const ROW_SIZE = { thin: "thin", regular: "regular", tall: "tall" } as const;
@@ -209,6 +220,30 @@ export interface DetailsListRow {
     isChosen: boolean;
 }
 
+/** One thing a turn did, worded with its sign and glyph, so its ink never stands alone. */
+export interface TurnPart {
+    tone: TurnPartTone;
+    text: string;
+}
+
+/** One turn of the log: who opened it and with what, what it moved, and the whole of it. */
+export interface TurnLogRow {
+    turnIndex: number;
+    isChosen: boolean;
+    isLost: boolean;
+    colour: Colour;
+    opener: string;
+    ownTurn: string;
+    what: string;
+    /** Every one, in the order a reader asks: what the row has no room for, it counts. */
+    parts: readonly TurnPart[];
+    /** The turn told in full, a line a figure, for the card over the row. */
+    tip: readonly string[];
+}
+
+/** What one turn moved, a figure at a time: whose figure, and by how much, the largest first. */
+type TurnFigures = Readonly<Record<CourseFigure, readonly (readonly [number, number])[]>>;
+
 export interface LegendEntry {
     shape: MarkShape;
     tone: MarkTone;
@@ -257,6 +292,7 @@ export interface DetailsBlock {
     chart: DetailsChart | null;
     table: DetailsTable | null;
     list: readonly DetailsListRow[];
+    turnLog: readonly TurnLogRow[];
     legend: readonly LegendEntry[];
     note: string | null;
 }
@@ -350,9 +386,15 @@ export const COURSE_SHAPES = Object.values(COURSE_SHAPE);
 const INSPECTED_KINDS = Object.values(INSPECTED);
 const INSPECT_SEPARATOR = ":";
 const PERCENT_WHOLE = 100;
-/** Ten turns either side of the one pinned: 21 rows stand in the window at its smallest type. */
-const LOG_ROWS = 21;
-const LOG_ROWS_BEFORE = 10;
+/** The signs a log row's parts are worded with, so a part says what it is without its ink. */
+const TURN_GLYPH = {
+    dealt: "Σ",
+    taken: "−",
+    given: "✚",
+    restored: "+",
+    critical: "✦",
+    fall: "✕",
+} as const;
 const STANDOUT_ROWS = 4;
 const TURNS_STEP_LONG = 10;
 /** The tick spacing by the turns an axis holds: past each bound, the next spacing. */
@@ -1217,6 +1259,7 @@ function composeBlock(
         chart: parts.chart ?? null,
         table: parts.table ?? null,
         list: parts.list ?? [],
+        turnLog: parts.turnLog ?? [],
         legend: (parts.legend ?? []).map((legendEntry) => ({
             ...legendEntry,
             colour: lookupLegendColour(parts.chart ?? null, legendEntry),
@@ -1777,31 +1820,160 @@ function composeStatusRuns(
     return runs;
 }
 
-/** The turns around the one pinned, a line each, which the line over the tabs steps along. */
+/** Every turn of the fight, a row each in the record's order, which the line over the tabs pins. */
 function presentTurnsBlocks(reading: Readonly<DetailsReading>): DetailsBlock[] {
-    const pinned = reading.pinnedIndex;
-    const fromIndex = Math.max(
-        0,
-        Math.min(pinned - LOG_ROWS_BEFORE, reading.turns.length - LOG_ROWS),
+    const turnLog = reading.turns.map((turn, turnIndex) =>
+        presentTurnLogRow(reading, turn, turnIndex)
     );
-    const log: DetailsListRow[] = [];
-    for (const [offset, turn] of reading.turns.slice(fromIndex, fromIndex + LOG_ROWS).entries()) {
-        const turnIndex = fromIndex + offset;
-        const combatant = reading.fight.view.roster.byId.get(turn.combatantId);
-        log.push({
-            who: `#${turnIndex + 1} ${reading.names.get(turn.combatantId) ?? ""}`,
-            what: `${DETAILS_WORDS.ownTurn} ${turn.ownTurn}${ROW_SEPARATOR}${
-                presentTurnWhat(reading, turn)
-            }`,
-            amount: turn.damageDealt > 0 ? formatFigure(turn.damageDealt) : "",
-            tag: presentDeathTag(reading, turnIndex),
-            colour: lookupColourForProfession(combatant?.profession ?? null),
-            inspect: null,
-            turnIndex,
-            isChosen: turnIndex === reading.choice.turnIndex,
+    return [composeBlock(DETAILS_WORDS.logHeading, DETAILS_WORDS.logSub, { turnLog })];
+}
+
+/** One turn's row: who opened it, what with, and everything it moved. */
+function presentTurnLogRow(
+    reading: Readonly<DetailsReading>,
+    turn: Readonly<FightTurn>,
+    turnIndex: number,
+): TurnLogRow {
+    const figures = calculateTurnFigures(reading, turnIndex);
+    const combatant = reading.fight.view.roster.byId.get(turn.combatantId);
+    return {
+        turnIndex,
+        isChosen: turnIndex === reading.choice.turnIndex,
+        isLost: turn.kind === TURN_KIND.lost,
+        colour: lookupColourForProfession(combatant?.profession ?? null),
+        opener: `#${turnIndex + 1} ${reading.names.get(turn.combatantId) ?? ""}`,
+        ownTurn: `${DETAILS_WORDS.ownTurn} ${turn.ownTurn}`,
+        what: presentTurnWhat(reading, turn),
+        parts: presentTurnParts(reading, turn, turnIndex, figures),
+        tip: presentTurnTip(reading, turn, turnIndex, figures),
+    };
+}
+
+/** What one turn added to each figure of everybody it moved, the largest first. */
+function calculateTurnFigures(reading: Readonly<DetailsReading>, turnIndex: number): TurnFigures {
+    const course = reading.fight.course;
+    const calculateMoved = (figure: CourseFigure) =>
+        reading.combatants
+            .map((combatant) =>
+                [
+                    combatant.id,
+                    calculateFigureAdded(course, figure, combatant.id, turnIndex),
+                ] as const
+            )
+            .filter(([, added]) => added > 0)
+            .sort((left, right) => right[1] - left[1]);
+    return {
+        damageDealt: calculateMoved(COURSE_FIGURE.damageDealt),
+        damageTaken: calculateMoved(COURSE_FIGURE.damageTaken),
+        healthGiven: calculateMoved(COURSE_FIGURE.healthGiven),
+        healthRestored: calculateMoved(COURSE_FIGURE.healthRestored),
+        damageDealtAbsorbed: calculateMoved(COURSE_FIGURE.damageDealtAbsorbed),
+        damagePrevented: calculateMoved(COURSE_FIGURE.damagePrevented),
+        blowsCritical: calculateMoved(COURSE_FIGURE.blowsCritical),
+    };
+}
+
+/**
+ * Everything a turn moved, in the order a reader asks it: what the turn dealt and whom it felled,
+ * whom it hurt, what it healed and whom, and its critical blows. The opener is named by the row,
+ * and health somebody gave themselves is said once, as health they were given: the card says both.
+ */
+function presentTurnParts(
+    reading: Readonly<DetailsReading>,
+    turn: Readonly<FightTurn>,
+    turnIndex: number,
+    figures: TurnFigures,
+): TurnPart[] {
+    const presentWho = (combatantId: number, glyph: string) =>
+        combatantId === turn.combatantId
+            ? glyph
+            : `${reading.names.get(combatantId) ?? ""} ${glyph}`;
+    const parts: TurnPart[] = [];
+    for (const [combatantId, amount] of figures.damageDealt) {
+        parts.push({
+            tone: TURN_PART_TONE.damage,
+            text: `${presentWho(combatantId, TURN_GLYPH.dealt)} ${formatFigure(amount)}`,
         });
     }
-    return [composeBlock(DETAILS_WORDS.logHeading, DETAILS_WORDS.logSub, { list: log })];
+    for (const combatantId of lookupFallenIds(reading, turnIndex)) {
+        parts.push({
+            tone: TURN_PART_TONE.death,
+            text: `${TURN_GLYPH.fall} ${reading.names.get(combatantId) ?? ""}`,
+        });
+    }
+    for (const [combatantId, amount] of figures.damageTaken) {
+        parts.push({
+            tone: TURN_PART_TONE.damage,
+            text: `${reading.names.get(combatantId) ?? ""} ${TURN_GLYPH.taken}${
+                formatFigure(amount)
+            }`,
+        });
+    }
+    const healedIds = new Set(figures.healthRestored.map(([combatantId]) => combatantId));
+    for (const [combatantId, amount] of figures.healthGiven) {
+        if (healedIds.has(combatantId)) continue;
+        parts.push({
+            tone: TURN_PART_TONE.heal,
+            text: `${presentWho(combatantId, TURN_GLYPH.given)} ${formatFigure(amount)}`,
+        });
+    }
+    for (const [combatantId, amount] of figures.healthRestored) {
+        parts.push({
+            tone: TURN_PART_TONE.heal,
+            text: `${reading.names.get(combatantId) ?? ""} ${TURN_GLYPH.restored}${
+                formatFigure(amount)
+            }`,
+        });
+    }
+    for (const [combatantId, count] of figures.blowsCritical) {
+        parts.push({
+            tone: TURN_PART_TONE.critical,
+            text: `${presentWho(combatantId, TURN_GLYPH.critical)} ${formatFigure(count)}`,
+        });
+    }
+    return parts;
+}
+
+/** Whoever fell in one turn, in the order the record states their falls. */
+function lookupFallenIds(reading: Readonly<DetailsReading>, turnIndex: number): number[] {
+    const fallenIds: number[] = [];
+    for (
+        const [combatantId, deathTurnIndex] of reading.fight.fightTurns.deathTurnIndexByCombatantId
+    ) {
+        if (deathTurnIndex !== turnIndex) continue;
+        fallenIds.push(combatantId);
+    }
+    return fallenIds;
+}
+
+/** The whole of one turn, a line a figure it moved, under the line saying whose it was. */
+function presentTurnTip(
+    reading: Readonly<DetailsReading>,
+    turn: Readonly<FightTurn>,
+    turnIndex: number,
+    figures: TurnFigures,
+): string[] {
+    const tip = [
+        [
+            `#${turnIndex + 1}`,
+            reading.names.get(turn.combatantId) ?? "",
+            `${DETAILS_WORDS.ownTurn} ${turn.ownTurn}`,
+            presentTurnWhat(reading, turn),
+        ].join(ROW_SEPARATOR),
+    ];
+    for (const figure of PEOPLE_FIGURES) {
+        const moved = figures[figure];
+        if (moved.length === 0) continue;
+        const said = moved.map(([combatantId, amount]) =>
+            `${reading.names.get(combatantId) ?? ""} ${formatFigure(amount)}`
+        );
+        tip.push(`${FIGURE_WORDS[figure]}: ${said.join(", ")}`);
+    }
+    const fallen = lookupFallenIds(reading, turnIndex).map((combatantId) =>
+        reading.names.get(combatantId) ?? ""
+    );
+    if (fallen.length > 0) tip.push(`${DETAILS_WORDS.fallen}: ${fallen.join(", ")}`);
+    return tip;
 }
 
 function composeTurnControl(label: string, turnIndex: number): DetailsControl {
@@ -1815,17 +1987,6 @@ function presentTurnWhat(reading: Readonly<DetailsReading>, turn: Readonly<Fight
     const target = reading.names.get(turn.targetId);
     if (target === undefined) return what;
     return `${what} → ${target}`;
-}
-
-function presentDeathTag(reading: Readonly<DetailsReading>, turnIndex: number): string {
-    const fallen: string[] = [];
-    for (
-        const [combatantId, deathTurnIndex] of reading.fight.fightTurns.deathTurnIndexByCombatantId
-    ) {
-        if (deathTurnIndex !== turnIndex) continue;
-        fallen.push(`✕ ${reading.names.get(combatantId) ?? ""}`);
-    }
-    return fallen.join(ROW_SEPARATOR);
 }
 
 /** One person over the whole fight, on their own turns: figures, then everything on one axis. */
@@ -2087,20 +2248,12 @@ function presentStatedRow(
 function presentReadouts(reading: Readonly<DetailsReading>): Map<number, string> {
     const readouts = new Map<number, string>();
     for (const [turnIndex, turn] of reading.turns.entries()) {
-        const damage = turn.damageDealt > 0
-            ? `${ROW_SEPARATOR}${formatFigure(turn.damageDealt)}`
-            : "";
+        const figures = calculateTurnFigures(reading, turnIndex);
+        const tip = presentTurnTip(reading, turn, turnIndex, figures);
         const pinned = turnIndex === reading.choice.turnIndex
-            ? `${ROW_SEPARATOR}${DETAILS_WORDS.pinned}`
+            ? `${DETAILS_WORDS.pinned}${ROW_SEPARATOR}`
             : "";
-        readouts.set(
-            turnIndex,
-            `#${turnIndex + 1}${pinned}${ROW_SEPARATOR}${
-                reading.names.get(turn.combatantId) ?? ""
-            }` +
-                `${ROW_SEPARATOR}${DETAILS_WORDS.ownTurn} ${turn.ownTurn}${ROW_SEPARATOR}` +
-                `${presentTurnWhat(reading, turn)}${damage}`,
-        );
+        readouts.set(turnIndex, `${pinned}${tip.join(ROW_SEPARATOR)}`);
     }
     return readouts;
 }

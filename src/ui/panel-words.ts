@@ -777,7 +777,9 @@ export const DETAILS_WORDS = {
     turnsHeading: "Cała walka, tura po turze",
     turnsSub: "kreska to tura w kolorze profesji tej, która ją otworzyła",
     logHeading: "Dziennik",
-    logSub: "tury wokół przypiętej, klik otwiera turę w Inspektorze",
+    logSub: "każda tura walki: Σ zadane, − otrzymane, ✚ leczenie oddane, + otrzymane, " +
+        "✦ krytyki, ✕ zgon; najechanie pokazuje całą turę, klik ją przypina",
+    more: "więcej",
     first: "⇤ Początek",
     last: "Koniec ⇥",
     afterTurn: "Po turze",

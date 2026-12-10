@@ -11,10 +11,11 @@ import {
     assertEquals,
     assertExists,
     assertStrictEquals,
+    assertStringIncludes,
 } from "@std/assert";
 import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
-import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
+import { COURSE_FIGURE, type CourseFigure } from "#/src/core/fight-statistics.ts";
 import { COOLDOWN_SOURCE, indexCooldownsBySkillId, TURN_KIND } from "#/src/core/fight-turns.ts";
 import { replayDetailsWalk } from "#/src/runtime/panel-frame.ts";
 import {
@@ -30,6 +31,8 @@ import {
     parseInspected,
     presentDetails,
     ROW_SIZE,
+    TURN_PART_TONE,
+    type TurnPartTone,
 } from "#/src/ui/panel-details.ts";
 import { type Colour, SIGNAL } from "#/src/ui/panel-palette.ts";
 import { SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
@@ -427,7 +430,7 @@ Deno.test("the course alone pins the turn under the pointer, in each of its shap
     }
 });
 
-Deno.test("a person is chosen under their side's word, and the log stands the pinned turn mid-way", () => {
+Deno.test("a person is chosen under their side's word, a line a side", () => {
     const fight = readDetailsFight(AMAIMON);
     const tab = DETAILS_TAB.person;
     const choosers = presentDetails(fight, { ...OPENED, tab }).blocks[0]?.choosers ?? [];
@@ -442,12 +445,127 @@ Deno.test("a person is chosen under their side's word, and the log stands the pi
     }
     const ours = presentDetails(fight, { ...OPENED, tab, side: SIDE_CHOICE.reader });
     assertStrictEquals(ours.blocks[0]?.choosers.length, 1, "one side shown, one line");
-    const middle = Math.floor(fight.fightTurns.turns.length / 2);
+});
+
+Deno.test("the log holds every turn of the fight, in its order, and marks the pinned one alone", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const turnCount = fight.fightTurns.turns.length;
+    const middle = Math.floor(turnCount / 2);
     const log = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns, turnIndex: middle })
-        .blocks[0]?.list ?? [];
-    const place = log.findIndex((row) => row.isChosen);
-    assertStrictEquals(place, (log.length - 1) / 2, "as many turns before the pinned as after");
-    assert(log.length > 20, "and twenty around it");
+        .blocks[0]?.turnLog ?? [];
+    assertStrictEquals(log.length, turnCount, "a row a turn, from the first to the last");
+    for (const [place, row] of log.entries()) {
+        assertStrictEquals(row.turnIndex, place, "each row stands at its turn's place");
+    }
+    const chosen = log.filter((row) => row.isChosen);
+    assertStrictEquals(chosen.length, 1, "one row is the pinned one");
+    assertStrictEquals(chosen[0]?.turnIndex, middle, "and it is the turn pinned");
+    const unpinned = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns }).blocks[0];
+    assertStrictEquals(
+        unpinned?.turnLog.filter((row) => row.isChosen).length,
+        0,
+        "with nothing pinned, no row is",
+    );
+});
+
+Deno.test("a log row says each thing its turn moved, each in its own tone", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const log = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns }).blocks[0]?.turnLog ??
+        [];
+    const totals = fight.course.totalsByFigure;
+    const lookupMoved = (figure: CourseFigure, turnIndex: number) =>
+        [...totals[figure]].filter(([, after]) =>
+            (after[turnIndex] ?? 0) > (turnIndex > 0 ? after[turnIndex - 1] ?? 0 : 0)
+        ).map(([combatantId]) => combatantId);
+    const countMoved = (figure: CourseFigure, turnIndex: number) =>
+        lookupMoved(figure, turnIndex).length;
+    for (const row of log) {
+        const turnIndex = row.turnIndex;
+        const healedIds = lookupMoved(COURSE_FIGURE.healthRestored, turnIndex);
+        // Health somebody gave themselves is said once, as health they were given.
+        const giverCount = lookupMoved(COURSE_FIGURE.healthGiven, turnIndex)
+            .filter((combatantId) => !healedIds.includes(combatantId)).length;
+        const fallen = [...fight.fightTurns.deathTurnIndexByCombatantId.values()]
+            .filter((deathTurnIndex) => deathTurnIndex === turnIndex).length;
+        const expected = new Map<TurnPartTone, number>([
+            [
+                TURN_PART_TONE.damage,
+                countMoved(COURSE_FIGURE.damageDealt, turnIndex) +
+                countMoved(COURSE_FIGURE.damageTaken, turnIndex),
+            ],
+            [
+                TURN_PART_TONE.heal,
+                giverCount + healedIds.length,
+            ],
+            [TURN_PART_TONE.critical, countMoved(COURSE_FIGURE.blowsCritical, turnIndex)],
+            [TURN_PART_TONE.death, fallen],
+        ]);
+        for (const [tone, count] of expected) {
+            assertStrictEquals(
+                row.parts.filter((turnPart) => turnPart.tone === tone).length,
+                count,
+                `#${turnIndex + 1}: ${tone}`,
+            );
+        }
+    }
+    assert(log.some((row) => row.parts.length === 0), "a turn moved nothing, and says nothing");
+});
+
+Deno.test("a lost turn says so, and a turn that healed names whom it healed", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const log = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns }).blocks[0]?.turnLog ??
+        [];
+    const turns = fight.fightTurns.turns;
+    for (const row of log) {
+        const isLost = turns[row.turnIndex]?.kind === TURN_KIND.lost;
+        assertStrictEquals(row.isLost, isLost, `#${row.turnIndex + 1}: lost as the record says`);
+    }
+    const lost = log.find((row) => row.isLost);
+    assertExists(lost, "the recording holds a lost turn");
+    assertStrictEquals(lost.what, DETAILS_WORDS.turnLost, "and its row says so in words");
+    const restored = fight.course.totalsByFigure[COURSE_FIGURE.healthRestored];
+    const healedRow = log.find((row) =>
+        row.turnIndex > 0 &&
+        [...restored.values()].some((after) =>
+            (after[row.turnIndex] ?? 0) > (after[row.turnIndex - 1] ?? 0)
+        )
+    );
+    assertExists(healedRow, "a turn after the first heals somebody");
+    const healedNames = [...restored]
+        .filter(([, after]) =>
+            (after[healedRow.turnIndex] ?? 0) > (after[healedRow.turnIndex - 1] ?? 0)
+        )
+        .map(([combatantId]) => fight.view.roster.byId.get(combatantId)?.name ?? "");
+    const healParts = healedRow.parts
+        .filter((turnPart) => turnPart.tone === TURN_PART_TONE.heal)
+        .map((turnPart) => turnPart.text)
+        .join(" ");
+    for (const name of healedNames) {
+        assertStringIncludes(healParts, `${name} +`, "the healed is named in health's ink");
+    }
+});
+
+Deno.test("a row's card tells the whole turn, and the readout says it on one line", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const details = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns });
+    const log = details.blocks[0]?.turnLog ?? [];
+    const crowded = log.find((row) => row.parts.length > 7);
+    assertExists(crowded, "a turn moves more than a row's width holds");
+    const taken = fight.course.totalsByFigure[COURSE_FIGURE.damageTaken];
+    const turnIndex = crowded.turnIndex;
+    const hurt = [...taken]
+        .filter(([, after]) => (after[turnIndex] ?? 0) > (after[turnIndex - 1] ?? 0))
+        .map(([combatantId]) => fight.view.roster.byId.get(combatantId)?.name ?? "");
+    const line = crowded.tip.find((tipLine) => tipLine.startsWith(`${DETAILS_WORDS.taken}:`));
+    assertExists(line, "the card has a line for damage taken");
+    for (const name of hurt) assertStringIncludes(line, name, "naming everybody hurt");
+    for (const row of log) {
+        assertStrictEquals(
+            details.readouts.get(row.turnIndex),
+            row.tip.join(" · "),
+            `#${row.turnIndex + 1}: the readout is the card on one line`,
+        );
+    }
 });
 
 Deno.test("the ranking says which way it sorts, and the course says it follows the pointer", () => {

@@ -87,6 +87,8 @@ nowhere: the pair is what proves the tint keeps every hue readable.
 | `caveat`         | `#6bb5ff` | A figure answering a narrower question than its label.                                    |
 | `defect`         | `#ed78ff` | What the panel itself could not do.                                                       |
 | `details`        | `#f5e050` | The chart on the bar, where a press opens a fight's details, and in them the turn pinned. |
+| `damage`         | `#ff3f5f` | In the details window's log of turns alone: what a turn took off somebody.                |
+| `heal`           | `#78e878` | And beside it, what a turn gave back.                                                     |
 | `SIGNAL.unknown` | `#9299a0` | Desaturated on purpose: unknown is the absence of a category.                             |
 
 `ours` and `theirs` are **not** green-good and red-bad: they are two sides, and the panel takes no
@@ -115,6 +117,12 @@ measured the same way off `src/ui/panel-palette.ts` on 2026-10-07. `details`, th
 104.9 from its nearest, `theirs`, and clears 12.5:1 on the bar, measured on 2026-12-08. That is a
 rule and not a happy result: an exemption by where a colour stands — one in a bar, the other beside
 a figure — is held by nothing, so none is granted.
+
+`damage` and `heal` are the one place a hue says **what happened** rather than who somebody is: the
+log of turns is read for which turn hurt and which mended, and every figure in it still carries its
+sign and its glyph (ADR 0065). Measured on 2026-12-10 the same way, `damage` stands 76.0 from its
+nearest, the `p` profession, and `heal` 92.3 from its nearest, `SIGNAL.unknown`; on the log's own
+rows they clear 4.64:1 and 10.31:1 at worst, on the chosen row's `track`.
 
 ### The palette
 

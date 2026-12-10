@@ -37,6 +37,16 @@ export interface PanelElement {
     textContent: string;
     /** Where the list is scrolled to, which `src/ui/panel-element.ts` reads and writes. */
     scrollTop: number;
+    /**
+     * Where an element is laid out and how big, read and never written: what brings the pinned
+     * turn into view and places the card over a turn reads them, in place of `scrollIntoView`,
+     * which answers a promise since Chrome 150 (S13).
+     */
+    readonly offsetLeft: number;
+    readonly offsetTop: number;
+    readonly offsetWidth: number;
+    readonly offsetHeight: number;
+    readonly clientHeight: number;
     append(child: PanelElement): void;
     replaceWith(replacement: PanelElement): void;
     /** How the list swaps its rows without being replaced; `src/ui/panel-element.ts` says why. */

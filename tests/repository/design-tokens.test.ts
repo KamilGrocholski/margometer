@@ -145,6 +145,8 @@ function readTokensSpent(): Record<string, readonly string[]> {
         caveat: [formatColour(SIGNAL.caveat)],
         defect: [formatColour(SIGNAL.defect)],
         details: [formatColour(SIGNAL.details)],
+        damage: [formatColour(SIGNAL.damage)],
+        heal: [formatColour(SIGNAL.heal)],
         "SIGNAL.unknown": [formatColour(SIGNAL.unknown)],
         spaceHalf: [`${SPACE_PIXELS.half}px`],
         spaceSmall: [`${SPACE_PIXELS.small}px`],

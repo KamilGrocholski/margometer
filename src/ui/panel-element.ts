@@ -91,7 +91,10 @@ import {
     DETAILS_FOCUS,
     FOCUS_ROLE,
     type FocusRole,
+    PLACE,
     ROWS_VARIABLE,
+    TIP_VARIABLES,
+    TURN_PART_CLASSES,
     TYPE_TOKENS,
 } from "./panel-look.ts";
 import { type Colour, formatColour, lookupColourForProfession, SIGNAL } from "./panel-palette.ts";
@@ -281,6 +284,34 @@ interface DetailsFocusRegister {
     sectionsByFigure: Map<string, PanelElement[]>;
     /** The main column and the inspector, whose places a redraw of the same tab keeps. */
     scrolled: PanelElement[];
+    /** The log's row of the turn pinned, which a pin moved brings into view. */
+    pinnedRow: { element: PanelElement; turnIndex: number } | null;
+    /** What each row of the log tells in its card, by its turn. */
+    tipsByTurn: Map<number, readonly string[]>;
+    /** Each row's parts and the cell counting those past its edge, measured once it is laid out. */
+    logParts: { parts: PanelElement; more: PanelElement }[];
+}
+
+/** The card over a row of the log, and the turn it is telling, held between frames. */
+interface DetailsTip {
+    element: PanelElement;
+    turnIndex: number | null;
+}
+
+/** A box as the page laid it out: where it starts across and down, and how big it is. */
+export interface LaidOutBox {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+}
+
+/** Where the card over a turn stands, and which way it is turned off the pointer, in its own size. */
+export interface TipPlace {
+    left: number;
+    top: number;
+    shiftAcrossPercent: number;
+    shiftDownPercent: number;
 }
 
 /** What the details window is centred on, held between frames and written with none. */
@@ -880,6 +911,7 @@ const CARD_CUT_PARTS_MAXIMUM = 6;
 const FILL_PLACES = 1;
 /** A mark of the details window, to a hundredth: a tenth of its widest track is past a pixel. */
 const DETAILS_PLACES = 2;
+const PERCENT_WHOLE = 100;
 /** What a window centred on something says it is. */
 const DETAILS_FOCUS_ON = "on";
 const DETAILS_CLOSE_MARK = "×";
@@ -1165,8 +1197,14 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
     const detailsWindow = renderElement(document, "div", `${CLASS.details} ${CLASS.detailsHidden}`);
     let detailsBody = renderSlot(document);
     const detailsReadout = renderText(document, "div", CLASS.detailsReadout, "");
+    const detailsTip: DetailsTip = {
+        element: renderElement(document, "div", CLASS.detailsTip),
+        turnIndex: null,
+    };
+    let detailsPinnedDrawn: number | null = null;
     detailsWindow.append(detailsBody);
     detailsWindow.append(detailsReadout);
+    detailsWindow.append(detailsTip.element);
     let detailsReadouts: ReadonlyMap<number, string> = new Map();
     let detailsReadoutIdle = "";
     let detailsDrawn: DetailsContent | DetailsAbsence | null = null;
@@ -1261,6 +1299,10 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
             const turnIndex = parseInteger(target.getAttribute(DETAILS_MARK.turn) ?? "");
             const said = turnIndex === null ? undefined : detailsReadouts.get(turnIndex);
             detailsReadout.textContent = said ?? detailsReadoutIdle;
+            renderDetailsTip(document, detailsTip, detailsHover.register, detailsWindow, target, {
+                x: event.clientX ?? 0,
+                y: event.clientY,
+            });
             renderDetailsHover(detailsHover, detailsWindow, target);
             // On a chart that follows the pointer, the turn under it is pinned with no press.
             if (target.getAttribute(DETAILS_MARK.follow) === null) followed = null;
@@ -1295,6 +1337,10 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
             // Out of the details window, it stands on what was pinned in it again.
             if (!detailsWindow.contains(towards)) {
                 renderDetailsHover(detailsHover, detailsWindow, null);
+                renderDetailsTip(document, detailsTip, detailsHover.register, detailsWindow, null, {
+                    x: 0,
+                    y: 0,
+                });
             }
             // A press carried out of the panel is let go of where the root never hears it, and a
             // release brought back in by another press would answer the first.
@@ -1525,12 +1571,53 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
                 detailsHover.focusKey = "";
                 detailsHover.focused = [];
                 renderDetailsHover(detailsHover, detailsWindow, null);
+                // The rows the card was telling are gone, and the next move says what stands.
+                renderDetailsTip(document, detailsTip, register, detailsWindow, null, {
+                    x: 0,
+                    y: 0,
+                });
             }
-            if (!isSameTab) return;
-            for (const [index, scrolled] of register.scrolled.entries()) {
-                const top = tops[index];
-                if (top === undefined) continue;
-                scrolled.scrollTop = top;
+            if (isSameTab) {
+                for (const [index, scrolled] of register.scrolled.entries()) {
+                    const top = tops[index];
+                    if (top === undefined) continue;
+                    scrolled.scrollTop = top;
+                }
+            }
+            // Keep each row of the log to the parts it holds whole, and count the rest at its end.
+            for (const { parts, more } of register.logParts) {
+                const drawn = Array.from(parts.children);
+                const shown = calculatePartsShown(
+                    drawn.map((cell) => cell.offsetLeft + cell.offsetWidth),
+                    parts.offsetLeft + parts.offsetWidth,
+                );
+                for (const cell of drawn.slice(shown)) {
+                    cell.className = `${cell.className} ${CLASS.detailsLogHidden}`;
+                }
+                const hidden = drawn.length - shown;
+                more.textContent = hidden > 0 ? `+${hidden} ${DETAILS_WORDS.more}` : "";
+            }
+            // Bring the log's pinned row whole into view, where the pin moved or the tab opened on
+            // it: a row pressed in view stays where it is, and a pin from the line above scrolls.
+            {
+                const pinnedRow = register.pinnedRow;
+                const pinnedBefore = detailsPinnedDrawn;
+                detailsPinnedDrawn = pinnedRow?.turnIndex ?? null;
+                if (pinnedRow === null) return;
+                if (isSameTab) {
+                    if (pinnedRow.turnIndex === pinnedBefore) return;
+                }
+                const main = register.scrolled[0];
+                if (main === undefined) return;
+                main.scrollTop = calculateTopShowingRow(
+                    { left: 0, top: main.scrollTop, width: 0, height: main.clientHeight },
+                    {
+                        left: 0,
+                        top: pinnedRow.element.offsetTop,
+                        width: 0,
+                        height: pinnedRow.element.offsetHeight,
+                    },
+                );
             }
         });
     return { element: host, render: renderScreen, renderWaiting, renderHelper, renderDetails };
@@ -1790,6 +1877,44 @@ function renderDetailsBlock(
         }
         element.append(list);
     }
+    if (block.turnLog.length > 0) {
+        // Draw the log: a row a turn, its cells in columns, then each part in its own ink.
+        const log = renderElement(document, "div", CLASS.detailsLog);
+        for (const row of block.turnLog) {
+            const chosen = row.isChosen ? ` ${CLASS.detailsChosen}` : "";
+            const lost = row.isLost ? ` ${CLASS.detailsLogLost}` : "";
+            const line = renderElement(document, "div", `${CLASS.detailsLogRow}${chosen}${lost}`);
+            line.setAttribute(STYLE_ATTRIBUTE, `border-left-color:${formatColour(row.colour)}`);
+            const parts = renderElement(document, "span", CLASS.detailsLogParts);
+            const more = renderText(document, "span", CLASS.detailsLogMore, "");
+            const cells = [
+                renderText(document, "span", CLASS.detailsLogOpener, row.opener),
+                renderText(document, "span", CLASS.detailsLogOwn, row.ownTurn),
+                renderText(document, "span", CLASS.detailsLogWhat, row.what),
+                parts,
+                more,
+            ];
+            for (const cell of cells) line.append(cell);
+            const marked = [line, ...cells];
+            for (const turnPart of row.parts) {
+                const said = renderText(
+                    document,
+                    "span",
+                    TURN_PART_CLASSES[turnPart.tone],
+                    turnPart.text,
+                );
+                parts.append(said);
+                marked.push(said);
+            }
+            register.logParts.push({ parts, more });
+            setRowMarks(marked, DETAILS_MARK.turn, `${row.turnIndex}`);
+            setRowMarks(marked, DETAILS_MARK.tip, `${row.turnIndex}`);
+            register.tipsByTurn.set(row.turnIndex, row.tip);
+            if (row.isChosen) register.pinnedRow = { element: line, turnIndex: row.turnIndex };
+            log.append(line);
+        }
+        element.append(log);
+    }
     if (block.legend.length > 0) {
         const legend = renderElement(document, "div", CLASS.detailsLegend);
         for (const legendEntry of block.legend) {
@@ -1999,6 +2124,9 @@ function createDetailsFocusRegister(): DetailsFocusRegister {
         turnsByIndex: new Map(),
         sectionsByFigure: new Map(),
         scrolled: [],
+        pinnedRow: null,
+        tipsByTurn: new Map(),
+        logParts: [],
     };
 }
 
@@ -2096,6 +2224,48 @@ function renderDetailsFocus(
     window.setAttribute(DETAILS_FOCUS.window, focused.length > 0 ? DETAILS_FOCUS_ON : "");
     hover.focused = focused;
     hover.focusKey = focusKey;
+}
+
+/**
+ * Show the card telling the turn of the log's row under the pointer, beside the pointer, or hide
+ * it over anything else, and where the pointer is over nothing.
+ */
+function renderDetailsTip(
+    document: PanelDocument,
+    tip: DetailsTip,
+    register: DetailsFocusRegister,
+    window: PanelElement,
+    target: PanelTarget | null,
+    pointer: Readonly<{ x: number; y: number }>,
+): void {
+    // A text node or the root itself has nothing to read a mark off, as for a card.
+    const stated = typeof target?.getAttribute === "function"
+        ? target.getAttribute(DETAILS_MARK.tip)
+        : null;
+    const turnIndex = parseInteger(stated ?? "") ?? -1;
+    const lines = register.tipsByTurn.get(turnIndex);
+    if (lines === undefined) {
+        tip.element.className = CLASS.detailsTip;
+        tip.turnIndex = null;
+        return;
+    }
+    if (tip.turnIndex !== turnIndex) {
+        tip.element.replaceChildren(...lines.map((line) => renderText(document, "div", "", line)));
+        tip.turnIndex = turnIndex;
+    }
+    const place = calculateTipPlace(pointer, {
+        left: window.offsetLeft,
+        top: window.offsetTop,
+        width: window.offsetWidth,
+        height: window.offsetHeight,
+    });
+    tip.element.setAttribute(
+        STYLE_ATTRIBUTE,
+        `left:${place.left}px;top:${place.top}px;` +
+            `${TIP_VARIABLES.across}:${place.shiftAcrossPercent}%;` +
+            `${TIP_VARIABLES.down}:${place.shiftDownPercent}%`,
+    );
+    tip.element.className = `${CLASS.detailsTip} ${CLASS.detailsTipShown}`;
 }
 
 /** Show the inspector's ranking by one figure, and keep the others it holds hidden. */
@@ -5610,6 +5780,49 @@ export function createScrollMemo(): ScrollMemo {
             const oldest = topByName.keys().next();
             if (!oldest.done) topByName.delete(oldest.value);
         },
+    };
+}
+
+/**
+ * Where a column scrolled to `view.top` stands once a row in it is whole in view: unmoved where it
+ * already is, or moved by the least that brings it in, as `scrollIntoView` places with `nearest`.
+ * A row taller than the column shows its top.
+ */
+export function calculateTopShowingRow(
+    view: Readonly<LaidOutBox>,
+    row: Readonly<LaidOutBox>,
+): number {
+    if (row.top < view.top) return row.top;
+    const rowBottom = row.top + row.height;
+    if (rowBottom <= view.top + view.height) return view.top;
+    return Math.min(row.top, rowBottom - view.height);
+}
+
+/**
+ * How many of a row's parts stand whole inside its edge, counted from the first: a part past it
+ * hides the ones after it too, so the row never skips one to show a later.
+ */
+export function calculatePartsShown(rights: readonly number[], edge: number): number {
+    const shown = rights.findIndex((right) => right > edge);
+    return shown === -1 ? rights.length : shown;
+}
+
+/**
+ * The card over a turn stands off the pointer by twice the panel's inset, turned toward the
+ * window's middle on both axes, so at an edge it opens inward rather than past the window.
+ */
+export function calculateTipPlace(
+    pointer: Readonly<{ x: number; y: number }>,
+    window: Readonly<LaidOutBox>,
+): TipPlace {
+    const gap = 2 * PLACE.insetPixels;
+    const isRightward = pointer.x < window.left + window.width / 2;
+    const isDownward = pointer.y < window.top + window.height / 2;
+    return {
+        left: Math.round(isRightward ? pointer.x + gap : pointer.x - gap),
+        top: Math.round(isDownward ? pointer.y + gap : pointer.y - gap),
+        shiftAcrossPercent: isRightward ? 0 : -PERCENT_WHOLE,
+        shiftDownPercent: isDownward ? 0 : -PERCENT_WHOLE,
     };
 }
 

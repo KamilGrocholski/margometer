@@ -5,7 +5,13 @@
  * pinned again. The ranking's rows hold one line whatever turn is pinned, so none of it moves.
  */
 
-import { assert, assertExists, assertNotStrictEquals, assertStrictEquals } from "@std/assert";
+import {
+    assert,
+    assertEquals,
+    assertExists,
+    assertNotStrictEquals,
+    assertStrictEquals,
+} from "@std/assert";
 import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
@@ -21,7 +27,13 @@ import {
     INSPECTED,
     presentDetails,
 } from "#/src/ui/panel-details.ts";
-import { CLASS, DETAILS_FOCUS, FOCUS_ROLE } from "#/src/ui/panel-look.ts";
+import type { PanelDocument } from "#/src/ui/panel-document.ts";
+import {
+    calculatePartsShown,
+    calculateTipPlace,
+    calculateTopShowingRow,
+} from "#/src/ui/panel-element.ts";
+import { CLASS, DETAILS_FOCUS, FOCUS_ROLE, PLACE, TURN_PART_CLASSES } from "#/src/ui/panel-look.ts";
 import { SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
 import { DETAILS_WORDS } from "#/src/ui/panel-words.ts";
 import {
@@ -52,6 +64,13 @@ const RANKING: DetailsChoice = {
 const MOVE = "pointermove";
 const LEAVE = "pointerout";
 const SOMEWHERE = 100;
+/** How many parts the narrow document's row holds whole, and how wide each part stands in it. */
+const NARROW_PARTS = 2;
+const NARROW_PART_PIXELS = 100;
+/** How far down each element of the laid-out document stands from the one drawn before it. */
+const ROW_PITCH_PIXELS = 10;
+/** How tall every scrolling column of it is: a few rows of a duel's log. */
+const VIEW_HEIGHT_PIXELS = 50;
 
 Deno.test("a person pointed at is centred on, and whoever else is drawn is not", () => {
     const fight = readDetailsFight(DUEL);
@@ -197,4 +216,199 @@ Deno.test("what a turn added stands before its figure, on the figure's own line"
     }
     const added = cells.filter((cell) => (cell.children[0]?.textContent ?? "").length > 0);
     assert(added.length > 0, "and the turn added something somewhere");
+});
+
+Deno.test("a row of the log pointed at shows its whole turn on a card, and nothing else does", () => {
+    const fight = readDetailsFight(DUEL);
+    const choice = { ...RANKING, tab: DETAILS_TAB.turns };
+    const { host, elements } = renderDetailsWindow(fight, choice);
+    const log = presentDetails(fight, choice).blocks[0]?.turnLog ?? [];
+    const told = log.find((row) => row.tip.length > 1);
+    assertExists(told, "a turn of the duel moved something");
+    const row = elements.find((element) =>
+        element.className.startsWith(CLASS.detailsLogRow) &&
+        element.attributes.get(DETAILS_MARK.tip) === `${told.turnIndex}`
+    );
+    assertExists(row, "the log draws the turn's row");
+    const tip = lookupTip(elements);
+    assertStrictEquals(tip.className, CLASS.detailsTip, "hidden before anything is pointed at");
+
+    pointAtElement(host, MOVE, row.children[0] ?? row, SOMEWHERE);
+    assertStrictEquals(tip.className, `${CLASS.detailsTip} ${CLASS.detailsTipShown}`, "shown");
+    assertEquals(tip.children.map((line) => line.textContent), [...told.tip], "the whole turn");
+
+    pointAtElement(host, MOVE, lookupWindow(elements), SOMEWHERE);
+    assertStrictEquals(tip.className, CLASS.detailsTip, "hidden off the log's rows");
+    pointAtElement(host, MOVE, row, SOMEWHERE);
+    pointAtElement(host, LEAVE, row, SOMEWHERE, null);
+    assertStrictEquals(tip.className, CLASS.detailsTip, "and out of the window");
+});
+
+function lookupTip(elements: readonly FakeElement[]): FakeElement {
+    const tip = elements.find((element) => element.className.startsWith(CLASS.detailsTip));
+    assertExists(tip, "the window holds its card");
+    return tip;
+}
+
+Deno.test("a pin that moves brings its row into view, and a redraw on the same pin leaves the place", () => {
+    const fight = readDetailsFight(DUEL);
+    const panel = initTestView(composeLaidOutDocument());
+    const host = panel.element as FakeElement;
+    const lastIndex = fight.fightTurns.turns.length - 1;
+    const pinned = { ...RANKING, tab: DETAILS_TAB.turns, turnIndex: lastIndex };
+    panel.renderDetails(presentDetails(fight, pinned));
+    const opened = lookupLaidOut(host);
+    assert(opened.row.offsetTop > VIEW_HEIGHT_PIXELS, "the last turn's row is laid out below");
+    assertStrictEquals(
+        opened.main.scrollTop,
+        opened.row.offsetTop + ROW_PITCH_PIXELS - VIEW_HEIGHT_PIXELS,
+        "the tab opens with the pinned row whole at the bottom",
+    );
+
+    opened.main.scrollTop = 0;
+    panel.renderDetails(presentDetails(fight, { ...pinned, side: SIDE_CHOICE.reader }));
+    assertStrictEquals(
+        lookupLaidOut(host).main.scrollTop,
+        0,
+        "the same pin keeps the reader's place",
+    );
+
+    panel.renderDetails(presentDetails(fight, { ...pinned, turnIndex: lastIndex - 1 }));
+    const moved = lookupLaidOut(host);
+    assertStrictEquals(
+        moved.main.scrollTop,
+        moved.row.offsetTop + ROW_PITCH_PIXELS - VIEW_HEIGHT_PIXELS,
+        "a pin moved scrolls to its row",
+    );
+});
+
+/** A document that lays every element out a pitch under the one drawn before it. */
+function composeLaidOutDocument(): PanelDocument {
+    const document = composeFakeDocument();
+    let drawnCount = 0;
+    return {
+        createElement(tag: string): FakeElement {
+            const created = document.createElement(tag) as FakeElement;
+            drawnCount += 1;
+            created.offsetTop = drawnCount * ROW_PITCH_PIXELS;
+            created.offsetHeight = ROW_PITCH_PIXELS;
+            created.clientHeight = VIEW_HEIGHT_PIXELS;
+            return created;
+        },
+    };
+}
+
+function lookupLaidOut(host: FakeElement): { main: FakeElement; row: FakeElement } {
+    const elements = getElementsWithin(host);
+    const main = elements.find((element) => element.className === CLASS.detailsMain);
+    assertExists(main, "the window draws its main column");
+    const row = elements.find((element) =>
+        element.className.startsWith(CLASS.detailsLogRow) &&
+        element.className.includes(CLASS.detailsChosen)
+    );
+    assertExists(row, "the log draws the pinned row");
+    return { main, row };
+}
+
+Deno.test("a row of the log keeps the parts it holds whole, and counts the rest at its end", () => {
+    const fight = readDetailsFight(DUEL);
+    const panel = initTestView(composeNarrowDocument());
+    const host = panel.element as FakeElement;
+    const choice = { ...RANKING, tab: DETAILS_TAB.turns };
+    panel.renderDetails(presentDetails(fight, choice));
+    const log = presentDetails(fight, choice).blocks[0]?.turnLog ?? [];
+    const elements = getElementsWithin(host);
+    const rows = elements.filter((element) => element.className.startsWith(CLASS.detailsLogRow));
+    assertStrictEquals(rows.length, log.length, "a row a turn");
+    let crowded = 0;
+    for (const [place, row] of rows.entries()) {
+        const parts = row.children.find((cell) => cell.className === CLASS.detailsLogParts);
+        const more = row.children.find((cell) => cell.className === CLASS.detailsLogMore);
+        assertExists(parts, "the row draws its parts");
+        assertExists(more, "and the cell counting what it has no room for");
+        const whole = log[place]?.parts.length ?? 0;
+        const hidden = parts.children.filter((cell) =>
+            cell.className.endsWith(CLASS.detailsLogHidden)
+        );
+        assertStrictEquals(hidden.length, Math.max(0, whole - NARROW_PARTS), `#${place + 1}`);
+        assertStrictEquals(
+            more.textContent,
+            whole > NARROW_PARTS ? `+${whole - NARROW_PARTS} ${DETAILS_WORDS.more}` : "",
+            `#${place + 1}: the count says how many`,
+        );
+        if (whole > NARROW_PARTS) crowded += 1;
+    }
+    assert(crowded > 0, "a turn of the duel runs past the narrow row");
+});
+
+/** A document whose every part of the log is laid out side by side, a few to a row's room. */
+function composeNarrowDocument(): PanelDocument {
+    const document = composeFakeDocument();
+    return {
+        createElement(tag: string): FakeElement {
+            const created = document.createElement(tag) as FakeElement;
+            const isPart = () => Object.values(TURN_PART_CLASSES).includes(created.className);
+            Object.defineProperty(created, "offsetWidth", {
+                get: () => {
+                    if (created.className === CLASS.detailsLogParts) {
+                        return NARROW_PARTS * NARROW_PART_PIXELS + NARROW_PART_PIXELS / 2;
+                    }
+                    return isPart() ? NARROW_PART_PIXELS : 0;
+                },
+            });
+            Object.defineProperty(created, "offsetLeft", {
+                get: () =>
+                    isPart() ? lookupPlace(document.created, created) * NARROW_PART_PIXELS : 0,
+            });
+            return created;
+        },
+    };
+}
+
+/** Where a part stands among its row's parts, counted from none. */
+function lookupPlace(created: readonly FakeElement[], turnPart: FakeElement): number {
+    const row = created.find((element) => element.children.includes(turnPart));
+    assertExists(row, "a part is drawn inside its row's parts");
+    return row.children.indexOf(turnPart);
+}
+
+Deno.test("a row shows its parts up to the first past its edge, and a part on the edge is whole", () => {
+    assertStrictEquals(calculatePartsShown([100, 200, 300], 300), 3, "on the edge, whole");
+    assertStrictEquals(calculatePartsShown([100, 200, 301], 300), 2, "a pixel past, hidden");
+    assertStrictEquals(calculatePartsShown([100, 301, 200], 300), 1, "and every one after it");
+    assertStrictEquals(calculatePartsShown([], 300), 0, "none drawn, none shown");
+});
+
+Deno.test("a row is brought into view by the least, and one whole in view is not moved", () => {
+    const view = { left: 0, top: 100, width: 0, height: 50 };
+    const rowAt = (top: number) => ({ left: 0, top, width: 0, height: 10 });
+    assertStrictEquals(calculateTopShowingRow(view, rowAt(100)), 100, "on the top edge, unmoved");
+    assertStrictEquals(calculateTopShowingRow(view, rowAt(99)), 99, "a pixel above, up by one");
+    assertStrictEquals(
+        calculateTopShowingRow(view, rowAt(140)),
+        100,
+        "on the bottom edge, unmoved",
+    );
+    assertStrictEquals(calculateTopShowingRow(view, rowAt(141)), 101, "a pixel below, down by one");
+    const tall = { left: 0, top: 120, width: 0, height: 80 };
+    assertStrictEquals(calculateTopShowingRow(view, tall), 120, "a taller row shows its top");
+});
+
+Deno.test("the card stands off the pointer toward the window's middle on both axes", () => {
+    const window = { left: 100, top: 50, width: 400, height: 200 };
+    const gap = 2 * PLACE.insetPixels;
+    const upperLeft = calculateTipPlace({ x: 299, y: 149 }, window);
+    assertEquals(upperLeft, {
+        left: 299 + gap,
+        top: 149 + gap,
+        shiftAcrossPercent: 0,
+        shiftDownPercent: 0,
+    });
+    const middle = calculateTipPlace({ x: 300, y: 150 }, window);
+    assertEquals(middle, {
+        left: 300 - gap,
+        top: 150 - gap,
+        shiftAcrossPercent: -100,
+        shiftDownPercent: -100,
+    }, "from the middle on, it turns back");
 });

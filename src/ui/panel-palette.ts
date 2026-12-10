@@ -21,6 +21,9 @@ export const SIGNAL = {
     unknown: [0x92, 0x99, 0xa0],
     /** The way into a kept fight's details window, and nothing else (ADR 0060). */
     details: [0xf5, 0xe0, 0x50],
+    /** What a turn took off somebody and what it gave back, in the turns' log alone (ADR 0065). */
+    damage: [0xff, 0x3f, 0x5f],
+    heal: [0x78, 0xe8, 0x78],
 } as const;
 
 const HEX_BASE = 16;

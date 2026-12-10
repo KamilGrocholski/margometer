@@ -176,7 +176,12 @@ const SHEET_DEPARTURES: readonly SheetDeparture[] = [
     // A window sized by its corner: its width and its body's height are the reader's, a sized
     // panel stands past the share of the window, and its list takes the room it is given. And the
     // chart on the bar has a colour of its own (ADR 0060).
-    { develop: ":host", here: ":host", moved: ["max-height", "--MargoMeter-details"] },
+    // And the log of turns says what a turn took and gave in two more (ADR 0065).
+    {
+        develop: ":host",
+        here: ":host",
+        moved: ["max-height", "--MargoMeter-details", "--MargoMeter-damage", "--MargoMeter-heal"],
+    },
     { develop: ".MargoMeter-titlebar", here: ".MargoMeter-titlebar", moved: ["width", "padding"] },
     { develop: ".meter", here: ".meter", moved: ["width", "position", "min-height"] },
     { develop: ".meter>.list", here: ".meter>.list", moved: ["flex", "min-height"] },
@@ -319,6 +324,9 @@ const INK_GROUNDS: Record<string, readonly string[]> = {
     caveat: ["surface", "raised", "track"],
     // The chart on the bar, on the control's own ground (ADR 0060).
     details: ["surface"],
+    // A part of the log of turns, on its row and on the pinned row's ground (ADR 0065).
+    damage: ["raised", "track"],
+    heal: ["raised", "track"],
     // A section's heading over the list, and a run's on a card.
     heading: ["surface", "raised"],
     // The defects block in the panel body, a kept fight's mark on its shelf row, and the note on

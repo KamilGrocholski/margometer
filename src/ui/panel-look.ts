@@ -19,7 +19,13 @@ import {
 } from "./panel-choice.ts";
 import { type Colour, formatColour, SIGNAL } from "./panel-palette.ts";
 import { RANKING_ROWS } from "./panel-content.ts";
-import { MARK_SHAPE, MARK_TONE, type MarkShape, type MarkTone } from "./panel-details.ts";
+import {
+    MARK_SHAPE,
+    MARK_TONE,
+    type MarkShape,
+    type MarkTone,
+    type TurnPartTone,
+} from "./panel-details.ts";
 
 /**
  * What follows the type: every length the sheet and the panel spend that a step of type moves.
@@ -296,6 +302,24 @@ export const CLASS = {
     detailsTableCell: "details-table-cell",
     detailsAdded: "details-added",
     detailsFallen: "details-fallen",
+    /** The log of turns: a row a turn, its cells, and what its parts say happened. */
+    detailsLog: "details-log",
+    detailsLogRow: "details-log-row",
+    detailsLogLost: "details-log-lost",
+    detailsLogOpener: "details-log-opener",
+    detailsLogOwn: "details-log-own",
+    detailsLogWhat: "details-log-what",
+    detailsLogParts: "details-log-parts",
+    detailsLogMore: "details-log-more",
+    /** A part of a log row past its edge, which the row's count says instead. */
+    detailsLogHidden: "details-log-hidden",
+    detailsPartDamage: "details-part-damage",
+    detailsPartHeal: "details-part-heal",
+    detailsPartCritical: "details-part-critical",
+    detailsPartDeath: "details-part-death",
+    /** The card over a row of the log, telling the whole turn, and the class that shows it. */
+    detailsTip: "details-tip",
+    detailsTipShown: "details-tip-shown",
     /** A ranking the inspector keeps for a figure nobody points at. */
     detailsSectionHidden: "details-section-hidden",
 } as const;
@@ -355,6 +379,8 @@ export const LAYER = {
     /** The details window stands over both windows and under the card a hint opens over it. */
     details: "3",
     card: "4",
+    /** Inside the details window, over its chart's marks and pins. */
+    tip: "4",
 } as const;
 
 /**
@@ -443,6 +469,22 @@ const BAR_TINT = 0.55;
  */
 const TABLE_CELL_WIDTH_LETTERS = 12;
 /**
+ * The log's cells around its parts, in letters of the body type, so the parts start in a column:
+ * `jej tura 37` wants six, and so does `+12 więcej`. Measured at 13px in Chrome 154 over Amaimon
+ * (2026-12-10), they leave the parts 478px of a 1360px window, where one part runs to 179px.
+ */
+const LOG_OPENER_WIDTH_LETTERS = 13;
+const LOG_OWN_WIDTH_LETTERS = 6;
+const LOG_WHAT_WIDTH_LETTERS = 13;
+const LOG_MORE_WIDTH_LETTERS = 6;
+/** The class a part of a log row wears for what it says happened. */
+export const TURN_PART_CLASSES: Readonly<Record<TurnPartTone, string>> = {
+    damage: CLASS.detailsPartDamage,
+    heal: CLASS.detailsPartHeal,
+    critical: CLASS.detailsPartCritical,
+    death: CLASS.detailsPartDeath,
+};
+/**
  * How high a lost turn stands, against a taken one's whole band and half-row tick: low enough that
  * the stub reads as a turn that did not happen in a column a few pixels wide.
  */
@@ -478,6 +520,11 @@ const CHANNEL_EXPONENT = 2.4;
 const LUMINANCE_OFFSET = 0.05;
 
 const VARIABLE_PREFIX = "--MargoMeter-";
+/** How far the card over a turn is turned back off the pointer, in its own size, across and down. */
+export const TIP_VARIABLES = {
+    across: `${VARIABLE_PREFIX}tip-across`,
+    down: `${VARIABLE_PREFIX}tip-down`,
+} as const;
 /** What a list stands at where it writes no rows of its own: the ranking's height. */
 const ROWS_BY_DEFAULT = RANKING_ROWS;
 const FONT_STACK = "system-ui, sans-serif";
@@ -900,6 +947,8 @@ function composeVariables(tokens: TypeTokens): string {
         composeVariable("caveat", formatColour(SIGNAL.caveat)),
         composeVariable("defect", formatColour(SIGNAL.defect)),
         composeVariable("details", formatColour(SIGNAL.details)),
+        composeVariable("damage", formatColour(SIGNAL.damage)),
+        composeVariable("heal", formatColour(SIGNAL.heal)),
         composeVariable("ours", formatColour(SIGNAL.ours)),
         composeVariable("theirs", formatColour(SIGNAL.theirs)),
         composeVariable("nobody", formatColour(SIGNAL.unknown)),
@@ -1460,9 +1509,14 @@ function composeHelperRules(tokens: TypeTokens): string {
  * says how. A mark prints no word, so a fill dimmed is no ink dimmed.
  */
 function composeDetailsRules(tokens: TypeTokens): string {
-    const [text, quiet, suspect, details] = ["text", "quiet", "suspect", "details"].map((name) =>
-        `var(${VARIABLE_PREFIX}${name})`
-    );
+    const [text, quiet, suspect, details, damage, heal] = [
+        "text",
+        "quiet",
+        "suspect",
+        "details",
+        "damage",
+        "heal",
+    ].map((name) => `var(${VARIABLE_PREFIX}${name})`);
     const [surface, raised, track, border] = ["surface", "raised", "track", "border"].map((name) =>
         `var(${VARIABLE_PREFIX}${name})`
     );
@@ -1534,7 +1588,8 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsBody}{flex:1 1 auto;min-height:0;display:flex;}` +
         `.${CLASS.detailsMain},.${CLASS.detailsInspector}{min-height:0;overflow-y:auto;` +
         `overscroll-behavior:contain;box-sizing:border-box;padding:${region};}` +
-        `.${CLASS.detailsMain}{flex:1 1 auto;min-width:0;}` +
+        // The column the log's rows stand in, so a row's offset is read against it.
+        `.${CLASS.detailsMain}{flex:1 1 auto;min-width:0;position:relative;}` +
         `.${CLASS.detailsInspector}{flex:none;width:${tokens.inspectorWidthPixels}px;` +
         `scrollbar-width:none;overflow-x:hidden;` +
         `border-left:${rule};background:${raised};}` +
@@ -1664,6 +1719,41 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsTableCell}.${CLASS.detailsChosen}{font-weight:600;}` +
         `.${CLASS.detailsTableHead} .${CLASS.detailsChosen}{color:${text};}` +
         `.${CLASS.detailsAdded}{font-size:${tokens.fontSmallPixels}px;color:${details};}` +
+        `.${CLASS.detailsLog}{display:flex;flex-direction:column;gap:${half};}` +
+        `.${CLASS.detailsLogRow}{display:flex;align-items:center;gap:${wide};` +
+        `min-height:${rowHeight};padding:0 ${small};white-space:nowrap;overflow:hidden;` +
+        `border-left:${ROW_SIDE_WIDTH_PIXELS}px solid ${border};background:${raised};` +
+        `border-radius:${radiusSmall};cursor:pointer;}` +
+        `.${CLASS.detailsLogRow}:hover{background:${track};}` +
+        `.${CLASS.detailsLogRow}.${CLASS.detailsChosen}{background:${track};` +
+        `box-shadow:inset 0 0 0 ${RULE_WIDTH_PIXELS}px ${details};}` +
+        // A lost turn's edge is broken, as its stub on the line is short: no ink of its own.
+        `.${CLASS.detailsLogLost}{border-left:${ROW_SIDE_WIDTH_PIXELS}px dashed ${border};}` +
+        `.${CLASS.detailsLogLost} .${CLASS.detailsLogWhat}{color:${quiet};font-style:italic;}` +
+        `.${CLASS.detailsLogLost} .${CLASS.detailsLogWhat}::before{content:"\\2298  ";}` +
+        `.${CLASS.detailsLogRow}>*{flex:none;overflow:hidden;text-overflow:ellipsis;}` +
+        `.${CLASS.detailsLogOpener}{width:${LOG_OPENER_WIDTH_LETTERS * tokens.fontPixels}px;` +
+        `font-weight:600;}` +
+        `.${CLASS.detailsLogOwn}{width:${LOG_OWN_WIDTH_LETTERS * tokens.fontPixels}px;` +
+        `color:${quiet};}` +
+        `.${CLASS.detailsLogWhat}{width:${LOG_WHAT_WIDTH_LETTERS * tokens.fontPixels}px;}` +
+        `.${CLASS.detailsLogRow}>.${CLASS.detailsLogParts}{flex:1 1 auto;min-width:0;` +
+        `display:flex;gap:${wide};font-variant-numeric:tabular-nums;}` +
+        `.${CLASS.detailsLogParts}>*{flex:none;}` +
+        `.${CLASS.detailsLogMore}{width:${LOG_MORE_WIDTH_LETTERS * tokens.fontPixels}px;` +
+        `color:${quiet};text-align:right;}` +
+        `.${CLASS.detailsLogParts}>.${CLASS.detailsLogHidden}{display:none;}` +
+        `.${CLASS.detailsPartDamage}{color:${damage};}` +
+        `.${CLASS.detailsPartHeal}{color:${heal};}` +
+        `.${CLASS.detailsPartCritical}{color:${text};}` +
+        `.${CLASS.detailsPartDeath}{color:${text};font-weight:600;}` +
+        `.${CLASS.detailsTip}{position:fixed;z-index:${LAYER.tip};display:none;box-sizing:border-box;` +
+        `max-width:${tokens.inspectorWidthPixels * 2}px;padding:${small} ${wide};` +
+        `background:${raised};border:${rule};border-radius:${radiusSmall};` +
+        `box-shadow:${SHAPE.windowShadow};pointer-events:none;` +
+        `transform:translate(var(${TIP_VARIABLES.across},0),var(${TIP_VARIABLES.down},0));}` +
+        `.${CLASS.detailsTip}.${CLASS.detailsTipShown}{display:block;}` +
+        `.${CLASS.detailsTip}>:first-child{font-weight:600;}` +
         `.${CLASS.detailsFallen}{font-size:${tokens.fontSmallPixels}px;}` +
         // What the centre does not touch goes quiet rather than faint: a faded word would fall
         // under the contrast its ink is held to.

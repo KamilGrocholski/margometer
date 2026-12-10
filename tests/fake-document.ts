@@ -30,6 +30,12 @@ export interface FakeElement extends PanelElement {
      */
     pointersHeld: number[];
     pointersReleased: number[];
+    /** Laid out by nobody: a test states where an element stands. */
+    offsetLeft: number;
+    offsetTop: number;
+    offsetWidth: number;
+    offsetHeight: number;
+    clientHeight: number;
 }
 
 /** Somewhere down the screen, for a gesture whose test does not care which. */
@@ -104,6 +110,11 @@ export function composeFakeDocument(): PanelDocument & { created: FakeElement[] 
                 // A number, the way a browser answers with one. Nothing here lays anything out,
                 // so what a test reads back is exactly what the panel wrote.
                 scrollTop: 0,
+                offsetLeft: 0,
+                offsetTop: 0,
+                offsetWidth: 0,
+                offsetHeight: 0,
+                clientHeight: 0,
                 children: [],
                 attributes: new Map(),
                 shadow: null,

@@ -141,7 +141,8 @@ engine in scope by years, so no version is quoted: the claim is only that it is 
 the floor is set above. `border-left`, `content`, `::after`, `::before`, `:first-child`,
 `justify-content: flex-end`, `max-width: none` and `white-space: pre` were read on **2026-10-06**,
 from the same source, to hold that claim: the latest first release among them is `flex-end` in a
-flex container, Chrome 21, Firefox 20 and Safari 7.
+flex container, Chrome 21, Firefox 20 and Safari 7. `transform` and `translate` were read on
+**2026-12-10**: `transform` unprefixed is first in Chrome 36, Firefox 16 and Safari 9.
 
 Properties: `align-items` · `align-self` · `all` · `background` · `border` · `border-bottom` ·
 `border-left` · `border-radius` · `border-top` · `bottom` · `box-shadow` · `box-sizing` · `color` ·
@@ -151,33 +152,34 @@ Properties: `align-items` · `align-self` · `all` · `background` · `border` �
 `margin-right` · `margin-top` · `max-height` · `max-width` · `min-height` · `min-width` · `opacity`
 · `overflow` · `overflow-wrap` · `overflow-x` · `overflow-y` · `order` · `padding` ·
 `padding-bottom` · `padding-left` · `padding-right` · `padding-top` · `pointer-events` · `position`
-· `right` · `text-align` · `text-overflow` · `text-transform` · `top` · `touch-action` ·
-`white-space` · `width` · `z-index`
+· `right` · `text-align` · `text-overflow` · `text-transform` · `top` · `touch-action` · `transform`
+· `white-space` · `width` · `z-index`
 
 Pairs: `-webkit-user-select: none` · `align-items: baseline` · `align-items: center` ·
 `align-items: flex-start` · `align-self: center` · `align-self: flex-end` · `align-self: flex-start`
 · `align-self: stretch` · `all: initial` · `background: currentColor` · `background: no-repeat` ·
 `background: transparent` · `border: currentColor` · `border: dashed` · `border: dotted` ·
 `border: none` · `border: solid` · `border-bottom: none` · `border-bottom: solid` ·
-`border-left: currentColor` · `border-left: none` · `border-left: solid` · `border-top: dashed` ·
-`border-top: solid` · `box-shadow: inset` · `box-shadow: none` · `box-sizing: border-box` ·
-`color: inherit` · `cursor: help` · `cursor: move` · `cursor: nwse-resize` · `cursor: pointer` ·
-`display: block` · `display: flex` · `display: inline-flex` · `display: none` · `flex: auto` ·
-`flex: none` · `flex-direction: column` · `flex-direction: row` · `flex-wrap: wrap` ·
-`font: sans-serif` · `font: system-ui` · `font-style: italic` · `font-variant-numeric: tabular-nums`
-· `justify-content: center` · `justify-content: flex-end` · `justify-content: flex-start` ·
-`justify-content: space-between` · `margin: auto` · `margin-left: auto` · `mask-image: transparent`
-· `max-width: none` · `overflow: hidden` · `overflow: visible` · `overflow-wrap: break-word` ·
-`overflow-x: hidden` · `overflow-y: auto` · `pointer-events: auto` · `pointer-events: none` ·
-`position: absolute` · `position: fixed` · `position: relative` · `position: sticky` ·
-`scrollbar-width: none` · `text-align: center` · `text-align: right` · `text-overflow: ellipsis` ·
-`text-transform: uppercase` · `top: auto` · `touch-action: none` · `user-select: none` ·
-`white-space: nowrap` · `white-space: pre` · `width: auto` · `width: max-content`
+`border-left: currentColor` · `border-left: dashed` · `border-left: none` · `border-left: solid` ·
+`border-top: dashed` · `border-top: solid` · `box-shadow: inset` · `box-shadow: none` ·
+`box-sizing: border-box` · `color: inherit` · `cursor: help` · `cursor: move` ·
+`cursor: nwse-resize` · `cursor: pointer` · `display: block` · `display: flex` ·
+`display: inline-flex` · `display: none` · `flex: auto` · `flex: none` · `flex-direction: column` ·
+`flex-direction: row` · `flex-wrap: wrap` · `font: sans-serif` · `font: system-ui` ·
+`font-style: italic` · `font-variant-numeric: tabular-nums` · `justify-content: center` ·
+`justify-content: flex-end` · `justify-content: flex-start` · `justify-content: space-between` ·
+`margin: auto` · `margin-left: auto` · `mask-image: transparent` · `max-width: none` ·
+`overflow: hidden` · `overflow: visible` · `overflow-wrap: break-word` · `overflow-x: hidden` ·
+`overflow-y: auto` · `pointer-events: auto` · `pointer-events: none` · `position: absolute` ·
+`position: fixed` · `position: relative` · `position: sticky` · `scrollbar-width: none` ·
+`text-align: center` · `text-align: right` · `text-overflow: ellipsis` · `text-transform: uppercase`
+· `top: auto` · `touch-action: none` · `user-select: none` · `white-space: nowrap` ·
+`white-space: pre` · `width: auto` · `width: max-content`
 
 Functions: `calc` · `clamp` · `host`, the selector `:host()` that lifts the host while a details
 window is open, first in Chrome 54, Firefox 63 and Safari 10 (read 2026-12-08) · `linear-gradient` ·
-`min` · `repeating-linear-gradient` · `rgb` · `url`, only ever over a `data:` SVG the sheet
-composes, so it reaches no network · `var`
+`min` · `repeating-linear-gradient` · `rgb` · `translate` · `url`, only ever over a `data:` SVG the
+sheet composes, so it reaches no network · `var`
 
 Selectors: `after` · `before` · `first-child` · `host` · `hover`
 
@@ -191,6 +193,11 @@ Selectors: `after` · `before` · `first-child` · `host` · `hover`
 | `offsetX`, `offsetY` | `src/ui/panel-drag.ts`       | 1             | 39      | 1      |
 | `contains`           | `src/ui/panel-element.ts`    | 16            | 9       | 1.1    |
 | `scrollTop`          | `src/ui/panel-element.ts`    | 1             | 1       | 1      |
+| `offsetTop`          | `src/ui/panel-element.ts`    | 1             | 1       | 3      |
+| `offsetHeight`       | `src/ui/panel-element.ts`    | 1             | 1       | 3      |
+| `offsetLeft`         | `src/ui/panel-element.ts`    | 1             | 1       | 3      |
+| `offsetWidth`        | `src/ui/panel-element.ts`    | 1             | 1       | 3      |
+| `clientHeight`       | `src/ui/panel-element.ts`    | 1             | 1       | 3      |
 | `Blob`               | `src/userscript-entry.ts`    | 5             | 4       | 6      |
 | `createObjectURL`    | `src/userscript-entry.ts`    | 19            | 19      | 6      |
 | `localStorage`       | `src/ports/browser-store.ts` | 4             | 3.5     | 4      |
@@ -199,11 +206,11 @@ Selectors: `after` · `before` · `first-child` · `host` · `hover`
 | `setItem`            | `src/ports/browser-store.ts` | 4             | 3.5     | 4      |
 | `removeItem`         | `src/ports/browser-store.ts` | 4             | 3.5     | 4      |
 
-The five storage rows were read on **2026-08-26**, `contains` on **2026-09-09** and the offsets on
-**2026-09-28**, from the same source as the rest; every other row carries the date at the top of
-this document. All five sit so far below both tiers that they cannot move the floor, and they are
-listed for the opposite reason — this is the one part of the add-on that can fail on a browser that
-supports it perfectly.
+The five storage rows were read on **2026-08-26**, `contains` on **2026-09-09**, the pointer's
+offsets on **2026-09-28** and an element's offsets and `clientHeight` on **2026-12-10**, from the
+same source as the rest; every other row carries the date at the top of this document. All five sit
+so far below both tiers that they cannot move the floor, and they are listed for the opposite reason
+— this is the one part of the add-on that can fail on a browser that supports it perfectly.
 
 ⚠️ **The quota is not in this register, and its absence is the entry.** How much an origin may keep
 differs by engine, by profile and by how much that origin already holds, and none of it is readable
