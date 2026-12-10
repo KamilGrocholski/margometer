@@ -262,10 +262,12 @@ export const CLASS = {
     detailsAxis: "details-axis",
     detailsTick: "details-tick",
     detailsColumn: "details-column",
+    detailsColumns: "details-columns",
     detailsRow: "details-row",
     detailsRowHeading: "details-row-heading",
     detailsRowIndented: "details-row-indented",
     detailsRowTall: "details-row-tall",
+    detailsRowThin: "details-row-thin",
     /** A row drawing one figure as a line a person, and each of those lines. */
     detailsRowPlot: "details-row-plot",
     detailsSeries: "details-series",
@@ -435,6 +437,12 @@ const BAR_TINT = 0.55;
  * „Leczenie otrzymane”, ran 121px at 13px in Chrome 154 over Hildur (2026-12-09).
  */
 const TABLE_CELL_WIDTH_LETTERS = 10;
+/**
+ * How high a lost turn stands, against a taken one's whole band and half-row tick: low enough that
+ * the stub reads as a turn that did not happen in a column a few pixels wide.
+ */
+const LOST_HEIGHT_PERCENT = 35;
+const LOST_TICK_HEIGHT_PERCENT = 20;
 /** How many rows a line a person stands over: eleven lines at a row each, and air above them. */
 const PLOT_ROWS = 14;
 /**
@@ -1447,14 +1455,9 @@ function composeHelperRules(tokens: TypeTokens): string {
  * says how. A mark prints no word, so a fill dimmed is no ink dimmed.
  */
 function composeDetailsRules(tokens: TypeTokens): string {
-    const [text, quiet, suspect, defect, details] = [
-        "text",
-        "quiet",
-        "suspect",
-        "defect",
-        "details",
-    ]
-        .map((name) => `var(${VARIABLE_PREFIX}${name})`);
+    const [text, quiet, suspect, details] = ["text", "quiet", "suspect", "details"].map((name) =>
+        `var(${VARIABLE_PREFIX}${name})`
+    );
     const [surface, raised, track, border] = ["surface", "raised", "track", "border"].map((name) =>
         `var(${VARIABLE_PREFIX}${name})`
     );
@@ -1540,10 +1543,25 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `padding:${small} ${wide};background:${raised};border:${rule};` +
         `border-radius:${radiusSmall};}` +
         `.${CLASS.detailsFigure}{font-weight:600;font-variant-numeric:tabular-nums;}` +
-        `.${CLASS.detailsChart}{display:flex;flex-direction:column;gap:${half};` +
-        `margin-top:${small};}` +
+        // A chart is pressed and slid across, which would otherwise select its words.
+        `.${CLASS.detailsChart}{position:relative;display:flex;flex-direction:column;` +
+        `gap:${half};margin-top:${small};${NO_SELECTION}}` +
+        // The turns' columns stand over every track of the chart and the gaps between them, under
+        // the marks, so a press anywhere on the chart pins the turn under it: at five hundred
+        // turns a mark is under two pixels wide, and a short bar under two high.
+        `.${CLASS.detailsColumns}{position:absolute;top:0;bottom:0;right:0;z-index:1;` +
+        `left:calc(${labelWidth}px + ${small});}` +
+        // A mark that neither pins nor inspects lets a press through to the turn under it.
+        `.${CLASS.detailsTrack} ${mark},.${CLASS.detailsSeries}{z-index:2;pointer-events:none;}` +
+        `.${CLASS.detailsTrack} .${CLASS.detailsPress}{pointer-events:auto;}` +
         `.${CLASS.detailsRow}{display:flex;gap:${small};min-height:${rowHeight};}` +
         `.${CLASS.detailsRowTall}{min-height:calc(2 * ${rowHeight});}` +
+        // A strip for a row of a few marks, its label in the small type to fit it.
+        `.${CLASS.detailsRowThin}{min-height:calc(${rowHeight} / 2);}` +
+        `.${CLASS.detailsRowThin} .${CLASS.detailsLabel}{font-size:${tokens.fontSmallPixels}px;` +
+        `line-height:1;}` +
+        `.${CLASS.detailsRowThin} .${CLASS.detailsLabel},` +
+        `.${CLASS.detailsRowThin} .${CLASS.detailsLabel}>*{overflow:visible;}` +
         `.${CLASS.detailsRowPlot}{min-height:calc(${PLOT_ROWS} * ${rowHeight});}` +
         `.${CLASS.detailsSeries}{position:absolute;top:0;bottom:0;left:0;right:0;` +
         `pointer-events:none;background:no-repeat 0 0/100% 100%;}` +
@@ -1565,7 +1583,7 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsColumn}.${CLASS.detailsChosen}{background:${details};}` +
         `.${CLASS.detailsPin}{position:absolute;top:0;bottom:0;width:${ROW_SIDE_WIDTH_PIXELS}px;` +
         `margin-left:-${RULE_WIDTH_PIXELS}px;background:${details};pointer-events:none;` +
-        `z-index:1;}` +
+        `z-index:3;}` +
         `${mark}{position:absolute;top:0;bottom:0;box-sizing:border-box;display:flex;` +
         `align-items:center;justify-content:center;` +
         `font-size:${tokens.fontSmallPixels}px;line-height:1;color:${quiet};` +
@@ -1575,17 +1593,18 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `${gap}{background:transparent;border:${ROW_SIDE_WIDTH_PIXELS}px dotted ${suspect};}` +
         `${ready}{background:transparent;border:${RULE_WIDTH_PIXELS}px solid currentColor;}` +
         `${early}{background:${suspect};}` +
-        `${lost}{background:${defect};}` +
+        // A lost turn is a stub in its taker's ink: a signal there would mean something else.
+        `${lost}{top:auto;height:${LOST_HEIGHT_PERCENT}%;}` +
         `${hushed}{background:${border};}` +
         `${diamond},${cross},${dot}{background:transparent;border:none;}` +
         `${diamond}::before{content:"\\25C6";}` +
-        `${cross}::before{content:"\\2715";color:${defect};}` +
+        `${cross}::before{content:"\\2715";color:${text};}` +
         `${dot}::before{content:"\\25CF";}` +
         `${diamond}${early}{color:${suspect};}` +
         `${diamond}${hushed}{color:${text};}` +
         `${tick}{top:auto;height:50%;background:transparent;` +
         `border-left:${RULE_WIDTH_PIXELS}px solid currentColor;}` +
-        `${tick}${lost}{color:${defect};}` +
+        `${tick}${lost}{height:${LOST_TICK_HEIGHT_PERCENT}%;}` +
         `.${CLASS.detailsList}{display:flex;flex-direction:column;gap:${half};}` +
         `.${CLASS.detailsListRow}{display:flex;align-items:center;gap:${small};` +
         `min-height:${rowHeight};padding:0 ${small};` +
@@ -1602,6 +1621,9 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsLegend}>*{display:inline-flex;align-items:center;}` +
         `.${CLASS.detailsLegend} ${mark}{position:relative;display:inline-flex;` +
         `width:${tokens.fontPixels}px;height:${tokens.fontSmallPixels}px;margin-right:${half};}` +
+        `.${CLASS.detailsLegend} ${lost}{height:${
+            Math.round(tokens.fontSmallPixels * LOST_HEIGHT_PERCENT / PERCENT_WHOLE)
+        }px;align-self:flex-end;}` +
         `.${CLASS.detailsFacts}{display:flex;flex-direction:column;gap:${half};` +
         `margin:${small} 0;}` +
         `.${CLASS.detailsFacts}>*{display:flex;justify-content:space-between;gap:${wide};}` +
@@ -1627,7 +1649,7 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `font-variant-numeric:tabular-nums;white-space:nowrap;}` +
         `.${CLASS.detailsTableCell}.${CLASS.detailsChosen}{font-weight:600;}` +
         `.${CLASS.detailsAdded}{font-size:${tokens.fontSmallPixels}px;color:${details};}` +
-        `.${CLASS.detailsFallen}{color:${quiet};}` +
+        `.${CLASS.detailsFallen}{font-size:${tokens.fontSmallPixels}px;}` +
         // What the centre does not touch goes quiet rather than faint: a faded word would fall
         // under the contrast its ink is held to.
         `[${DETAILS_FOCUS.window}="on"] [${DETAILS_FOCUS.element}=""]{color:${quiet};}` +
@@ -1640,7 +1662,7 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsSeries}[${DETAILS_FOCUS.element}]{box-shadow:none;}` +
         `[${DETAILS_FOCUS.window}="on"] .${CLASS.detailsSeries}[${DETAILS_FOCUS.element}=""]{` +
         `opacity:${SERIES_RECEDED};}` +
-        `.${CLASS.detailsSeries}[${DETAILS_FOCUS.element}="${FOCUS_ROLE.person}"]{z-index:1;}`;
+        `.${CLASS.detailsSeries}[${DETAILS_FOCUS.element}="${FOCUS_ROLE.person}"]{z-index:3;}`;
 }
 
 /**

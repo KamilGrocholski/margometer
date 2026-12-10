@@ -68,6 +68,7 @@ import {
     isDetailsOffered,
     MARK_SHAPE,
     parseInspected,
+    type RowSize,
     type TurnFocus,
 } from "./panel-details.ts";
 import { addGuardedListener } from "./panel-listener.ts";
@@ -278,6 +279,8 @@ interface DetailsFocusRegister {
     turnsByPerson: Map<number, PanelElement[]>;
     turnsByIndex: Map<number, PanelElement[]>;
     sectionsByFigure: Map<string, PanelElement[]>;
+    /** The main column and the inspector, whose places a redraw of the same tab keeps. */
+    scrolled: PanelElement[];
 }
 
 /** What the details window is centred on, held between frames and written with none. */
@@ -830,6 +833,12 @@ const BACK_MARK = "‹ ";
 const GRIP_MARK = "⠿ ";
 /** The button a press has to be to open anything. A press that states none is that button. */
 const PRIMARY_BUTTON = 0;
+/** The class each height of a chart row wears; a row of one height wears none. */
+const DETAILS_ROW_SIZE_CLASSES: Record<RowSize, string> = {
+    thin: CLASS.detailsRowThin,
+    regular: "",
+    tall: CLASS.detailsRowTall,
+};
 /** The primary button alone held down, as a move states what is held: a mask, not a number. */
 const PRIMARY_BUTTONS_HELD = 1;
 /**
@@ -1183,6 +1192,8 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
         // between the press and the release replaces the row pressed. A release answers its press
         // where the hand held still, or where it let go over a mark stating the same — ADR 0052.
         let pressed: PanelPress | null = null;
+        // The turn a chart following the pointer last pinned, so a move inside a column asks once.
+        let followed: number | null = null;
         addGuardedListener(root, EVENT_TYPE.press, PANEL_LISTENER.press, (event) => {
             // The primary button alone: without this a right press would open a row and the
             // listener below would step straight back out of it, which is worse than either half.
@@ -1254,6 +1265,15 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
             const said = turnIndex === null ? undefined : detailsReadouts.get(turnIndex);
             detailsReadout.textContent = said ?? detailsReadoutIdle;
             renderDetailsHover(detailsHover, detailsWindow, target);
+            // On a chart that follows the pointer, the turn under it is pinned with no press.
+            if (target.getAttribute(DETAILS_MARK.follow) === null) followed = null;
+            else if (turnIndex !== null) {
+                if (turnIndex !== followed) {
+                    followed = turnIndex;
+                    options.onIntent({ kind: PANEL_INTENT.pinTurn, turnIndex });
+                    return;
+                }
+            }
             // A hand held down from a turn pins each turn it crosses after, so a turn a few
             // pixels wide is found by sliding to it rather than by aiming at it.
             const press = pressed;
@@ -1475,6 +1495,10 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
             // The same reading handed again is the window as it stands: a payload of the live
             // fight redraws the panel, and nothing in a kept fight moved with it.
             if (details === detailsDrawn) return;
+            // A press redraws the whole window, so the places scrolled to are read before it and
+            // written back after, where the tab stands where it stood: a new tab opens at its top.
+            const tops = detailsHover.register.scrolled.map((scrolled) => scrolled.scrollTop);
+            const isSameTab = lookupChosenTab(details) === lookupChosenTab(detailsDrawn);
             detailsDrawn = details;
             executeRegionStep(report, PANEL_REGION.details, () => {
                 detailsWindow.className = details === null
@@ -1505,8 +1529,21 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
                 detailsHover.focused = [];
                 renderDetailsHover(detailsHover, detailsWindow, null);
             }
+            if (!isSameTab) return;
+            for (const [index, scrolled] of register.scrolled.entries()) {
+                const top = tops[index];
+                if (top === undefined) continue;
+                scrolled.scrollTop = top;
+            }
         });
     return { element: host, render: renderScreen, renderWaiting, renderHelper, renderDetails };
+}
+
+/** The tab a reading of the details window stands on, or null where it stands on none. */
+function lookupChosenTab(details: DetailsContent | DetailsAbsence | null): string | null {
+    if (details === null) return null;
+    if (!("tabs" in details)) return null;
+    return details.tabs.find((control) => control.isChosen)?.label ?? null;
 }
 
 /**
@@ -1560,6 +1597,7 @@ function renderDetailsBody(
         main.append(renderDetailsBlock(document, block, register, null));
     }
     columns.append(main);
+    register.scrolled.push(main);
     // Draw the inspector: what is pointed at, its facts, the rows under it, and where to go next.
     {
         const inspector = details.inspector;
@@ -1599,6 +1637,7 @@ function renderDetailsBody(
             element.append(renderDetailsControls(document, inspector.actions));
         }
         columns.append(element);
+        register.scrolled.push(element);
     }
     body.append(columns);
     return body;
@@ -1663,11 +1702,19 @@ function renderDetailsBlock(
                 "div",
                 `${CLASS.detailsTableRow}${heading}${pressed}`,
             );
+            // The bar of the figure sorted by fills the whole row, as the panel's ranking row's
+            // does, and the profession's edge is its cap.
             if (row.colour !== null) {
-                line.setAttribute(STYLE_ATTRIBUTE, `border-left-color:${formatColour(row.colour)}`);
+                const edge = `border-left-color:${formatColour(row.colour)}`;
+                const bar = formatColour(composeBarColour(row.colour));
+                const reach = formatDecimal(row.sharePercent ?? 0, DETAILS_PLACES);
+                const fill = row.sharePercent === null
+                    ? ""
+                    : `;background:linear-gradient(90deg,${bar} ${reach}%,transparent ${reach}%)`;
+                line.setAttribute(STYLE_ATTRIBUTE, `${edge}${fill}`);
             }
-            // The name stays in the plain ink when its bearer fell, and the fall is the quiet
-            // word after it: a whole ranking gone grey at a fight's end said nothing a row did not.
+            // The fall is said after the name in the plain ink a bar can stand under, and in
+            // the small type: a whole ranking gone grey at a fight's end said nothing a row did not.
             const name = renderElement(document, "span", CLASS.detailsTableName);
             const label = renderText(document, "span", "", row.label);
             const fallen = renderText(
@@ -1678,17 +1725,6 @@ function renderDetailsBlock(
             );
             name.append(label);
             name.append(fallen);
-            // The bar of the figure sorted by, behind the name, as a ranking row's stands.
-            if (row.sharePercent !== null) {
-                if (row.colour !== null) {
-                    const bar = formatColour(composeBarColour(row.colour));
-                    const reach = formatDecimal(row.sharePercent, DETAILS_PLACES);
-                    name.setAttribute(
-                        STYLE_ATTRIBUTE,
-                        `background:linear-gradient(90deg,${bar} ${reach}%,transparent ${reach}%)`,
-                    );
-                }
-            }
             line.append(name);
             const parts = [line, name, label, fallen];
             for (const cell of row.cells) {
@@ -1754,7 +1790,11 @@ function renderDetailsBlock(
         for (const legendEntry of block.legend) {
             const said = renderElement(document, "span", "");
             const shown = composeDetailsMarkClass(legendEntry.shape, legendEntry.tone);
-            said.append(renderElement(document, "span", shown));
+            const swatch = renderElement(document, "span", shown);
+            if (legendEntry.colour !== null) {
+                swatch.setAttribute(STYLE_ATTRIBUTE, `color:${formatColour(legendEntry.colour)}`);
+            }
+            said.append(swatch);
             said.append(renderText(document, "span", "", legendEntry.label));
             legend.append(said);
         }
@@ -1803,21 +1843,25 @@ function renderDetailsChart(
         said.setAttribute(STYLE_ATTRIBUTE, `left:${formatDecimal(tick.percent, DETAILS_PLACES)}%`);
         axisTrack.append(said);
     }
+    axis.append(axisTrack);
+    element.append(axis);
+    // A column a turn, over the whole chart from the axis down, so no press on it falls nowhere.
+    const columns = renderElement(document, "span", CLASS.detailsColumns);
     for (const [column, turnIndex] of chart.columns.entries()) {
         const chosen = column === chart.pinnedColumn ? ` ${CLASS.detailsChosen}` : "";
         const cell = renderElement(document, "span", `${CLASS.detailsColumn}${chosen}`);
         cell.setAttribute(STYLE_ATTRIBUTE, composeDetailsPlace(column * columnWidth, columnWidth));
         cell.setAttribute(DETAILS_MARK.turn, `${turnIndex}`);
-        axisTrack.append(cell);
+        if (chart.doesFollowPointer) cell.setAttribute(DETAILS_MARK.follow, "");
+        columns.append(cell);
     }
-    axis.append(axisTrack);
-    element.append(axis);
+    element.append(columns);
     const pinnedPercent = chart.pinnedColumn === null ? null : chart.pinnedColumn * columnWidth;
     for (const row of chart.rows) {
         const modifiers = [
             row.isHeading ? CLASS.detailsRowHeading : "",
             row.isIndented ? CLASS.detailsRowIndented : "",
-            row.isTall ? CLASS.detailsRowTall : "",
+            DETAILS_ROW_SIZE_CLASSES[row.size],
             row.lines.length > 0 ? CLASS.detailsRowPlot : "",
         ].filter((modifier) => modifier.length > 0);
         const line = renderElement(document, "div", [CLASS.detailsRow, ...modifiers].join(" "));
@@ -1862,6 +1906,7 @@ function renderDetailsChart(
             if (mark.inspect !== null) drawn.setAttribute(DETAILS_MARK.inspect, mark.inspect);
             else if (mark.turnIndex !== null) {
                 drawn.setAttribute(DETAILS_MARK.turn, `${mark.turnIndex}`);
+                if (chart.doesFollowPointer) drawn.setAttribute(DETAILS_MARK.follow, "");
             }
             // On the line of turns, a turn's band is its taker's, for the centre to fall on.
             const focus = mark.turnIndex === null ? undefined : focusByTurn?.get(mark.turnIndex);
@@ -1943,6 +1988,7 @@ function createDetailsFocusRegister(): DetailsFocusRegister {
         turnsByPerson: new Map(),
         turnsByIndex: new Map(),
         sectionsByFigure: new Map(),
+        scrolled: [],
     };
 }
 

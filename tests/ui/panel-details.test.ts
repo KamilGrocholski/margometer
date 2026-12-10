@@ -9,7 +9,7 @@ import { assert, assertEquals, assertExists, assertStrictEquals } from "@std/ass
 import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
-import { COOLDOWN_SOURCE, indexCooldownsBySkillId } from "#/src/core/fight-turns.ts";
+import { COOLDOWN_SOURCE, indexCooldownsBySkillId, TURN_KIND } from "#/src/core/fight-turns.ts";
 import { replayDetailsWalk } from "#/src/runtime/panel-frame.ts";
 import {
     COURSE_SHAPE,
@@ -23,7 +23,9 @@ import {
     type Inspected,
     parseInspected,
     presentDetails,
+    ROW_SIZE,
 } from "#/src/ui/panel-details.ts";
+import { type Colour, SIGNAL } from "#/src/ui/panel-palette.ts";
 import { SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
 import { DETAILS_NOTES, DETAILS_WORDS, formatFigure } from "#/src/ui/panel-words.ts";
 import { readRecordingFile, replayRecordedMaterial } from "#/tools/recorded-material.ts";
@@ -324,5 +326,88 @@ Deno.test("each person's figure is a line of their own, and the list under it ra
         assert(totals.some((total) => total > 0), `${figure}: somebody stood above nothing`);
         const ranked = [...totals].sort((left, right) => right - left);
         assertEquals(totals, ranked, `${figure}: the list ranks by where each stood`);
+    }
+});
+
+Deno.test("the line jumps either way to a fall and to a lost turn, worded as its steps are", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const deaths = [...fight.fightTurns.deathTurnIndexByCombatantId.values()]
+        .sort((left, right) => left - right);
+    const losses = [...fight.fightTurns.turns.keys()]
+        .filter((turnIndex) => fight.fightTurns.turns[turnIndex]?.kind === TURN_KIND.lost);
+    const jumps = [[DETAILS_WORDS.death, deaths], [DETAILS_WORDS.lost, losses]] as const;
+    for (const [word, turnIndexes] of jumps) {
+        // Two apart at least, so a turn stands between them to pin.
+        const spacedIndex = turnIndexes.findIndex((turnIndex, index) =>
+            (turnIndexes[index + 1] ?? turnIndex) - turnIndex > 1
+        );
+        const before = turnIndexes[spacedIndex];
+        const after = turnIndexes[spacedIndex + 1];
+        assertExists(before, `${word}: the recording holds one`);
+        assertExists(after, `${word}: and a later one`);
+        const pinned = presentDetails(fight, { ...RANKING, turnIndex: before + 1 }).turnLine;
+        const backward = pinned.controls.filter((control) =>
+            control.label.startsWith(`${DETAILS_WORDS.previous} ${word} #`)
+        );
+        const forward = pinned.controls.filter((control) =>
+            control.label.endsWith(` ${DETAILS_WORDS.next}`)
+        ).filter((control) => control.label.startsWith(`${word} #`));
+        assertStrictEquals(backward[0]?.stated, `${before}`, `${word}: back to the one passed`);
+        assertStrictEquals(forward[0]?.stated, `${after}`, `${word}: on to the next`);
+        assertStrictEquals(backward[0]?.label, `${DETAILS_WORDS.previous} ${word} #${before + 1}`);
+        assertStrictEquals(forward[0]?.label, `${word} #${after + 1} ${DETAILS_WORDS.next}`);
+    }
+});
+
+Deno.test("no mark is inked in a signal about a figure or the panel, and the key looks as its marks do", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const signals: readonly Colour[] = [SIGNAL.caveat, SIGNAL.defect, SIGNAL.suspect];
+    for (const tab of DETAILS_TABS) {
+        const details = presentDetails(fight, { ...OPENED, tab });
+        for (const block of [details.turnLine, ...details.blocks]) {
+            const marks = (block.chart?.rows ?? []).flatMap((row) => row.marks);
+            for (const mark of marks) {
+                assert(!signals.includes(mark.colour ?? SIGNAL.ours), `${tab}: ${mark.tone}`);
+            }
+            for (const legendEntry of block.legend) {
+                const drawn = marks.find((mark) =>
+                    mark.shape === legendEntry.shape &&
+                    mark.tone === legendEntry.tone &&
+                    mark.colour !== null
+                );
+                assertStrictEquals(
+                    legendEntry.colour,
+                    drawn?.colour ?? null,
+                    `${tab}: ${legendEntry.label} in the ink of its first mark`,
+                );
+            }
+        }
+    }
+    const line = presentDetails(fight, RANKING).turnLine;
+    const coloured = line.legend.filter((legendEntry) => legendEntry.colour !== null);
+    assert(coloured.length > 2, "the turn line's key stands in its takers' inks");
+    const steps = line.chart?.rows.at(-1);
+    assertStrictEquals(steps?.label, DETAILS_WORDS.steps, "the game's steps close the line");
+    assertStrictEquals(steps?.size, ROW_SIZE.thin, "as a strip");
+});
+
+Deno.test("the course alone pins the turn under the pointer, in each of its shapes", () => {
+    const fight = readDetailsFight(AMAIMON);
+    for (const tab of DETAILS_TABS) {
+        for (const courseShape of COURSE_SHAPES) {
+            const details = presentDetails(fight, { ...OPENED, tab, courseShape });
+            assert(
+                !details.turnLine.chart?.doesFollowPointer,
+                `${tab}: the line waits for a press`,
+            );
+            for (const block of details.blocks) {
+                const isFollowing = block.chart?.doesFollowPointer ?? false;
+                assertStrictEquals(
+                    isFollowing,
+                    tab === DETAILS_TAB.course,
+                    `${tab}: ${courseShape}`,
+                );
+            }
+        }
     }
 });

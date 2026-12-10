@@ -79,6 +79,7 @@ export const DETAILS_MARK = {
     inspect: "data-details-inspect",
     figure: "data-details-figure",
     shape: "data-details-shape",
+    follow: "data-details-follow",
 } as const;
 export type DetailsMark = VocabularyWord<typeof DETAILS_MARK>;
 
@@ -128,6 +129,10 @@ export const MARK_TONE = {
 } as const;
 export type MarkTone = VocabularyWord<typeof MARK_TONE>;
 
+/** How high a chart row stands: a strip for a few marks, a row, or two for a person. */
+export const ROW_SIZE = { thin: "thin", regular: "regular", tall: "tall" } as const;
+export type RowSize = VocabularyWord<typeof ROW_SIZE>;
+
 export interface DetailsControl {
     label: string;
     isChosen: boolean;
@@ -155,7 +160,7 @@ export interface ChartRow {
     colour: Colour | null;
     isHeading: boolean;
     isIndented: boolean;
-    isTall: boolean;
+    size: RowSize;
     inspect: string | null;
     /** The figure the row draws, which pointing at it ranks the inspector by. */
     figure: CourseFigure | null;
@@ -184,6 +189,8 @@ export interface DetailsChart {
     /** One column a turn the axis holds, each the turn it pins, left to right. */
     columns: readonly number[];
     pinnedColumn: number | null;
+    /** Whether the turn under the pointer is pinned as it moves, with no press. */
+    doesFollowPointer: boolean;
 }
 
 export interface DetailsTile {
@@ -206,6 +213,8 @@ export interface DetailsListRow {
 export interface LegendEntry {
     shape: MarkShape;
     tone: MarkTone;
+    /** The ink of the first mark of its kind the chart draws, so the key looks as the marks do. */
+    colour: Colour | null;
     label: string;
 }
 
@@ -424,11 +433,16 @@ const COURSE_SHAPE_SUBS: Record<CourseShape, string> = {
     people: DETAILS_WORDS.coursePeopleSub,
 };
 const TURN_LINE_LEGEND: readonly LegendEntry[] = [
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.solid, label: DETAILS_WORDS.turnSkill },
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.faint, label: DETAILS_WORDS.turnBlow },
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.lost, label: DETAILS_WORDS.turnLost },
-    { shape: MARK_SHAPE.cross, tone: MARK_TONE.solid, label: DETAILS_WORDS.fell },
-    { shape: MARK_SHAPE.tick, tone: MARK_TONE.quiet, label: DETAILS_WORDS.stepBorder },
+    { shape: MARK_SHAPE.band, tone: MARK_TONE.solid, colour: null, label: DETAILS_WORDS.turnSkill },
+    { shape: MARK_SHAPE.band, tone: MARK_TONE.faint, colour: null, label: DETAILS_WORDS.turnBlow },
+    { shape: MARK_SHAPE.band, tone: MARK_TONE.lost, colour: null, label: DETAILS_WORDS.turnLost },
+    { shape: MARK_SHAPE.cross, tone: MARK_TONE.solid, colour: null, label: DETAILS_WORDS.fell },
+    {
+        shape: MARK_SHAPE.tick,
+        tone: MARK_TONE.quiet,
+        colour: null,
+        label: DETAILS_WORDS.stepBorder,
+    },
 ];
 const TURN_KIND_TONES: Record<TurnKind, MarkTone> = {
     skill: MARK_TONE.solid,
@@ -437,18 +451,46 @@ const TURN_KIND_TONES: Record<TurnKind, MarkTone> = {
     lost: MARK_TONE.lost,
 };
 const COOLDOWN_LEGEND: readonly LegendEntry[] = [
-    { shape: MARK_SHAPE.diamond, tone: MARK_TONE.solid, label: DETAILS_WORDS.legendUsed },
-    { shape: MARK_SHAPE.diamond, tone: MARK_TONE.early, label: DETAILS_WORDS.legendEarly },
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.faint, label: DETAILS_WORDS.legendWaiting },
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.ready, label: DETAILS_WORDS.legendReady },
+    {
+        shape: MARK_SHAPE.diamond,
+        tone: MARK_TONE.solid,
+        colour: null,
+        label: DETAILS_WORDS.legendUsed,
+    },
+    {
+        shape: MARK_SHAPE.diamond,
+        tone: MARK_TONE.early,
+        colour: null,
+        label: DETAILS_WORDS.legendEarly,
+    },
+    {
+        shape: MARK_SHAPE.band,
+        tone: MARK_TONE.faint,
+        colour: null,
+        label: DETAILS_WORDS.legendWaiting,
+    },
+    {
+        shape: MARK_SHAPE.band,
+        tone: MARK_TONE.ready,
+        colour: null,
+        label: DETAILS_WORDS.legendReady,
+    },
 ];
 const STATUS_LEGEND: readonly LegendEntry[] = [
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.solid, label: DETAILS_WORDS.legendStood },
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.stripes, label: DETAILS_WORDS.legendShifted },
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.gap, label: DETAILS_WORDS.legendGap },
+    {
+        shape: MARK_SHAPE.band,
+        tone: MARK_TONE.solid,
+        colour: null,
+        label: DETAILS_WORDS.legendStood,
+    },
+    {
+        shape: MARK_SHAPE.band,
+        tone: MARK_TONE.stripes,
+        colour: null,
+        label: DETAILS_WORDS.legendShifted,
+    },
+    { shape: MARK_SHAPE.band, tone: MARK_TONE.gap, colour: null, label: DETAILS_WORDS.legendGap },
 ];
-/** The colour a status is drawn in, which never stands alone: every lane is labelled. */
-const STATUS_COLOUR: Colour = SIGNAL.caveat;
 
 export function presentDetails(
     fight: Readonly<DetailsFight>,
@@ -609,25 +651,26 @@ function presentTurnLine(reading: Readonly<DetailsReading>): DetailsBlock {
         composeTurnControl(DETAILS_WORDS.forwardTen, Math.min(lastIndex, pinned + TURNS_STEP_LONG)),
         composeTurnControl(DETAILS_WORDS.last, lastIndex),
     ];
+    // Either way to the nearest fall and the nearest lost turn, each worded as the step
+    // controls are: the arrow on the side it goes to.
     const deaths = [...reading.fight.fightTurns.deathTurnIndexByCombatantId.values()]
         .sort((left, right) => left - right);
-    const deathBefore = deaths.filter((turnIndex) => turnIndex < pinned).at(-1);
-    if (deathBefore !== undefined) {
-        controls.push(
-            composeTurnControl(`${DETAILS_WORDS.previousDeath} #${deathBefore + 1}`, deathBefore),
-        );
-    }
-    const deathAfter = deaths.find((turnIndex) => turnIndex > pinned);
-    if (deathAfter !== undefined) {
-        controls.push(
-            composeTurnControl(`${DETAILS_WORDS.nextDeath} #${deathAfter + 1}`, deathAfter),
-        );
-    }
-    const nextLost = reading.turns.findIndex((turn, turnIndex) =>
-        turnIndex > pinned && turn.kind === TURN_KIND.lost
-    );
-    if (nextLost !== -1) {
-        controls.push(composeTurnControl(`${DETAILS_WORDS.nextLost}: #${nextLost + 1}`, nextLost));
+    const losses = [...reading.turns.keys()]
+        .filter((turnIndex) => reading.turns[turnIndex]?.kind === TURN_KIND.lost);
+    const jumps = [[DETAILS_WORDS.death, deaths], [DETAILS_WORDS.lost, losses]] as const;
+    for (const [word, turnIndexes] of jumps) {
+        const before = turnIndexes.filter((turnIndex) => turnIndex < pinned).at(-1);
+        if (before !== undefined) {
+            controls.push(
+                composeTurnControl(`${DETAILS_WORDS.previous} ${word} #${before + 1}`, before),
+            );
+        }
+        const after = turnIndexes.find((turnIndex) => turnIndex > pinned);
+        if (after !== undefined) {
+            controls.push(
+                composeTurnControl(`${word} #${after + 1} ${DETAILS_WORDS.next}`, after),
+            );
+        }
     }
     const rows = reading.sides.map((side) => presentSideTurnRow(reading, side));
     rows.push(presentStepRow(reading));
@@ -671,7 +714,7 @@ function presentSideTurnRow(reading: Readonly<DetailsReading>, side: number): Ch
         colour: lookupSideColour(reading, side),
         isHeading: false,
         isIndented: false,
-        isTall: false,
+        size: ROW_SIZE.regular,
         inspect: null,
         figure: null,
         marks,
@@ -694,7 +737,7 @@ function presentStepRow(reading: Readonly<DetailsReading>): ChartRow {
         colour: null,
         isHeading: false,
         isIndented: false,
-        isTall: false,
+        size: ROW_SIZE.thin,
         inspect: null,
         figure: null,
         marks,
@@ -874,7 +917,7 @@ function presentCourseBlock(reading: Readonly<DetailsReading>): DetailsBlock {
             colour: null,
             isHeading: true,
             isIndented: false,
-            isTall: false,
+            size: ROW_SIZE.regular,
             inspect: null,
             figure,
             marks: [],
@@ -887,7 +930,7 @@ function presentCourseBlock(reading: Readonly<DetailsReading>): DetailsBlock {
                 colour: lookupSideColour(reading, side),
                 isHeading: false,
                 isIndented: true,
-                isTall: true,
+                size: ROW_SIZE.tall,
                 inspect: null,
                 figure,
                 marks: presentSeriesMarks(reading, series[sideIndex] ?? [], top, side),
@@ -898,7 +941,7 @@ function presentCourseBlock(reading: Readonly<DetailsReading>): DetailsBlock {
     rows.push(...presentLegendaryRows(reading));
     return composeBlock(DETAILS_WORDS.courseTabHeading, COURSE_SHAPE_SUBS[shape], {
         controls,
-        chart: composeGlobalChart(reading, rows),
+        chart: composeFollowingChart(reading, rows),
     });
 }
 
@@ -941,7 +984,7 @@ function presentPeopleCourseBlock(
         colour: null,
         isHeading: false,
         isIndented: false,
-        isTall: false,
+        size: ROW_SIZE.regular,
         inspect: null,
         figure,
         marks: [],
@@ -968,7 +1011,7 @@ function presentPeopleCourseBlock(
     });
     return composeBlock(DETAILS_WORDS.courseTabHeading, DETAILS_WORDS.coursePeopleSub, {
         controls: [...shapeControls, ...figureControls],
-        chart: composeGlobalChart(reading, [plot]),
+        chart: composeFollowingChart(reading, [plot]),
         list,
     });
 }
@@ -1024,7 +1067,7 @@ function presentLegendaryRows(reading: Readonly<DetailsReading>): ChartRow[] {
         colour: null,
         isHeading: true,
         isIndented: false,
-        isTall: false,
+        size: ROW_SIZE.regular,
         inspect: null,
         figure: null,
         marks: [],
@@ -1052,7 +1095,7 @@ function presentLegendaryRows(reading: Readonly<DetailsReading>): ChartRow[] {
             colour: lookupSideColour(reading, side),
             isHeading: false,
             isIndented: true,
-            isTall: false,
+            size: ROW_SIZE.regular,
             inspect: null,
             figure: null,
             marks,
@@ -1076,7 +1119,7 @@ function presentLegendaryRows(reading: Readonly<DetailsReading>): ChartRow[] {
         colour: null,
         isHeading: true,
         isIndented: false,
-        isTall: false,
+        size: ROW_SIZE.regular,
         inspect: null,
         figure: null,
         marks: deaths,
@@ -1164,9 +1207,27 @@ function composeBlock(
         chart: parts.chart ?? null,
         table: parts.table ?? null,
         list: parts.list ?? [],
-        legend: parts.legend ?? [],
+        legend: (parts.legend ?? []).map((legendEntry) => ({
+            ...legendEntry,
+            colour: lookupLegendColour(parts.chart ?? null, legendEntry),
+        })),
         note: parts.note ?? null,
     };
+}
+
+/** The ink of the first mark a chart draws in an entry's shape and tone, where one has an ink. */
+function lookupLegendColour(
+    chart: Readonly<DetailsChart> | null,
+    legendEntry: Readonly<LegendEntry>,
+): Colour | null {
+    for (const row of chart?.rows ?? []) {
+        const mark = row.marks
+            .filter((candidate) => candidate.shape === legendEntry.shape)
+            .filter((candidate) => candidate.tone === legendEntry.tone)
+            .find((candidate) => candidate.colour !== null);
+        if (mark !== undefined) return mark.colour;
+    }
+    return null;
 }
 
 /** One person over the whole fight: health, a tick a turn, a diamond a skill, a cross a fall. */
@@ -1180,16 +1241,9 @@ function presentCourseRow(
     for (const turnIndex of turnIndexes) {
         const turn = reading.turns[turnIndex];
         if (turn === undefined) continue;
-        // A lost turn is drawn in the signal's own ink, which the profession's would hide.
-        if (turn.kind === TURN_KIND.lost) {
-            marks.push(
-                composeGlobalMark(reading, MARK_SHAPE.tick, MARK_TONE.lost, turnIndex, null),
-            );
-        } else {
-            marks.push(
-                composeGlobalMark(reading, MARK_SHAPE.tick, MARK_TONE.solid, turnIndex, colour),
-            );
-        }
+        // A lost turn is a shorter tick in the same ink: its height says it, not a signal.
+        const tone = turn.kind === TURN_KIND.lost ? MARK_TONE.lost : MARK_TONE.solid;
+        marks.push(composeGlobalMark(reading, MARK_SHAPE.tick, tone, turnIndex, colour));
         if (turn.kind !== TURN_KIND.skill) continue;
         marks.push(
             composeGlobalMark(reading, MARK_SHAPE.diamond, MARK_TONE.quiet, turnIndex, null),
@@ -1207,7 +1261,7 @@ function presentCourseRow(
         colour,
         isHeading: false,
         isIndented: false,
-        isTall: true,
+        size: ROW_SIZE.tall,
         inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
         figure: null,
         marks,
@@ -1275,7 +1329,16 @@ function composeGlobalChart(
         rows,
         columns,
         pinnedColumn: reading.choice.turnIndex,
+        doesFollowPointer: false,
     };
+}
+
+/** The course's chart, which pins the turn under the pointer as it moves across. */
+function composeFollowingChart(
+    reading: Readonly<DetailsReading>,
+    rows: readonly ChartRow[],
+): DetailsChart {
+    return { ...composeGlobalChart(reading, rows), doesFollowPointer: true };
 }
 
 function composeTicks(count: number, formatTick: (index: number) => string): ChartTick[] {
@@ -1465,7 +1528,7 @@ function presentSkillsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
             colour: null,
             isHeading: true,
             isIndented: false,
-            isTall: false,
+            size: ROW_SIZE.regular,
             inspect: encodeInspected({ kind: INSPECTED.skill, skillName }),
             figure: null,
             marks,
@@ -1484,7 +1547,7 @@ function presentSkillsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
                 colour: lookupColourForProfession(combatant.profession),
                 isHeading: false,
                 isIndented: true,
-                isTall: false,
+                size: ROW_SIZE.regular,
                 inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
                 figure: null,
                 marks: [composeSpanMark(0, PERCENT_WHOLE, MARK_TONE.quiet, null, null)],
@@ -1578,7 +1641,7 @@ function presentLaneRow(
         colour,
         isHeading: false,
         isIndented: !isOwnAxis,
-        isTall: false,
+        size: ROW_SIZE.regular,
         inspect: encodeInspected({ kind: INSPECTED.skill, skillName: lane.skillName }),
         figure: null,
         marks,
@@ -1625,7 +1688,7 @@ function presentEffectsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
             colour: lookupColourForProfession(combatant.profession),
             isHeading: true,
             isIndented: false,
-            isTall: false,
+            size: ROW_SIZE.regular,
             inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
             figure: null,
             marks: [],
@@ -1647,6 +1710,8 @@ function presentStatusRow(
     lane: Readonly<StatusLane>,
     isOwnAxis: boolean,
 ): ChartRow {
+    // A status stands in its bearer's ink, as everything else about them does.
+    const colour = lookupColourForProfession(combatant.profession);
     const marks: ChartMark[] = [];
     for (const run of composeStatusRuns(lane.marks)) {
         const tone = STATUS_MARK_TONES[run.mark];
@@ -1658,7 +1723,7 @@ function presentStatusRow(
             bit: lane.bit,
             ownTurn: run.fromOwnTurn,
         });
-        marks.push(composeSpanMark(span[0], span[1], tone, STATUS_COLOUR, inspect));
+        marks.push(composeSpanMark(span[0], span[1], tone, colour, inspect));
     }
     for (const gap of lane.gaps) {
         const span = composeAxisSpan(reading, combatant.id, gap, isOwnAxis);
@@ -1674,10 +1739,10 @@ function presentStatusRow(
     return {
         label: presentStatusWord(reading, lane.bit),
         sub: `${stood}/${lane.marks.length}`,
-        colour: STATUS_COLOUR,
+        colour: null,
         isHeading: false,
         isIndented: !isOwnAxis,
-        isTall: false,
+        size: ROW_SIZE.regular,
         inspect: null,
         figure: null,
         marks,
@@ -1770,6 +1835,7 @@ function composeOwnChart(
         rows,
         columns: turnIndexes,
         pinnedColumn: pinnedColumn === -1 ? null : pinnedColumn,
+        doesFollowPointer: false,
     };
 }
 
@@ -1802,7 +1868,7 @@ function presentOwnHealthRow(
         colour,
         isHeading: false,
         isIndented: false,
-        isTall: true,
+        size: ROW_SIZE.tall,
         inspect: null,
         figure: null,
         marks,
@@ -1838,7 +1904,7 @@ function presentOwnTurnsRow(
         colour,
         isHeading: false,
         isIndented: false,
-        isTall: false,
+        size: ROW_SIZE.regular,
         inspect: null,
         figure: null,
         marks,
@@ -1876,7 +1942,7 @@ function presentStatedRow(
         colour: SIGNAL.ours,
         isHeading: false,
         isIndented: false,
-        isTall: false,
+        size: ROW_SIZE.regular,
         inspect: null,
         figure: null,
         marks,
@@ -2379,9 +2445,11 @@ function presentStatusInspector(
         statusLane.combatantId === inspected.combatantId && statusLane.bit === inspected.bit
     );
     const name = reading.names.get(inspected.combatantId) ?? "";
+    const bearer = reading.fight.view.roster.byId.get(inspected.combatantId);
+    const colour = bearer === undefined ? null : lookupColourForProfession(bearer.profession);
     const word = presentStatusWord(reading, inspected.bit);
     if (lane === undefined) {
-        return composeInspector(DETAILS_WORDS.inspectStatus, word, name, STATUS_COLOUR, {});
+        return composeInspector(DETAILS_WORDS.inspectStatus, word, name, colour, {});
     }
     const gap = lane.gaps.find((candidate) =>
         candidate.fromOwnTurn <= inspected.ownTurn && inspected.ownTurn <= candidate.toOwnTurn
@@ -2396,7 +2464,7 @@ function presentStatusInspector(
         gap === undefined ? DETAILS_WORDS.inspectStatus : DETAILS_WORDS.inspectGap,
         gap === undefined ? word : `${DETAILS_WORDS.without}: ${word}`,
         `${name}${ROW_SEPARATOR}${formatOwnSpan(span)}`,
-        STATUS_COLOUR,
+        colour,
         {
             facts: [
                 [gap === undefined ? DETAILS_WORDS.stood : DETAILS_WORDS.absent, length],

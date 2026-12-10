@@ -55,8 +55,8 @@ const QUOTE = '"';
 /** Between two entries of a settled list, so an entry's own words never read as another entry. */
 const SETTLED_SEPARATOR = "·";
 const CUSTOM_PROPERTY_OPENER = "--";
-/** The sheet at its longest: 19763 characters over `composeStyleSheet` at each step, 2026-10-06. */
-const SHEET_LENGTH_MAXIMUM = 32768;
+/** The sheet at its longest: 32826 characters over `composeStyleSheet` at each step, 2026-12-10. */
+const SHEET_LENGTH_MAXIMUM = 65536;
 /** No property, keyword, function or pseudo-class the sheet spells runs anywhere near this. */
 const NAME_LENGTH_MAXIMUM = 64;
 

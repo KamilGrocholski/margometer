@@ -45,12 +45,33 @@ wide, the pinned column, and the `+` beside every figure. It is the window's own
 same thing it says on the bar, the details, so the hue still means one thing, and neither side wears
 it.
 
-**A press on the line, held and moved across it, pins every turn it crosses.** A column a few pixels
-wide is aimed at once, from where the press lands, rather than every time.
+**A turn's column stands over the whole chart, from its axis down through every row and the gaps
+between them, under the marks**, so a press anywhere on a chart pins the turn under it. At 500 turns
+of a ten-against-ten fight `deno task fight:fabricate` wrote, a column is under two pixels wide, and
+the course's bars of a quiet turn under two high (Chrome, 13px, 2026-12-10); a press had to land on
+one. A mark that neither pins nor inspects lets the press through.
 
-**A ranking row carries a bar of its share of the column it is sorted by**, behind the name, against
-the biggest shown, as the panel's own ranking row does. **A fallen name keeps the plain ink**; the
-words beside it say the fall.
+**A press held and moved across a chart pins every turn it crosses, and selects no word on the
+way.** **On _Przebieg_ the turn under the pointer is pinned with no press at all**, as the
+maintainer asked: the course is read by sliding along it. Leaving the chart keeps the turn last
+pointed at.
+
+**A redraw of the same tab keeps the place the main column and the inspector were scrolled to**; a
+press redraws the whole window, which opened every one at its top. Another tab opens at its top.
+
+**A ranking row carries a bar of its share of the column it is sorted by**, across the whole row and
+against the biggest shown, as the panel's own ranking row does. **A fallen name keeps the plain
+ink**; the words beside it say the fall.
+
+**Inside the window no mark wears `defect` or `caveat`.** A lost turn is a stub in its taker's ink,
+a standing state is in its bearer's, and a fall's cross is in the plain ink: `defect` and `caveat`
+say what the panel could not do and what a figure leaves out, which none of the three is.
+
+**A key draws each mark as the chart does**, in the ink of the first of its kind there, and a row of
+the game's steps, which holds a few ticks a fight, is a strip half a row high.
+
+**A jump says where it goes as the steps do**, the arrow on its side: `‹ zgon #N` and `zgon #N ›`,
+either way to a fall and to a lost turn.
 
 **The chosen tab is underlined, the sides' filter stands behind a rule from the tabs, a cut name
 ends in an ellipsis, and a person's six tiles stand on one row.**
@@ -66,6 +87,10 @@ Rejected: **a hue per person instead of per profession.** A person would wear a 
 the one the panel gives them, and ten more hues would stand among the signals' (`DESIGN.md`, _The
 palette_).
 
+Rejected: **pinning on hover on every tab.** The line over the tabs is crossed on the way to the
+tabs and the inspector, and would pin every turn passed; the course is the one tab read along its
+axis.
+
 Rejected: **a wider turn column.** A long fight's line would outgrow the window, and a scroll would
 hide the turns either side of the pin.
 
@@ -76,7 +101,10 @@ hide the turns either side of the pin.
 - `DESIGN.md`'s `details` row says what the colour marks in the window.
 - `tests/ui/panel-details.test.ts` holds that every line has a height a turn, the other side's
   broken and the list ranked; the side views keep their own test.
-- Still open, the maintainer's to weigh: the line's row of the game's steps stands a full row high
-  where it holds a few marks; the line's legend draws grey swatches beside marks in profession hues;
-  a turn lost is drawn in `defect` and a standing state in `caveat`, both signals meaning something
-  else in the panel.
+- `tests/e2e/panel-details.spec.ts` holds a press off the bars pinning, a slide selecting nothing,
+  the scroll kept, and the course following the pointer; `tests/ui/panel-details.test.ts` that the
+  course alone follows it.
+- `tests/repository/browser-support.test.ts` reads a sheet of up to 65536 characters, the sheet
+  having passed its old bound of 32768.
+- `tests/ui/panel-details.test.ts` holds that no mark of any tab is inked in `defect`, `caveat` or
+  `suspect`, and that every key stands in the ink of its first mark.

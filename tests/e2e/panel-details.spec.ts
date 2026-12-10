@@ -64,10 +64,11 @@ test("every tab draws, and none gives way", async ({ panel }) => {
 
 test("a turn pressed is pinned and inspected, and the line says the turn pointed at", async ({ panel }) => {
     await openDetails(panel);
+    // The line's band of the same turn stands over its column, and takes the pointer for it.
     const column = panel.at(TURN_COLUMN).nth(3);
-    await column.hover();
+    await column.hover({ force: true });
     await expect(panel.at(READOUT), "the line under the window says the turn").toContainText("#4");
-    await column.click();
+    await column.click({ force: true });
     await expect(panel.at(`${TURN_COLUMN}.details-chosen`), "the turn is pinned").toHaveCount(1);
     await expect(panel.at(`${INSPECTOR} .details-heading`).first(), "and inspected")
         .toContainText("#4");
@@ -104,6 +105,65 @@ test("what the pointer is over is centred on, and the inspector stays where it s
     expect(after, "a figure pointed at ranks the inspector by it").not.toEqual(before);
     expect(await inspector.boundingBox(), "and the inspector never moved").toEqual(standing);
     await panel.expectHonest("the window centred on what the pointer is over");
+});
+
+test("a press anywhere on a chart pins the turn under it, selects nothing, and the place stays", async ({ panel }) => {
+    await openDetails(panel);
+    await panel.at(`${WINDOW} [data-details-tab="overview"]`).click();
+    const main = panel.at(`${WINDOW} .details-main`);
+    await main.hover();
+    await panel.page.mouse.wheel(0, 600);
+    await expect.poll(() => main.evaluate((element) => element.scrollTop), "scrolled down")
+        .toBeGreaterThan(0);
+    const scrolled = await main.evaluate((element) => element.scrollTop);
+    const track = panel.at(`${WINDOW} .details-main .details-row:not(.details-axis) .details-track`)
+        .nth(6);
+    const box = await track.boundingBox();
+    expect(box, "a track stands to press").not.toBeNull();
+    // Pressed over the top edge of a person's row, where no bar reaches, and slid along it.
+    await panel.page.mouse.move((box?.x ?? 0) + (box?.width ?? 0) / 4, (box?.y ?? 0) + 2);
+    await panel.page.mouse.down();
+    await panel.page.mouse.move((box?.x ?? 0) + (box?.width ?? 0) / 2, (box?.y ?? 0) + 2, {
+        steps: 6,
+    });
+    await panel.page.mouse.up();
+    await expect(panel.at(`${TURN_COLUMN}.details-chosen`), "a turn is pinned").not.toHaveCount(0);
+    expect(await main.evaluate((element) => element.scrollTop), "and the column stayed put")
+        .toBe(scrolled);
+    // A slide begun on a row's name, across the names under it and into the chart.
+    const label = panel.at(`${WINDOW} .details-main .details-row:not(.details-axis) .details-label`)
+        .nth(6);
+    const named = await label.boundingBox();
+    await panel.page.mouse.move((named?.x ?? 0) + 2, (named?.y ?? 0) + 4);
+    await panel.page.mouse.down();
+    await panel.page.mouse.move((named?.x ?? 0) + 40, (named?.y ?? 0) + 120, { steps: 8 });
+    await panel.page.mouse.up();
+    // The panel stands in a shadow root, whose selection the document does not report.
+    const selected = await panel.at(WINDOW).evaluate((element) => {
+        const root = element.getRootNode();
+        return "getSelection" in root && typeof root.getSelection === "function"
+            ? String(root.getSelection())
+            : String(document.getSelection());
+    });
+    expect(selected, "nothing was selected on the way").toBe("");
+    await panel.expectHonest("a turn pinned off the bars");
+});
+
+test("the course pins the turn under the pointer with no press", async ({ panel }) => {
+    await openDetails(panel);
+    await panel.at(`${WINDOW} [data-details-tab="course"]`).click();
+    const heading = panel.at(`${WINDOW} .details-line .details-heading`).first();
+    const track = panel.at(`${WINDOW} .details-main .details-row:not(.details-axis) .details-track`)
+        .first();
+    const box = await track.boundingBox();
+    expect(box, "a track stands to point at").not.toBeNull();
+    await panel.page.mouse.move((box?.x ?? 0) + 1, (box?.y ?? 0) + 2);
+    await expect(heading, "the first turn, pointed at").toHaveText("Po turze #1");
+    await panel.page.mouse.move((box?.x ?? 0) + (box?.width ?? 0) - 2, (box?.y ?? 0) + 2, {
+        steps: 4,
+    });
+    await expect(heading, "and the last, as the pointer reaches it").toHaveText("Po turze #275");
+    await panel.expectHonest("the course following the pointer");
 });
 
 test("the window closes on its control, and on the other button inside it", async ({ panel }) => {
