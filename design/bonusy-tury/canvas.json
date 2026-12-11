@@ -1,0 +1,416 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T10:40:00Z"
+ },
+ "title": "Bonusy, stany i tury",
+ "launch": {
+  "view": "canvas",
+  "page": "okno"
+ },
+ "pages": [
+  {
+   "id": "okno",
+   "name": "Okno"
+  },
+  {
+   "id": "bonusy",
+   "name": "Bonusy i stany"
+  },
+  {
+   "id": "wiersz",
+   "name": "Wiersz dziennika"
+  },
+  {
+   "id": "karta",
+   "name": "Karta tury"
+  },
+  {
+   "id": "utracona",
+   "name": "Tura utracona"
+  },
+  {
+   "id": "silnik",
+   "name": "Silnik"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "okno",
+   "title": "Main — okno z nową zakładką Bonusy i stany (Amaimon), przełączniki wariantów",
+   "is_interactive": true
+  },
+  "Bonusy-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "bonusy",
+   "title": "Bonusy i stany A · tabela rodzajów, odpalenia w Inspektorze (Amaimon, ogłuszenie)",
+   "is_interactive": true
+  },
+  "Bonusy-B.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "bonusy",
+   "title": "Bonusy i stany B · macierz kto komu (Umibozu, tury utracone)",
+   "is_interactive": true
+  },
+  "Bonusy-C.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "bonusy",
+   "title": "Bonusy i stany C · kafel na osobę, dał i dostał (Hildur)",
+   "is_interactive": true
+  },
+  "Wiersz-Dzis.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "wiersz",
+   "title": "Wiersz dziś · dziennik jak w 0.25 (Amaimon, #292)",
+   "is_interactive": true
+  },
+  "Wiersz-A.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "wiersz",
+   "title": "Wiersz A · dzisiejsze części i znaki ★ ⊘ ◆ na końcu (Amaimon, #292)",
+   "is_interactive": true
+  },
+  "Wiersz-B.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "wiersz",
+   "title": "Wiersz B · słowa: który bonus i stan, na kim (Amaimon, #292)",
+   "is_interactive": true
+  },
+  "Wiersz-C.dc.html": {
+   "x": 4320,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "wiersz",
+   "title": "Wiersz C · Σ i same znaki, najwyżej cztery (Amaimon, #292)",
+   "is_interactive": true
+  },
+  "Wiersz-A-12.dc.html": {
+   "x": 0,
+   "y": 1100,
+   "w": 1256,
+   "h": 904,
+   "page": "wiersz",
+   "title": "Wiersz A przy piśmie 12 px (okno 1256 × 904)",
+   "is_interactive": true
+  },
+  "Wiersz-A-14.dc.html": {
+   "x": 1336,
+   "y": 1100,
+   "w": 1464,
+   "h": 1056,
+   "page": "wiersz",
+   "title": "Wiersz A przy piśmie 14 px (okno 1464 × 1056)",
+   "is_interactive": true
+  },
+  "Karta-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "karta",
+   "title": "Karta A · dymek przy wierszu (Amaimon, #292)",
+   "is_interactive": true
+  },
+  "Karta-B.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "karta",
+   "title": "Karta B · cała tura w Inspektorze (Amaimon, #292)",
+   "is_interactive": true
+  },
+  "Utracona-Znana.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "utracona",
+   "title": "Utracona · klucz podaje powód i sprawcę (Umibozu, #45)",
+   "is_interactive": true
+  },
+  "Utracona-Gra.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "utracona",
+   "title": "Utracona · gra podaje ogłuszenie, sprawcy brak (Umibozu, #21)",
+   "is_interactive": true
+  },
+  "Utracona-Nie-wiadomo.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "utracona",
+   "title": "Utracona · nie wiadomo (Umibozu, #24)",
+   "is_interactive": true
+  },
+  "Utracona-Oslepienie.dc.html": {
+   "x": 4320,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "utracona",
+   "title": "Utracona · oślepienie od posiadacza (PvP, #22)",
+   "is_interactive": true
+  },
+  "Bonusy.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 980,
+   "page": "silnik",
+   "title": "Bonusy — silnik: wszystkie arkusze go osadzają",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Bonusy-A.dc.html",
+  "Bonusy-B.dc.html",
+  "Bonusy-C.dc.html",
+  "Wiersz-Dzis.dc.html",
+  "Wiersz-A.dc.html",
+  "Wiersz-B.dc.html",
+  "Wiersz-C.dc.html",
+  "Wiersz-A-12.dc.html",
+  "Wiersz-A-14.dc.html",
+  "Karta-A.dc.html",
+  "Karta-B.dc.html",
+  "Utracona-Znana.dc.html",
+  "Utracona-Gra.dc.html",
+  "Utracona-Nie-wiadomo.dc.html",
+  "Utracona-Oslepienie.dc.html",
+  "Bonusy.dc.html"
+ ],
+ "notes": {
+  "oknoTitle": {
+   "kind": "title1",
+   "page": "okno",
+   "x": 0,
+   "y": -420,
+   "maxW": 2920,
+   "text": "Bonusy, stany i tury — nowa zakładka i bogatszy dziennik"
+  },
+  "oknoHow": {
+   "page": "okno",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 900,
+   "maxH": 230,
+   "text": "Main jest klikalny. Ósma zakładka „Bonusy i stany” stoi obok siedmiu z 0.25. Pasek pod zakładkami przełącza wariant zakładki (A tabela / B macierz / C kafle), wiersza dziennika (dziś / A / B / C), karty tury (A dymek / B Inspektor) i walkę. Na zakładce Tury klik w wiersz przypina turę i otwiera jej kartę; przyciski ‹ › skaczą po turach utraconych i po bonusach. W Inspektorze zakładki Bonusy i stany klik w odpalenie przenosi do jego tury w Dzienniku."
+  },
+  "oknoFacts": {
+   "page": "okno",
+   "fill": "blue",
+   "x": 960,
+   "y": -300,
+   "w": 900,
+   "maxH": 230,
+   "text": "Liczby z design/bonusy-tury/measure.ts, przez łańcuch src/ (2026-12-11): replayRecordedSteps, replayFightTurns, a w turze wycinek zdarzeń od eventsStart do następnej. Leczenie: każde zdarzenie policzone osobno przez tallyFightStatistics, czyli odbiorca, dawca, klucz i kwota; suma na turę równa się rdzeniowi. Ciosy: tallyBlowFigures. Bonusy: tabela LEGENDARY_BONUS_BY_KEY; pary sumują się do countLegendaryBonuses. Krytyki równe blowsCritical. Te same asercje przechodzą na wszystkich 37 nagraniach (--corpus)."
+  },
+  "oknoOpen": {
+   "page": "okno",
+   "fill": "orange",
+   "x": 1920,
+   "y": -300,
+   "w": 900,
+   "maxH": 230,
+   "text": "Do wyboru. (1) Zakładka: A, B czy C, albo A z macierzą B pod wierszem. (2) Wiersz dziennika: A, B czy C. (3) Karta: A czy B. (4) Nazwa zakładki: „Bonusy i stany” czy krócej. (5) Czy rana (+injure) i głęboka rana idą do zakładki jako stany, czy zostają tylko w karcie tury. Kolejność wdrożenia proponuję: najpierw powód tury utraconej (rdzeń i wiersz), potem karta, potem zakładka."
+  },
+  "oknoNo": {
+   "page": "okno",
+   "fill": "red",
+   "x": 2880,
+   "y": -300,
+   "w": 900,
+   "maxH": 230,
+   "text": "Odmowy. (1) Nic na turę walki: bez średnich i bez łącznej liczby tur (CONTEXT.md „Turn”). (2) Stan z maski (zatrucie, podpalenie, spowolnienie…) nie ma dawcy i nie ma odpalenia, więc nie wchodzi do zakładki: zostaje pasem na Efektach. (3) Rzut na całą stronę nigdy nie jest podany jako powód tury utraconej, bo nie mówi, kogo dosięgnął. (4) Tyknięcia Krwawej udręki nie mają dawcy. (5) Kolor nigdy nie stoi sam: każdy znak ma glif."
+  },
+  "bonusyTitle": {
+   "kind": "title1",
+   "page": "bonusy",
+   "x": 0,
+   "y": -420,
+   "maxW": 4240,
+   "text": "Bonusy i stany — ile, kto dał i na kim"
+  },
+  "bonusyHow": {
+   "page": "bonusy",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Filtry: Rodzaj, Kto dał, Na kim (każdy / My / Oni / jedna osoba) oraz Pokaż (Wszyscy / My / Oni) nad oknem. A: wiersz na rodzaj, kolumny według kierunku (My → Oni, Oni → My, w obrębie strony, na sobie); wybrany rodzaj otwiera w Inspektorze listę odpaleń z turą. B: macierz dał × dostał dla jednego rodzaju, z wierszem „sprawca nie wiadomo”. C: kafel na osobę: co dała i co dostała, z sumą strony."
+  },
+  "bonusyFacts": {
+   "page": "bonusy",
+   "fill": "blue",
+   "x": 1440,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Odpalenie to klucz w wiadomości: bonus legendarny po swoim końcu (posiadacz) i po drugim, gdy go dosięga; ogłuszenie, zamrożenie i rany po aktorze (dał) i celu (dostał). Tura utracona: dał to sprawca, gdy da się go wskazać. Cztery walki, 2026-12-11: bonusów odpalonych Hildur 10, Amaimon 8, Umibozu 8, PvP 14; stanów z ciosu 21, 11, 21 i 0."
+  },
+  "bonusyOpen": {
+   "page": "bonusy",
+   "fill": "orange",
+   "x": 2880,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Otwarte. Bonusy stałe (Przeszywająca skuteczność, Fasada opieki) są nazwane pod tabelą i nieliczone (ADR 0029). Dotyk anioła, Płomienne oczyszczenie i Ostatni ratunek działają na posiadacza, stąd kolumna „na sobie”. Karta wiersza w panelu dalej nie podaje dawców (ADR 0032); dawcy stoją tylko w oknie, a to potrzebuje nowego ADR."
+  },
+  "wierszTitle": {
+   "kind": "title1",
+   "page": "wiersz",
+   "x": 0,
+   "y": -420,
+   "maxW": 5680,
+   "text": "Wiersz dziennika — krótkie podsumowanie przy prawej krawędzi"
+  },
+  "wierszHow": {
+   "page": "wiersz",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Ta sama tura #292 Amaimona (bonus, dwa stany, leczenie) w czterech wierszach. Dziś: części z 0.25. A: te same części i na końcu ★ bonusy, ⊘ ogłuszenia i zamrożenia, ◆ rany, każdy z liczbą. B: Σ i ✕ zostają, a dalej słowami, który bonus i stan, na kim (najwyżej trzy, reszta +N). C: Σ i same znaki, najwyżej cztery. Pod spodem A przy piśmie 12 i 14 px, w oknie o rozmiarach z tokenów."
+  },
+  "wierszFacts": {
+   "page": "wiersz",
+   "fill": "blue",
+   "x": 1440,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Tura utracona mówi w wierszu: „tura utracona · ogłuszenie od X”, „· ogłuszenie, sprawca nie wiadomo” albo „· powód nie wiadomo”. W wariancie C krócej: „utracona · ogłuszenie (X)”, „(?)” i „nie wiadomo”. Na czterech walkach najbogatsza karta ma 20 wierszy (Hildur), a ponad 12 wierszy mają dwie tury z 910."
+  },
+  "wierszOpen": {
+   "page": "wiersz",
+   "fill": "orange",
+   "x": 2880,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Otwarte. Jedna kolumna „+N więcej” już liczy ukryte części (ADR 0065); znaki A dokładają do niej najwyżej trzy. Szerokości w Chrome nie są zmierzone na tej rundzie: przed wdrożeniem pomiar w Chrome 154 przy 12/13/14 px."
+  },
+  "kartaTitle": {
+   "kind": "title1",
+   "page": "karta",
+   "x": 0,
+   "y": -420,
+   "maxW": 2800,
+   "text": "Karta tury — co z czego, kto komu"
+  },
+  "kartaHow": {
+   "page": "karta",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Sekcje w kolejności pytania: Tura utracona (gdy jest), Ciosy (każdy: kto → komu, ile doszło, z czego po żywiołach, wchłonięte, zablokowane, przed redukcją, ✦ krytyk i bardzo krytyczny), Leczenie (komu, ile, z czego, od kogo albo „własne”), Bonusy legendarne (który, czyj, na kim), Stany (kto komu; nałożone przez turę albo otrzymane), Padli. A: dymek przy wierszu, jak dziś. B: to samo w Inspektorze."
+  },
+  "kartaOpen": {
+   "page": "karta",
+   "fill": "orange",
+   "x": 1440,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Otwarte. Dymek A ma najwyżej 420 px, a tura z dwudziestoma ciosami go przerasta, więc dymek musiałby obcinać albo przewijać się, czego dymek nie robi. B mieści więcej, ale zabiera Inspektorowi dzisiejsze fakty (życie po turze, odnowienia). „Obok ciosu” to obrażenia podane po nazwie celu (+oth_dmg): słowo do potwierdzenia."
+  },
+  "utraconaTitle": {
+   "kind": "title1",
+   "page": "utracona",
+   "x": 0,
+   "y": -420,
+   "maxW": 5680,
+   "text": "Tura utracona — powód i sprawca, albo „nie wiadomo”"
+  },
+  "utraconaHow": {
+   "page": "utracona",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Reguła. (1) Od ostatniej wykonanej tury przegranego stoi na nim dokładnie jeden klucz blokujący od jednej osoby: ogłuszenie (+stun, +stun2 kosztuje dwie tury), zamrożenie, Klątwa albo Oślepienie (traci uderzający, sprawcą jest posiadacz). Wtedy wiersz podaje powód i sprawcę, a karta turę, z której przyszedł. (2) Inaczej, jeśli zdanie gry ma dopisek redukcji ogłuszenia (czytany kształtem: nawias i procent), powodem jest ogłuszenie, a sprawca nie jest znany. (3) Inaczej: nie wiadomo."
+  },
+  "utraconaFacts": {
+   "page": "utracona",
+   "fill": "blue",
+   "x": 1440,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Wszystkie 37 nagrań, 2026-12-11 (measure.ts --corpus): 468 tur utraconych, 235 z powodem i sprawcą, 85 z ogłuszeniem bez sprawcy, 148 nie wiadomo. Z 235 przypisanych 201 ma dopisek gry. Klątwa i Oślepienie nigdy go nie mają, zgodnie z pomocą: redukcja ogłuszenia skraca ogłuszenie, nie skraca klątwy. Cztery walki rundy: 36, 19 i 16."
+  },
+  "utraconaOpen": {
+   "page": "utracona",
+   "fill": "orange",
+   "x": 2880,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Otwarte. Dopisek znika z TurnLostEvent w dekoderze; żeby rdzeń go niósł, zmienia się kontrakt BattleEvent (zgoda Kamila z 2026-12-11). Większość „nie wiadomo” idzie za rzutem bossa na całą stronę (Huk powrotu, Bagienny wrzask, Zesłanie Funayurei): log nie mówi, kogo dosięgnął, więc nie podajemy go jako sprawcy."
+  },
+  "utraconaNo": {
+   "page": "utracona",
+   "fill": "red",
+   "x": 4320,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Odmowy. Żadnego zgadywania po pozycji ani po ostatniej umiejętności przeciwnika. Gdy na przegranym stały dwa powody albo dwie osoby (13 tur na korpusie), wiersz mówi „nie wiadomo”, chyba że gra sama podaje ogłuszenie. Bez słów gry: zdanie gry nie trafia na ekran."
+  },
+  "silnikTitle": {
+   "kind": "title1",
+   "page": "silnik",
+   "x": 0,
+   "y": -420,
+   "maxW": 1360,
+   "text": "Silnik — jeden plik, wszystkie arkusze go osadzają"
+  },
+  "silnikHow": {
+   "page": "silnik",
+   "fill": "green",
+   "x": 0,
+   "y": -300,
+   "w": 1360,
+   "maxH": 230,
+   "text": "Propsy: fight, tab (bonusy / tury), tabVariant, rowVariant, cardVariant, step (12/13/14), pin (indeks tury), kind, onlyLost, switches, width, height. Dane to measured.json wgrany do płótna; liczy je design/bonusy-tury/measure.ts w repo (uruchamiany ręcznie, nadpisuje odczyt)."
+  }
+ },
+ "designSystems": []
+}

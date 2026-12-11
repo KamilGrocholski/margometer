@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Bonusy, stany i tury — silnik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#11161b}
+.bt{font-family:system-ui,sans-serif;color:#e3e7ea;line-height:1.38;box-sizing:border-box;background:#11161b}
+.bt *{box-sizing:border-box}
+.bt button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.tab{padding:0 12px;color:#979fa8;border-bottom:2px solid transparent;min-height:34px}
+.tab:hover,.s:hover{color:#e3e7ea}
+.tab.on{color:#e3e7ea;border-bottom-color:#e3e7ea;font-weight:600}
+.tab.new{color:#cfe6ff}
+.s{padding:0 8px;color:#979fa8;border-radius:3px;line-height:24px;white-space:nowrap}
+.s.on{color:#e3e7ea;background:#1b232a;box-shadow:inset 0 0 0 1px #5d656d}
+.blk{background:#171e25;border:1px solid #232b33;border-radius:8px;padding:10px 12px 12px}
+.cap{display:inline-block;width:3px;height:14px;border-radius:1px;flex:none}
+.row{display:flex;align-items:center;gap:8px;width:100%;padding:0 8px;border-radius:3px;white-space:nowrap;overflow:hidden}
+.row:hover{background:#1b232a}
+.tag{display:inline-block;padding:0 5px;border-radius:3px;background:#232b33;color:#c3c9cf;white-space:nowrap}
+.tt{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+.tt th{color:#979fa8;font-weight:400;text-align:right;padding:3px 8px;border-bottom:1px solid #232b33;white-space:nowrap}
+.tt th:first-child,.tt td:first-child{text-align:left}
+.tt td{padding:3px 8px;border-bottom:1px solid #1b232a;text-align:right;white-space:nowrap}
+.irow{display:flex;align-items:baseline;gap:8px;width:100%;padding:2px 6px;border-radius:3px}
+.irow:hover{background:#1b232a}
+</style>
+</helmet>
+<div class="bt" style="{{rootStyle}}">
+<sc-if value="{{isWaiting}}" hint-placeholder-val="{{ false }}"><div style="padding:40px;color:#979fa8">{{waitText}}</div></sc-if>
+<sc-if value="{{isReady}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;height:100%">
+<div style="background:#171e25;height:32px;display:flex;align-items:center;padding:0 4px 0 12px;gap:8px;color:#979fa8;border-bottom:1px solid #232b33;flex:none">
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex:none"><path d="M2 12V6M6 12V2M10 12V8" stroke="#979fa8" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+<span style="color:#e3e7ea;font-weight:600">Szczegóły walki</span><span>{{fightLabel}}</span>
+<span style="flex:1"></span>
+<button aria-label="Zamknij okno szczegółów" style="width:24px;height:24px;border-radius:6px;background:#232b33;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="#c3c9cf" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+</div>
+<div style="display:flex;align-items:flex-end;gap:2px;padding:0 12px;border-bottom:1px solid #232b33;flex:none">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="8"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.t}}</button></sc-for>
+<span style="flex:1"></span>
+<span style="color:#979fa8;padding-bottom:8px">Pokaż:</span>
+<sc-for list="{{sides}}" as="s" hint-placeholder-count="3"><button class="{{s.cls}}" style="margin-bottom:5px" onClick="{{s.pick}}">{{s.t}}</button></sc-for>
+</div>
+<sc-if value="{{hasSwitches}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:5px 12px;background:#0f161d;border-bottom:1px solid #232b33;color:#979fa8;font-size:12px;flex:none">
+<span style="margin-right:4px">Bonusy i stany</span><sc-for list="{{tabSwitch}}" as="v" hint-placeholder-count="3"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.t}}</button></sc-for>
+<span style="margin:0 4px 0 14px">Wiersz</span><sc-for list="{{rowSwitch}}" as="v" hint-placeholder-count="4"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.t}}</button></sc-for>
+<span style="margin:0 4px 0 14px">Karta</span><sc-for list="{{cardSwitch}}" as="v" hint-placeholder-count="2"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.t}}</button></sc-for>
+<span style="margin:0 4px 0 14px">Walka</span><sc-for list="{{fightSwitch}}" as="v" hint-placeholder-count="4"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.t}}</button></sc-for>
+</div>
+</sc-if>
+<div style="display:flex;flex:1;min-height:0">
+<main style="flex:1;min-width:0;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:10px">
+
+<sc-if value="{{isBonuses}}" hint-placeholder-val="{{ true }}">
+<section class="blk" style="flex:none">
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><span style="font-weight:600">{{bonusTitle}}</span><span style="color:#979fa8;font-size:12px">{{bonusSub}}</span></div>
+<div style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 8px;align-items:center;font-size:12px">
+<span style="color:#979fa8">Rodzaj</span><div style="display:flex;flex-wrap:wrap;gap:2px">
+<sc-for list="{{kindChips}}" as="c" hint-placeholder-count="6"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div>
+<span style="color:#979fa8">Kto dał</span><div style="display:flex;flex-wrap:wrap;gap:2px;align-items:center">
+<sc-for list="{{giverChips}}" as="c" hint-placeholder-count="8"><button class="{{c.cls}}" onClick="{{c.pick}}"><i class="cap" style="{{c.capStyle}}"></i> {{c.t}}</button></sc-for></div>
+<span style="color:#979fa8">Na kim</span><div style="display:flex;flex-wrap:wrap;gap:2px;align-items:center">
+<sc-for list="{{receiverChips}}" as="c" hint-placeholder-count="8"><button class="{{c.cls}}" onClick="{{c.pick}}"><i class="cap" style="{{c.capStyle}}"></i> {{c.t}}</button></sc-for></div>
+</div>
+</section>
+<sc-if value="{{isTabA}}" hint-placeholder-val="{{ true }}">
+<section class="blk" style="flex:1;min-height:0;overflow:hidden">
+<table class="tt" style="font-size:13px"><thead><tr><th>Rodzaj</th><th>Razem</th><th>My → Oni</th><th>Oni → My</th><th>w obrębie strony</th><th>na sobie</th></tr></thead>
+<tbody><sc-for list="{{kindRows}}" as="r" hint-placeholder-count="6"><tr style="{{r.style}}" onClick="{{r.pick}}"><td><span style="color:#979fa8;display:inline-block;width:18px">{{r.glyph}}</span>{{r.t}}<span style="color:#979fa8;font-size:12px"> {{r.sub}}</span></td><td style="font-weight:600">{{r.total}}</td><td>{{r.oursToTheirs}}</td><td>{{r.theirsToOurs}}</td><td>{{r.sameSide}}</td><td>{{r.self}}</td></tr></sc-for></tbody></table>
+<p style="margin:8px 0 0;color:#979fa8;font-size:12px">{{heldLine}}</p>
+<p style="margin:4px 0 0;color:#979fa8;font-size:12px">Wiersz otwiera po prawej listę odpaleń: kto, na kim i w której turze. Klik w turę przenosi do Dziennika.</p>
+</section>
+</sc-if>
+<sc-if value="{{isTabB}}" hint-placeholder-val="{{ false }}">
+<section class="blk" style="flex:1;min-height:0;overflow:auto">
+<div style="color:#979fa8;font-size:12px;margin-bottom:6px">{{matrixSub}}</div>
+<table class="tt" style="font-size:12px"><thead><tr><th>dał ↓ · dostał →</th><sc-for list="{{matrixCols}}" as="c" hint-placeholder-count="6"><th><i class="cap" style="{{c.capStyle}}"></i> {{c.t}}</th></sc-for><th>razem</th></tr></thead>
+<tbody><sc-for list="{{matrixRows}}" as="r" hint-placeholder-count="6"><tr><td><i class="cap" style="{{r.capStyle}}"></i> {{r.t}}</td><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6"><td style="{{c.style}}">{{c.t}}</td></sc-for><td style="font-weight:600">{{r.total}}</td></tr></sc-for></tbody></table>
+<p style="margin:8px 0 0;color:#979fa8;font-size:12px">Puste pole: ta para nie dała sobie tego ani razu. Wiersz „sprawca nie wiadomo” zbiera tury utracone, których log nie przypisuje nikomu.</p>
+</section>
+</sc-if>
+<sc-if value="{{isTabC}}" hint-placeholder-val="{{ false }}">
+<section style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{tileGroups}}" as="g" hint-placeholder-count="2">
+<div class="blk">
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px"><span style="font-weight:600">{{g.t}}</span><span style="color:#979fa8;font-size:12px">{{g.s}}</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<sc-for list="{{g.tiles}}" as="c" hint-placeholder-count="3">
+<div style="background:#131a20;border:1px solid #232b33;border-radius:6px;padding:6px 8px;font-size:12px;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:2px"><i class="cap" style="{{c.capStyle}}"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{c.name}}</span></div>
+<div style="color:#c3c9cf"><span style="color:#979fa8">dał </span>{{c.gave}}</div>
+<div style="color:#c3c9cf"><span style="color:#979fa8">dostał </span>{{c.got}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isTurns}}" hint-placeholder-val="{{ false }}">
+<section class="blk" style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px;flex:none"><span style="font-weight:600">Dziennik</span><span style="color:#979fa8;font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{logSub}}</span>
+<sc-for list="{{logFilters}}" as="c" hint-placeholder-count="2"><button class="{{c.cls}}" style="font-size:12px" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div>
+<div style="display:flex;gap:4px;margin-bottom:4px;flex:none"><sc-for list="{{navs}}" as="n" hint-placeholder-count="4"><button class="s" style="background:#1b232a;font-size:12px" onClick="{{n.pick}}">{{n.t}}</button></sc-for></div>
+<div style="{{logStyle}}">
+<sc-for list="{{logRows}}" as="r" hint-placeholder-count="20">
+<button class="row" style="{{r.style}}" onClick="{{r.pick}}">
+<i class="cap" style="{{r.capStyle}}"></i>
+<span style="color:#979fa8;width:46px;flex:none;font-variant-numeric:tabular-nums">#{{r.n}}</span>
+<span style="font-weight:600;width:110px;flex:none;overflow:hidden;text-overflow:ellipsis">{{r.who}}</span>
+<span style="color:#979fa8;width:72px;flex:none">{{r.own}}</span>
+<span style="{{r.whatStyle}}">{{r.what}}</span>
+<span style="flex:1"></span>
+<sc-for list="{{r.parts}}" as="p" hint-placeholder-count="3"><span style="{{p.style}}">{{p.t}}</span></sc-for>
+</button>
+</sc-for>
+<sc-if value="{{hasTip}}" hint-placeholder-val="{{ false }}">
+<div style="{{tipStyle}}">
+<div style="font-weight:600;margin-bottom:4px">{{card.head}}</div>
+<sc-for list="{{card.sections}}" as="sec" hint-placeholder-count="3">
+<div style="color:#979fa8;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin:6px 0 2px">{{sec.h}}</div>
+<sc-for list="{{sec.rows}}" as="ln" hint-placeholder-count="2"><div style="{{ln.style}}">{{ln.t}}<span style="color:#979fa8"> {{ln.s}}</span></div></sc-for>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
+</main>
+
+<aside style="width:330px;flex:none;border-left:1px solid #232b33;background:#131a20;display:flex;flex-direction:column;overflow:hidden;padding:12px 14px;gap:6px">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#979fa8">Inspektor</span><span style="font-size:11px;color:#979fa8;margin-left:auto">{{asideMode}}</span></div>
+<sc-if value="{{hasAsideCard}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:15px;line-height:20px;font-weight:600">{{card.head}}</div>
+<sc-for list="{{card.sections}}" as="sec" hint-placeholder-count="3">
+<div style="color:#979fa8;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-top:6px;border-bottom:1px solid #232b33;padding-bottom:2px">{{sec.h}}</div>
+<sc-for list="{{sec.rows}}" as="ln" hint-placeholder-count="2"><div style="{{ln.asideStyle}}">{{ln.t}}<span style="color:#979fa8;display:block;font-size:11px;line-height:14px">{{ln.s}}</span></div></sc-for>
+</sc-for>
+</sc-if>
+<sc-if value="{{hasFirings}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:15px;line-height:20px;font-weight:600">{{firingsTitle}}</div>
+<div style="color:#979fa8;font-size:12px">{{firingsSub}}</div>
+<div style="overflow:hidden;display:flex;flex-direction:column;gap:1px">
+<sc-for list="{{firings}}" as="f" hint-placeholder-count="10"><button class="irow" style="font-size:12px" onClick="{{f.pick}}"><span style="color:#979fa8;width:42px;flex:none;font-variant-numeric:tabular-nums">#{{f.n}}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{f.t}}</span></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasAsideHint}}" hint-placeholder-val="{{ true }}"><p style="margin:0;color:#979fa8;font-size:12px">{{asideHint}}</p></sc-if>
+</aside>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fight":{"editor":"enum","default":"amaimon","options":["hildur","amaimon","umibozu","pvp"]},"tab":{"editor":"enum","default":"bonusy","options":["bonusy","tury"]},"tabVariant":{"editor":"enum","default":"a","options":["a","b","c"]},"rowVariant":{"editor":"enum","default":"a","options":["teraz","a","b","c"]},"cardVariant":{"editor":"enum","default":"a","options":["a","b"]},"step":{"editor":"enum","default":"13","options":["12","13","14"]},"pin":{"editor":"int","default":-1},"kind":{"editor":"text","default":""},"onlyLost":{"editor":"boolean","default":false},"switches":{"editor":"boolean","default":false},"width":{"editor":"int","default":1360},"height":{"editor":"int","default":980},"$preview":{"width":1360,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const pin = parseInt(props.pin, 10);
+    this.state = {
+      fights: null, failed: false,
+      fight: null, tab: null, tabV: null, rowV: null, cardV: null,
+      pin: Number.isFinite(pin) && pin >= 0 ? pin : null,
+      kind: props.kind || null, giver: 'all', receiver: 'all', side: 'all',
+      onlyLost: props.onlyLost === true || props.onlyLost === 'true',
+    };
+    this.cache = {};
+  }
+
+  componentDidMount() {
+    fetch('/_blob/b8fca919bef07e0f3f5a5b83561c0ff6').then((response) => response.json())
+      .then((fights) => this.setState({ fights }))
+      .catch(() => this.setState({ failed: true }));
+  }
+
+  derive(F, key) {
+    if (this.cache[key]) return this.cache[key];
+    const HUE = { m: '#157cd0', h: '#3f8e2b', p: '#bb4a7f', t: '#9d6f00', b: '#008e71', w: '#c2502b' };
+    const people = F.combatants.map((c, i) => ({ ...c, i, ours: c.side === F.readerSide, hue: HUE[c.letter] || '#9299a0' }));
+    const idx = {};
+    people.forEach((p) => { idx[p.id] = p.i; });
+    const at = (id) => (id == null || idx[id] == null ? null : idx[id]);
+    const word = (k) => {
+      if (k === '+injure') return 'rana';
+      return F.words[k] || k;
+    };
+    const CAUSE = { stun: 'ogłuszenie', freeze: 'zamrożenie', curse: 'klątwa', glare: 'oślepienie' };
+    const CAUSE_KEY = { stun: 'ogłuszenie', freeze: 'zamrożenie', curse: '+legbon_curse', glare: '-legbon_glare' };
+    const deathsAt = {};
+    Object.keys(F.deaths).forEach((id) => { const s = F.deaths[id]; (deathsAt[s] = deathsAt[s] || []).push(at(Number(id))); });
+    const turns = F.turns.map((r, s) => ({ s, who: at(r[0]), own: r[1], kind: r[2], skill: r[3], target: at(r[4]), d: F.details[s], fell: deathsAt[s] || [] }));
+    // Every firing a key states, with both ends where it states them.
+    const firings = [];
+    const held = [];
+    turns.forEach((T) => {
+      T.d.l.forEach((l) => {
+        const isHeld = l[0] === '+legbon_puncture' || l[0] === '-legbon_facade';
+        if (isHeld) { held.push({ key: l[0], holder: at(l[1]) }); return; }
+        const reached = at(l[2]);
+        firings.push({ s: T.s, kind: l[0], group: 'legendary', word: word(l[0]), giver: at(l[1]), receiver: reached == null ? at(l[1]) : reached, self: reached == null });
+      });
+      T.d.s.forEach((st) => {
+        firings.push({ s: T.s, kind: word(st[0]), group: 'status', word: word(st[0]), giver: at(st[1]), receiver: at(st[2]), self: false });
+      });
+      if (T.d.x) {
+        const x = T.d.x;
+        firings.push({ s: T.s, kind: 'lost', group: 'lost', word: 'tura utracona', giver: at(x[2]), receiver: T.who, self: false, verdict: x[0], cause: x[1] });
+      }
+    });
+    // Where a lost turn's cause was given: the last firing of that cause from that giver on the loser.
+    turns.forEach((T) => {
+      if (!T.d.x) return;
+      const x = T.d.x;
+      T.lost = { verdict: x[0], cause: x[1] ? CAUSE[x[1]] : null, giver: at(x[2]), from: null };
+      if (x[0] !== 'stated') return;
+      const want = CAUSE_KEY[x[1]];
+      for (let k = firings.length - 1; k >= 0; k--) {
+        const f = firings[k];
+        if (f.s > T.s || f.kind !== want) continue;
+        const glare = x[1] === 'glare';
+        const loser = glare ? f.receiver : f.receiver;
+        if (glare ? (f.giver === T.lost.giver && f.receiver === T.who) : (f.giver === T.lost.giver && loser === T.who)) { T.lost.from = f.s; break; }
+      }
+    });
+    const out = { people, turns, firings, held, word };
+    this.cache[key] = out;
+    return out;
+  }
+
+  renderVals() {
+    const S = this.state;
+    const P = this.props;
+    const step = parseInt(P.step || '13', 10);
+    const W = parseInt(P.width, 10) || 1360;
+    const H = parseInt(P.height, 10) || 980;
+    const rootStyle = `width:${W}px;height:${H}px;font-size:${step}px;overflow:hidden`;
+    if (!S.fights) {
+      return { rootStyle, isWaiting: true, isReady: false, waitText: S.failed ? 'Nie udało się wczytać measured.json.' : 'Wczytuję walki…' };
+    }
+    const fightKey = S.fight || P.fight || 'amaimon';
+    const F = S.fights[fightKey];
+    const D = this.derive(F, fightKey);
+    const tab = S.tab || P.tab || 'bonusy';
+    const tabV = S.tabV || P.tabVariant || 'a';
+    const rowV = S.rowV || P.rowVariant || 'a';
+    const cardV = S.cardV || P.cardVariant || 'a';
+    const people = D.people;
+    const name = (i) => (i == null || people[i] == null ? 'nie wiadomo' : people[i].name);
+    // The measured lists carry the game's ids; a person is found by id, and an id nobody holds is nobody.
+    const idOf = (id) => { const i = people.findIndex((p) => p.id === id); return i < 0 ? null : i; };
+    const nameOf = (id) => name(idOf(id));
+    const fmt = (n) => Math.round(n).toLocaleString('pl-PL');
+    const cap = (i) => `background:${i == null ? '#5d656d' : people[i].hue}`;
+    const sideOk = (i) => S.side === 'all' || (i != null && (S.side === 'ours' ? people[i].ours : !people[i].ours));
+    const pick = (patch) => () => this.setState(patch);
+    const switchOf = (list, current, field) => list.map(([v, t]) => ({ t, cls: v === current ? 's on' : 's', pick: pick({ [field]: v }) }));
+
+    const TABS = [['ranking', 'Ranking'], ['course', 'Przebieg'], ['overview', 'Przegląd'], ['skills', 'Umiejętności'], ['effects', 'Efekty'], ['tury', 'Tury'], ['person', 'Postać'], ['bonusy', 'Bonusy i stany']];
+    const tabs = TABS.map(([v, t]) => ({ t, cls: 'tab' + (v === tab ? ' on' : '') + (v === 'bonusy' ? ' new' : ''), pick: v === 'bonusy' || v === 'tury' ? pick({ tab: v }) : () => {} }));
+    const sides = [['all', 'Wszyscy'], ['ours', 'My'], ['theirs', 'Oni']].map(([v, t]) => ({ t, cls: v === S.side ? 's on' : 's', pick: pick({ side: v }) }));
+    const vals = {
+      rootStyle, isWaiting: false, isReady: true, fightLabel: F.label, tabs, sides,
+      hasSwitches: P.switches === true || P.switches === 'true',
+      tabSwitch: switchOf([['a', 'A tabela'], ['b', 'B macierz'], ['c', 'C kafle']], tabV, 'tabV'),
+      rowSwitch: switchOf([['teraz', 'dziś'], ['a', 'A znaki'], ['b', 'B słowa'], ['c', 'C pasek']], rowV, 'rowV'),
+      cardSwitch: switchOf([['a', 'A dymek'], ['b', 'B inspektor']], cardV, 'cardV'),
+      fightSwitch: switchOf([['hildur', 'Hildur'], ['amaimon', 'Amaimon'], ['umibozu', 'Umibozu'], ['pvp', 'PvP']], fightKey, 'fight'),
+      isBonuses: tab === 'bonusy', isTurns: tab === 'tury',
+      isTabA: tabV === 'a', isTabB: tabV === 'b', isTabC: tabV === 'c',
+      hasTip: false, hasAsideCard: false, hasFirings: false, hasAsideHint: true, asideHint: '', asideMode: '',
+      card: { head: '', sections: [] },
+      kindChips: [], giverChips: [], receiverChips: [], kindRows: [], heldLine: '', matrixSub: '',
+      matrixCols: [], matrixRows: [], tileGroups: [], firings: [], firingsTitle: '', firingsSub: '',
+      logRows: [], logFilters: [], navs: [], logSub: '', logStyle: '', tipStyle: '', bonusTitle: '', bonusSub: '',
+    };
+
+    // ---- the turn card: everything one turn did, read off its own events ----
+    const composeCard = (T) => {
+      const d = T.d;
+      const sections = [];
+      const who = name(T.who);
+      const ink = (tone) => ({ damage: 'color:#ff3f5f', heal: 'color:#78e878', plain: 'color:#e3e7ea', quiet: 'color:#c3c9cf' }[tone]);
+      if (T.lost) {
+        const L = T.lost;
+        const rows = [];
+        if (L.verdict === 'stated') rows.push({ t: `${L.cause} · od ${name(L.giver)}`, s: L.from == null ? '' : `z tury #${L.from + 1}`, tone: 'plain' });
+        if (L.verdict === 'suffix') rows.push({ t: `${L.cause} · sprawca nie wiadomo`, s: 'gra podaje ogłuszenie, nie podaje, kto ogłuszył', tone: 'plain' });
+        if (L.verdict === 'unknown') rows.push({ t: 'powód nie wiadomo', s: 'gra nie podaje ani powodu, ani sprawcy', tone: 'plain' });
+        sections.push({ h: 'Tura utracona', rows });
+      }
+      if (d.b.length + d.n.length > 0) {
+        const rows = [];
+        d.b.forEach((b) => {
+          const landed = b[3].reduce((t, e) => t + e[1], 0) + b[4];
+          const raw = b[2].reduce((t, e) => t + e[1], 0);
+          const parts = b[3].filter((e) => e[1] > 0).map((e) => `${D.word(e[0])} ${fmt(e[1])}`);
+          if (b[4] > 0) parts.push(`wchłonięte ${fmt(b[4])}`);
+          b[5].forEach((p) => parts.push(`zablokowane ${fmt(p[1])}`));
+          const flags = b[6].map((k) => (k === '+legbon_verycrit' ? '✦ bardzo krytyczny' : k === '+of_crit' ? '✦ krytyk pomocniczą' : '✦ krytyk'));
+          const missed = landed === 0 && raw === 0 ? ' · chybił' : '';
+          rows.push({ t: `${nameOf(b[0])} → ${nameOf(b[1])}: ${fmt(landed)}${missed}`, s: [parts.join(' · '), raw > 0 ? `przed redukcją ${fmt(raw)}` : '', flags.join(' ')].filter((x) => x).join(' · '), tone: landed > 0 ? 'damage' : 'quiet' });
+        });
+        d.n.forEach((n) => rows.push({ t: `${nameOf(n[0])} → ${nameOf(n[1])}: ${fmt(n[3])}`, s: `${D.word(n[2]) || 'fizyczne'} · obok ciosu`, tone: 'damage' }));
+        sections.push({ h: `Ciosy (${d.b.length + d.n.length})`, rows });
+      }
+      if (d.h.length > 0) {
+        const rows = d.h.map((h) => ({ t: `${nameOf(h[0])} +${fmt(h[3])}`, s: `${D.word(h[2])} · ${h[1] == null ? 'nie wiadomo od kogo' : h[1] === h[0] ? 'własne' : 'od ' + nameOf(h[1])}`, tone: 'heal' }));
+        sections.push({ h: 'Leczenie', rows });
+      }
+      const legs = d.l.filter((l) => l[0] !== '+legbon_puncture' && l[0] !== '-legbon_facade');
+      if (legs.length > 0) {
+        const rows = legs.map((l) => ({ t: `${D.word(l[0])}`, s: l[2] == null ? `${nameOf(l[1])}, na sobie` : `${nameOf(l[1])} → ${nameOf(l[2])}`, tone: 'plain' }));
+        sections.push({ h: 'Bonusy legendarne', rows });
+      }
+      if (d.s.length > 0) {
+        const rows = d.s.map((s) => {
+          const g = idOf(s[1]);
+          const r = idOf(s[2]);
+          const way = g === T.who ? 'nałożone' : r === T.who ? 'otrzymane' : '';
+          return { t: `${D.word(s[0])}: ${name(g)} → ${name(r)}`, s: way, tone: 'plain' };
+        });
+        sections.push({ h: 'Stany', rows });
+      }
+      if (T.fell.length > 0) sections.push({ h: 'Padli', rows: [{ t: T.fell.map(name).join(', '), s: '', tone: 'plain' }] });
+      if (sections.length === 0) sections.push({ h: 'Nic więcej', rows: [{ t: 'Ta tura nie ma ciosu, leczenia, bonusu ani stanu.', s: '', tone: 'quiet' }] });
+      // The same line twice is one line counted, as a blow stating two stun keys reads.
+      sections.forEach((sec) => {
+        const kept = [];
+        sec.rows.forEach((r) => {
+          const same = kept.find((k) => k.t === r.t && k.s === r.s);
+          if (same) same.n = (same.n || 1) + 1; else kept.push(r);
+        });
+        kept.forEach((r) => { if (r.n) r.t = `${r.t} ×${r.n}`; });
+        sec.rows = kept;
+      });
+      sections.forEach((sec) => sec.rows.forEach((r) => {
+        r.style = `${ink(r.tone)};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:16px`;
+        r.asideStyle = `${ink(r.tone)};font-size:12px;line-height:16px;padding:2px 0;border-bottom:1px solid #1b232a`;
+      }));
+      const what = T.kind === 'lost' ? 'tura utracona' : T.skill ? `„${T.skill}”` : ({ blow: 'cios', step: 'krok', skill: 'umiejętność' }[T.kind] || T.kind);
+      return { head: `#${T.s + 1} · ${who} · jej tura ${T.own} · ${what}${T.target != null ? ' → ' + name(T.target) : ''}`, sections };
+    };
+
+    if (tab === 'bonusy') {
+      // ---- the new tab ----
+      const giverOk = (f) => (S.giver === 'all' ? true : S.giver === 'ours' ? f.giver != null && people[f.giver].ours : S.giver === 'theirs' ? f.giver != null && !people[f.giver].ours : f.giver === S.giver);
+      const receiverOk = (f) => (S.receiver === 'all' ? true : S.receiver === 'ours' ? f.receiver != null && people[f.receiver].ours : S.receiver === 'theirs' ? f.receiver != null && !people[f.receiver].ours : f.receiver === S.receiver);
+      const scoped = D.firings.filter((f) => giverOk(f) && receiverOk(f)).filter((f) => sideOk(f.giver) || sideOk(f.receiver));
+      const groupOf = { legendary: '★', status: '◆', lost: '⊘' };
+      const kinds = [];
+      D.firings.forEach((f) => { if (!kinds.find((k) => k.kind === f.kind)) kinds.push({ kind: f.kind, word: f.kind === 'lost' ? 'Tury utracone' : f.word, group: f.group }); });
+      kinds.sort((a, b) => ['legendary', 'status', 'lost'].indexOf(a.group) - ['legendary', 'status', 'lost'].indexOf(b.group));
+      const chosenKind = S.kind && kinds.find((k) => k.kind === S.kind) ? S.kind : null;
+      vals.kindChips = [{ t: 'Wszystkie', cls: chosenKind == null ? 's on' : 's', pick: pick({ kind: null }) }]
+        .concat(kinds.map((k) => ({ t: `${groupOf[k.group]} ${k.word}`, cls: k.kind === chosenKind ? 's on' : 's', pick: pick({ kind: k.kind }) })));
+      const personChips = (field, current) => [['all', 'Każdy'], ['ours', 'My'], ['theirs', 'Oni']]
+        .map(([v, t]) => ({ t, cls: current === v ? 's on' : 's', capStyle: 'display:none', pick: pick({ [field]: v }) }))
+        .concat(people.filter((p) => sideOk(p.i)).map((p) => ({ t: p.name, cls: current === p.i ? 's on' : 's', capStyle: cap(p.i), pick: pick({ [field]: p.i }) })));
+      vals.giverChips = personChips('giver', S.giver);
+      vals.receiverChips = personChips('receiver', S.receiver);
+      const inKind = scoped.filter((f) => chosenKind == null || f.kind === chosenKind);
+      vals.bonusTitle = 'Bonusy legendarne i stany';
+      vals.bonusSub = `${inKind.length} odpaleń w tym wyborze · ★ bonus legendarny, ◆ stan z ciosu, ⊘ tura utracona`;
+      // A: one row a kind.
+      vals.kindRows = kinds.map((k) => {
+        const of = scoped.filter((f) => f.kind === k.kind);
+        const count = (test) => of.filter(test).length;
+        const ours = (i) => i != null && people[i].ours;
+        const known = (f) => f.giver != null && f.receiver != null;
+        const unknownGiver = of.filter((f) => f.giver == null).length;
+        return {
+          glyph: groupOf[k.group], t: k.word, sub: k.kind === 'lost' && unknownGiver > 0 ? `(${unknownGiver} bez sprawcy)` : '',
+          total: of.length,
+          oursToTheirs: count((f) => known(f) && !f.self && ours(f.giver) && !ours(f.receiver)) || '',
+          theirsToOurs: count((f) => known(f) && !f.self && !ours(f.giver) && ours(f.receiver)) || '',
+          sameSide: count((f) => known(f) && !f.self && ours(f.giver) === ours(f.receiver)) || '',
+          self: count((f) => f.self) || '',
+          style: `cursor:pointer;${k.kind === chosenKind ? 'background:#1b232a' : ''}`,
+          pick: pick({ kind: k.kind === chosenKind ? null : k.kind }),
+        };
+      }).filter((r) => r.total > 0);
+      const heldWords = D.held.map((h) => `${D.word(h.key)} (${name(h.holder)})`);
+      vals.heldLine = heldWords.length > 0 ? `Stałe przez całą walkę, nieliczone jako odpalenia: ${[...new Set(heldWords)].join(', ')}.` : 'Nikt w tej walce nie nosi bonusu stałego.';
+      // B: who gave it to whom, one kind at a time.
+      const matrixKind = chosenKind || (kinds.find((k) => k.group === 'status') || kinds[0] || { kind: null }).kind;
+      const ofKind = scoped.filter((f) => f.kind === matrixKind);
+      const givers = [...new Set(ofKind.map((f) => f.giver))].sort((a, b) => (a == null) - (b == null) || a - b);
+      const receivers = [...new Set(ofKind.map((f) => f.receiver))].sort((a, b) => a - b);
+      const kw = kinds.find((k) => k.kind === matrixKind);
+      vals.matrixSub = `${kw ? kw.word : '—'}: ${ofKind.length} razy. Wybierz rodzaj wyżej, żeby zmienić macierz.`;
+      vals.matrixCols = receivers.map((r) => ({ t: name(r), capStyle: cap(r) }));
+      vals.matrixRows = givers.map((g) => {
+        const cells = receivers.map((r) => {
+          const n = ofKind.filter((f) => f.giver === g && f.receiver === r).length;
+          return { t: n || '', style: n ? `background:rgba(245,224,80,${Math.min(0.55, 0.12 + n * 0.08)});color:#11161b;font-weight:600` : '' };
+        });
+        return { t: g == null ? 'sprawca nie wiadomo' : name(g), capStyle: cap(g), cells, total: ofKind.filter((f) => f.giver === g).length };
+      });
+      // C: one tile a person, what they gave and what they got.
+      const summarise = (list) => {
+        const by = {};
+        list.forEach((f) => { const w = f.kind === 'lost' ? 'tura utracona' : f.word; by[w] = (by[w] || 0) + 1; });
+        const parts = Object.keys(by).sort((a, b) => by[b] - by[a]).map((w) => `${w} ${by[w]}`);
+        return parts.length ? parts.join(' · ') : '—';
+      };
+      vals.tileGroups = [true, false].map((ours) => {
+        const group = people.filter((p) => p.ours === ours && sideOk(p.i));
+        const given = scoped.filter((f) => f.giver != null && people[f.giver].ours === ours && (chosenKind == null || f.kind === chosenKind));
+        return {
+          t: ours ? 'My' : 'Oni', s: `strona razem: dała ${given.length}`,
+          tiles: group.map((p) => ({
+            name: p.name, capStyle: cap(p.i),
+            gave: summarise(scoped.filter((f) => f.giver === p.i && !f.self && (chosenKind == null || f.kind === chosenKind))),
+            got: summarise(scoped.filter((f) => f.receiver === p.i && (chosenKind == null || f.kind === chosenKind))),
+          })),
+        };
+      }).filter((g) => g.tiles.length > 0);
+      // The inspector lists the firings of the chosen kind, each a turn to open.
+      vals.asideMode = 'odpalenia';
+      if (chosenKind != null) {
+        vals.hasFirings = true;
+        vals.hasAsideHint = false;
+        vals.firingsTitle = kw ? kw.word : '';
+        vals.firingsSub = `${inKind.length} w tym wyborze, w kolejności walki`;
+        vals.firings = inKind.slice(0, 40).map((f) => ({
+          n: f.s + 1,
+          t: f.kind === 'lost' ? `${name(f.receiver)} · ${f.giver == null ? (f.verdict === 'suffix' ? 'ogłuszenie, sprawca nie wiadomo' : 'powód nie wiadomo') : (f.cause ? ({ stun: 'ogłuszenie', freeze: 'zamrożenie', curse: 'klątwa', glare: 'oślepienie' }[f.cause]) : '') + ' od ' + name(f.giver)}` : f.self ? `${name(f.giver)}, na sobie` : `${name(f.giver)} → ${name(f.receiver)}`,
+          pick: pick({ tab: 'tury', pin: f.s }),
+        }));
+      } else vals.asideHint = 'Wybierz rodzaj (w filtrze albo wierszem tabeli), a tutaj stanie każde jego odpalenie: kto, na kim i w której turze. Klik w turę otwiera ją w Dzienniku.';
+      return vals;
+    }
+
+    // ---- the log of turns ----
+    const T0 = D.turns;
+    const shown = T0.filter((T) => sideOk(T.who)).filter((T) => !S.onlyLost || T.kind === 'lost');
+    const pin = S.pin != null ? S.pin : (shown.find((T) => T.d.l.length + T.d.s.length > 0 && T.d.h.length > 0) || shown[0] || { s: 0 }).s;
+    const rowH = step + 11;
+    const rowsFit = Math.max(8, Math.floor((H - 260) / rowH));
+    let at = shown.findIndex((T) => T.s >= pin);
+    if (at < 0) at = shown.length - 1;
+    const from = Math.max(0, Math.min(at - Math.floor(rowsFit / 3), shown.length - rowsFit));
+    const windowRows = shown.slice(from, from + rowsFit);
+    vals.logStyle = `position:relative;height:${rowsFit * rowH}px;flex:none`;
+    const tone = { damage: 'color:#ff3f5f', heal: 'color:#78e878', crit: 'color:#f5e050', death: 'color:#e3e7ea', new: 'color:#cfe6ff', quiet: 'color:#979fa8' };
+    const partStyle = (t) => `${tone[t]};margin-left:10px;font-variant-numeric:tabular-nums;flex:none`;
+    const todayParts = (T) => {
+      const d = T.d;
+      const dealt = {}; const taken = {}; const given = {}; const restored = {}; const crit = {};
+      const add = (m, i, v) => { if (i == null) return; m[i] = (m[i] || 0) + v; };
+      d.b.forEach((b) => { const v = b[3].reduce((t, e) => t + e[1], 0) + b[4]; add(dealt, idOf(b[0]), v); add(taken, idOf(b[1]), v); if (b[6].some((k) => k !== '+legbon_verycrit')) add(crit, idOf(b[0]), 1); });
+      d.n.forEach((n) => { add(dealt, idOf(n[0]), n[3]); add(taken, idOf(n[1]), n[3]); });
+      d.h.forEach((h) => { add(restored, idOf(h[0]), h[3]); add(given, idOf(h[1]), h[3]); });
+      const who = (i, g) => (i === T.who ? g : `${name(i)} ${g}`);
+      const parts = [];
+      Object.keys(dealt).forEach((i) => { if (dealt[i] > 0) parts.push({ t: `${who(+i, 'Σ')} ${fmt(dealt[i])}`, style: partStyle('damage') }); });
+      T.fell.forEach((i) => parts.push({ t: `✕ ${name(i)}`, style: partStyle('death') }));
+      Object.keys(taken).forEach((i) => { if (taken[i] > 0) parts.push({ t: `${name(+i)} −${fmt(taken[i])}`, style: partStyle('damage') }); });
+      Object.keys(given).forEach((i) => { if (restored[i] == null) parts.push({ t: `${who(+i, '✚')} ${fmt(given[i])}`, style: partStyle('heal') }); });
+      Object.keys(restored).forEach((i) => parts.push({ t: `${name(+i)} +${fmt(restored[i])}`, style: partStyle('heal') }));
+      Object.keys(crit).forEach((i) => parts.push({ t: `${who(+i, '✦')} ${crit[i]}`, style: partStyle('crit') }));
+      return parts;
+    };
+    const effectCounts = (T) => {
+      const legs = T.d.l.filter((l) => l[0] !== '+legbon_puncture' && l[0] !== '-legbon_facade');
+      const block = T.d.s.filter((s) => ['ogłuszenie', 'zamrożenie'].includes(D.word(s[0])));
+      const wound = T.d.s.length - block.length;
+      return { legs, block, wound };
+    };
+    const lostWhat = (T, short) => {
+      const L = T.lost;
+      if (!L) return 'tura utracona';
+      if (L.verdict === 'stated') return short ? `utracona · ${L.cause} (${name(L.giver)})` : `tura utracona · ${L.cause} od ${name(L.giver)}`;
+      if (L.verdict === 'suffix') return short ? `utracona · ${L.cause} (?)` : `tura utracona · ${L.cause}, sprawca nie wiadomo`;
+      return short ? 'utracona · nie wiadomo' : 'tura utracona · powód nie wiadomo';
+    };
+    const rowParts = (T) => {
+      const base = todayParts(T);
+      const E = effectCounts(T);
+      if (rowV === 'teraz') return base;
+      if (rowV === 'a') {
+        const extra = [];
+        if (E.legs.length) extra.push({ t: `★ ${E.legs.length}`, style: partStyle('new') });
+        if (E.block.length) extra.push({ t: `⊘ ${E.block.length}`, style: partStyle('new') });
+        if (E.wound) extra.push({ t: `◆ ${E.wound}`, style: partStyle('new') });
+        return base.concat(extra);
+      }
+      if (rowV === 'b') {
+        const words = [];
+        E.legs.forEach((l) => words.push({ t: l[2] == null ? `${D.word(l[0])}` : `${D.word(l[0])} → ${name(idOf(l[2]))}`, style: partStyle('new') }));
+        E.block.forEach((s) => words.push({ t: `${D.word(s[0])} → ${name(idOf(s[2]))}`, style: partStyle('new') }));
+        const head = base.filter((p) => p.t.indexOf('Σ') >= 0 || p.t.indexOf('✕') >= 0).slice(0, 2);
+        return head.concat(words.slice(0, 3)).concat(words.length > 3 ? [{ t: `+${words.length - 3}`, style: partStyle('quiet') }] : []);
+      }
+      // C: the dealt figure, then glyphs only, four at most.
+      const sigma = base.find((p) => p.t.indexOf('Σ') >= 0 && p.t.indexOf(' Σ') < 0);
+      const glyphs = [];
+      if (T.d.h.length) glyphs.push({ t: '✚', style: partStyle('heal') });
+      if (T.d.b.some((b) => b[6].length)) glyphs.push({ t: '✦', style: partStyle('crit') });
+      if (T.fell.length) glyphs.push({ t: '✕', style: partStyle('death') });
+      if (E.legs.length) glyphs.push({ t: '★', style: partStyle('new') });
+      if (E.block.length) glyphs.push({ t: '⊘', style: partStyle('new') });
+      if (E.wound) glyphs.push({ t: '◆', style: partStyle('new') });
+      const kept = glyphs.slice(0, 4);
+      return (sigma ? [sigma] : []).concat(kept).concat(glyphs.length > 4 ? [{ t: `+${glyphs.length - 4}`, style: partStyle('quiet') }] : []);
+    };
+    const pinned = T0[pin];
+    vals.logRows = windowRows.map((T) => {
+      const isPin = T.s === pin;
+      const isLost = T.kind === 'lost';
+      const lostTone = isLost ? (rowV === 'teraz' ? 'color:#c3c9cf;font-style:italic' : 'color:#e3e7ea;font-style:italic') : 'color:#c3c9cf';
+      return {
+        n: T.s + 1, who: name(T.who), own: `jej tura ${T.own}`,
+        what: isLost ? (rowV === 'teraz' ? 'tura utracona' : lostWhat(T, rowV === 'c')) : (T.skill ? `„${T.skill}”` : ({ blow: 'cios', step: 'krok', skill: 'umiejętność' }[T.kind] || T.kind)) + (T.target != null ? ` → ${name(T.target)}` : ''),
+        whatStyle: `${lostTone};overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto`,
+        parts: rowParts(T),
+        capStyle: cap(T.who),
+        style: `height:${rowH}px;${isPin ? 'background:#1b232a;box-shadow:inset 0 0 0 1px #f5e050' : ''}${isLost ? ';border-left:2px dashed #5d656d' : ''}`,
+        pick: pick({ pin: T.s }),
+      };
+    });
+    vals.logSub = rowV === 'teraz'
+      ? 'każda tura walki: Σ zadane, − otrzymane, ✚ leczenie oddane, + otrzymane, ✦ krytyki, ✕ zgon'
+      : rowV === 'c' ? 'Σ zadane, a za nim znaki: ✚ leczenie, ✦ krytyk, ✕ zgon, ★ bonus legendarny, ⊘ ogłuszenie lub zamrożenie, ◆ rana; resztę mówi karta'
+      : rowV === 'b' ? 'Σ zadane i ✕ zgon, a dalej słowami: który bonus i który stan, na kim; resztę mówi karta'
+      : 'jak dziś, a na końcu: ★ bonusy legendarne, ⊘ ogłuszenia i zamrożenia, ◆ rany zadane w tej turze';
+    vals.logFilters = [{ t: 'Wszystkie tury', cls: S.onlyLost ? 's' : 's on', pick: pick({ onlyLost: false }) }, { t: 'Tylko utracone', cls: S.onlyLost ? 's on' : 's', pick: pick({ onlyLost: true }) }];
+    const nextOf = (dir, test) => () => {
+      const list = dir > 0 ? T0.filter((T) => T.s > pin && test(T)) : T0.filter((T) => T.s < pin && test(T)).reverse();
+      if (list[0]) this.setState({ pin: list[0].s });
+    };
+    vals.navs = [
+      { t: '‹ utracona', pick: nextOf(-1, (T) => T.kind === 'lost') },
+      { t: 'utracona ›', pick: nextOf(1, (T) => T.kind === 'lost') },
+      { t: '‹ bonus', pick: nextOf(-1, (T) => T.d.l.length > 0) },
+      { t: 'bonus ›', pick: nextOf(1, (T) => T.d.l.length > 0) },
+    ];
+    if (pinned) {
+      vals.card = composeCard(pinned);
+      const k = windowRows.findIndex((T) => T.s === pin);
+      if (cardV === 'a' && k >= 0) {
+        vals.hasTip = true;
+        const below = (k + 1) * rowH + 4;
+        const flip = below + 420 > rowsFit * rowH;
+        vals.tipStyle = `position:absolute;left:250px;${flip ? `bottom:${(rowsFit - k) * rowH + 4}px` : `top:${below}px`};width:430px;max-height:420px;overflow:hidden;background:#1b232a;border:1px solid #5d656d;border-radius:6px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.45);font-size:12px;z-index:4`;
+        vals.asideMode = 'tura przypięta';
+        vals.asideHint = 'Karta A stoi przy wierszu, jak dzisiejszy dymek. Inspektor zostaje, jaki jest w 0.25.';
+      } else {
+        vals.hasAsideCard = true;
+        vals.hasAsideHint = false;
+        vals.asideMode = 'tura przypięta';
+      }
+    }
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

@@ -293,10 +293,11 @@ the map only when a file comes or goes (ADR 0010).
 | ----------- | ----------------------------------------------------------------------------------------------------- |
 | `captures/` | the recordings: raw protocol from real fights, evidence rather than test data, changed only by intake |
 
-| Path                | For                                                                                                  |
-| ------------------- | ---------------------------------------------------------------------------------------------------- |
-| `design/linia-tur/` | a design round: a turn line over the details window and the ranking after a turn, and what they draw |
-| `design/szczegoly/` | a design round: the fight details window, its canvas's sheets and the figures they draw              |
+| Path                  | For                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------- |
+| `design/bonusy-tury/` | a design round: a tab of legendary bonuses and statuses, a richer log of turns, and why a turn was lost |
+| `design/linia-tur/`   | a design round: a turn line over the details window and the ranking after a turn, and what they draw    |
+| `design/szczegoly/`   | a design round: the fight details window, its canvas's sheets and the figures they draw                 |
 
 | Path           | For                                                                                                  |
 | -------------- | ---------------------------------------------------------------------------------------------------- |
