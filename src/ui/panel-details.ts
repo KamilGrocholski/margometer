@@ -10,7 +10,12 @@ import { parseInteger } from "#/libs/number-text.ts";
 import { isOneOf, type VocabularyWord } from "#/libs/vocabulary.ts";
 import type { Combatant } from "#/src/core/combatant-roster.ts";
 import type { FightView } from "#/src/core/fight-session.ts";
-import { GIVEN_STATUS, type GivenStatus } from "#/src/core/protocol-key.ts";
+import {
+    GIVEN_STATUS,
+    type GivenStatus,
+    LEGENDARY_BONUS_SHOWING,
+    lookupLegendaryBonus,
+} from "#/src/core/protocol-key.ts";
 import type { TurnDetail } from "#/src/core/turn-detail.ts";
 import {
     COURSE_FIGURE,
@@ -64,6 +69,7 @@ import {
     type PanelMetric,
     type PanelSideChoice,
     SIDE_CHOICE,
+    SIDE_CHOICES,
 } from "./panel-screen.ts";
 import {
     COUNTED_NOUN_WORDS,
@@ -90,6 +96,7 @@ export const DETAILS_TAB = {
     overview: "overview",
     skills: "skills",
     effects: "effects",
+    bonuses: "bonuses",
     turns: "turns",
     person: "person",
 } as const;
@@ -101,13 +108,21 @@ export const INSPECTED = {
     skill: "skill",
     status: "status",
     cooldown: "cooldown",
+    firing: "firing",
 } as const;
 
 export type Inspected =
     | { kind: typeof INSPECTED.person; combatantId: number }
     | { kind: typeof INSPECTED.skill; skillName: string }
     | { kind: typeof INSPECTED.status; combatantId: number; bit: number; ownTurn: number }
-    | { kind: typeof INSPECTED.cooldown; combatantId: number; skillName: string; ownTurn: number };
+    | { kind: typeof INSPECTED.cooldown; combatantId: number; skillName: string; ownTurn: number }
+    | { kind: typeof INSPECTED.firing; firingKind: string };
+
+/** Which end of a firing a filter of the bonuses tab chooses (ADR 0071). */
+export const FIRING_END = { giver: "giver", receiver: "receiver" } as const;
+export type FiringEnd = VocabularyWord<typeof FIRING_END>;
+/** A side, as the window's own choice of one, or one person by their id. */
+export type FiringScope = PanelSideChoice | number;
 
 /** The marks the window's controls wear, spelled once here and read by `panel-intent.ts`. */
 export const DETAILS_MARK = {
@@ -127,6 +142,8 @@ export const DETAILS_MARK = {
     drill: "data-details-drill",
     back: "data-details-back",
     split: "data-details-split",
+    /** A filter of the bonuses tab, written by `encodeFiringFilter`. */
+    scope: "data-details-scope",
 } as const;
 export type DetailsMark = VocabularyWord<typeof DETAILS_MARK>;
 
@@ -164,6 +181,9 @@ export interface DetailsChoice {
     isSplit: boolean;
     /** The rungs a reader entered under the ranking, as the panel keeps its own (ADR 0066). */
     drill: Readonly<OpenedRungs>;
+    /** Whose firings the bonuses tab counts, by who gave them and on whom (ADR 0071). */
+    giverScope: FiringScope;
+    receiverScope: FiringScope;
 }
 
 /** How a mark on a chart is drawn: its shape, and the fill that says what it is. */
@@ -346,6 +366,8 @@ export interface DetailsTable {
     heading: string;
     columns: readonly DetailsTableColumn[];
     rows: readonly DetailsTableRow[];
+    /** Five counts and not four figures: narrower columns, so a kind's name stands whole. */
+    isCompact: boolean;
 }
 
 /** A line of controls choosing among one side's people, under that side's word. */
@@ -451,6 +473,31 @@ export interface DetailsRanking {
 }
 
 /** Everything the presenter works out once, before any tab reads it. */
+/** Which run of the bonuses tab a kind stands in, in the table's order (ADR 0071). */
+const FIRING_GROUP = { bonus: "bonus", stun: "stun", wound: "wound", lost: "lost" } as const;
+type FiringGroup = VocabularyWord<typeof FIRING_GROUP>;
+
+/**
+ * One thing a turn fired or gave, or the turn lost, with both its ends where the record names
+ * them. A bonus that acts on its holder alone is on them: `isSelf`.
+ */
+interface Firing {
+    firingKind: string;
+    group: FiringGroup;
+    word: string;
+    turnIndex: number;
+    giverId: number | null;
+    receiverId: number | null;
+    isSelf: boolean;
+    lostTo: LostTurnCause | null;
+}
+
+interface FiringKind {
+    firingKind: string;
+    group: FiringGroup;
+    word: string;
+}
+
 interface DetailsReading {
     fight: Readonly<DetailsFight>;
     choice: Readonly<DetailsChoice>;
@@ -477,6 +524,8 @@ export const DRILL_NONE: Readonly<OpenedRungs> = {
     openPart: null,
 };
 export const COURSE_SHAPES = Object.values(COURSE_SHAPE);
+const FIRING_ENDS = Object.values(FIRING_END);
+const FIRING_GROUPS = Object.values(FIRING_GROUP);
 const INSPECTED_KINDS = Object.values(INSPECTED);
 const DRILL_STEPS = Object.values(DRILL_STEP);
 const OPENED_PARTS = Object.values(OPENED_PART);
@@ -508,9 +557,29 @@ const TAB_WORDS: Record<DetailsTab, string> = {
     overview: DETAILS_WORDS.tabOverview,
     skills: DETAILS_WORDS.tabSkills,
     effects: DETAILS_WORDS.tabEffects,
+    bonuses: DETAILS_WORDS.tabBonuses,
     turns: DETAILS_WORDS.tabTurns,
     person: DETAILS_WORDS.tabPerson,
 };
+const FIRING_GLYPH_BY_GROUP: Record<FiringGroup, string> = {
+    [FIRING_GROUP.bonus]: TURN_GLYPH.bonus,
+    [FIRING_GROUP.stun]: TURN_GLYPH.stun,
+    [FIRING_GROUP.wound]: TURN_GLYPH.wound,
+    [FIRING_GROUP.lost]: TURN_GLYPH.stun,
+};
+const FIRING_SCOPE_WORDS: Record<PanelSideChoice, string> = {
+    [SIDE_CHOICE.everyone]: DETAILS_WORDS.firingAnybody,
+    [SIDE_CHOICE.reader]: DETAILS_WORDS.sideReader,
+    [SIDE_CHOICE.opposing]: DETAILS_WORDS.sideOpposing,
+};
+/** The table's columns: every firing, then by which way it went. */
+const FIRING_COLUMN_WORDS = [
+    DETAILS_WORDS.firingsTotal,
+    DETAILS_WORDS.firingsOursToTheirs,
+    DETAILS_WORDS.firingsTheirsToOurs,
+    DETAILS_WORDS.firingsWithinSide,
+    DETAILS_WORDS.firingsOnSelf,
+];
 const SIDE_CHOICE_WORDS: Record<PanelSideChoice, string> = {
     everyone: DETAILS_WORDS.sideEveryone,
     reader: DETAILS_WORDS.sideReader,
@@ -928,6 +997,7 @@ function presentDetailsBlocks(reading: Readonly<DetailsReading>): DetailsBlock[]
     if (tab === DETAILS_TAB.overview) return presentOverviewBlocks(reading);
     if (tab === DETAILS_TAB.skills) return [presentSkillsBlock(reading)];
     if (tab === DETAILS_TAB.effects) return [presentEffectsBlock(reading)];
+    if (tab === DETAILS_TAB.bonuses) return [presentBonusesBlock(reading)];
     if (tab === DETAILS_TAB.turns) return presentTurnsBlocks(reading);
     return [presentPersonBlock(reading)];
 }
@@ -1056,7 +1126,7 @@ function presentRankingBlock(reading: Readonly<DetailsReading>): DetailsBlock {
     return composeBlock(
         `${DETAILS_WORDS.rankingHeading} #${pinned + 1}`,
         DETAILS_WORDS.rankingSub,
-        { controls, table: { heading: DETAILS_WORDS.person, columns, rows } },
+        { controls, table: { heading: DETAILS_WORDS.person, columns, rows, isCompact: false } },
     );
 }
 
@@ -1230,7 +1300,7 @@ function presentLevelBlock(
     ];
     return composeBlock(title.join(` ${DETAILS_WORDS.crumbSeparator} `), DETAILS_WORDS.levelSub, {
         controls: [back],
-        table: { heading: crumbs.at(-1) ?? "", columns, rows },
+        table: { heading: crumbs.at(-1) ?? "", columns, rows, isCompact: false },
         note,
     });
 }
@@ -2489,6 +2559,203 @@ function presentLostCause(
     return `${cause} ${DETAILS_WORDS.lostFrom} ${giver}`;
 }
 
+/**
+ * Every legendary bonus fired, status given and turn lost, a row a kind, counted by which way it
+ * went: from the reader's side to the other, back, inside one side, or on the one who holds it.
+ * A row pressed lists its firings in the inspector. A bonus held for the whole fight fires nothing,
+ * and is named under the table instead (ADR 0029, ADR 0071).
+ */
+function presentBonusesBlock(reading: Readonly<DetailsReading>): DetailsBlock {
+    const firings = lookupScopedFirings(reading);
+    const oursSide = reading.fight.view.readerSide ?? reading.combatants[0]?.side ?? null;
+    const isOurs = (combatantId: number | null) =>
+        reading.fight.view.roster.byId.get(combatantId ?? Number.NaN)?.side === oursSide;
+    const chosen = reading.choice.inspected?.kind === INSPECTED.firing
+        ? reading.choice.inspected.firingKind
+        : null;
+    const rows: DetailsTableRow[] = [];
+    for (const firingKind of lookupFiringKinds(reading)) {
+        const ofKind = firings.filter((firing) => firing.firingKind === firingKind.firingKind);
+        if (ofKind.length === 0) continue;
+        const between = ofKind.filter((firing) => !firing.isSelf).filter((firing) =>
+            firing.giverId !== null && firing.receiverId !== null
+        );
+        const counts = [
+            ofKind.length,
+            between.filter((firing) => isOurs(firing.giverId) && !isOurs(firing.receiverId)).length,
+            between.filter((firing) => !isOurs(firing.giverId) && isOurs(firing.receiverId)).length,
+            between.filter((firing) => isOurs(firing.giverId) === isOurs(firing.receiverId)).length,
+            ofKind.filter((firing) => firing.isSelf).length,
+        ];
+        const unknown = ofKind.filter((firing) => firing.giverId === null).length;
+        const isChosen = firingKind.firingKind === chosen;
+        rows.push({
+            label: `${FIRING_GLYPH_BY_GROUP[firingKind.group]} ${firingKind.word}`,
+            sub: unknown === 0 ? "" : `(${unknown} ${DETAILS_WORDS.withoutGiver})`,
+            colour: null,
+            sharePercent: null,
+            inspect: encodeInspected({
+                kind: INSPECTED.firing,
+                firingKind: firingKind.firingKind,
+            }),
+            drill: null,
+            isHeading: false,
+            isFallen: false,
+            isHalfNamed: false,
+            cells: counts.map((count) => ({
+                figure: count === 0 ? "" : formatFigure(count),
+                added: "",
+                isChosen,
+            })),
+        });
+    }
+    const held = presentHeldBonuses(reading);
+    return composeBlock(
+        DETAILS_WORDS.bonusesTabHeading,
+        `${formatCountedNoun(firings.length, COUNTED_NOUN_WORDS.firings)}${ROW_SEPARATOR}` +
+            DETAILS_WORDS.bonusesTabSub,
+        {
+            choosers: [
+                presentFiringChooser(reading, FIRING_END.giver),
+                presentFiringChooser(reading, FIRING_END.receiver),
+            ],
+            table: rows.length === 0 ? null : {
+                heading: DETAILS_WORDS.firingKind,
+                columns: FIRING_COLUMN_WORDS.map((label) => ({
+                    label,
+                    isChosen: false,
+                    figure: null,
+                })),
+                rows,
+                isCompact: true,
+            },
+            note: rows.length === 0
+                ? DETAILS_NOTES.noFirings
+                : held.length === 0
+                ? null
+                : `${DETAILS_WORDS.heldBonuses}: ${held.join(", ")}.`,
+        },
+    );
+}
+
+/** One line of controls choosing whose firings count, by one end: anybody, a side, a person. */
+function presentFiringChooser(
+    reading: Readonly<DetailsReading>,
+    end: FiringEnd,
+): DetailsChooser {
+    const chosen = end === FIRING_END.giver
+        ? reading.choice.giverScope
+        : reading.choice.receiverScope;
+    const scopes: [FiringScope, string][] = [
+        ...SIDE_CHOICES.map((side): [FiringScope, string] => [side, FIRING_SCOPE_WORDS[side]]),
+        ...reading.visible.map((combatant): [FiringScope, string] => [
+            combatant.id,
+            combatant.name,
+        ]),
+    ];
+    return {
+        label: end === FIRING_END.giver ? DETAILS_WORDS.firingGiver : DETAILS_WORDS.firingReceiver,
+        controls: scopes.map(([scope, label]) => ({
+            label,
+            isChosen: scope === chosen,
+            mark: DETAILS_MARK.scope,
+            stated: encodeFiringFilter(end, scope),
+        })),
+    };
+}
+
+/** The bonuses held for the whole fight, each with whoever holds it, as the table names them. */
+function presentHeldBonuses(reading: Readonly<DetailsReading>): string[] {
+    const held: string[] = [];
+    for (const [holderId, countByKey] of reading.fight.statistics.legendaryBonuses.byHolderId) {
+        for (const key of countByKey.keys()) {
+            if (lookupLegendaryBonus(key)?.showing !== LEGENDARY_BONUS_SHOWING.held) continue;
+            held.push(`${getWordsForLegendaryBonus(key)} (${reading.names.get(holderId) ?? ""})`);
+        }
+    }
+    return held;
+}
+
+/**
+ * Every kind the fight fired, in the table's order: the legendary bonuses, then the statuses that
+ * cost a turn, then the wounds, then the turns lost, each group in the order it first fired.
+ */
+function lookupFiringKinds(reading: Readonly<DetailsReading>): FiringKind[] {
+    const kinds: FiringKind[] = [];
+    for (const firing of lookupFirings(reading)) {
+        if (kinds.some((kind) => kind.firingKind === firing.firingKind)) continue;
+        kinds.push({ firingKind: firing.firingKind, group: firing.group, word: firing.word });
+    }
+    const lookupGroupIndex = (kind: Readonly<FiringKind>) => FIRING_GROUPS.indexOf(kind.group);
+    return kinds.sort((left, right) => lookupGroupIndex(left) - lookupGroupIndex(right));
+}
+
+/** The firings the two filters and the side shown keep: one end must be somebody shown. */
+function lookupScopedFirings(reading: Readonly<DetailsReading>): Firing[] {
+    const roster = reading.fight.view.roster.byId;
+    const oursSide = reading.fight.view.readerSide ?? reading.combatants[0]?.side ?? null;
+    const isKept = (combatantId: number | null, scope: FiringScope) => {
+        if (scope === SIDE_CHOICE.everyone) return true;
+        if (combatantId === null) return false;
+        if (typeof scope === "number") return combatantId === scope;
+        const isOurs = roster.get(combatantId)?.side === oursSide;
+        return isOurs === (scope === SIDE_CHOICE.reader);
+    };
+    const visibleIds = new Set(reading.visible.map((combatant) => combatant.id));
+    return lookupFirings(reading).filter((firing) => {
+        if (!isKept(firing.giverId, reading.choice.giverScope)) return false;
+        if (!isKept(firing.receiverId, reading.choice.receiverScope)) return false;
+        if (visibleIds.has(firing.giverId ?? Number.NaN)) return true;
+        return visibleIds.has(firing.receiverId ?? Number.NaN);
+    });
+}
+
+/** Every firing of the fight, turn by turn: bonuses fired, statuses given, then the turn lost. */
+function lookupFirings(reading: Readonly<DetailsReading>): Firing[] {
+    const firings: Firing[] = [];
+    for (const [turnIndex, detail] of reading.fight.turnDetails.entries()) {
+        for (const bonus of detail.bonuses) {
+            firings.push({
+                firingKind: bonus.key,
+                group: FIRING_GROUP.bonus,
+                word: getWordsForLegendaryBonus(bonus.key),
+                turnIndex,
+                giverId: bonus.holderId,
+                receiverId: bonus.reachedId ?? bonus.holderId,
+                isSelf: bonus.reachedId === null,
+                lostTo: null,
+            });
+        }
+        for (const given of detail.statuses) {
+            const isStun = STUN_STATUSES.includes(given.status);
+            firings.push({
+                firingKind: given.status,
+                group: isStun ? FIRING_GROUP.stun : FIRING_GROUP.wound,
+                word: GIVEN_STATUS_WORDS[given.status],
+                turnIndex,
+                giverId: given.giverId,
+                receiverId: given.receiverId,
+                isSelf: given.giverId !== null ? given.giverId === given.receiverId : false,
+                lostTo: null,
+            });
+        }
+        const lostTo = reading.turns[turnIndex]?.lostTo ?? null;
+        const loserId = reading.turns[turnIndex]?.combatantId ?? null;
+        if (lostTo === null) continue;
+        firings.push({
+            firingKind: FIRING_GROUP.lost,
+            group: FIRING_GROUP.lost,
+            word: DETAILS_WORDS.turnsLost,
+            turnIndex,
+            giverId: lostTo.giverId,
+            receiverId: loserId,
+            isSelf: false,
+            lostTo,
+        });
+    }
+    return firings;
+}
+
 /** One person over the whole fight, on their own turns: figures, then everything on one axis. */
 function presentPersonBlock(reading: Readonly<DetailsReading>): DetailsBlock {
     const choosers = presentPersonChoosers(reading, reading.visible);
@@ -2835,6 +3102,9 @@ function lookupInspector(reading: Readonly<DetailsReading>): InspectorContent {
     }
     if (inspected?.kind === INSPECTED.status) return presentStatusInspector(reading, inspected);
     if (inspected?.kind === INSPECTED.cooldown) return presentCooldownInspector(reading, inspected);
+    if (inspected?.kind === INSPECTED.firing) {
+        return presentFiringInspector(reading, inspected.firingKind);
+    }
     if (inspected?.kind === INSPECTED.person) {
         return presentPersonInspector(reading, inspected.combatantId);
     }
@@ -3156,6 +3426,51 @@ function presentPersonInspector(
     );
 }
 
+/** Every firing of one kind the filters keep, in the fight's order, each a turn to pin. */
+function presentFiringInspector(
+    reading: Readonly<DetailsReading>,
+    firingKind: string,
+): InspectorContent {
+    const kind = lookupFiringKinds(reading).find((candidate) =>
+        candidate.firingKind === firingKind
+    );
+    const firings = lookupScopedFirings(reading).filter((firing) =>
+        firing.firingKind === firingKind
+    );
+    const presentName = (combatantId: number | null) =>
+        combatantId === null
+            ? DETAILS_WORDS.nobody
+            : reading.names.get(combatantId) ?? DETAILS_WORDS.nobody;
+    const rows: InspectorRow[] = firings.map((firing) => {
+        let text: string;
+        if (firing.lostTo !== null) {
+            text = `${presentName(firing.receiverId)}${ROW_SEPARATOR}${
+                presentLostCause(reading, firing.lostTo)
+            }`;
+        } else if (firing.isSelf) {
+            text = `${presentName(firing.giverId)}, ${DETAILS_WORDS.firingsOnSelf}`;
+        } else text = `${presentName(firing.giverId)} → ${presentName(firing.receiverId)}`;
+        return {
+            text,
+            figure: `#${firing.turnIndex + 1}`,
+            inspect: null,
+            turnIndex: firing.turnIndex,
+            note: null,
+        };
+    });
+    return composeInspector(
+        DETAILS_WORDS.inspectFirings,
+        kind === undefined ? "" : `${FIRING_GLYPH_BY_GROUP[kind.group]} ${kind.word}`,
+        `${formatCountedNoun(rows.length, COUNTED_NOUN_WORDS.firings)}${ROW_SEPARATOR}` +
+            DETAILS_WORDS.firingsInOrder,
+        null,
+        {
+            sections: [{ heading: DETAILS_WORDS.firingsHeading, rows, figure: null }],
+            note: rows.length === 0 ? DETAILS_NOTES.noFirings : null,
+        },
+    );
+}
+
 function presentSkillInspector(
     reading: Readonly<DetailsReading>,
     skillName: string,
@@ -3329,6 +3644,9 @@ export function encodeInspected(inspected: Readonly<Inspected>): string {
         return [inspected.kind, inspected.combatantId, inspected.bit, inspected.ownTurn]
             .join(INSPECT_SEPARATOR);
     }
+    if (inspected.kind === INSPECTED.firing) {
+        return [inspected.kind, inspected.firingKind].join(INSPECT_SEPARATOR);
+    }
     // A skill's name comes last, because it is the one field that may hold the separator.
     return [inspected.kind, inspected.combatantId, inspected.ownTurn, inspected.skillName]
         .join(INSPECT_SEPARATOR);
@@ -3345,6 +3663,10 @@ export function parseInspected(text: string): Inspected | null {
         if (rest.length === 0) return null;
         return { kind: INSPECTED.skill, skillName: rest };
     }
+    if (kind === INSPECTED.firing) {
+        if (rest.length === 0) return null;
+        return { kind: INSPECTED.firing, firingKind: rest };
+    }
     const fields = rest.split(INSPECT_SEPARATOR);
     const combatantId = parseInteger(fields[0] ?? "");
     if (combatantId === null) return null;
@@ -3359,6 +3681,24 @@ export function parseInspected(text: string): Inspected | null {
     const skillName = fields.slice(2).join(INSPECT_SEPARATOR);
     if (skillName.length === 0) return null;
     return { kind: INSPECTED.cooldown, combatantId, ownTurn: second, skillName };
+}
+
+/** A filter as the control that sets it writes it: the end, then the side or the person. */
+export function encodeFiringFilter(end: FiringEnd, scope: FiringScope): string {
+    return [end, scope].join(INSPECT_SEPARATOR);
+}
+
+/** The filter a mark states, or null where it states none `encodeFiringFilter` writes. */
+export function parseFiringFilter(text: string): [FiringEnd, FiringScope] | null {
+    const separatorAt = text.indexOf(INSPECT_SEPARATOR);
+    if (separatorAt === -1) return null;
+    const end = text.slice(0, separatorAt);
+    const stated = text.slice(separatorAt + 1);
+    if (!isOneOf(FIRING_ENDS, end)) return null;
+    if (isOneOf(SIDE_CHOICES, stated)) return [end, stated];
+    const combatantId = parseInteger(stated);
+    if (combatantId === null) return null;
+    return [end, combatantId];
 }
 
 /** The screen of the panel a figure ranks as, which the ranking's drills open on. */

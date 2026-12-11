@@ -28,7 +28,7 @@ test("a fight that ended opens its details from the shelf, over the game", async
     await openDetails(panel);
     const window = panel.at(WINDOW);
     await expect(window, "the window stands").toBeVisible();
-    await expect(panel.at(`${WINDOW} ${TAB}`), "with a tab for each view").toHaveCount(7);
+    await expect(panel.at(`${WINDOW} ${TAB}`), "with a tab for each view").toHaveCount(8);
     await expect(panel.at(`${WINDOW} .details-chosen${TAB}`), "opened on the ranking")
         .toHaveAttribute("data-details-tab", "ranking");
     await expect(panel.at(`${WINDOW} ${RANKING_ROW}`), "which ranks everybody").not.toHaveCount(0);
@@ -307,6 +307,34 @@ test("a turn's inspector states its blows, each with what it was made of under i
     expect(parts.some((said) => said.includes("★") || said.includes("⊘")), "a row counts marks")
         .toBe(true);
     await panel.expectHonest("a turn's whole card in the inspector");
+});
+
+test("the bonuses tab counts a row a kind, and a row lists its firings, each a turn", async ({ panel }) => {
+    await openDetails(panel);
+    await panel.at(`${WINDOW} [data-details-tab="bonuses"]`).click();
+    const rows = panel.at(
+        `${WINDOW} .details-table-compact .details-table-row[data-details-inspect]`,
+    );
+    await expect(rows.first(), "the fight fired something").toBeVisible();
+    const name = await rows.first().locator(".details-table-name").first().evaluate((element) =>
+        element.scrollWidth <= element.clientWidth
+    );
+    expect(name, "a kind's name stands whole").toBe(true);
+    await expect(panel.at(`${WINDOW} .details-note`), "a bonus held all fight is named apart")
+        .toContainText("Przeszywająca skuteczność");
+    await rows.first().click();
+    const listed = panel.at(`${INSPECTOR} .details-facts [data-details-turn]`);
+    await expect(listed.first(), "the inspector lists the firings").toBeVisible();
+    const turn = await listed.first().getAttribute("data-details-turn");
+    await listed.first().click();
+    await expect(panel.at(`${TURN_COLUMN}.details-chosen`), "and a firing pins its turn")
+        .toHaveAttribute("data-details-turn", turn ?? "");
+    await panel.at(`${WINDOW} [data-details-scope="giver:reader"]`).click();
+    await expect(
+        panel.at(`${WINDOW} .details-chosen[data-details-scope="giver:reader"]`),
+        "a filter stands chosen",
+    ).toHaveCount(1);
+    await panel.expectHonest("the bonuses tab, a kind's firings, and a filter");
 });
 
 test("the window closes on its control, and not on the other button inside it", async ({ panel }) => {

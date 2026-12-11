@@ -62,6 +62,8 @@ const RANKING: DetailsChoice = {
     figure: COURSE_FIGURE.damageDealt,
     courseShape: COURSE_SHAPE.turns,
     isSplit: false,
+    giverScope: SIDE_CHOICE.everyone,
+    receiverScope: SIDE_CHOICE.everyone,
     drill: DRILL_NONE,
 };
 const MOVE = "pointermove";

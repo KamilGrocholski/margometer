@@ -39,6 +39,9 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 - **Nowość** — Okno szczegółów otwiera się na rankingu, nad którym biegnie linia tur: kliknięta tura
   pokazuje walkę taką, jaka była po niej, a nowa zakładka „Przebieg” rysuje obrażenia, leczenie i
   krytyki tura po turze, dla każdej ze stron albo każdej postaci osobną linią.
+- **Nowość** — Nowa zakładka „Bonusy i stany” w oknie szczegółów liczy bonusy legendarne,
+  ogłuszenia, zamrożenia, rany i utracone tury — kto komu, ze strony na stronę i na sobie — a
+  kliknięty wiersz pokazuje każde z nich z turą, w której się stało.
 - **Zmiana** — W oknie szczegółów wybrana zakładka jest podkreślona, statusy i utracone tury mają
   kolor postaci zamiast niebieskiego i fioletowego, a za długie nazwy umiejętności kończą się
   wielokropkiem.

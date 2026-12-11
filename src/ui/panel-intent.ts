@@ -28,9 +28,13 @@ import {
     type DetailsTab,
     type DrillStep,
     encodeDrillStep,
+    encodeFiringFilter,
     encodeInspected,
+    type FiringEnd,
+    type FiringScope,
     type Inspected,
     parseDrillStep,
+    parseFiringFilter,
     parseInspected,
 } from "./panel-details.ts";
 import { type OpenedPart, type PanelUnnamedEnd, UNNAMED_ENDS } from "./panel-content.ts";
@@ -81,6 +85,7 @@ export const PANEL_MARK = {
     detailsDrill: DETAILS_MARK.drill,
     detailsBack: DETAILS_MARK.back,
     detailsSplit: DETAILS_MARK.split,
+    detailsScope: DETAILS_MARK.scope,
 } as const;
 export type PanelMark = VocabularyWord<typeof PANEL_MARK>;
 
@@ -115,6 +120,7 @@ export const PANEL_INTENT = {
     detailsDrill: "details-drill",
     detailsBack: "details-back",
     detailsSplit: "details-split",
+    detailsScope: "details-scope",
 } as const;
 
 export type PanelIntent =
@@ -147,7 +153,8 @@ export type PanelIntent =
     | { kind: typeof PANEL_INTENT.detailsShape; shape: CourseShape }
     | { kind: typeof PANEL_INTENT.detailsDrill; step: DrillStep }
     | { kind: typeof PANEL_INTENT.detailsBack }
-    | { kind: typeof PANEL_INTENT.detailsSplit };
+    | { kind: typeof PANEL_INTENT.detailsSplit }
+    | { kind: typeof PANEL_INTENT.detailsScope; end: FiringEnd; scope: FiringScope };
 
 /** A mark of ours stating a value nothing of ours writes: a stray, and never the first choice. */
 export class MarkValueUnknown extends Error {
@@ -233,6 +240,12 @@ export function readPanelIntent(target: PanelTarget): IntentReading {
         }
         if (target.getAttribute(PANEL_MARK.detailsSplit) !== null) {
             return { kind: PANEL_INTENT.detailsSplit };
+        }
+        const filter = target.getAttribute(PANEL_MARK.detailsScope);
+        if (filter !== null) {
+            const parsed = parseFiringFilter(filter);
+            if (parsed === null) return new MarkValueUnknown(PANEL_MARK.detailsScope);
+            return { kind: PANEL_INTENT.detailsScope, end: parsed[0], scope: parsed[1] };
         }
         const inspect = target.getAttribute(PANEL_MARK.detailsInspect);
         if (inspect !== null) {
@@ -375,6 +388,9 @@ function composeNameForIntent(intent: Readonly<PanelIntent>): string {
     if (intent.kind === PANEL_INTENT.choosePerson) return `${intent.kind}:${intent.combatantId}`;
     if (intent.kind === PANEL_INTENT.detailsFigure) return `${intent.kind}:${intent.figure}`;
     if (intent.kind === PANEL_INTENT.detailsShape) return `${intent.kind}:${intent.shape}`;
+    if (intent.kind === PANEL_INTENT.detailsScope) {
+        return `${intent.kind}:${encodeFiringFilter(intent.end, intent.scope)}`;
+    }
     if (intent.kind === PANEL_INTENT.detailsDrill) {
         return `${intent.kind}:${encodeDrillStep(intent.step)}`;
     }

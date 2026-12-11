@@ -448,6 +448,8 @@ Deno.test("a kept fight is walked once, and a turn pinned on it is only presente
         figure: COURSE_FIGURE.damageDealt,
         courseShape: COURSE_SHAPE.turns,
         isSplit: false,
+        giverScope: SIDE_CHOICE.everyone,
+        receiverScope: SIDE_CHOICE.everyone,
         drill: DRILL_NONE,
     };
     world.parts.screen.details = opened;

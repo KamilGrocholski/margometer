@@ -296,6 +296,7 @@ export const CLASS = {
     /** The line of turns over every tab, and the ranking's table under it. */
     detailsLine: "details-line",
     detailsTable: "details-table",
+    detailsTableCompact: "details-table-compact",
     detailsTableRow: "details-table-row",
     detailsTableHead: "details-table-head",
     detailsTableHeading: "details-table-heading",
@@ -472,6 +473,8 @@ const BAR_TINT = 0.55;
  * of the column sorted by stands after it.
  */
 const TABLE_CELL_WIDTH_LETTERS = 12;
+/** Wide enough for the longest column of the bonuses tab, "w obrębie strony". */
+const TABLE_CELL_COMPACT_WIDTH_LETTERS = 9;
 /**
  * The log's cells around its parts, in letters of the body type, so the parts start in a column:
  * `jej tura 37` wants six, and so does `+12 więcej`. Measured at 13px in Chrome 154 over Amaimon
@@ -1755,6 +1758,8 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `justify-content:flex-end;align-items:baseline;gap:${wide};` +
         `font-variant-numeric:tabular-nums;white-space:nowrap;}` +
         `.${CLASS.detailsTableCell}.${CLASS.detailsChosen}{font-weight:600;}` +
+        `.${CLASS.detailsTableCompact} .${CLASS.detailsTableCell}{` +
+        `width:${TABLE_CELL_COMPACT_WIDTH_LETTERS * tokens.fontPixels}px;}` +
         `.${CLASS.detailsTableHead} .${CLASS.detailsChosen}{color:${text};}` +
         `.${CLASS.detailsAdded}{font-size:${tokens.fontSmallPixels}px;color:${details};}` +
         `.${CLASS.detailsLog}{display:flex;flex-direction:column;gap:${half};}` +

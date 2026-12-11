@@ -78,6 +78,7 @@ import {
     type DetailsChoice,
     DRILL_NONE,
     DRILL_STEP,
+    FIRING_END,
     INSPECTED,
     type Inspected,
 } from "#/src/ui/panel-details.ts";
@@ -905,6 +906,8 @@ export function executeScreenIntent(screen: ScreenState, intent: PanelIntent): b
                     courseShape: COURSE_SHAPE.turns,
                     isSplit: false,
                     drill: DRILL_NONE,
+                    giverScope: SIDE_CHOICE.everyone,
+                    receiverScope: SIDE_CHOICE.everyone,
                 };
                 hasMoved = true;
                 break;
@@ -1033,6 +1036,11 @@ function executeDetailsIntent(screen: ScreenState, intent: PanelIntent): boolean
             screen.details = { ...details, drill };
             return hasMoved;
         }
+        case PANEL_INTENT.detailsScope:
+            screen.details = intent.end === FIRING_END.giver
+                ? { ...details, giverScope: intent.scope }
+                : { ...details, receiverScope: intent.scope };
+            return true;
         case PANEL_INTENT.detailsSplit:
             screen.details = { ...details, isSplit: !details.isSplit };
             return true;

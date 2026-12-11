@@ -38,10 +38,15 @@ import {
     DRILL_STEP,
     type DrillStep,
     encodeDrillStep,
+    encodeFiringFilter,
     encodeInspected,
+    FIRING_END,
+    type FiringEnd,
+    type FiringScope,
     INSPECTED,
     type Inspected,
     parseDrillStep,
+    parseFiringFilter,
     parseInspected,
     presentDetails,
     ROW_SIZE,
@@ -102,6 +107,8 @@ const OPENED: DetailsChoice = {
     figure: COURSE_FIGURE.damageDealt,
     courseShape: COURSE_SHAPE.turns,
     isSplit: false,
+    giverScope: SIDE_CHOICE.everyone,
+    receiverScope: SIDE_CHOICE.everyone,
     drill: DRILL_NONE,
 };
 const RANKING: DetailsChoice = { ...OPENED, tab: DETAILS_TAB.ranking };
@@ -236,11 +243,23 @@ Deno.test("an inspector target written on a mark reads back as itself, and nothi
         { kind: INSPECTED.skill, skillName: "Cios: z dwóch stron" },
         { kind: INSPECTED.status, combatantId: 7, bit: 6, ownTurn: 1 },
         { kind: INSPECTED.cooldown, combatantId: 7, ownTurn: 3, skillName: "A: B: C" },
+        { kind: INSPECTED.firing, firingKind: "-legbon_glare" },
     ];
     for (const target of targets) {
         assertEquals(parseInspected(encodeInspected(target)), target, encodeInspected(target));
     }
-    for (const stray of ["", "skill", "skill:", "person:", "person:x", "status:1:2", "seat:1"]) {
+    for (
+        const stray of [
+            "",
+            "skill",
+            "skill:",
+            "person:",
+            "person:x",
+            "status:1:2",
+            "seat:1",
+            "firing:",
+        ]
+    ) {
         assertStrictEquals(parseInspected(stray), null, `"${stray}"`);
     }
 });
@@ -958,5 +977,134 @@ Deno.test("a drill step written on a mark reads back as itself, and a stray as n
     const strays = ["", "row", "row:", "row:x", "unnamed:nobody", "part:skill:", "part:plain:x"];
     for (const stray of [...strays, "part:seat:1", "seat:1"]) {
         assertStrictEquals(parseDrillStep(stray), null, `"${stray}"`);
+    }
+});
+
+Deno.test("a filter of the bonuses tab written on a mark reads back as itself, and nothing else does", () => {
+    const filters: [FiringEnd, FiringScope][] = [
+        [FIRING_END.giver, SIDE_CHOICE.everyone],
+        [FIRING_END.receiver, SIDE_CHOICE.reader],
+        [FIRING_END.giver, SIDE_CHOICE.opposing],
+        [FIRING_END.receiver, 0],
+        [FIRING_END.giver, -10006119],
+    ];
+    for (const [end, scope] of filters) {
+        const written = encodeFiringFilter(end, scope);
+        assertEquals(parseFiringFilter(written), [end, scope], written);
+    }
+    for (const stray of ["", "giver", "giver:", "giver:x", "seat:reader", "receiver:1.5"]) {
+        assertStrictEquals(parseFiringFilter(stray), null, `"${stray}"`);
+    }
+});
+
+Deno.test("the bonuses tab counts every firing once, by the way it went, and lists each", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const choice: DetailsChoice = { ...OPENED, tab: DETAILS_TAB.bonuses };
+    const table = presentDetails(fight, choice).blocks[0]?.table;
+    assertExists(table, "the tab stands a table");
+    const details = fight.turnDetails;
+    const expected = new Map<string, number>();
+    for (const detail of details) {
+        for (const bonus of detail.bonuses) {
+            expected.set(bonus.key, (expected.get(bonus.key) ?? 0) + 1);
+        }
+        for (const given of detail.statuses) {
+            expected.set(given.status, (expected.get(given.status) ?? 0) + 1);
+        }
+    }
+    const lost = fight.fightTurns.turns.filter((turn) => turn.lostTo !== null);
+    const readCount = (figure: string) =>
+        figure === "" ? 0 : Number(figure.replaceAll("\u00a0", ""));
+    const totals: number[] = [];
+    for (const row of table.rows) {
+        const inspected = parseInspected(row.inspect ?? "");
+        assert(inspected?.kind === INSPECTED.firing, `${row.label}: a row inspects its kind`);
+        const [total, oursToTheirs, theirsToOurs, within, self] = row.cells.map((cell) =>
+            readCount(cell.figure)
+        );
+        const isLost = inspected.firingKind === "lost";
+        const onSelf = details.flatMap((detail) =>
+            detail.bonuses
+        ).filter((bonus) => bonus.key === inspected.firingKind).filter((bonus) =>
+            bonus.reachedId === null
+        ).length;
+        assertStrictEquals(self, onSelf, `${row.label}: a bonus on its holder alone is on self`);
+        const unknown = isLost ? lost.filter((turn) => turn.lostTo?.giverId === null).length : 0;
+        assertStrictEquals(
+            total,
+            isLost ? lost.length : expected.get(inspected.firingKind),
+            `${row.label}: every firing`,
+        );
+        assertStrictEquals(
+            (oursToTheirs ?? 0) + (theirsToOurs ?? 0) + (within ?? 0) + (self ?? 0) + unknown,
+            total,
+            `${row.label}: each counted one way, or with nobody to count it from`,
+        );
+        assertStrictEquals(
+            row.sub,
+            unknown === 0 ? "" : `(${unknown} ${DETAILS_WORDS.withoutGiver})`,
+            `${row.label}: the firings with no giver are said`,
+        );
+        const inspector = presentDetails(fight, { ...choice, inspected }).inspector;
+        const listed = inspector.sections[0]?.rows ?? [];
+        assertStrictEquals(listed.length, total, `${row.label}: the inspector lists each`);
+        const turnIndexes = listed.map((listedRow) => listedRow.turnIndex ?? -1);
+        assertEquals(turnIndexes, [...turnIndexes].sort((left, right) => left - right), "in order");
+        totals.push(total ?? 0);
+    }
+    assertStrictEquals(
+        expected.size + (lost.length > 0 ? 1 : 0),
+        table.rows.length,
+        "a row a kind",
+    );
+    const glyphs = table.rows.map((row) => row.label.split(" ")[0]);
+    assertEquals(
+        glyphs,
+        [
+            ...glyphs.filter((glyph) => glyph === "★"),
+            ...glyphs.slice(0, -1).filter((glyph) => glyph === "⊘"),
+            ...glyphs.filter((glyph) => glyph === "◆"),
+            "⊘",
+        ],
+        "the bonuses, then what costs a turn, then the wounds, then the turns lost",
+    );
+    assert(totals.every((total) => total > 0), "and no kind stands empty");
+});
+
+Deno.test("the bonuses tab's filters keep a side or a person, by who gave and on whom", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const base: DetailsChoice = { ...OPENED, tab: DETAILS_TAB.bonuses };
+    const readColumns = (choice: DetailsChoice) =>
+        (presentDetails(fight, choice).blocks[0]?.table?.rows ?? []).map((row) =>
+            row.cells.map((cell) => cell.figure)
+        );
+    for (const columns of readColumns({ ...base, giverScope: SIDE_CHOICE.reader })) {
+        assertStrictEquals(columns[2], "", "nothing the other side gave");
+    }
+    for (const columns of readColumns({ ...base, receiverScope: SIDE_CHOICE.reader })) {
+        assertStrictEquals(columns[1], "", "nothing landed on the other side");
+    }
+    // Shown the other side alone, what one side did to itself has no end in sight.
+    const ours = { giverScope: SIDE_CHOICE.reader, receiverScope: SIDE_CHOICE.reader };
+    const hidden = presentDetails(fight, { ...base, ...ours, side: SIDE_CHOICE.opposing });
+    assertStrictEquals(hidden.blocks[0]?.table, null, "nothing stands");
+    assertStrictEquals(hidden.blocks[0]?.note, DETAILS_NOTES.noFirings, "and the tab says so");
+    assert(readColumns({ ...base, ...ours }).length > 0, "where the side shown is everyone's");
+    const amaimonId = fight.fightTurns.turns[291]?.combatantId;
+    assertExists(amaimonId, "the boss takes turns");
+    const amaimon = fight.view.roster.byId.get(amaimonId)?.name ?? "";
+    const scoped = { ...base, giverScope: amaimonId };
+    for (const row of presentDetails(fight, scoped).blocks[0]?.table?.rows ?? []) {
+        const inspected = parseInspected(row.inspect ?? "");
+        assertExists(inspected, "a row inspects its kind");
+        const listed =
+            presentDetails(fight, { ...scoped, inspected }).inspector.sections[0]?.rows ?? [];
+        assert(listed.length > 0, `${row.label}: the boss gave some`);
+        for (const listedRow of listed) {
+            assert(
+                listedRow.text.startsWith(amaimon) || listedRow.text.includes(` od ${amaimon}`),
+                `${row.label}: ${listedRow.text} is the boss's`,
+            );
+        }
     }
 });

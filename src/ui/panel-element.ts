@@ -1768,7 +1768,8 @@ function renderDetailsBlock(
     const table = block.table;
     if (table !== null) {
         // Draw the table: its figures, each pressed to sort by, then a row a side and a person.
-        const drawn = renderElement(document, "div", CLASS.detailsTable);
+        const compact = table.isCompact ? ` ${CLASS.detailsTableCompact}` : "";
+        const drawn = renderElement(document, "div", `${CLASS.detailsTable}${compact}`);
         const header = renderElement(
             document,
             "div",
