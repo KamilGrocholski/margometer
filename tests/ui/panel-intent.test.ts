@@ -16,7 +16,7 @@ import {
     readPanelIntent,
 } from "#/src/ui/panel-intent.ts";
 import { UNNAMED_END } from "#/src/ui/panel-content.ts";
-import { COURSE_SHAPE, DETAILS_TAB, INSPECTED } from "#/src/ui/panel-details.ts";
+import { COURSE_SHAPE, DETAILS_TAB, DRILL_STEP, INSPECTED } from "#/src/ui/panel-details.ts";
 import { OPENED_PART, PANEL_METRIC, SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
 
 Deno.test("every mark the panel writes states the intent the runtime is handed", () => {
@@ -101,6 +101,12 @@ Deno.test("every mark the panel writes states the intent the runtime is handed",
             kind: PANEL_INTENT.detailsShape,
             shape: COURSE_SHAPE.cumulative,
         }],
+        [PANEL_MARK.detailsDrill, "unnamed:target", {
+            kind: PANEL_INTENT.detailsDrill,
+            step: { kind: DRILL_STEP.unnamed, end: UNNAMED_END.target },
+        }],
+        [PANEL_MARK.detailsBack, "", { kind: PANEL_INTENT.detailsBack }],
+        [PANEL_MARK.detailsSplit, "", { kind: PANEL_INTENT.detailsSplit }],
     ] as const;
     for (const [mark, markValue, intent] of cases) {
         assertEquals(readMark(mark, markValue), intent, `${mark}="${markValue}"`);
@@ -136,6 +142,7 @@ Deno.test("a value no mark of ours writes is a failure naming the mark, never a 
         [PANEL_MARK.detailsInspect, "holder:1"],
         [PANEL_MARK.detailsFigure, "turnsTaken"],
         [PANEL_MARK.detailsShape, "lines"],
+        [PANEL_MARK.detailsDrill, "row:Gracz 1"],
     ] as const;
     for (const [mark, markValue] of strays) {
         const failure = readMark(mark, markValue);
@@ -155,4 +162,13 @@ Deno.test("a press on nothing of ours asks for nothing; marks are read in develo
     // Two marks on one node are read in `develop`'s order: the row before the way back.
     const both = composeTarget({ [PANEL_MARK.row]: "7", [PANEL_MARK.back]: "" });
     assertEquals(readPanelIntent(both), { kind: PANEL_INTENT.openRow, combatantId: 7 });
+    // A ranking row of the details window is entered, and pointing at it is what inspects.
+    const entered = composeTarget({
+        [PANEL_MARK.detailsDrill]: "row:7",
+        [PANEL_MARK.detailsInspect]: "person:7",
+    });
+    assertEquals(readPanelIntent(entered), {
+        kind: PANEL_INTENT.detailsDrill,
+        step: { kind: DRILL_STEP.row, combatantId: 7 },
+    });
 });

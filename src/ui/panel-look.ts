@@ -298,6 +298,7 @@ export const CLASS = {
     detailsTableRow: "details-table-row",
     detailsTableHead: "details-table-head",
     detailsTableHeading: "details-table-heading",
+    detailsTableApart: "details-table-apart",
     detailsTableName: "details-table-name",
     detailsTableCell: "details-table-cell",
     detailsAdded: "details-added",
@@ -1710,6 +1711,8 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `min-height:${TARGET_PIXELS_MINIMUM}px;padding-left:${half};` +
         `border-left:${ROW_SIDE_WIDTH_PIXELS}px solid ${border};border-radius:${radiusSmall};}` +
         `.${CLASS.detailsTableHeading}{font-weight:600;background:${track};}` +
+        // A row nobody stands behind says so in its name: the hatch is the panel's bar's alone.
+        `.${CLASS.detailsTableApart} .${CLASS.detailsTableName}{font-style:italic;}` +
         `.${CLASS.detailsTableName}{flex:1 1 auto;min-width:0;overflow:hidden;` +
         `text-overflow:ellipsis;white-space:nowrap;}` +
         `.${CLASS.detailsTableCell}{flex:none;` +

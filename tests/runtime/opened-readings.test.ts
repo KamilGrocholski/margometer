@@ -33,13 +33,13 @@ Deno.test("a person's row and the end their figure left out open at once are the
         metric: metric,
     };
 
-    const pinned = presentOpenedLevels(reading, { ...screen, openUnnamedEnd: end });
+    const pinned = presentOpenedLevels(statistics, view, { ...screen, openUnnamedEnd: end });
     assert(pinned.unnamed !== null, "a pinned row alone opens");
-    const row = presentOpenedLevels(reading, { ...screen, openedCombatantId: person });
+    const row = presentOpenedLevels(statistics, view, { ...screen, openedCombatantId: person });
     assert(row.opened !== null, "and so does a person's row alone");
     assertStrictEquals(row.unnamedCut, null, "with nothing under it until the end is pressed");
 
-    const both = presentOpenedLevels(reading, {
+    const both = presentOpenedLevels(statistics, view, {
         ...screen,
         openUnnamedEnd: end,
         openedCombatantId: person,
@@ -56,7 +56,7 @@ Deno.test("a person's row and the end their figure left out open at once are the
     );
 
     const otherEnd = UNNAMED_END.target;
-    const stray = presentOpenedLevels(reading, {
+    const stray = presentOpenedLevels(statistics, view, {
         ...screen,
         openUnnamedEnd: otherEnd,
         openedCombatantId: person,
@@ -89,7 +89,7 @@ Deno.test("an end left out whose keys fall short of it opens nothing", () => {
         ...createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES),
         metric: metric,
     };
-    const both = presentOpenedLevels(reading, {
+    const both = presentOpenedLevels(statistics, view, {
         ...screen,
         openUnnamedEnd: UNNAMED_END.actor,
         openedCombatantId: person,

@@ -2,8 +2,9 @@
  * The details window a kept fight opens from its shelf row (ADR 0058): it opens over the game on
  * its ranking, every tab draws, a turn pressed is pinned and inspected, the line under it says the
  * turn the pointer is over, what the pointer is over is centred on without the inspector moving
- * (ADR 0061), the log holds every turn and tells each on a card (ADR 0065), and the window closes
- * on its control and not on a press of the other button (ADR 0062).
+ * (ADR 0061), the log holds every turn and tells each on a card (ADR 0065), the ranking is entered
+ * row by row as the panel's is and split a side at a time on request (ADR 0066), and the window
+ * closes on its control and not on a press of the other button (ADR 0062).
  */
 
 import { expect, type PanelHandle, test } from "./panel-fixture.ts";
@@ -299,4 +300,26 @@ test.describe("the chart on the panel's bar", () => {
         await expect(panel.at(".list .row[data-fight]"), "and the shelf stays shut").toHaveCount(0);
         await panel.expectHonest("the details opened from the bar");
     });
+});
+
+test("a ranking row pressed is entered as the panel's is, and the way back leaves it", async ({ panel }) => {
+    await openDetails(panel);
+    const heading = panel.at(`${WINDOW} .details-main .details-heading`).first();
+    const ranking = await heading.textContent();
+    await expect(panel.at(`${WINDOW} .details-table-heading`), "everyone stands on one list")
+        .toHaveCount(0);
+    await panel.at(`${WINDOW} [data-details-split]`).click();
+    const sides = panel.at(`${WINDOW} .details-table-heading`).filter({ hasNotText: "Bez strony" });
+    await expect(sides, "and split, a side at a time").toHaveCount(2);
+    const row = panel.at(`${WINDOW} ${RANKING_ROW}[data-details-drill]`).first();
+    const name = await row.locator(".details-table-name > span").first().textContent();
+    await row.click();
+    await expect(heading, "a row pressed is entered, the way down named").toContainText(name ?? "");
+    await expect(panel.at(`${WINDOW} [data-details-back]`), "under the way back").toHaveCount(1);
+    await expect(panel.at(`${WINDOW} .details-table-heading`), "headed a cut at a time")
+        .not.toHaveCount(0);
+    await panel.expectHonest("a ranking row entered");
+    await panel.at(`${WINDOW} [data-details-back]`).click();
+    await expect(heading, "and back is the ranking it was entered from").toHaveText(ranking ?? "");
+    await expect(panel.at(`${WINDOW} [data-details-back]`), "with no way back left").toHaveCount(0);
 });

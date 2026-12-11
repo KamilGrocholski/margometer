@@ -76,10 +76,18 @@ import {
     COURSE_SHAPE,
     DETAILS_TAB,
     type DetailsChoice,
+    DRILL_NONE,
+    DRILL_STEP,
     INSPECTED,
     type Inspected,
 } from "#/src/ui/panel-details.ts";
-import { createScreenState, type ScreenState, SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
+import type { PanelUnnamedEnd } from "#/src/ui/panel-content.ts";
+import {
+    createScreenState,
+    type OpenedRungs,
+    type ScreenState,
+    SIDE_CHOICE,
+} from "#/src/ui/panel-screen.ts";
 import { ROWS_BESIDE_THE_STATUSES, type TranslateLabel } from "#/src/ui/panel-words.ts";
 import { GestureDropped, RegionUndrawn } from "#/src/ui/view-failure.ts";
 
@@ -249,7 +257,7 @@ export function initRuntime(ports: RuntimePorts, options: RuntimeOptions): Runti
             onFightOpened: () => {
                 // Put the panel back on its ranking, for a reader on the live fight alone.
                 if (screen.chosenFightOpenedAt !== null) return;
-                resetScreenOpened(screen);
+                resetOpenedRungs(screen);
             },
             onFightKept: () => resetScreenFightDropped(screen, keeper.getFights()),
             markStale: () => markStale(state),
@@ -302,7 +310,7 @@ export function initRuntime(ports: RuntimePorts, options: RuntimeOptions): Runti
             hasFrameRefused: false,
             isMounted: false,
             isStoodDown: false,
-            detailsMemo: { choice: null, fightState: null, drawn: null, walk: null },
+            detailsMemo: { choice: null, fightState: null, drawn: null, walk: null, tally: null },
         };
         builtState = state;
         state.search = initMargonemEngineSearch({
@@ -348,11 +356,11 @@ export function initRuntime(ports: RuntimePorts, options: RuntimeOptions): Runti
 }
 
 /** Nothing open on the screen: no row, no end left out, no pair and no part of a figure. */
-function resetScreenOpened(screen: ScreenState): void {
-    screen.openedCombatantId = null;
-    screen.openUnnamedEnd = null;
-    screen.pairCombatantId = null;
-    screen.openPart = null;
+function resetOpenedRungs(rungs: OpenedRungs): void {
+    rungs.openedCombatantId = null;
+    rungs.openUnnamedEnd = null;
+    rungs.pairCombatantId = null;
+    rungs.openPart = null;
 }
 
 /**
@@ -365,7 +373,7 @@ function resetScreenFightDropped(screen: ScreenState, fights: readonly KeptFight
     if (chosenFightOpenedAt === null) return;
     if (fights.some((keptFight) => keptFight.openedAt === chosenFightOpenedAt)) return;
     screen.chosenFightOpenedAt = null;
-    resetScreenOpened(screen);
+    resetOpenedRungs(screen);
 }
 
 /** A value the reader stored that does not read back costs that value, and says so. */
@@ -783,9 +791,7 @@ export function executeScreenIntent(screen: ScreenState, intent: PanelIntent): b
                     screen.metric = metric;
                     screen.isOnShelf = false;
                     screen.isOnOptions = false;
-                    screen.pairCombatantId = null;
-                    screen.openPart = null;
-                    screen.openUnnamedEnd = null;
+                    removeOpenedUnderPerson(screen);
                     hasMoved = true;
                 }
                 break;
@@ -796,45 +802,17 @@ export function executeScreenIntent(screen: ScreenState, intent: PanelIntent): b
                     screen.side = side;
                     screen.isOnShelf = false;
                     screen.isOnOptions = false;
-                    resetScreenOpened(screen);
+                    resetOpenedRungs(screen);
                     hasMoved = true;
                 }
                 break;
             case PANEL_INTENT.openRow:
-                // Open the row, or under an opened one the rung under it: never a toggle.
-                {
-                    const combatantId = intent.combatantId;
-                    assert(
-                        Number.isSafeInteger(combatantId),
-                        "a row is opened by the game's own id",
-                    );
-                    // An opened row covers the screen it was opened on, so a press inside it is a
-                    // pair, or that person's share of what nobody was named for under a pinned row.
-                    // A refused press leaves the screen as it stood (**A7**).
-                    if (screen.openedCombatantId !== null) {
-                        assert(
-                            screen.openUnnamedEnd === null,
-                            "a person's end left out is not a pair with somebody",
-                        );
-                        screen.pairCombatantId = combatantId;
-                    } else if (screen.openUnnamedEnd !== null) {
-                        screen.pairCombatantId = combatantId;
-                    } else screen.openedCombatantId = combatantId;
-                    hasMoved = true;
-                }
+                addOpenedRow(screen, intent.combatantId);
+                hasMoved = true;
                 break;
             case PANEL_INTENT.openUnnamed:
-                // Open the end left out: the rung under an opened person, or the pinned row.
-                {
-                    const end = intent.end;
-                    assert(
-                        screen.pairCombatantId === null,
-                        "an end left out is pressed from the level over it",
-                    );
-                    assert(screen.openPart === null, "and never from a part's level");
-                    screen.openUnnamedEnd = end;
-                    hasMoved = true;
-                }
+                addOpenedUnnamed(screen, intent.end);
+                hasMoved = true;
                 break;
             case PANEL_INTENT.openPart:
                 screen.openPart = intent.part;
@@ -853,30 +831,7 @@ export function executeScreenIntent(screen: ScreenState, intent: PanelIntent): b
                     hasMoved = true;
                     break;
                 }
-                if (screen.openPart !== null) {
-                    screen.openPart = null;
-                    hasMoved = true;
-                    break;
-                }
-                if (screen.pairCombatantId !== null) {
-                    screen.pairCombatantId = null;
-                    hasMoved = true;
-                    break;
-                }
-                // The end a person left out is the rung under their figure, so it closes before
-                // they do.
-                if (screen.openedCombatantId !== null) {
-                    if (screen.openUnnamedEnd !== null) screen.openUnnamedEnd = null;
-                    else screen.openedCombatantId = null;
-                    hasMoved = true;
-                    break;
-                }
-                if (screen.openUnnamedEnd === null) {
-                    hasMoved = false;
-                    break;
-                }
-                screen.openUnnamedEnd = null;
-                hasMoved = true;
+                hasMoved = removeOpenedRung(screen);
                 break;
             case PANEL_INTENT.fold:
                 if (intent.window === PANEL_WINDOW.meter) {
@@ -948,6 +903,8 @@ export function executeScreenIntent(screen: ScreenState, intent: PanelIntent): b
                     skillName: null,
                     figure: COURSE_FIGURE.damageDealt,
                     courseShape: COURSE_SHAPE.turns,
+                    isSplit: false,
+                    drill: DRILL_NONE,
                 };
                 hasMoved = true;
                 break;
@@ -965,6 +922,59 @@ export function executeScreenIntent(screen: ScreenState, intent: PanelIntent): b
 }
 
 /**
+ * Open the row, or under an opened one the rung under it: never a toggle. An opened row covers the
+ * ranking it was opened on, so a press inside it is a pair, or that person's share of what nobody
+ * was named for under a pinned row. A refused press leaves the rungs as they stood (**A7**).
+ */
+function addOpenedRow(rungs: OpenedRungs, combatantId: number): void {
+    assert(Number.isSafeInteger(combatantId), "a row is opened by the game's own id");
+    if (rungs.openedCombatantId !== null) {
+        assert(
+            rungs.openUnnamedEnd === null,
+            "a person's end left out is not a pair with somebody",
+        );
+        rungs.pairCombatantId = combatantId;
+    } else if (rungs.openUnnamedEnd !== null) {
+        rungs.pairCombatantId = combatantId;
+    } else rungs.openedCombatantId = combatantId;
+}
+
+/** Open the end left out: the rung under an opened person, or the pinned row. */
+function addOpenedUnnamed(rungs: OpenedRungs, end: PanelUnnamedEnd): void {
+    assert(rungs.pairCombatantId === null, "an end left out is pressed from the level over it");
+    assert(rungs.openPart === null, "and never from a part's level");
+    rungs.openUnnamedEnd = end;
+}
+
+/** Keep the person open, and close what stands under them, which names one figure. */
+function removeOpenedUnderPerson(rungs: OpenedRungs): void {
+    rungs.pairCombatantId = null;
+    rungs.openPart = null;
+    rungs.openUnnamedEnd = null;
+}
+
+/** One rung up. False where there was none to leave, which asks for no frame. */
+function removeOpenedRung(rungs: OpenedRungs): boolean {
+    if (rungs.openPart !== null) {
+        rungs.openPart = null;
+        return true;
+    }
+    if (rungs.pairCombatantId !== null) {
+        rungs.pairCombatantId = null;
+        return true;
+    }
+    // The end a person left out is the rung under their figure, so it closes before they do.
+    if (rungs.openedCombatantId !== null) {
+        if (rungs.openUnnamedEnd !== null) rungs.openUnnamedEnd = null;
+        else rungs.openedCombatantId = null;
+        return true;
+    }
+    if (rungs.openUnnamedEnd === null) return false;
+    rungs.openUnnamedEnd = null;
+    return true;
+}
+
+/**
  * A choice made inside the details window, which moves nothing where no window stands: a release
  * landing after the window closed under it.
  */
@@ -975,9 +985,13 @@ function executeDetailsIntent(screen: ScreenState, intent: PanelIntent): boolean
         case PANEL_INTENT.detailsTab:
             screen.details = { ...details, tab: intent.tab };
             return true;
-        case PANEL_INTENT.detailsSide:
-            screen.details = { ...details, side: intent.side };
+        case PANEL_INTENT.detailsSide: {
+            // A side decides who is on the list, so nothing entered under it stands.
+            const drill = { ...details.drill };
+            resetOpenedRungs(drill);
+            screen.details = { ...details, side: intent.side, drill };
             return true;
+        }
         case PANEL_INTENT.pinTurn:
             assert(intent.turnIndex >= 0, "a turn is pinned by its place in the record, from none");
             screen.details = { ...details, turnIndex: intent.turnIndex, inspected: null };
@@ -990,8 +1004,37 @@ function executeDetailsIntent(screen: ScreenState, intent: PanelIntent): boolean
                 inspected: { kind: INSPECTED.person, combatantId: intent.combatantId },
             };
             return true;
-        case PANEL_INTENT.detailsFigure:
-            screen.details = { ...details, figure: intent.figure };
+        case PANEL_INTENT.detailsFigure: {
+            // Keep the person, as a screen of the panel does, and close what names one figure.
+            const drill = { ...details.drill };
+            removeOpenedUnderPerson(drill);
+            screen.details = { ...details, figure: intent.figure, drill };
+            return true;
+        }
+        case PANEL_INTENT.detailsDrill: {
+            // Enter the row pressed, and centre the window on whoever it is.
+            const step = intent.step;
+            const drill = { ...details.drill };
+            let inspected = details.inspected;
+            if (step.kind === DRILL_STEP.row) {
+                addOpenedRow(drill, step.combatantId);
+                inspected = { kind: INSPECTED.person, combatantId: step.combatantId };
+            } else if (step.kind === DRILL_STEP.unnamed) {
+                // Nobody stands behind an end left out, so the window lets go of its centre.
+                addOpenedUnnamed(drill, step.end);
+                if (drill.openedCombatantId === null) inspected = null;
+            } else drill.openPart = step.part;
+            screen.details = { ...details, drill, inspected };
+            return true;
+        }
+        case PANEL_INTENT.detailsBack: {
+            const drill = { ...details.drill };
+            const hasMoved = removeOpenedRung(drill);
+            screen.details = { ...details, drill };
+            return hasMoved;
+        }
+        case PANEL_INTENT.detailsSplit:
+            screen.details = { ...details, isSplit: !details.isSplit };
             return true;
         case PANEL_INTENT.detailsShape:
             screen.details = { ...details, courseShape: intent.shape };
@@ -1030,10 +1073,15 @@ function isPersonInspectedAgain(
  */
 function verifyScreenState(screen: ScreenState): void {
     if (screen.isOnOptions) assert(!screen.isOnShelf, "the options and the shelf are one cover");
-    if (screen.openedCombatantId === null) return;
-    if (screen.openUnnamedEnd === null) return;
-    assert(screen.pairCombatantId === null, "a person's end left out is not a pair with somebody");
-    assert(screen.openPart === null, "and no part of their figure is open under it");
+    verifyOpenedRungs(screen);
+    if (screen.details !== null) verifyOpenedRungs(screen.details.drill);
+}
+
+function verifyOpenedRungs(rungs: Readonly<OpenedRungs>): void {
+    if (rungs.openedCombatantId === null) return;
+    if (rungs.openUnnamedEnd === null) return;
+    assert(rungs.pairCombatantId === null, "a person's end left out is not a pair with somebody");
+    assert(rungs.openPart === null, "and no part of their figure is open under it");
 }
 
 function setScreenFight(screen: ScreenState, openedAt: number | null): void {
@@ -1041,5 +1089,5 @@ function setScreenFight(screen: ScreenState, openedAt: number | null): void {
     screen.chosenFightOpenedAt = openedAt;
     screen.isOnShelf = false;
     screen.isOnOptions = false;
-    resetScreenOpened(screen);
+    resetOpenedRungs(screen);
 }

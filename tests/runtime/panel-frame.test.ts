@@ -28,7 +28,12 @@ import {
 } from "#/src/runtime/panel-frame.ts";
 import type { KeptFight } from "#/src/runtime/shelf.ts";
 import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
-import { COURSE_SHAPE, DETAILS_TAB, type DetailsChoice } from "#/src/ui/panel-details.ts";
+import {
+    COURSE_SHAPE,
+    DETAILS_TAB,
+    type DetailsChoice,
+    DRILL_NONE,
+} from "#/src/ui/panel-details.ts";
 import { NO_WINDOW_SIZES, STORAGE_CHOICE, TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
 import type { ShownScreen, WaitingContent } from "#/src/ui/panel-element.ts";
 import {
@@ -166,7 +171,7 @@ function composeFrameWorld(fight: KeptFight, reading: KeptFightState | null) {
         translate: () => null,
         world: null,
         detailsTables: RUNTIME_TABLES.details,
-        detailsMemo: { choice: null, fightState: null, drawn: null, walk: null },
+        detailsMemo: { choice: null, fightState: null, drawn: null, walk: null, tally: null },
     };
     /** The cut each disagreement was said as, or the class of anything else said under figures. */
     const readFiguresSaid = () =>
@@ -442,6 +447,8 @@ Deno.test("a kept fight is walked once, and a turn pinned on it is only presente
         skillName: null,
         figure: COURSE_FIGURE.damageDealt,
         courseShape: COURSE_SHAPE.turns,
+        isSplit: false,
+        drill: DRILL_NONE,
     };
     world.parts.screen.details = opened;
     renderFrame(world.parts);

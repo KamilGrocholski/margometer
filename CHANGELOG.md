@@ -42,6 +42,9 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 - **Zmiana** — W oknie szczegółów wybrana zakładka jest podkreślona, statusy i utracone tury mają
   kolor postaci zamiast niebieskiego i fioletowego, a za długie nazwy umiejętności kończą się
   wielokropkiem.
+- **Zmiana** — Ranking w oknie szczegółów pokazuje „Nieznanego sprawcę” i „Nieznany cel” jak panel,
+  kliknięty wiersz otwiera te same szczegóły co na panelu, a „Wszyscy” to jedna lista, którą można
+  podzielić na My i Oni.
 - **Zmiana** — W oknie szczegółów turę wybiera kliknięcie w dowolne miejsce wykresu, a nie tylko w
   wąski słupek, i okno nie przewija się już na górę po każdym kliknięciu.
 - **Zmiana** — W oknie szczegółów postaci do wyboru stoją w dwóch rzędach, My i Oni, a ranking

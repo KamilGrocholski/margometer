@@ -23,6 +23,7 @@ import {
     DETAILS_TAB,
     type DetailsChoice,
     type DetailsFight,
+    DRILL_NONE,
     encodeInspected,
     INSPECTED,
     presentDetails,
@@ -60,6 +61,8 @@ const RANKING: DetailsChoice = {
     skillName: null,
     figure: COURSE_FIGURE.damageDealt,
     courseShape: COURSE_SHAPE.turns,
+    isSplit: false,
+    drill: DRILL_NONE,
 };
 const MOVE = "pointermove";
 const LEAVE = "pointerout";
@@ -115,6 +118,7 @@ function readDetailsFight(path: string): DetailsFight {
         course: walk.course,
         statusNames: TABLES.statusNames,
         heading: "",
+        ranking: null,
     };
 }
 

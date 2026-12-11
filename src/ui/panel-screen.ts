@@ -11,9 +11,12 @@ import type { TypeStep, WindowSizes } from "./panel-choice.ts";
 import type { OpenedPart, PanelUnnamedEnd } from "./panel-content.ts";
 import type { DetailsChoice } from "./panel-details.ts";
 import {
+    formatDamageKind,
     getDirectionWordsForMetric,
+    getWordsForHealthSource,
     getWordsForNoun,
     getWordsForSide,
+    getWordsForUnannounced,
     PANEL_WORDS,
 } from "./panel-words.ts";
 
@@ -45,12 +48,11 @@ export const SIDE_CHOICE = {
 } as const;
 export type PanelSideChoice = VocabularyWord<typeof SIDE_CHOICE>;
 
-export interface ScreenState {
-    metric: PanelMetric;
-    side: PanelSideChoice;
-    isOnShelf: boolean;
-    /** The options cover the screens as the shelf does, and the two never stand open together. */
-    isOnOptions: boolean;
+/**
+ * The rungs a reader opened under a ranking, wherever that ranking stands: the panel's screen, or
+ * the details window's ranking tab (ADR 0066).
+ */
+export interface OpenedRungs {
     openedCombatantId: number | null;
     /**
      * Which end the protocol left out stands open: a pinned row under the ranking, or beside
@@ -60,6 +62,18 @@ export interface ScreenState {
     pairCombatantId: number | null;
     /** Which row of a cut stands open — a skill, a key or a kind, and never two of them. */
     openPart: OpenedPart | null;
+}
+
+/** The rungs, and the figure and the list they were opened on. */
+export interface RankingRungs extends OpenedRungs {
+    metric: PanelMetric;
+    side: PanelSideChoice;
+}
+
+export interface ScreenState extends RankingRungs {
+    isOnShelf: boolean;
+    /** The options cover the screens as the shelf does, and the two never stand open together. */
+    isOnOptions: boolean;
     /** A fight chosen is read from what was kept of it, never from figures somebody stored. */
     chosenFightOpenedAt: number | null;
     isMeterCollapsed: boolean;
@@ -123,6 +137,24 @@ const KIND_WORDS: Record<PanelMetric, string> = {
     damageTaken: PANEL_WORDS.damageKind,
     healthGiven: PANEL_WORDS.healthSource,
     healthRestored: PANEL_WORDS.healthSource,
+};
+
+/** A pinned row, or the row of an opened figure, is named for the end the game left out. */
+const UNNAMED_ROW_WORDS: Record<PanelUnnamedEnd, string> = {
+    actor: PANEL_WORDS.withoutActor,
+    target: PANEL_WORDS.withoutTarget,
+};
+
+/** The end the game did name, as the heading that names it: whom it reached, or who did it. */
+const HALF_NAMED_CUT_WORDS: Record<PanelUnnamedEnd, string> = {
+    actor: PANEL_WORDS.dealtTo,
+    target: PANEL_WORDS.takenFrom,
+};
+
+/** A kind is a damage element or a healing source, worded from the table of its noun. */
+const KIND_WORDING: Record<PanelNoun, (key: string) => string> = {
+    damage: formatDamageKind,
+    healing: getWordsForHealthSource,
 };
 
 export function createScreenState(
@@ -250,4 +282,28 @@ export function presentSideStrips(sideShown: PanelSideChoice): ScreenStrip[] {
         isCurrent: choice === sideShown,
     }));
     return strips;
+}
+
+export function getWordsForUnnamedRow(end: PanelUnnamedEnd): string {
+    return UNNAMED_ROW_WORDS[end];
+}
+
+export function getWordsForHalfNamedCut(end: PanelUnnamedEnd): string {
+    return HALF_NAMED_CUT_WORDS[end];
+}
+
+export function getWordsForKind(noun: PanelNoun, key: string): string {
+    return KIND_WORDING[noun](key);
+}
+
+/**
+ * What a part is called where it stands, and a key is worded from the screen's own table: the game
+ * states `heal` as a health gain and as a health loss both, and one label over the two would be two
+ * quantities under one word.
+ */
+export function getWordsForNamedPart(openedPart: OpenedPart, metric: PanelMetric): string {
+    if (openedPart.kind === OPENED_PART.skill) return openedPart.name;
+    if (openedPart.kind === OPENED_PART.plain) return getWordsForUnannounced(metric);
+    const named = openedPart.kind === OPENED_PART.source ? openedPart.source : openedPart.element;
+    return getWordsForKind(SCREEN_AXES[metric].noun, named);
 }

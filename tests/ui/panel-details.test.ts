@@ -17,17 +17,31 @@ import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import { COURSE_FIGURE, type CourseFigure } from "#/src/core/fight-statistics.ts";
 import { COOLDOWN_SOURCE, indexCooldownsBySkillId, TURN_KIND } from "#/src/core/fight-turns.ts";
-import { replayDetailsWalk } from "#/src/runtime/panel-frame.ts";
+import type { KeptFightState } from "#/src/runtime/fight-state.ts";
+import {
+    type DetailsWalk,
+    presentDetailsRanking,
+    replayDetailsStatistics,
+    replayDetailsWalk,
+} from "#/src/runtime/panel-frame.ts";
 import {
     COURSE_SHAPE,
     COURSE_SHAPES,
+    DETAILS_MARK,
     DETAILS_TAB,
     DETAILS_TABS,
+    type DetailsBlock,
     type DetailsChoice,
+    type DetailsContent,
     type DetailsFight,
+    DRILL_NONE,
+    DRILL_STEP,
+    type DrillStep,
+    encodeDrillStep,
     encodeInspected,
     INSPECTED,
     type Inspected,
+    parseDrillStep,
     parseInspected,
     presentDetails,
     ROW_SIZE,
@@ -35,11 +49,36 @@ import {
     type TurnPartTone,
 } from "#/src/ui/panel-details.ts";
 import { type Colour, SIGNAL } from "#/src/ui/panel-palette.ts";
-import { SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
-import { DETAILS_NOTES, DETAILS_WORDS, formatFigure } from "#/src/ui/panel-words.ts";
+import {
+    NOTHING_SUSPECT,
+    presentOpenedLevel,
+    presentScreen,
+    UNNAMED_END,
+} from "#/src/ui/panel-content.ts";
+import {
+    getWordsForHalfNamedCut,
+    getWordsForUnnamedRow,
+    OPENED_PART,
+    PANEL_METRIC,
+    SCREEN_ORDER,
+    SIDE_CHOICE,
+} from "#/src/ui/panel-screen.ts";
+import {
+    DETAILS_NOTES,
+    DETAILS_WORDS,
+    formatFigure,
+    getWordsForNothing,
+} from "#/src/ui/panel-words.ts";
 import { readRecordingFile, replayRecordedMaterial } from "#/tools/recorded-material.ts";
 
+interface DetailsMaterial {
+    fight: DetailsFight;
+    reading: KeptFightState;
+    walk: DetailsWalk;
+}
+
 const AMAIMON = "captures/2026-09-21-luvia-grupa-vs-amaimon-Bb28FQty-0.17.0.json";
+const HILDUR = "captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json";
 const DUEL = "captures/2026-08-12-experimental-tancerz-vs-wojownik-1781609507010-none.json";
 const TABLES = {
     cooldownsBySkillId: indexCooldownsBySkillId(FROZEN_SKILL_COOLDOWNS.skills),
@@ -55,6 +94,8 @@ const OPENED: DetailsChoice = {
     skillName: null,
     figure: COURSE_FIGURE.damageDealt,
     courseShape: COURSE_SHAPE.turns,
+    isSplit: false,
+    drill: DRILL_NONE,
 };
 const RANKING: DetailsChoice = { ...OPENED, tab: DETAILS_TAB.ranking };
 
@@ -76,6 +117,11 @@ Deno.test("every tab draws a block, and says nothing a reader should never read"
 });
 
 function readDetailsFight(path: string): DetailsFight {
+    return readDetailsMaterial(path).fight;
+}
+
+/** A recording replayed and walked, with what the runtime tallies the ranking tab from. */
+function readDetailsMaterial(path: string): DetailsMaterial {
     const [replayed] = replayRecordedMaterial({
         material: path,
         fights: [readRecordingFile(path)],
@@ -83,14 +129,16 @@ function readDetailsFight(path: string): DetailsFight {
     assertExists(replayed, "the recording replays");
     const reading = replayed.reading;
     const walk = replayDetailsWalk(reading, TABLES);
-    return {
+    const fight = {
         view: reading.view,
         statistics: reading.figures.statistics,
         fightTurns: walk.fightTurns,
         course: walk.course,
         statusNames: TABLES.statusNames,
         heading: "",
+        ranking: null,
     };
+    return { fight, reading, walk };
 }
 
 Deno.test("the overview draws one course row a person shown, and the side narrows them", () => {
@@ -190,19 +238,21 @@ Deno.test("an inspector target written on a mark reads back as itself, and nothi
 });
 
 Deno.test("the ranking after the last turn is the fight's own figures, row by row", () => {
-    const fight = readDetailsFight(AMAIMON);
+    const material = readDetailsMaterial(AMAIMON);
+    const fight = material.fight;
     const ranked = [
         COURSE_FIGURE.damageDealt,
         COURSE_FIGURE.damageTaken,
         COURSE_FIGURE.healthGiven,
         COURSE_FIGURE.healthRestored,
     ] as const;
-    const table = presentDetails(fight, RANKING).blocks[0]?.table;
+    const table = presentRanked(material, RANKING).blocks[0]?.table;
     assertExists(table, "the ranking draws a table");
-    assertEquals(table.columns.map((column) => column.stated), [...ranked]);
+    assertEquals(table.columns.map((column) => column.figure), [...ranked]);
     let people = 0;
     for (const row of table.rows) {
         if (row.isHeading) continue;
+        if (row.isHalfNamed) continue;
         const inspected = parseInspected(row.inspect ?? "");
         assert(inspected?.kind === INSPECTED.person, "a person's row inspects the person");
         const figures = fight.statistics.byCombatantId.get(inspected.combatantId);
@@ -218,13 +268,21 @@ Deno.test("the ranking after the last turn is the fight's own figures, row by ro
     assertStrictEquals(people, fight.view.roster.byId.size, "everybody is ranked");
 });
 
+/** The window over the ranking tab as the frame reads it: tallied after the turn pinned. */
+function presentRanked(material: DetailsMaterial, choice: DetailsChoice): DetailsContent {
+    const statistics = replayDetailsStatistics(material.reading, material.walk, choice.turnIndex);
+    const ranking = presentDetailsRanking(statistics, material.reading.view, choice);
+    return presentDetails({ ...material.fight, ranking }, choice);
+}
+
 Deno.test("a turn's ranking adds what the turn dealt to whoever took it, and sorts by the figure", () => {
-    const fight = readDetailsFight(AMAIMON);
+    const material = readDetailsMaterial(AMAIMON);
+    const fight = material.fight;
     // **W5**: the first turn, which holds whatever came before it, and the one after it.
     for (const turnIndex of [0, 1]) {
         const turn = fight.fightTurns.turns[turnIndex];
         assertExists(turn, "the fight has its first turns");
-        const table = presentDetails(fight, { ...RANKING, turnIndex }).blocks[0]?.table;
+        const table = presentRanked(material, { ...RANKING, turnIndex }).blocks[0]?.table;
         const taker = table?.rows.find((row) =>
             row.inspect ===
                 encodeInspected({ kind: INSPECTED.person, combatantId: turn.combatantId })
@@ -233,10 +291,10 @@ Deno.test("a turn's ranking adds what the turn dealt to whoever took it, and sor
         const said = taker.cells[0]?.added ?? "";
         assertStrictEquals(said, turn.damageDealt > 0 ? `+${formatFigure(turn.damageDealt)}` : "");
     }
-    const sorted = presentDetails(fight, { ...RANKING, figure: COURSE_FIGURE.damageTaken });
+    const sorted = presentRanked(material, { ...RANKING, figure: COURSE_FIGURE.damageTaken });
     const table = sorted.blocks[0]?.table;
     assertExists(table, "the ranking draws a table");
-    assertStrictEquals(table.columns.find((column) => column.isChosen)?.stated, "damageTaken");
+    assertStrictEquals(table.columns.find((column) => column.isChosen)?.figure, "damageTaken");
 });
 
 Deno.test("the side chosen narrows the ranking, the line and the course to its people", () => {
@@ -255,6 +313,7 @@ Deno.test("the side chosen narrows the ranking, the line and the course to its p
     const table = presentDetails(fight, { ...RANKING, side: SIDE_CHOICE.reader }).blocks[0]?.table;
     for (const row of table?.rows ?? []) {
         assert(!row.isHeading, "one side shown needs no side's heading");
+        if (row.isHalfNamed) continue;
         const inspected = parseInspected(row.inspect ?? "");
         assert(inspected?.kind === INSPECTED.person, "every row is a person");
         const side = fight.view.roster.byId.get(inspected.combatantId)?.side;
@@ -579,4 +638,143 @@ Deno.test("the ranking says which way it sorts, and the course says it follows t
     assertStrictEquals(ranking.readoutIdle, DETAILS_WORDS.readoutIdle, "a press pins elsewhere");
     const course = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.course });
     assertStrictEquals(course.readoutIdle, DETAILS_WORDS.readoutFollowing, "the course follows");
+});
+
+Deno.test("the ranking stands the ends the game left out where the panel's screen stands them", () => {
+    const material = readDetailsMaterial(HILDUR);
+    const view = material.reading.view;
+    let pinnedSeen = 0;
+    for (const metric of SCREEN_ORDER) {
+        const table = presentRanked(material, { ...RANKING, figure: metric }).blocks[0]?.table;
+        assertExists(table, `${metric}: the ranking draws a table`);
+        const screen = presentScreen(
+            material.fight.statistics,
+            view.roster,
+            metric,
+            SIDE_CHOICE.everyone,
+            view.readerSide,
+            NOTHING_SUSPECT,
+        );
+        const halfNamed = table.rows.filter((row) => row.isHalfNamed);
+        assertEquals(
+            halfNamed.map((row) => row.label),
+            screen.pinned.map((pinnedRow) => getWordsForUnnamedRow(pinnedRow.end)),
+            `${metric}: the panel's ends, in its order`,
+        );
+        const column = SCREEN_ORDER.indexOf(metric);
+        for (const [rowIndex, pinnedRow] of screen.pinned.entries()) {
+            const row = halfNamed[rowIndex];
+            assertStrictEquals(row?.cells[column]?.figure, formatFigure(pinnedRow.figure), metric);
+            assertEquals(
+                parseDrillStep(row?.drill ?? ""),
+                { kind: DRILL_STEP.unnamed, end: pinnedRow.end },
+                `${metric}: an end left out enters its own level`,
+            );
+        }
+        pinnedSeen += screen.pinned.length;
+    }
+    assert(pinnedSeen > 0, "the recording leaves an end out somewhere");
+});
+
+Deno.test("everyone is one list until split, and split stands a side at a time", () => {
+    const material = readDetailsMaterial(AMAIMON);
+    const people = (block: DetailsBlock | undefined) =>
+        (block?.table?.rows ?? [])
+            .filter((row) => !row.isHeading)
+            .filter((row) => !row.isHalfNamed)
+            .map((row) => row.label);
+    const oneList = presentRanked(material, RANKING).blocks[0];
+    assertStrictEquals(oneList?.table?.rows.filter((row) => row.isHeading).length, 0, "no heading");
+    const split = oneList?.controls.find((control) => control.mark === DETAILS_MARK.split);
+    assertStrictEquals(split?.isChosen, false, "a split is offered, and not chosen");
+    const sided = presentRanked(material, { ...RANKING, isSplit: true }).blocks[0];
+    const sideHeadings = (sided?.table?.rows ?? [])
+        .filter((row) => row.isHeading)
+        .filter((row) => row.label !== DETAILS_WORDS.outsideSides);
+    assertStrictEquals(sideHeadings.length, 2, "two sides");
+    const halfNamed = (sided?.table?.rows ?? []).filter((row) => row.isHalfNamed).length;
+    assert(halfNamed > 0, "the recording leaves an end out");
+    const outside = sided?.table?.rows.filter((row) => row.label === DETAILS_WORDS.outsideSides);
+    assertStrictEquals(outside?.length, 1, "and what no side did stands apart");
+    assertEquals(new Set(people(sided)), new Set(people(oneList)), "the same people either way");
+    const ours = presentRanked(material, { ...RANKING, side: SIDE_CHOICE.reader, isSplit: true });
+    const oursBlock = ours.blocks[0];
+    const offered = oursBlock?.controls.filter((control) => control.mark === DETAILS_MARK.split);
+    assertStrictEquals(offered?.length, 0, "one side shown has nothing to split");
+    const headings = oursBlock?.table?.rows.filter((row) => row.isHeading);
+    assertStrictEquals(headings?.length, 0, "and draws no heading whatever was chosen");
+});
+
+Deno.test("a person entered stands the panel's level of them, after the turn pinned", () => {
+    const material = readDetailsMaterial(HILDUR);
+    const view = material.reading.view;
+    const metric = PANEL_METRIC.damageDealt;
+    const ranking = presentRanked(material, RANKING).blocks[0]?.table;
+    const topStep = parseDrillStep(ranking?.rows[0]?.drill ?? "");
+    assert(topStep?.kind === DRILL_STEP.row, "the first row of the ranking enters a person");
+    const person = topStep.combatantId;
+    const drill = { ...DRILL_NONE, openedCombatantId: person };
+    // **W5**: the first turn, which holds whatever came before it, the one after it, and the end.
+    for (const turnIndex of [0, 1, null]) {
+        const block = presentRanked(material, { ...RANKING, turnIndex, drill }).blocks[0];
+        assertExists(block?.table, `${turnIndex}: the level draws a table`);
+        assertStrictEquals(block.controls[0]?.mark, DETAILS_MARK.back, "under the way back");
+        const pinned = turnIndex ?? material.fight.fightTurns.turns.length - 1;
+        const total = material.walk.course.totalsByFigure[metric].get(person)?.[pinned] ?? 0;
+        const sections = block.table.rows.filter((row) => row.isHeading);
+        if (total === 0) assertStrictEquals(block.note, getWordsForNothing(metric), "nothing");
+        else {
+            assert(sections.length > 0, `${turnIndex}: a figure draws its cuts`);
+            for (const section of sections) {
+                assertStrictEquals(section.cells[0]?.figure, formatFigure(total), section.label);
+            }
+        }
+    }
+    const opened = presentOpenedLevel(material.fight.statistics, view.roster, metric, person);
+    assertExists(opened, "the panel opens the same person");
+    const block = presentRanked(material, { ...RANKING, drill }).blocks[0];
+    const rows = (block?.table?.rows ?? []).filter((row) => !row.isHeading);
+    const cut = opened.byOtherEnd;
+    const kinds = opened.byElement;
+    const expected = cut.rows.length + (cut.halfNamed === null ? 0 : 1) +
+        opened.bySkill.rows.length + (opened.bySkill.closing === null ? 0 : 1) +
+        (opened.bySkill.rest === null ? 0 : 1) + kinds.rows.length +
+        (kinds.rest === null ? 0 : 1) + (kinds.noKind === null ? 0 : 1);
+    assertStrictEquals(rows.length, expected, "a row for every row the panel draws");
+    assert(block?.title.includes(opened.name ?? ""), "the way down names the person");
+    const pairs = cut.rows.filter((row) => row.doesOpenPair).length;
+    const entered = rows.filter((row) => parseDrillStep(row.drill ?? "")?.kind === DRILL_STEP.row);
+    assertStrictEquals(entered.length, pairs, "and a person under them enters where theirs does");
+});
+
+Deno.test("an end left out entered stands whom the game did name, under its heading", () => {
+    const material = readDetailsMaterial(HILDUR);
+    const drill = { ...DRILL_NONE, openUnnamedEnd: UNNAMED_END.actor };
+    const choice = { ...RANKING, figure: COURSE_FIGURE.damageTaken, drill };
+    const block = presentRanked(material, choice).blocks[0];
+    assertExists(block?.table, "the level draws a table");
+    assertStringIncludes(block.title, getWordsForUnnamedRow(UNNAMED_END.actor), "named its end");
+    assertStrictEquals(
+        block.table.rows[0]?.label,
+        getWordsForHalfNamedCut(UNNAMED_END.actor),
+        "headed by whom it reached",
+    );
+    const back = presentRanked(material, { ...choice, drill: DRILL_NONE }).blocks[0];
+    assertStrictEquals(back?.table?.columns.length, 4, "and the ranking stands under it");
+});
+
+Deno.test("a drill step written on a mark reads back as itself, and a stray as none", () => {
+    const steps: DrillStep[] = [
+        { kind: DRILL_STEP.row, combatantId: 469658 },
+        { kind: DRILL_STEP.unnamed, end: UNNAMED_END.target },
+        { kind: DRILL_STEP.part, part: { kind: OPENED_PART.skill, name: "Cios: z ukosa" } },
+        { kind: DRILL_STEP.part, part: { kind: OPENED_PART.source, source: "heal" } },
+        { kind: DRILL_STEP.part, part: { kind: OPENED_PART.element, element: "fire" } },
+        { kind: DRILL_STEP.part, part: { kind: OPENED_PART.plain } },
+    ];
+    for (const step of steps) assertEquals(parseDrillStep(encodeDrillStep(step)), step);
+    const strays = ["", "row", "row:", "row:x", "unnamed:nobody", "part:skill:", "part:plain:x"];
+    for (const stray of [...strays, "part:seat:1", "seat:1"]) {
+        assertStrictEquals(parseDrillStep(stray), null, `"${stray}"`);
+    }
 });

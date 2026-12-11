@@ -15,8 +15,12 @@ import { replayAuraStandings } from "#/src/core/aura-standing.ts";
 import type { OutcomeResult } from "#/src/core/battle-event.ts";
 import { composeFightView, type FightView } from "#/src/core/fight-session.ts";
 import {
+    COURSE_FIGURES,
+    type FightStatistics,
     type FigureCourse,
     replayFigureCourse,
+    tallyFightStatistics,
+    verifyFightStatistics,
     verifyFigureCourse,
 } from "#/src/core/fight-statistics.ts";
 import {
@@ -60,9 +64,9 @@ import {
     HALF_NAMED_OPENED,
     type HalfNamedOpened,
     lookupPinnedCase,
+    NOTHING_SUSPECT,
     type OpenedLevelContent,
-    type PairLevelContent,
-    type PartLevelContent,
+    type OpenedLevels,
     presentOpenedLevel,
     presentPairLevel,
     presentPartLevel,
@@ -70,16 +74,25 @@ import {
     presentUnnamedCutLevel,
     presentUnnamedLevel,
     presentUnnamedPairLevel,
+    type ScreenContent,
     type ShelfRow,
     type UnnamedCutLevelContent,
     type UnnamedLevelContent,
 } from "#/src/ui/panel-content.ts";
-import { composeListName, OPENED_PART, type ScreenState } from "#/src/ui/panel-screen.ts";
 import {
+    composeListName,
+    OPENED_PART,
+    type RankingRungs,
+    type ScreenState,
+} from "#/src/ui/panel-screen.ts";
+import {
+    DETAILS_TAB,
     type DetailsAbsence,
     type DetailsChoice,
     type DetailsContent,
+    type DetailsRanking,
     isDetailsOffered,
+    lookupRankingMetric,
     presentDetails,
 } from "#/src/ui/panel-details.ts";
 import {
@@ -166,6 +179,15 @@ export interface DetailsMemo {
     drawn: DetailsContent | DetailsAbsence | null;
     /** The last kept fight walked, which a pin, a tab or a side chosen on it does not walk again. */
     walk: DetailsWalk | null;
+    /** Its figures after the turn the ranking last stood on, which a drill does not tally again. */
+    tally: DetailsTally | null;
+}
+
+/** A kept fight's figures once one turn was over, or the whole fight's where none is pinned. */
+export interface DetailsTally {
+    fightState: Readonly<KeptFightState>;
+    turnIndex: number | null;
+    statistics: FightStatistics;
 }
 
 /** A kept fight that is over, walked turn by turn and figure by figure. */
@@ -173,14 +195,6 @@ export interface DetailsWalk {
     fightState: Readonly<KeptFightState>;
     fightTurns: FightTurns;
     course: FigureCourse;
-}
-
-export interface OpenedLevels {
-    opened: OpenedLevelContent | null;
-    pair: PairLevelContent | null;
-    part: PartLevelContent | null;
-    unnamed: UnnamedLevelContent | null;
-    unnamedCut: UnnamedCutLevelContent | null;
 }
 
 interface LiveRow {
@@ -258,12 +272,14 @@ export function renderFrame(parts: FrameParts): void {
         const isSame = choice === memo.choice && fightState === memo.fightState;
         if (!isSame) {
             const detailsRead = errors.attempt(() => {
-                // Walk a fight that is over once, for every choice made on it.
                 if (fightState?.view.isOver === true) {
-                    const isWalked = memo.walk?.fightState === fightState;
-                    if (!isWalked) memo.walk = replayDetailsWalk(fightState, parts.detailsTables);
+                    setDetailsWalk(memo, fightState, choice, parts.detailsTables);
                 }
-                return presentDetailsForFrame(parts, choice, fightState, memo.walk);
+                const ranking = lookupDetailsRanking(memo, fightState, choice);
+                if (ranking !== null) {
+                    addFiguresDisagreed(parts.defects, ranking.screen, ranking.levels);
+                }
+                return presentDetailsForFrame(parts, choice, fightState, memo.walk, ranking);
             });
             if (detailsRead instanceof Error) {
                 parts.defects.add({
@@ -344,29 +360,7 @@ export function renderFrame(parts: FrameParts): void {
             liveFightState,
             defects,
         );
-        // Say where two counts of one figure came out different.
-        {
-            // The one thing the panel can say about a drawn figure being wrong rather than short,
-            // and a defect rather than an assertion (`develop ADR 0051`).
-            const ledger = parts.defects;
-            const addFiguresDisagreed = (cut: FiguresCut): void => {
-                ledger.add({
-                    kind: DEFECT_KIND.figures,
-                    region: null,
-                    failure: new FiguresDisagreed(cut),
-                });
-            };
-            if (shownScreen.ranking.hasFiguresDisagreed) addFiguresDisagreed(FIGURES_CUT.screen);
-            if (shownScreen.opened?.hasFiguresDisagreed === true) {
-                addFiguresDisagreed(FIGURES_CUT.drill);
-            }
-            if (shownScreen.pair?.hasFiguresDisagreed === true) {
-                addFiguresDisagreed(FIGURES_CUT.pair);
-            }
-            if (shownScreen.part?.hasFiguresDisagreed === true) {
-                addFiguresDisagreed(FIGURES_CUT.part);
-            }
-        }
+        addFiguresDisagreed(parts.defects, shownScreen.ranking, shownScreen);
         addUndrawnDefects(parts.defects, parts.view.render(shownScreen));
     });
     if (!(rendered instanceof Error)) return;
@@ -400,6 +394,7 @@ function presentDetailsForFrame(
     choice: DetailsChoice | null,
     fightState: KeptFightState | null,
     walk: Readonly<DetailsWalk> | null,
+    ranking: DetailsRanking | null,
 ): DetailsContent | DetailsAbsence | null {
     if (choice === null) return null;
     const keptFight = parts.keeper.getFights().find((kept) => kept.openedAt === choice.openedAt);
@@ -420,7 +415,68 @@ function presentDetailsForFrame(
         course: walk.course,
         statusNames: parts.detailsTables.statusNames,
         heading,
+        ranking,
     }, choice);
+}
+
+/**
+ * Walk a fight that is over once, for every choice made on it, and tally its figures after the
+ * pinned turn once a turn, while the ranking tab stands open.
+ */
+function setDetailsWalk(
+    memo: DetailsMemo,
+    fightState: Readonly<KeptFightState>,
+    choice: Readonly<DetailsChoice> | null,
+    tables: Readonly<FightTurnTables>,
+): void {
+    if (memo.walk?.fightState !== fightState) memo.walk = replayDetailsWalk(fightState, tables);
+    if (choice?.tab !== DETAILS_TAB.ranking) return;
+    const tally = memo.tally;
+    if (tally !== null) {
+        if (tally.fightState === fightState) {
+            if (tally.turnIndex === choice.turnIndex) return;
+        }
+    }
+    const statistics = replayDetailsStatistics(fightState, memo.walk, choice.turnIndex);
+    memo.tally = { fightState, turnIndex: choice.turnIndex, statistics };
+}
+
+/**
+ * The ranking tab's reading, where it stands open on the fight tallied last: the panel's screen of
+ * the figure sorted by, over the figures after the pinned turn, and the levels entered under it.
+ */
+function lookupDetailsRanking(
+    memo: Readonly<DetailsMemo>,
+    fightState: Readonly<KeptFightState> | null,
+    choice: Readonly<DetailsChoice> | null,
+): DetailsRanking | null {
+    if (choice?.tab !== DETAILS_TAB.ranking) return null;
+    const tally = memo.tally;
+    if (tally === null) return null;
+    if (fightState === null) return null;
+    if (tally.fightState !== fightState) return null;
+    if (tally.turnIndex !== choice.turnIndex) return null;
+    return presentDetailsRanking(tally.statistics, fightState.view, choice);
+}
+
+/**
+ * Say where two counts of one figure came out different: the one thing a ranking can say about a
+ * drawn figure being wrong rather than short, and a defect rather than an assertion
+ * (`develop ADR 0051`).
+ */
+function addFiguresDisagreed(
+    ledger: DefectLedger,
+    screen: Readonly<ScreenContent>,
+    levels: Readonly<Pick<OpenedLevels, "opened" | "pair" | "part">>,
+): void {
+    const cuts: FiguresCut[] = [];
+    if (screen.hasFiguresDisagreed) cuts.push(FIGURES_CUT.screen);
+    if (levels.opened?.hasFiguresDisagreed === true) cuts.push(FIGURES_CUT.drill);
+    if (levels.pair?.hasFiguresDisagreed === true) cuts.push(FIGURES_CUT.pair);
+    if (levels.part?.hasFiguresDisagreed === true) cuts.push(FIGURES_CUT.part);
+    for (const cut of cuts) {
+        ledger.add({ kind: DEFECT_KIND.figures, region: null, failure: new FiguresDisagreed(cut) });
+    }
 }
 
 function addRegionDefect(parts: FrameParts, failure: RuntimeFailure): void {
@@ -488,7 +544,7 @@ function presentFrameScreen(
         view.readerSide,
         getFightSuspicions(view),
     );
-    const openedLevels = presentOpenedLevels(shownFight.fightState, screen);
+    const openedLevels = presentOpenedLevels(figures.statistics, view, screen);
     // The row the panel is drawing: the kept one wherever there is no live fight to mark instead.
     const chosenFightOpenedAt = screen.chosenFightOpenedAt ?? shownFight.keptFight?.openedAt ??
         null;
@@ -801,17 +857,73 @@ export function replayDetailsWalk(
 }
 
 /**
+ * A fight's figures as they stood once a turn was over: the events up to the next turn, tallied as
+ * the whole fight is, and checked against the course, which keeps the same figures turn by turn.
+ * No turn pinned, or the last, is the whole fight's own.
+ */
+export function replayDetailsStatistics(
+    fightState: Readonly<KeptFightState>,
+    walk: Readonly<DetailsWalk>,
+    turnIndex: number | null,
+): FightStatistics {
+    assert(walk.fightState === fightState, "a fight is tallied by its own walk");
+    const view = fightState.view;
+    const turns = walk.fightTurns.turns;
+    if (turnIndex === null) return fightState.figures.statistics;
+    assert(turnIndex >= 0, "a turn is pinned by its place in the record, from none");
+    const nextTurn = turns[turnIndex + 1];
+    if (nextTurn === undefined) return fightState.figures.statistics;
+    const statistics = tallyFightStatistics(
+        view.events.slice(0, nextTurn.eventIndex),
+        fightState.figures.sideHealByEvent,
+    );
+    verifyFightStatistics(statistics);
+    for (const figure of COURSE_FIGURES) {
+        for (const [combatantId, totals] of walk.course.totalsByFigure[figure]) {
+            const figures = statistics.byCombatantId.get(combatantId);
+            assert(
+                totals[turnIndex] === (figures?.[figure] ?? 0),
+                "the figures after a turn are the course's at that turn",
+            );
+        }
+    }
+    return statistics;
+}
+
+/** The screen and the levels of the ranking tab, over figures the caller tallied. */
+export function presentDetailsRanking(
+    statistics: FightStatistics,
+    view: Readonly<FightView>,
+    choice: Readonly<DetailsChoice>,
+): DetailsRanking {
+    const metric = lookupRankingMetric(choice.figure);
+    const screen = presentScreen(
+        statistics,
+        view.roster,
+        metric,
+        choice.side,
+        view.readerSide,
+        NOTHING_SUSPECT,
+    );
+    const rungs = { ...choice.drill, metric, side: choice.side };
+    return { statistics, screen, levels: presentOpenedLevels(statistics, view, rungs) };
+}
+
+/**
  * What stands under the rows a reader opened (`docs/design.md` §9): a person's figure, the pair of
  * two people, the part a figure was made of, and what nobody was named for, under a pinned row or
  * under the person whose figure left it out. A mark that names no figure on this screen opens
  * nothing, which is the answer a mark left over from another screen deserves.
  */
-export function presentOpenedLevels(fightState: FightState, screen: ScreenState): OpenedLevels {
-    const statistics = fightState.figures.statistics;
-    const roster = fightState.view.roster;
+export function presentOpenedLevels(
+    statistics: FightStatistics,
+    view: Readonly<FightView>,
+    screen: Readonly<RankingRungs>,
+): OpenedLevels {
+    const roster = view.roster;
     if (screen.openedCombatantId === null) {
-        const unnamed = lookupUnnamedLevel(fightState, screen);
-        const unnamedCut = lookupUnnamedCutLevel(fightState, screen);
+        const unnamed = lookupUnnamedLevel(statistics, view, screen);
+        const unnamedCut = lookupUnnamedCutLevel(statistics, view, screen);
         return { opened: null, pair: null, part: null, unnamed, unnamedCut };
     }
     const opened = presentOpenedLevel(statistics, roster, screen.metric, screen.openedCombatantId);
@@ -830,7 +942,7 @@ export function presentOpenedLevels(fightState: FightState, screen: ScreenState)
     const partLevel = screen.openPart === null
         ? null
         : presentPartLevel(statistics, roster, screen.metric, opened.combatantId, screen.openPart);
-    const unnamedCut = lookupUnnamedPairLevel(fightState, screen, opened);
+    const unnamedCut = lookupUnnamedPairLevel(statistics, roster, screen, opened);
     return { opened, pair, part: partLevel, unnamed: null, unnamedCut };
 }
 
@@ -839,8 +951,9 @@ export function presentOpenedLevels(fightState: FightState, screen: ScreenState)
  * behind a row that says it opens, so a mark left over from another screen draws nothing.
  */
 function lookupUnnamedPairLevel(
-    fightState: FightState,
-    screen: ScreenState,
+    statistics: FightStatistics,
+    roster: CombatantRoster,
+    screen: Readonly<RankingRungs>,
     drill: OpenedLevelContent,
 ): UnnamedCutLevelContent | null {
     assert(screen.openedCombatantId === drill.combatantId, "the rung is under the row drawn open");
@@ -848,8 +961,6 @@ function lookupUnnamedPairLevel(
     const unnamed = drill.byOtherEnd.halfNamed;
     if (unnamed === null) return null;
     if (!unnamed.doesOpenPair) return null;
-    const { statistics } = fightState.figures;
-    const { roster } = fightState.view;
     const unnamedPair = presentUnnamedPairLevel(
         statistics,
         roster,
@@ -861,28 +972,28 @@ function lookupUnnamedPairLevel(
 }
 
 function lookupUnnamedLevel(
-    fightState: FightState,
-    screen: ScreenState,
+    statistics: FightStatistics,
+    view: Readonly<FightView>,
+    screen: Readonly<RankingRungs>,
 ): UnnamedLevelContent | null {
     if (screen.openUnnamedEnd === null) return null;
     const pinnedCase = lookupPinnedCase(screen.metric, screen.openUnnamedEnd);
     if (pinnedCase === null) return null;
-    const { statistics } = fightState.figures;
-    const { roster, readerSide } = fightState.view;
+    const { roster, readerSide } = view;
     return presentUnnamedLevel(statistics, roster, pinnedCase, screen.side, readerSide);
 }
 
 function lookupUnnamedCutLevel(
-    fightState: FightState,
-    screen: ScreenState,
+    statistics: FightStatistics,
+    view: Readonly<FightView>,
+    screen: Readonly<RankingRungs>,
 ): UnnamedCutLevelContent | null {
     if (screen.openUnnamedEnd === null) return null;
     const pinnedCase = lookupPinnedCase(screen.metric, screen.openUnnamedEnd);
     if (pinnedCase === null) return null;
     const halfNamedOpened = lookupUnnamedCutPress(screen);
     if (halfNamedOpened === null) return null;
-    const { statistics } = fightState.figures;
-    const { roster, readerSide } = fightState.view;
+    const { roster, readerSide } = view;
     return presentUnnamedCutLevel(
         statistics,
         roster,
@@ -894,7 +1005,7 @@ function lookupUnnamedCutLevel(
 }
 
 /** A person or a key, and never both: the way back closes the key first, so one of them is null. */
-function lookupUnnamedCutPress(screen: ScreenState): HalfNamedOpened | null {
+function lookupUnnamedCutPress(screen: Readonly<RankingRungs>): HalfNamedOpened | null {
     assert(screen.openUnnamedEnd !== null, "a pinned row's rung is asked of an open pinned row");
     assert(
         screen.openedCombatantId === null,

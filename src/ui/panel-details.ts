@@ -7,7 +7,7 @@
  */
 
 import { parseInteger } from "#/libs/number-text.ts";
-import type { VocabularyWord } from "#/libs/vocabulary.ts";
+import { isOneOf, type VocabularyWord } from "#/libs/vocabulary.ts";
 import type { Combatant } from "#/src/core/combatant-roster.ts";
 import type { FightView } from "#/src/core/fight-session.ts";
 import {
@@ -29,15 +29,49 @@ import {
     TURN_KIND,
     type TurnKind,
 } from "#/src/core/fight-turns.ts";
-import type { ShelfRow } from "./panel-content.ts";
+import {
+    type ElementCut,
+    getEndForPinned,
+    getUnnamedEndForMetric,
+    HALF_NAMED_OPENED,
+    NOTHING_SUSPECT,
+    type OpenedLevelContent,
+    type OpenedLevels,
+    type OpenedPart,
+    type PanelUnnamedEnd,
+    type PersonRow,
+    presentScreen,
+    type ScreenContent,
+    type ShelfRow,
+    UNNAMED_ENDS,
+} from "./panel-content.ts";
 import { type Colour, lookupColourForProfession, SIGNAL } from "./panel-palette.ts";
-import { type PanelSideChoice, SIDE_CHOICE } from "./panel-screen.ts";
+import {
+    getNounForMetric,
+    getWordsForHalfNamedCut,
+    getWordsForKind,
+    getWordsForKindCut,
+    getWordsForNamedPart,
+    getWordsForOpponentCut,
+    getWordsForUnnamedRow,
+    OPENED_PART,
+    type OpenedRungs,
+    PANEL_METRIC,
+    PANEL_NOUN,
+    type PanelMetric,
+    type PanelSideChoice,
+    SIDE_CHOICE,
+} from "./panel-screen.ts";
 import {
     COUNTED_NOUN_WORDS,
     DETAILS_NOTES,
     DETAILS_WORDS,
     formatCountedNoun,
     formatFigure,
+    getWordsForNothing,
+    getWordsForUnannounced,
+    NEITHER_END_WORDS,
+    PANEL_WORDS,
     PROFESSION_WORD_BY_KEY,
     STATUS_WORD_BY_KEY,
 } from "./panel-words.ts";
@@ -81,8 +115,20 @@ export const DETAILS_MARK = {
     follow: "data-details-follow",
     /** A row of the log, whose card tells its whole turn while the pointer is over it. */
     tip: "data-details-tip",
+    /** A row of the ranking or of a level under it, which a press enters (ADR 0066). */
+    drill: "data-details-drill",
+    back: "data-details-back",
+    split: "data-details-split",
 } as const;
 export type DetailsMark = VocabularyWord<typeof DETAILS_MARK>;
+
+/** What a press on a row of the ranking enters: a person, an end left out, or a part of a figure. */
+export const DRILL_STEP = { row: "row", unnamed: "unnamed", part: "part" } as const;
+
+export type DrillStep =
+    | { kind: typeof DRILL_STEP.row; combatantId: number }
+    | { kind: typeof DRILL_STEP.unnamed; end: PanelUnnamedEnd }
+    | { kind: typeof DRILL_STEP.part; part: OpenedPart };
 
 /**
  * How the course tab draws a figure: what each turn added or what it stood at after each, a row a
@@ -106,6 +152,10 @@ export interface DetailsChoice {
     /** The figure the ranking sorts by and the course's inspector ranks by. */
     figure: CourseFigure;
     courseShape: CourseShape;
+    /** Whether the ranking of everyone stands a side at a time, each under its own heading. */
+    isSplit: boolean;
+    /** The rungs a reader entered under the ranking, as the panel keeps its own (ADR 0066). */
+    drill: Readonly<OpenedRungs>;
 }
 
 /** How a mark on a chart is drawn: its shape, and the fill that says what it is. */
@@ -266,14 +316,25 @@ export interface DetailsTableRow {
     /** The figure sorted by against the highest of anybody shown, as the panel's bars stand. */
     sharePercent: number | null;
     inspect: string | null;
+    /** What a press enters, encoded by `encodeDrillStep`, where the row opens anything. */
+    drill: string | null;
     isHeading: boolean;
     isFallen: boolean;
+    /** A row nobody stands behind, which wears the hatch every such row of the panel wears. */
+    isHalfNamed: boolean;
     cells: readonly DetailsTableCell[];
+}
+
+/** A column of a table: the figure pressing it sorts by, or none where it sorts nothing. */
+export interface DetailsTableColumn {
+    label: string;
+    isChosen: boolean;
+    figure: CourseFigure | null;
 }
 
 export interface DetailsTable {
     heading: string;
-    columns: readonly DetailsControl[];
+    columns: readonly DetailsTableColumn[];
     rows: readonly DetailsTableRow[];
 }
 
@@ -361,6 +422,18 @@ export interface DetailsFight {
     /** The client's name of each status, at the position that is its bit in the mask. */
     statusNames: readonly string[];
     heading: string;
+    /** What the ranking tab stands on, read only while that tab is open. */
+    ranking: DetailsRanking | null;
+}
+
+/**
+ * The ranking tab's reading: the figures as they stood after the pinned turn, and the levels the
+ * rungs a reader entered open on them, as the panel's own (ADR 0066).
+ */
+export interface DetailsRanking {
+    statistics: FightStatistics;
+    screen: ScreenContent;
+    levels: OpenedLevels;
 }
 
 /** Everything the presenter works out once, before any tab reads it. */
@@ -382,8 +455,17 @@ interface DetailsReading {
 }
 
 export const DETAILS_TABS = Object.values(DETAILS_TAB);
+/** No rung entered: the ranking itself. */
+export const DRILL_NONE: Readonly<OpenedRungs> = {
+    openedCombatantId: null,
+    openUnnamedEnd: null,
+    pairCombatantId: null,
+    openPart: null,
+};
 export const COURSE_SHAPES = Object.values(COURSE_SHAPE);
 const INSPECTED_KINDS = Object.values(INSPECTED);
+const DRILL_STEPS = Object.values(DRILL_STEP);
+const OPENED_PARTS = Object.values(OPENED_PART);
 const INSPECT_SEPARATOR = ":";
 const PERCENT_WHOLE = 100;
 /** The signs a log row's parts are worded with, so a part says what it is without its ink. */
@@ -445,6 +527,19 @@ const RANKING_FIGURES: readonly CourseFigure[] = [
     COURSE_FIGURE.healthGiven,
     COURSE_FIGURE.healthRestored,
 ];
+/**
+ * The panel's screen each figure ranks as: its own where it is one of the four, and the first
+ * where it is a figure only the course follows, which the ranking sorts by in its place.
+ */
+const RANKING_METRIC_BY_FIGURE: Record<CourseFigure, PanelMetric> = {
+    damageDealt: PANEL_METRIC.damageDealt,
+    damageTaken: PANEL_METRIC.damageTaken,
+    healthGiven: PANEL_METRIC.healthGiven,
+    healthRestored: PANEL_METRIC.healthRestored,
+    damageDealtAbsorbed: PANEL_METRIC.damageDealt,
+    damagePrevented: PANEL_METRIC.damageDealt,
+    blowsCritical: PANEL_METRIC.damageDealt,
+};
 /** The figures the course draws a row each of: healing received mirrors healing given. */
 const COURSE_CHART_FIGURES: readonly CourseFigure[] = [
     COURSE_FIGURE.damageDealt,
@@ -819,102 +914,437 @@ function presentDetailsBlocks(reading: Readonly<DetailsReading>): DetailsBlock[]
 }
 
 /**
- * The panel's four figures after the pinned turn, a side at a time, and what that one turn added
- * to each: the last turn's ranking is the panel's own.
+ * The panel's four figures after the pinned turn and what that one turn added to each, ranked as
+ * the panel ranks its screen of the figure sorted by: everyone on one list, or a side at a time
+ * where a reader split them, then the ends the game left out. The last turn's ranking is the
+ * panel's own, and a row pressed enters it as the panel's does (ADR 0066).
  */
 function presentRankingBlock(reading: Readonly<DetailsReading>): DetailsBlock {
     const pinned = reading.pinnedIndex;
-    const course = reading.fight.course;
-    const sortFigure = RANKING_FIGURES.includes(reading.choice.figure)
-        ? reading.choice.figure
-        : COURSE_FIGURE.damageDealt;
+    const metric = lookupRankingMetric(reading.choice.figure);
+    const ranking = reading.fight.ranking;
+    if (ranking !== null) {
+        if (isRankingLevelOpen(ranking.levels)) {
+            return presentLevelBlock(reading, metric, ranking.levels);
+        }
+    }
+    const statistics = ranking?.statistics ?? reading.fight.statistics;
+    const view = reading.fight.view;
+    const screen = ranking?.screen ?? presentScreen(
+        statistics,
+        view.roster,
+        metric,
+        reading.choice.side,
+        view.readerSide,
+        NOTHING_SUSPECT,
+    );
     const columns = RANKING_FIGURES.map((figure) => ({
-        label: figure === sortFigure
+        label: figure === metric
             ? `${FIGURE_WORDS[figure]} ${DETAILS_WORDS.sortedDown}`
             : FIGURE_WORDS[figure],
-        isChosen: figure === sortFigure,
-        mark: DETAILS_MARK.figure,
-        stated: figure,
+        isChosen: figure === metric,
+        figure,
     }));
-    let top = 1;
-    for (const combatant of reading.visible) {
-        top = Math.max(top, getFigureAfter(course, sortFigure, combatant.id, pinned));
-    }
+    const isSplitOffered = reading.choice.side === SIDE_CHOICE.everyone &&
+        reading.sides.length > 1;
+    const isSplit = isSplitOffered ? reading.choice.isSplit : false;
     const rows: DetailsTableRow[] = [];
-    for (const side of reading.sides) {
-        const members = reading.visible.filter((combatant) => combatant.side === side);
-        if (reading.sides.length > 1) {
+    // Draw the people: a side at a time under its heading where they are split, else one list.
+    if (isSplit) {
+        for (const side of reading.sides) {
             rows.push({
                 label: presentSideWord(reading, side),
                 sub: "",
                 colour: lookupSideColour(reading, side),
                 sharePercent: null,
                 inspect: null,
+                drill: null,
                 isHeading: true,
                 isFallen: false,
+                isHalfNamed: false,
                 cells: RANKING_FIGURES.map((figure) => ({
                     figure: formatFigure(tallySideFigure(reading, figure, side, pinned)),
                     added: "",
-                    isChosen: figure === sortFigure,
+                    isChosen: figure === metric,
+                })),
+            });
+            for (const row of screen.rows) {
+                if (row.side !== side) continue;
+                rows.push(presentRankingPersonRow(reading, statistics, metric, row));
+            }
+        }
+        // Somebody the roster sets on no side drawn stands after the sides, under none.
+        for (const row of screen.rows) {
+            if (row.side !== null && reading.sides.includes(row.side)) continue;
+            rows.push(presentRankingPersonRow(reading, statistics, metric, row));
+        }
+    } else {
+        for (const row of screen.rows) {
+            rows.push(presentRankingPersonRow(reading, statistics, metric, row));
+        }
+    }
+    // Draw the ends the game left out, and what reached no row, under the people as the panel
+    // draws them: under a heading of their own where the people are split, or they read as the
+    // last side's.
+    const outsideCount = screen.pinned.length + (screen.outsideRanking === null ? 0 : 1);
+    if (isSplit) {
+        if (outsideCount > 0) {
+            rows.push({
+                label: DETAILS_WORDS.outsideSides,
+                sub: "",
+                colour: null,
+                sharePercent: null,
+                inspect: null,
+                drill: null,
+                isHeading: true,
+                isFallen: false,
+                isHalfNamed: false,
+                cells: RANKING_FIGURES.map((figure) => ({
+                    figure: "",
+                    added: "",
+                    isChosen: figure === metric,
                 })),
             });
         }
-        const ranked = [...members].sort((left, right) =>
-            calculateFigureOrder(course, sortFigure, pinned, left.id, right.id)
-        );
-        for (const combatant of ranked) {
-            const deathTurnIndex = reading.fight.fightTurns.deathTurnIndexByCombatantId.get(
-                combatant.id,
-            );
-            const isFallen = deathTurnIndex !== undefined && deathTurnIndex <= pinned;
-            rows.push({
-                label: combatant.name,
-                sub: isFallen ? `✕ #${(deathTurnIndex ?? 0) + 1}` : "",
-                colour: lookupColourForProfession(combatant.profession),
-                sharePercent: calculatePercent(
-                    getFigureAfter(course, sortFigure, combatant.id, pinned),
-                    top,
-                ),
-                inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
-                isHeading: false,
-                isFallen,
-                cells: RANKING_FIGURES.map((figure) => {
-                    const added = calculateFigureAdded(course, figure, combatant.id, pinned);
-                    return {
-                        figure: formatFigure(getFigureAfter(course, figure, combatant.id, pinned)),
-                        added: added > 0 ? `+${formatFigure(added)}` : "",
-                        isChosen: figure === sortFigure,
-                    };
-                }),
-            });
-        }
     }
+    for (const pinnedRow of screen.pinned) {
+        rows.push(
+            composeRankingRow(getWordsForUnnamedRow(pinnedRow.end), pinnedRow.fill, {
+                metric,
+                figure: pinnedRow.figure,
+                drill: { kind: DRILL_STEP.unnamed, end: pinnedRow.end },
+            }),
+        );
+    }
+    const outside = screen.outsideRanking;
+    if (outside !== null) {
+        rows.push(
+            composeRankingRow(PANEL_WORDS.outsideRow, outside.fill, {
+                metric,
+                figure: outside.figure,
+                drill: null,
+            }),
+        );
+    }
+    const controls = isSplitOffered
+        ? [{
+            label: DETAILS_WORDS.splitSides,
+            isChosen: isSplit,
+            mark: DETAILS_MARK.split,
+            stated: "",
+        }]
+        : [];
     return composeBlock(
         `${DETAILS_WORDS.rankingHeading} #${pinned + 1}`,
         DETAILS_WORDS.rankingSub,
-        { table: { heading: DETAILS_WORDS.person, columns, rows } },
+        { controls, table: { heading: DETAILS_WORDS.person, columns, rows } },
     );
 }
 
-/** The larger figure after the turn first, as the panel ranks. */
-function calculateFigureOrder(
-    course: Readonly<FigureCourse>,
-    figure: CourseFigure,
-    turnIndex: number,
-    leftId: number,
-    rightId: number,
-): number {
-    return getFigureAfter(course, figure, rightId, turnIndex) -
-        getFigureAfter(course, figure, leftId, turnIndex);
+/** Whether a level stands over the ranking: a pair and a part stand only under an opened row. */
+function isRankingLevelOpen(levels: Readonly<OpenedLevels>): boolean {
+    if (levels.opened !== null) return true;
+    if (levels.unnamed !== null) return true;
+    return levels.unnamedCut !== null;
 }
 
-function getFigureAfter(
-    course: Readonly<FigureCourse>,
-    figure: CourseFigure,
-    combatantId: number,
-    turnIndex: number,
-): number {
-    return course.totalsByFigure[figure].get(combatantId)?.[turnIndex] ?? 0;
+/** A person's row of the ranking: their four figures after the turn, and what it added to each. */
+function presentRankingPersonRow(
+    reading: Readonly<DetailsReading>,
+    statistics: Readonly<FightStatistics>,
+    metric: PanelMetric,
+    row: Readonly<PersonRow>,
+): DetailsTableRow {
+    const pinned = reading.pinnedIndex;
+    const deathTurnIndex = reading.fight.fightTurns.deathTurnIndexByCombatantId.get(
+        row.combatantId,
+    );
+    const isFallen = deathTurnIndex !== undefined && deathTurnIndex <= pinned;
+    const figures = statistics.byCombatantId.get(row.combatantId);
+    return {
+        label: row.name ?? PANEL_WORDS.unknown,
+        sub: isFallen ? `✕ #${(deathTurnIndex ?? 0) + 1}` : "",
+        colour: lookupColourForProfession(row.profession),
+        sharePercent: calculatePercent(row.fill, 1),
+        inspect: encodeInspected({ kind: INSPECTED.person, combatantId: row.combatantId }),
+        drill: encodeDrillStep({ kind: DRILL_STEP.row, combatantId: row.combatantId }),
+        isHeading: false,
+        isFallen,
+        isHalfNamed: false,
+        cells: RANKING_FIGURES.map((figure) => {
+            const added = calculateFigureAdded(
+                reading.fight.course,
+                figure,
+                row.combatantId,
+                pinned,
+            );
+            return {
+                figure: formatFigure(figures?.[figure] ?? 0),
+                added: added > 0 ? `+${formatFigure(added)}` : "",
+                isChosen: figure === metric,
+            };
+        }),
+    };
+}
+
+/** A row of the ranking nobody stands behind: its figure under the column sorted by alone. */
+function composeRankingRow(
+    label: string,
+    fill: number,
+    stated: Readonly<{ metric: PanelMetric; figure: number; drill: DrillStep | null }>,
+): DetailsTableRow {
+    return {
+        label,
+        sub: "",
+        colour: lookupColourForProfession(null),
+        sharePercent: calculatePercent(fill, 1),
+        inspect: null,
+        drill: stated.drill === null ? null : encodeDrillStep(stated.drill),
+        isHeading: false,
+        isFallen: false,
+        isHalfNamed: true,
+        cells: RANKING_FIGURES.map((figure) => ({
+            figure: figure === stated.metric ? formatFigure(stated.figure) : "",
+            added: "",
+            isChosen: figure === stated.metric,
+        })),
+    };
+}
+
+/**
+ * The level a reader entered under the ranking, drawn as the panel draws it: a section a cut, each
+ * headed by its total, a row a part with its share, and every row that opens anything marked to.
+ * Above it the way it was reached, and the control back up a rung.
+ */
+function presentLevelBlock(
+    reading: Readonly<DetailsReading>,
+    metric: PanelMetric,
+    levels: Readonly<OpenedLevels>,
+): DetailsBlock {
+    const noun = getNounForMetric(metric);
+    const crumbs: string[] = [];
+    const rows: DetailsTableRow[] = [];
+    let note: string | null = null;
+    // Name the way down: the person, then what under them, or the end left out and what under it.
+    {
+        const opened = levels.opened;
+        const unnamedCut = levels.unnamedCut;
+        if (opened !== null) {
+            crumbs.push(opened.name ?? PANEL_WORDS.unknown);
+            if (levels.pair !== null) crumbs.push(levels.pair.otherName ?? PANEL_WORDS.unknown);
+            else if (levels.part !== null) {
+                crumbs.push(getWordsForNamedPart(levels.part.part, metric));
+            } else if (unnamedCut !== null) {
+                crumbs.push(getWordsForUnnamedRow(getEndForPinned(unnamedCut.case)));
+            }
+        } else if (unnamedCut !== null) {
+            crumbs.push(getWordsForUnnamedRow(getEndForPinned(unnamedCut.case)));
+            crumbs.push(
+                unnamedCut.opened === HALF_NAMED_OPENED.person
+                    ? unnamedCut.row.name ?? PANEL_WORDS.unknown
+                    : getWordsForKind(noun, unnamedCut.element),
+            );
+        } else if (levels.unnamed !== null) crumbs.push(getWordsForUnnamedRow(levels.unnamed.end));
+    }
+    if (levels.part !== null) {
+        // Whom one part of the figure reached, and the end it left out.
+        const partLevel = levels.part;
+        rows.push(composeLevelSection(getWordsForOpponentCut(metric), partLevel.total));
+        for (const row of partLevel.byOtherEnd.rows) rows.push(composeLevelPersonRow(row, null));
+        const halfNamed = partLevel.byOtherEnd.halfNamed;
+        if (halfNamed !== null) {
+            const label = getWordsForUnnamedRow(getUnnamedEndForMetric(metric));
+            rows.push(composeLevelRow(label, halfNamed, null, true));
+        }
+    } else if (levels.pair !== null) {
+        // What passed between the two: the skills, then the kinds of damage.
+        const pair = levels.pair;
+        if (pair.parts.length > 0) rows.push(composeLevelSection(PANEL_WORDS.skills, pair.total));
+        for (const row of pair.parts) {
+            rows.push(composeLevelRow(getWordsForNamedPart(row.part, metric), row, null, false));
+        }
+        if (pair.byElement.rows.length > 0) {
+            rows.push(composeLevelSection(PANEL_WORDS.damageKind, pair.total));
+        }
+        for (const row of pair.byElement.rows) {
+            const label = getWordsForKind(PANEL_NOUN.damage, row.element);
+            rows.push(composeLevelRow(label, row, null, false));
+        }
+    } else if (levels.unnamedCut !== null) {
+        // A person's own keys, or a key's own people: one fold read both ways round.
+        const unnamedCut = levels.unnamedCut;
+        if (unnamedCut.opened === HALF_NAMED_OPENED.element) {
+            const heading = getWordsForHalfNamedCut(unnamedCut.end);
+            rows.push(composeLevelSection(heading, unnamedCut.total));
+            for (const row of unnamedCut.rows) rows.push(composeLevelPersonRow(row, null));
+            const neither = unnamedCut.neitherEnd;
+            if (neither !== null) {
+                rows.push(composeLevelRow(NEITHER_END_WORDS.label, neither, null, true));
+            }
+        } else rows.push(...presentElementRows(unnamedCut.kinds, metric, unnamedCut.total));
+    } else if (levels.unnamed !== null) {
+        // The end the game did name, person by person, and what the figure was dealt with.
+        const unnamed = levels.unnamed;
+        rows.push(composeLevelSection(getWordsForHalfNamedCut(unnamed.end), unnamed.total));
+        for (const row of unnamed.rows) {
+            const drill = { kind: DRILL_STEP.row, combatantId: row.combatantId } as const;
+            rows.push(composeLevelPersonRow(row, drill));
+        }
+        if (unnamed.neitherEnd !== null) {
+            rows.push(composeLevelRow(NEITHER_END_WORDS.label, unnamed.neitherEnd, null, true));
+        }
+        rows.push(...presentElementRows(unnamed.kinds, metric, unnamed.total));
+    } else if (levels.opened !== null) {
+        rows.push(...presentOpenedRows(levels.opened, metric));
+        if (levels.opened.total === 0) note = getWordsForNothing(metric);
+    }
+    const back = {
+        label: `${DETAILS_WORDS.previous} ${DETAILS_WORDS.back}`,
+        isChosen: false,
+        mark: DETAILS_MARK.back,
+        stated: "",
+    };
+    const title = [`${DETAILS_WORDS.rankingHeading} #${reading.pinnedIndex + 1}`, ...crumbs];
+    const columns = [
+        { label: FIGURE_WORDS[metric], isChosen: true, figure: null },
+        { label: DETAILS_WORDS.share, isChosen: false, figure: null },
+    ];
+    return composeBlock(title.join(` ${DETAILS_WORDS.crumbSeparator} `), DETAILS_WORDS.levelSub, {
+        controls: [back],
+        table: { heading: crumbs.at(-1) ?? "", columns, rows },
+        note,
+    });
+}
+
+/** An opened person's figure: whom it reached, what it was done with, and what it was made of. */
+function presentOpenedRows(
+    opened: Readonly<OpenedLevelContent>,
+    metric: PanelMetric,
+): DetailsTableRow[] {
+    const rows: DetailsTableRow[] = [];
+    const cut = opened.byOtherEnd;
+    if (cut.rows.length + (cut.halfNamed === null ? 0 : 1) > 0) {
+        rows.push(composeLevelSection(getWordsForOpponentCut(metric), opened.total));
+    }
+    for (const row of cut.rows) {
+        const drill = { kind: DRILL_STEP.row, combatantId: row.combatantId } as const;
+        rows.push(composeLevelPersonRow(row, row.doesOpenPair ? drill : null));
+    }
+    if (cut.halfNamed !== null) {
+        const end = getUnnamedEndForMetric(metric);
+        const drill = cut.halfNamed.doesOpenPair
+            ? { kind: DRILL_STEP.unnamed, end } as const
+            : null;
+        rows.push(composeLevelRow(getWordsForUnnamedRow(end), cut.halfNamed, drill, true));
+    }
+    // The skills, with the row closing them at the place its figure puts it.
+    const skills = opened.bySkill;
+    const skillRows = skills.rows.map((row) => {
+        const drill = row.doesOpenPart ? { kind: DRILL_STEP.part, part: row.part } as const : null;
+        return composeLevelRow(getWordsForNamedPart(row.part, metric), row, drill, false);
+    });
+    const closing = skills.closing;
+    if (closing !== null) {
+        const plainPart = { kind: OPENED_PART.plain } as const;
+        const drill = closing.doesOpenPart
+            ? { kind: DRILL_STEP.part, part: plainPart } as const
+            : null;
+        const closingAt = Math.min(Math.max(0, closing.rank - 1), skillRows.length);
+        skillRows.splice(
+            closingAt,
+            0,
+            composeLevelRow(getWordsForUnannounced(metric), closing, drill, false),
+        );
+    }
+    if (skillRows.length > 0) {
+        rows.push(composeLevelSection(PANEL_WORDS.skills, opened.total));
+        rows.push(...skillRows);
+    }
+    if (skills.rest !== null) {
+        rows.push(composeLevelRow(PANEL_WORDS.restOfKinds, skills.rest, null, true));
+    }
+    rows.push(...presentElementRows(opened.byElement, metric, opened.total));
+    return rows;
+}
+
+/** A cut by kind under its heading, then what it could not give a row to, and what had no kind. */
+function presentElementRows(
+    cut: Readonly<ElementCut>,
+    metric: PanelMetric,
+    total: number,
+): DetailsTableRow[] {
+    const rows: DetailsTableRow[] = [];
+    const noun = getNounForMetric(metric);
+    for (const row of cut.rows) {
+        const elementPart = { kind: OPENED_PART.element, element: row.element } as const;
+        const drill = row.doesOpenPart
+            ? { kind: DRILL_STEP.part, part: elementPart } as const
+            : null;
+        rows.push(composeLevelRow(getWordsForKind(noun, row.element), row, drill, false));
+    }
+    if (cut.rest !== null) {
+        rows.push(composeLevelRow(PANEL_WORDS.restOfKinds, cut.rest, null, true));
+    }
+    if (cut.noKind !== null) {
+        rows.push(composeLevelRow(PANEL_WORDS.withoutKind, cut.noKind, null, true));
+    }
+    if (rows.length === 0) return rows;
+    return [composeLevelSection(getWordsForKindCut(metric), total), ...rows];
+}
+
+/** A section's heading row, carrying the figure the rows under it are a cut of. */
+function composeLevelSection(label: string, total: number): DetailsTableRow {
+    return {
+        label,
+        sub: "",
+        colour: null,
+        sharePercent: null,
+        inspect: null,
+        drill: null,
+        isHeading: true,
+        isFallen: false,
+        isHalfNamed: false,
+        cells: [
+            { figure: formatFigure(total), added: "", isChosen: true },
+            { figure: "", added: "", isChosen: false },
+        ],
+    };
+}
+
+/** A person on a level, in the ink of their profession, inspected by pointing at them. */
+function composeLevelPersonRow(
+    row: Readonly<PersonRow>,
+    drill: DrillStep | null,
+): DetailsTableRow {
+    return {
+        ...composeLevelRow(row.name ?? PANEL_WORDS.unknown, row, drill, false),
+        colour: lookupColourForProfession(row.profession),
+        inspect: encodeInspected({ kind: INSPECTED.person, combatantId: row.combatantId }),
+    };
+}
+
+/** A row of a level: its figure and its share of the figure the level is a cut of. */
+function composeLevelRow(
+    label: string,
+    row: Readonly<{ figure: number; fill: number; shareText: string }>,
+    drill: DrillStep | null,
+    isHalfNamed: boolean,
+): DetailsTableRow {
+    return {
+        label,
+        sub: "",
+        colour: lookupColourForProfession(null),
+        sharePercent: calculatePercent(row.fill, 1),
+        inspect: null,
+        drill: drill === null ? null : encodeDrillStep(drill),
+        isHeading: false,
+        isFallen: false,
+        isHalfNamed,
+        cells: [
+            { figure: formatFigure(row.figure), added: "", isChosen: true },
+            { figure: row.shareText, added: "", isChosen: false },
+        ],
+    };
 }
 
 /** What one turn added to a figure: the difference from the turn before it. */
@@ -926,6 +1356,15 @@ function calculateFigureAdded(
 ): number {
     const before = turnIndex > 0 ? getFigureAfter(course, figure, combatantId, turnIndex - 1) : 0;
     return getFigureAfter(course, figure, combatantId, turnIndex) - before;
+}
+
+function getFigureAfter(
+    course: Readonly<FigureCourse>,
+    figure: CourseFigure,
+    combatantId: number,
+    turnIndex: number,
+): number {
+    return course.totalsByFigure[figure].get(combatantId)?.[turnIndex] ?? 0;
 }
 
 /** A side's figure after a turn: what its members shown stood at, together. */
@@ -1065,6 +1504,18 @@ function presentPeopleCourseBlock(
         chart: composeFollowingChart(reading, [plot]),
         list,
     });
+}
+
+/** The larger figure after the turn first, as the panel ranks. */
+function calculateFigureOrder(
+    course: Readonly<FigureCourse>,
+    figure: CourseFigure,
+    turnIndex: number,
+    leftId: number,
+    rightId: number,
+): number {
+    return getFigureAfter(course, figure, rightId, turnIndex) -
+        getFigureAfter(course, figure, leftId, turnIndex);
 }
 
 /** One side's figure turn by turn, in the shape chosen: what each turn added, or the running sum. */
@@ -2727,6 +3178,67 @@ export function parseInspected(text: string): Inspected | null {
     const skillName = fields.slice(2).join(INSPECT_SEPARATOR);
     if (skillName.length === 0) return null;
     return { kind: INSPECTED.cooldown, combatantId, ownTurn: second, skillName };
+}
+
+/** The screen of the panel a figure ranks as, which the ranking's drills open on. */
+export function lookupRankingMetric(figure: CourseFigure): PanelMetric {
+    return RANKING_METRIC_BY_FIGURE[figure];
+}
+
+/**
+ * What a drill step is written as on the mark a press reads it back from. A part is written as the
+ * panel names it, its kind before its name, because a name may hold the separator.
+ */
+export function encodeDrillStep(step: Readonly<DrillStep>): string {
+    if (step.kind === DRILL_STEP.row) return [step.kind, step.combatantId].join(INSPECT_SEPARATOR);
+    if (step.kind === DRILL_STEP.unnamed) return [step.kind, step.end].join(INSPECT_SEPARATOR);
+    const openedPart = step.part;
+    if (openedPart.kind === OPENED_PART.skill) {
+        return [step.kind, openedPart.kind, openedPart.name].join(INSPECT_SEPARATOR);
+    }
+    if (openedPart.kind === OPENED_PART.source) {
+        return [step.kind, openedPart.kind, openedPart.source].join(INSPECT_SEPARATOR);
+    }
+    if (openedPart.kind === OPENED_PART.element) {
+        return [step.kind, openedPart.kind, openedPart.element].join(INSPECT_SEPARATOR);
+    }
+    return [step.kind, openedPart.kind, ""].join(INSPECT_SEPARATOR);
+}
+
+/** The step a mark states, or null where it states none `encodeDrillStep` writes. */
+export function parseDrillStep(text: string): DrillStep | null {
+    const separatorAt = text.indexOf(INSPECT_SEPARATOR);
+    if (separatorAt === -1) return null;
+    const kind = text.slice(0, separatorAt);
+    const rest = text.slice(separatorAt + 1);
+    if (!isOneOf(DRILL_STEPS, kind)) return null;
+    if (kind === DRILL_STEP.row) {
+        const combatantId = parseInteger(rest);
+        if (combatantId === null) return null;
+        return { kind: DRILL_STEP.row, combatantId };
+    }
+    if (kind === DRILL_STEP.unnamed) {
+        if (!isOneOf(UNNAMED_ENDS, rest)) return null;
+        return { kind: DRILL_STEP.unnamed, end: rest };
+    }
+    const partAt = rest.indexOf(INSPECT_SEPARATOR);
+    if (partAt === -1) return null;
+    const partKind = rest.slice(0, partAt);
+    const named = rest.slice(partAt + 1);
+    if (!isOneOf(OPENED_PARTS, partKind)) return null;
+    if (partKind === OPENED_PART.plain) {
+        if (named.length > 0) return null;
+        return { kind: DRILL_STEP.part, part: { kind: OPENED_PART.plain } };
+    }
+    // A part the game named names something: a game's own keys and names are open sets.
+    if (named.length === 0) return null;
+    if (partKind === OPENED_PART.skill) {
+        return { kind: DRILL_STEP.part, part: { kind: OPENED_PART.skill, name: named } };
+    }
+    if (partKind === OPENED_PART.source) {
+        return { kind: DRILL_STEP.part, part: { kind: OPENED_PART.source, source: named } };
+    }
+    return { kind: DRILL_STEP.part, part: { kind: OPENED_PART.element, element: named } };
 }
 
 /**

@@ -109,6 +109,7 @@ import {
     formatRowSuspicions,
     getEndForPinned,
     getSideRelation,
+    getUnnamedEndForMetric,
     HALF_NAMED_OPENED,
     type HalfNamedRow,
     isRowSuspect,
@@ -116,7 +117,6 @@ import {
     type OpenedPart,
     type OtherEndRow,
     type PairLevelContent,
-    type PanelUnnamedEnd,
     type PartLevelContent,
     type PersonRow,
     type PinnedRow,
@@ -135,14 +135,16 @@ import {
     type UnnamedRow,
 } from "./panel-content.ts";
 import {
-    getDirectionForMetric,
     getNounForMetric,
+    getWordsForHalfNamedCut,
+    getWordsForKind,
     getWordsForKindCut,
     getWordsForMetric,
+    getWordsForNamedPart,
     getWordsForOpponentCut,
+    getWordsForUnnamedRow,
     OPENED_PART,
     OPTIONS_LIST_NAME,
-    PANEL_DIRECTION,
     PANEL_METRIC,
     PANEL_NOUN,
     type PanelMetric,
@@ -171,7 +173,6 @@ import {
     FIGHT_CARD_WORDS,
     formatCardSubtitle,
     formatChargedSkillSubtitle,
-    formatDamageKind,
     formatDefect,
     formatDestroyed,
     formatFigure,
@@ -198,7 +199,6 @@ import {
     getWordsForCardMetric,
     getWordsForChargedSkill,
     getWordsForDestroyed,
-    getWordsForHealthSource,
     getWordsForHelperAbsence,
     getWordsForLegendaryBonus,
     getWordsForNothing,
@@ -1776,23 +1776,26 @@ function renderDetailsBlock(
         header.append(renderText(document, "span", CLASS.detailsTableName, table.heading));
         for (const column of table.columns) {
             const chosen = column.isChosen ? ` ${CLASS.detailsChosen}` : "";
+            const pressed = column.figure === null ? "" : ` ${CLASS.detailsPress}`;
             const cell = renderText(
                 document,
                 "span",
-                `${CLASS.detailsTableCell} ${CLASS.detailsPress}${chosen}`,
+                `${CLASS.detailsTableCell}${pressed}${chosen}`,
                 column.label,
             );
-            cell.setAttribute(column.mark, column.stated);
+            if (column.figure !== null) cell.setAttribute(DETAILS_MARK.figure, column.figure);
             header.append(cell);
         }
         drawn.append(header);
         for (const row of table.rows) {
             const heading = row.isHeading ? ` ${CLASS.detailsTableHeading}` : "";
-            const pressed = row.inspect === null ? "" : ` ${CLASS.detailsPress}`;
+            const isPressed = row.inspect !== null || row.drill !== null;
+            const pressed = isPressed ? ` ${CLASS.detailsPress}` : "";
+            const apart = row.isHalfNamed ? ` ${CLASS.detailsTableApart}` : "";
             const line = renderElement(
                 document,
                 "div",
-                `${CLASS.detailsTableRow}${heading}${pressed}`,
+                `${CLASS.detailsTableRow}${heading}${pressed}${apart}`,
             );
             // The bar of the figure sorted by fills the whole row, as the panel's ranking row's
             // does, and the profession's edge is its cap.
@@ -1836,6 +1839,7 @@ function renderDetailsBlock(
                 parts.push(figures, figure, added);
             }
             if (row.inspect !== null) setRowMarks(parts, DETAILS_MARK.inspect, row.inspect);
+            if (row.drill !== null) setRowMarks(parts, DETAILS_MARK.drill, row.drill);
             const personId = lookupInspectedPerson(row.inspect);
             if (personId !== null) addFocusElement(register.rowsByPerson, personId, line);
             drawn.append(line);
@@ -3641,28 +3645,6 @@ function getCrumbWordsForUnnamedCut(
     return getWordsForKind(getNounForMetric(metric), unnamedCut.element);
 }
 
-/** A kind is a damage element or a healing source, worded from the table of its noun. */
-function getWordsForKind(noun: PanelNoun, key: string): string {
-    if (noun === PANEL_NOUN.damage) return formatDamageKind(key);
-    return getWordsForHealthSource(key);
-}
-
-function getWordsForUnnamedRow(end: PanelUnnamedEnd): string {
-    return end === UNNAMED_END.actor ? PANEL_WORDS.withoutActor : PANEL_WORDS.withoutTarget;
-}
-
-/**
- * What a part is called where it stands, and a key is worded from the screen's own table: the game
- * states `heal` as a health gain and as a health loss both, and one label over the two would be two
- * quantities under one word.
- */
-function getWordsForNamedPart(openedPart: OpenedPart, metric: PanelMetric): string {
-    if (openedPart.kind === OPENED_PART.skill) return openedPart.name;
-    if (openedPart.kind === OPENED_PART.plain) return getWordsForUnannounced(metric);
-    const named = openedPart.kind === OPENED_PART.source ? openedPart.source : openedPart.element;
-    return getWordsForKind(getNounForMetric(metric), named);
-}
-
 /**
  * The options, over every region the screens draw into: they cover the screens as the shelf does,
  * so nothing of the fight stands beside them to be mistaken for what they change.
@@ -4099,17 +4081,6 @@ function formatOpenedUnnamedNotes(metric: PanelMetric): string[] {
     return notes;
 }
 
-/**
- * Which end an opened figure's cut left out. It follows the **direction** and not the screen: a
- * given screen names no receiver, a received one names nobody who did it. One copy for the two
- * levels that draw such a row, so the rule is spelled once.
- */
-function getUnnamedEndForMetric(metric: PanelMetric): PanelUnnamedEnd {
-    return getDirectionForMetric(metric) === PANEL_DIRECTION.given
-        ? UNNAMED_END.target
-        : UNNAMED_END.actor;
-}
-
 function presentUnnamedRow(row: UnnamedRow | PinnedRow, name: string): RowContent {
     return {
         name,
@@ -4173,11 +4144,6 @@ function presentElementRow(row: ElementRow, noun: PanelNoun, rank: number): RowC
         profession: null,
         rank,
     };
-}
-
-/** The end the game did name, as the heading that names it: whom it reached, or who did it. */
-function getWordsForHalfNamedCut(end: PanelUnnamedEnd): string {
-    return end === UNNAMED_END.actor ? PANEL_WORDS.dealtTo : PANEL_WORDS.takenFrom;
 }
 
 function renderHalfNamedRows(

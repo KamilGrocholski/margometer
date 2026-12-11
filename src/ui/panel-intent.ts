@@ -26,11 +26,14 @@ import {
     DETAILS_MARK,
     DETAILS_TABS,
     type DetailsTab,
+    type DrillStep,
+    encodeDrillStep,
     encodeInspected,
     type Inspected,
+    parseDrillStep,
     parseInspected,
 } from "./panel-details.ts";
-import { type OpenedPart, type PanelUnnamedEnd, UNNAMED_END } from "./panel-content.ts";
+import { type OpenedPart, type PanelUnnamedEnd, UNNAMED_ENDS } from "./panel-content.ts";
 import {
     composeNameForPart,
     OPENED_PART,
@@ -75,6 +78,9 @@ export const PANEL_MARK = {
     detailsInspect: DETAILS_MARK.inspect,
     detailsFigure: DETAILS_MARK.figure,
     detailsShape: DETAILS_MARK.shape,
+    detailsDrill: DETAILS_MARK.drill,
+    detailsBack: DETAILS_MARK.back,
+    detailsSplit: DETAILS_MARK.split,
 } as const;
 export type PanelMark = VocabularyWord<typeof PANEL_MARK>;
 
@@ -106,6 +112,9 @@ export const PANEL_INTENT = {
     inspect: "inspect",
     detailsFigure: "details-figure",
     detailsShape: "details-shape",
+    detailsDrill: "details-drill",
+    detailsBack: "details-back",
+    detailsSplit: "details-split",
 } as const;
 
 export type PanelIntent =
@@ -135,7 +144,10 @@ export type PanelIntent =
     | { kind: typeof PANEL_INTENT.choosePerson; combatantId: number }
     | { kind: typeof PANEL_INTENT.inspect; inspected: Inspected }
     | { kind: typeof PANEL_INTENT.detailsFigure; figure: CourseFigure }
-    | { kind: typeof PANEL_INTENT.detailsShape; shape: CourseShape };
+    | { kind: typeof PANEL_INTENT.detailsShape; shape: CourseShape }
+    | { kind: typeof PANEL_INTENT.detailsDrill; step: DrillStep }
+    | { kind: typeof PANEL_INTENT.detailsBack }
+    | { kind: typeof PANEL_INTENT.detailsSplit };
 
 /** A mark of ours stating a value nothing of ours writes: a stray, and never the first choice. */
 export class MarkValueUnknown extends Error {
@@ -154,8 +166,6 @@ type IntentReading = PanelIntent | null | MarkValueUnknown;
 export const PLAIN_MARK = "closing";
 /** The shelf's row for the fight going on, which no moment of opening names yet. */
 export const LIVE_FIGHT_MARK = "live";
-
-const UNNAMED_ENDS = Object.values(UNNAMED_END);
 
 /**
  * The intent a press on `target` states, null where it states none, and a failure where one of
@@ -210,6 +220,19 @@ export function readPanelIntent(target: PanelTarget): IntentReading {
                 return new MarkValueUnknown(PANEL_MARK.detailsShape);
             }
             return { kind: PANEL_INTENT.detailsShape, shape };
+        }
+        // A row that both enters and is inspected is entered: pointing at it is what inspects.
+        const drill = target.getAttribute(PANEL_MARK.detailsDrill);
+        if (drill !== null) {
+            const step = parseDrillStep(drill);
+            if (step === null) return new MarkValueUnknown(PANEL_MARK.detailsDrill);
+            return { kind: PANEL_INTENT.detailsDrill, step };
+        }
+        if (target.getAttribute(PANEL_MARK.detailsBack) !== null) {
+            return { kind: PANEL_INTENT.detailsBack };
+        }
+        if (target.getAttribute(PANEL_MARK.detailsSplit) !== null) {
+            return { kind: PANEL_INTENT.detailsSplit };
         }
         const inspect = target.getAttribute(PANEL_MARK.detailsInspect);
         if (inspect !== null) {
@@ -352,6 +375,9 @@ function composeNameForIntent(intent: Readonly<PanelIntent>): string {
     if (intent.kind === PANEL_INTENT.choosePerson) return `${intent.kind}:${intent.combatantId}`;
     if (intent.kind === PANEL_INTENT.detailsFigure) return `${intent.kind}:${intent.figure}`;
     if (intent.kind === PANEL_INTENT.detailsShape) return `${intent.kind}:${intent.shape}`;
+    if (intent.kind === PANEL_INTENT.detailsDrill) {
+        return `${intent.kind}:${encodeDrillStep(intent.step)}`;
+    }
     if (intent.kind === PANEL_INTENT.inspect) {
         return `${intent.kind}:${encodeInspected(intent.inspected)}`;
     }

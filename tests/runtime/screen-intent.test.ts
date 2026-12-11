@@ -1,16 +1,22 @@
 /**
  * Where a press leaves the panel's screen, rung by rung: into a person's figure, onto the end it
- * left out, and back out one rung at a time to the ranking.
+ * left out, and back out one rung at a time to the ranking — and the same rungs in the details
+ * window's ranking, which never move the panel's own.
  */
 
 import { AssertionError, assertStrictEquals, assertThrows } from "@std/assert";
 import { executeScreenIntent } from "#/src/runtime/margometer-runtime.ts";
 import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
-import { COURSE_SHAPE, DETAILS_TAB, INSPECTED } from "#/src/ui/panel-details.ts";
+import { COURSE_SHAPE, DETAILS_TAB, DRILL_STEP, INSPECTED } from "#/src/ui/panel-details.ts";
 import { PANEL_INTENT } from "#/src/ui/panel-intent.ts";
 import { UNNAMED_END } from "#/src/ui/panel-content.ts";
 import { NO_WINDOW_SIZES, TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
-import { createScreenState, OPENED_PART, PANEL_METRIC } from "#/src/ui/panel-screen.ts";
+import {
+    createScreenState,
+    OPENED_PART,
+    PANEL_METRIC,
+    SIDE_CHOICE,
+} from "#/src/ui/panel-screen.ts";
 
 const PERSON = 469658;
 const OTHER = 469659;
@@ -151,4 +157,65 @@ Deno.test("the details window opens on a fight's ranking, and every choice in it
         false,
         "a window closed twice moves nothing the second time",
     );
+});
+
+Deno.test("the window's ranking is entered rung by rung, and its side and figure close what they name", () => {
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    executeScreenIntent(screen, { kind: PANEL_INTENT.openDetails, openedAt: KEPT });
+    assertStrictEquals(screen.details?.isSplit, false, "everyone opens as one list");
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsSplit });
+    assertStrictEquals(screen.details?.isSplit, true, "and splits a side at a time when asked");
+    const row = { kind: DRILL_STEP.row, combatantId: PERSON } as const;
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsDrill, step: row });
+    assertStrictEquals(screen.details?.drill.openedCombatantId, PERSON, "a row pressed opens");
+    assertStrictEquals(screen.details?.inspected?.kind, INSPECTED.person, "and is centred on");
+    executeScreenIntent(screen, {
+        kind: PANEL_INTENT.detailsDrill,
+        step: { kind: DRILL_STEP.row, combatantId: OTHER },
+    });
+    assertStrictEquals(screen.details?.drill.pairCombatantId, OTHER, "a row under it is a pair");
+    assertStrictEquals(screen.openedCombatantId, null, "and the panel's own screen never moves");
+    executeScreenIntent(screen, {
+        kind: PANEL_INTENT.detailsFigure,
+        figure: COURSE_FIGURE.damageTaken,
+    });
+    assertStrictEquals(screen.details?.drill.pairCombatantId, null, "a figure closes the pair");
+    assertStrictEquals(screen.details?.drill.openedCombatantId, PERSON, "and keeps the person");
+    executeScreenIntent(screen, {
+        kind: PANEL_INTENT.detailsDrill,
+        step: { kind: DRILL_STEP.unnamed, end: UNNAMED_END.actor },
+    });
+    assertStrictEquals(screen.details?.drill.openUnnamedEnd, UNNAMED_END.actor, "the end opens");
+    assertStrictEquals(executeScreenIntent(screen, { kind: PANEL_INTENT.detailsBack }), true);
+    assertStrictEquals(screen.details?.drill.openUnnamedEnd, null, "back closes the end first");
+    assertStrictEquals(
+        screen.details?.drill.openedCombatantId,
+        PERSON,
+        "then stands on the person",
+    );
+    executeScreenIntent(screen, {
+        kind: PANEL_INTENT.detailsDrill,
+        step: { kind: DRILL_STEP.part, part: { kind: OPENED_PART.plain } },
+    });
+    assertStrictEquals(screen.details?.drill.openPart?.kind, OPENED_PART.plain, "a part opens");
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsSide, side: SIDE_CHOICE.reader });
+    assertStrictEquals(screen.details?.drill.openedCombatantId, null, "a side closes everything");
+    assertStrictEquals(screen.details?.drill.openPart, null, "to the last rung");
+    assertStrictEquals(
+        executeScreenIntent(screen, { kind: PANEL_INTENT.detailsBack }),
+        false,
+        "and on the ranking there is no rung left to leave",
+    );
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsDrill, step: row });
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsBack });
+    assertStrictEquals(
+        screen.details?.inspected?.kind,
+        INSPECTED.person,
+        "the person stays centred",
+    );
+    executeScreenIntent(screen, {
+        kind: PANEL_INTENT.detailsDrill,
+        step: { kind: DRILL_STEP.unnamed, end: UNNAMED_END.target },
+    });
+    assertStrictEquals(screen.details?.inspected, null, "until an end nobody stands behind opens");
 });

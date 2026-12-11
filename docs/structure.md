@@ -134,6 +134,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0063-the-course-by-person-ranks-once-and-the-line-of-turns-is-not-zoomed.md`                 | the course by person ranked once, in its list, and no zoomed line of turns                                                                                           |
 | `docs/adr/0064-a-person-s-cooldowns-stand-on-their-own-tab-which-no-other-repeats.md`                  | a person's cooldowns on their own tab, which no other repeats                                                                                                        |
 | `docs/adr/0065-the-log-of-turns-holds-every-turn-and-inks-what-each-took-and-gave.md`                  | the log of turns holds every turn, and inks what each took and gave                                                                                                  |
+| `docs/adr/0066-the-details-ranking-is-entered-as-the-panel-s-and-stands-everyone-on-one-list.md`       | the details ranking is entered as the panel's, and stands everyone on one list                                                                                       |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |

@@ -629,6 +629,15 @@ export interface OpenedLevelContent {
     hasFiguresDisagreed: boolean;
 }
 
+/** Every level a ranking's rungs open, each null where nothing of it stands open. */
+export interface OpenedLevels {
+    opened: OpenedLevelContent | null;
+    pair: PairLevelContent | null;
+    part: PartLevelContent | null;
+    unnamed: UnnamedLevelContent | null;
+    unnamedCut: UnnamedCutLevelContent | null;
+}
+
 interface MetricCuts {
     byOtherEnd: FigureCut;
     /** Null on the one screen whose second cut would word a figure with somebody else's cause. */
@@ -737,6 +746,7 @@ const PINNED_SHAPES: Record<PinnedCase, PinnedShape> = {
 
 /** In the order the screens pin them, which is the order a screen's two are drawn in. */
 export const PINNED_CASES = Object.values(PINNED_CASE);
+export const UNNAMED_ENDS = Object.values(UNNAMED_END);
 
 /**
  * The one fight-wide figure each screen keeps off every combatant's row. Three of them already
@@ -773,6 +783,17 @@ export const NOTHING_SUSPECT: FightSuspicions = {
 const SUSPICIONS_MAXIMUM = 6;
 /** And a row carries the three of the six that can be charged to one person. */
 const ROW_SUSPICIONS_MAXIMUM = 3;
+
+/**
+ * Which end an opened figure's cut left out. It follows the **direction** and not the screen: a
+ * given screen names no receiver, a received one names nobody who did it. One copy for every
+ * level that draws such a row, so the rule is spelled once.
+ */
+export function getUnnamedEndForMetric(metric: PanelMetric): PanelUnnamedEnd {
+    return getDirectionForMetric(metric) === PANEL_DIRECTION.given
+        ? UNNAMED_END.target
+        : UNNAMED_END.actor;
+}
 
 export function getEndForPinned(pinnedCase: PinnedCase): PanelUnnamedEnd {
     return PINNED_SHAPES[pinnedCase].end;
