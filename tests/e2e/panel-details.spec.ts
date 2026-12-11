@@ -3,8 +3,9 @@
  * its ranking, every tab draws, a turn pressed is pinned and inspected, the line under it says the
  * turn the pointer is over, what the pointer is over is centred on without the inspector moving
  * (ADR 0061), the log holds every turn and tells each on a card (ADR 0065), the ranking is entered
- * row by row as the panel's is and split a side at a time on request (ADR 0066), and the window
- * closes on its control and not on a press of the other button (ADR 0062).
+ * row by row as the panel's is and split a side at a time on request (ADR 0066), a lost turn says
+ * what it was lost to (ADR 0069), and the window closes on its control and not on a press of the
+ * other button (ADR 0062).
  */
 
 import { expect, type PanelHandle, test } from "./panel-fixture.ts";
@@ -253,6 +254,39 @@ test("the log holds every turn, a pin on the line scrolls to it, and a row tells
     await expect(panel.at(`${WINDOW} .details-tip.details-tip-shown`), "and goes off the log")
         .toHaveCount(0);
     await panel.expectHonest("the log of turns");
+});
+
+/**
+ * ADR 0069: every lost turn's row says what it was lost to, or that nothing is known, and where one
+ * key is the cause the inspector names the turn it came in, which a press pins.
+ */
+test("a lost turn says what it was lost to, and the inspector pins the turn the key came in", async ({ panel }) => {
+    await openDetails(panel);
+    await panel.at(`${WINDOW} [data-details-tab="turns"]`).click();
+    const lost = panel.at(`${WINDOW} .details-log-row.details-log-lost`);
+    const lostCount = await lost.count();
+    expect(lostCount, "the fight lost turns").toBeGreaterThan(0);
+    const said = await panel.at(`${WINDOW} .details-log-lost .details-log-what`).allTextContents();
+    expect(said.filter((what) => !what.includes(" · ")), "each row says why after its kind")
+        .toEqual([]);
+    const keyed = panel.at(`${INSPECTOR} .details-facts [data-details-turn]`);
+    let lostIndex = 0;
+    for (; lostIndex < lostCount; lostIndex += 1) {
+        await lost.nth(lostIndex).click();
+        await expect(panel.at(`${WINDOW} .details-log-lost.details-chosen`), "pinned")
+            .toHaveCount(1);
+        if (await keyed.count() > 0) break;
+    }
+    expect(lostIndex, "a key standing named one of them").toBeLessThan(lostCount);
+    const lostTurn = Number(await lost.nth(lostIndex).getAttribute("data-details-turn"));
+    const givenTurn = Number(await keyed.first().getAttribute("data-details-turn"));
+    expect(givenTurn, "the key came in a turn before").toBeLessThan(lostTurn);
+    await keyed.first().click();
+    await expect(
+        panel.at(`${WINDOW} .details-log-row.details-chosen[data-details-turn="${givenTurn}"]`),
+        "and a press pins that turn",
+    ).toHaveCount(1);
+    await panel.expectHonest("a lost turn, and the turn its key came in");
 });
 
 test("the window closes on its control, and not on the other button inside it", async ({ panel }) => {

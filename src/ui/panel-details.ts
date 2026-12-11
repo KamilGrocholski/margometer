@@ -22,6 +22,7 @@ import {
     type CooldownPart,
     type FightTurn,
     type FightTurns,
+    type LostTurnCause,
     type OwnTurnSpan,
     STATUS_MARK,
     type StatusLane,
@@ -70,6 +71,7 @@ import {
     formatFigure,
     getWordsForNothing,
     getWordsForUnannounced,
+    LOST_CAUSE_WORDS,
     NEITHER_END_WORDS,
     PANEL_WORDS,
     PROFESSION_WORD_BY_KEY,
@@ -2431,13 +2433,28 @@ function composeTurnControl(label: string, turnIndex: number): DetailsControl {
     return { label, isChosen: false, mark: DETAILS_MARK.turn, stated: `${turnIndex}` };
 }
 
-/** What a turn was, and at whom, in a phrase. */
+/** What a turn was, and at whom, in a phrase; a turn lost, and what it was lost to. */
 function presentTurnWhat(reading: Readonly<DetailsReading>, turn: Readonly<FightTurn>): string {
+    if (turn.lostTo !== null) {
+        return `${TURN_KIND_WORDS.lost}${ROW_SEPARATOR}${presentLostCause(reading, turn.lostTo)}`;
+    }
     const what = turn.skillName === null ? TURN_KIND_WORDS[turn.kind] : `„${turn.skillName}”`;
     if (turn.targetId === null) return what;
     const target = reading.names.get(turn.targetId);
     if (target === undefined) return what;
     return `${what} → ${target}`;
+}
+
+/** The cause and the giver, the cause alone, or neither, as much as is known (ADR 0069). */
+function presentLostCause(
+    reading: Readonly<DetailsReading>,
+    lostTo: Readonly<LostTurnCause>,
+): string {
+    if (lostTo.cause === null) return DETAILS_WORDS.causeUnknown;
+    const cause = LOST_CAUSE_WORDS[lostTo.cause];
+    const giver = lostTo.giverId === null ? undefined : reading.names.get(lostTo.giverId);
+    if (giver === undefined) return `${cause}, ${DETAILS_WORDS.giverUnknown}`;
+    return `${cause} ${DETAILS_WORDS.lostFrom} ${giver}`;
 }
 
 /** One person over the whole fight, on their own turns: figures, then everything on one axis. */
@@ -2870,6 +2887,24 @@ function presentTurnInspector(
             turnIndex: null,
         });
     }
+    // Why the turn was lost, and the turn the key came in, which a click pins.
+    const lostSections: InspectorSection[] = [];
+    if (turn.lostTo !== null) {
+        const givenTurnIndex = turn.lostTo.givenTurnIndex;
+        const figure = givenTurnIndex === null
+            ? ""
+            : `${DETAILS_WORDS.givenInTurn} #${givenTurnIndex + 1}`;
+        lostSections.push({
+            heading: DETAILS_WORDS.lostHeading,
+            rows: [{
+                text: presentLostCause(reading, turn.lostTo),
+                figure,
+                inspect: null,
+                turnIndex: givenTurnIndex,
+            }],
+            figure: null,
+        });
+    }
     return composeInspector(
         DETAILS_WORDS.inspectTurn,
         `#${turnIndex + 1}${ROW_SEPARATOR}${name}`,
@@ -2878,6 +2913,7 @@ function presentTurnInspector(
         {
             facts,
             sections: [
+                ...lostSections,
                 { heading: DETAILS_WORDS.onHer, rows: onHer, figure: null },
                 { heading: DETAILS_WORDS.herCooldowns, rows: cooldowns, figure: null },
             ],

@@ -17,6 +17,7 @@ import type { PanelMetric, PanelNoun, PanelSideChoice } from "./panel-screen.ts"
 import type { HelperAbsence, StandingTurnState } from "./panel-helper.ts";
 import type { ChargedSkillState } from "#/src/core/charged-skill.ts";
 import { HASTE_BIT_NAME, SLOW_BIT_NAME } from "#/src/core/carried-figure.ts";
+import type { LostCause } from "#/src/core/protocol-key.ts";
 import { HOLYTOUCH_HEALS_STATED } from "#/src/core/legendary-standing.ts";
 import { HOLYTOUCH_DECLARATION_KEY, LASTHEAL_KEY } from "#/src/core/protocol-key.ts";
 import { KIND_ELEMENTS_SEPARATOR } from "#/src/core/fight-statistics.ts";
@@ -742,6 +743,11 @@ export const DETAILS_WORDS = {
     turnBlow: "zwykły cios",
     turnStep: "krok",
     turnLost: "tura utracona",
+    lostHeading: "Dlaczego utracona",
+    lostFrom: "od",
+    giverUnknown: "sprawca nie wiadomo",
+    causeUnknown: "powód nie wiadomo",
+    givenInTurn: "z tury",
     figuresHeading: "Walka w liczbach",
     figuresSub: "każda liczba to postać albo jej tury",
     combatants: "Postaci",
@@ -874,6 +880,14 @@ export const DETAILS_WORDS = {
     showSkill: "Ta umiejętność na osi",
     statusUnnamed: "status bez nazwy",
 } as const;
+
+/** What a turn was lost to, where one key says so or the game's sentence names a stun (ADR 0069). */
+export const LOST_CAUSE_WORDS: Record<LostCause, string> = {
+    stun: "ogłuszenie",
+    freeze: "zamrożenie",
+    curse: "klątwa",
+    glare: "oślepienie",
+};
 
 /** What the window says in whole sentences: a note under a chart, or an empty state. */
 export const DETAILS_NOTES = {

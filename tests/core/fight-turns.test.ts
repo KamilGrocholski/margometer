@@ -10,6 +10,7 @@ import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import { BATTLE_EVENT, type BattleEvent } from "#/src/core/battle-event.ts";
 import { HASTE_BIT_NAME } from "#/src/core/carried-figure.ts";
+import { LOST_CAUSE } from "#/src/core/protocol-key.ts";
 import {
     COOLDOWN_PART,
     COOLDOWN_SOURCE,
@@ -25,12 +26,17 @@ import {
 } from "#/src/core/fight-turns.ts";
 import type { KeptFightState } from "#/src/runtime/fight-state.ts";
 import { readRecordingFile, replayRecordedMaterial } from "#/tools/recorded-material.ts";
+import { readRecordedFights } from "#/tests/recorded-fights.ts";
 
 const HILDUR = "captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json";
 const AMAIMON = "captures/2026-09-21-luvia-grupa-vs-amaimon-Bb28FQty-0.17.0.json";
 const DUEL = "captures/2026-08-12-experimental-tancerz-vs-wojownik-1781609507010-none.json";
 const AMAIMON_LANDING = "captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json";
 const DRAUGR = "captures/2026-08-25-luvia-grupa-vs-draugr-none-none.json";
+const CENTAUR = "captures/2026-08-24-tempest-tropiciel-vs-centaur-1786514810315-none.json";
+const GLARED_DUET = "captures/2026-09-09-tempest-duet-vs-wojownik-ne0iTNdg-0.14.0.json";
+/** What the published help says a stun's reduction does not shorten (article view,372, 2026-12-08). */
+const UNREDUCED_CAUSES: readonly (string | null)[] = [LOST_CAUSE.curse, LOST_CAUSE.glare];
 /** Gracz 9 of the landing fight, whose poison ticks between Gracz 1's cast and his own move. */
 const LANDING_POISONED_ID = 53867;
 const TABLES = {
@@ -202,6 +208,70 @@ Deno.test("a combatant felled by a tick ahead of their move falls in their own t
     assertStrictEquals(turn?.combatantId, LANDING_POISONED_ID, "in his own turn");
     assert(turn.eventsStart <= tickIndex, "which the tick is part of");
     assert(tickIndex < turn.eventIndex, "ahead of his move");
+});
+
+/**
+ * ADR 0069 over every recording: the one key standing names cause and giver, else the sentence's
+ * stun reduction names a stun, else nothing is known — and the reduction never follows a curse or a
+ * glare, which the published help says it does not shorten.
+ */
+Deno.test("a turn lost is charged to one key standing, to the game's stun, or to nothing", () => {
+    const verdicts = { both: 0, cause: 0, neither: 0, bothReduced: 0, curseOrGlareReduced: 0 };
+    for (const { path } of readRecordedFights()) {
+        const { reading, fightTurns } = replayRecordingTurns(path);
+        verifyFightTurns(fightTurns, reading.view, reading.figures.statistics);
+        for (const turn of fightTurns.turns) {
+            const lostTo = turn.lostTo;
+            if (lostTo === null) continue;
+            if (lostTo.givenTurnIndex !== null) verdicts.both += 1;
+            else if (lostTo.cause !== null) verdicts.cause += 1;
+            else verdicts.neither += 1;
+            if (lostTo.stunReductionPercent === null) continue;
+            if (lostTo.givenTurnIndex !== null) verdicts.bothReduced += 1;
+            if (UNREDUCED_CAUSES.includes(lostTo.cause)) verdicts.curseOrGlareReduced += 1;
+        }
+    }
+    assertEquals(
+        verdicts,
+        { both: 239, cause: 85, neither: 144, bothReduced: 201, curseOrGlareReduced: 0 },
+        "the recordings, 2026-12-11",
+    );
+});
+
+Deno.test("a stun of the kind costing two charges both turns to its giver", () => {
+    const { fightTurns } = replayRecordingTurns(CENTAUR);
+    const given = fightTurns.turns[12];
+    assert(given !== undefined, "the centaur strikes in turn 13");
+    for (const turnIndex of [13, 15]) {
+        const lost = fightTurns.turns[turnIndex];
+        assertStrictEquals(lost?.kind, TURN_KIND.lost, `turn ${turnIndex + 1} is lost`);
+        assertEquals(
+            lost.lostTo,
+            {
+                cause: LOST_CAUSE.stun,
+                giverId: given.combatantId,
+                givenTurnIndex: 12,
+                stunReductionPercent: null,
+            },
+            `turn ${turnIndex + 1} to the stun turn 13 gave`,
+        );
+    }
+});
+
+/**
+ * The glare blinds whoever struck its holder, inside the striker's own turn: a turn taken ends the
+ * keys standing before its blows are read, so this one stands to cost the next.
+ */
+Deno.test("a glare struck into in the striker's own turn costs them their next", () => {
+    const { fightTurns } = replayRecordingTurns(GLARED_DUET);
+    for (const [lostIndex, givenIndex] of [[12, 10], [21, 19]] as const) {
+        const lost = fightTurns.turns[lostIndex];
+        const given = fightTurns.turns[givenIndex];
+        assertStrictEquals(lost?.lostTo?.cause, LOST_CAUSE.glare, `turn ${lostIndex + 1}: a glare`);
+        assertStrictEquals(given?.combatantId, lost.combatantId, "given in the striker's turn");
+        assertStrictEquals(lost.lostTo.givenTurnIndex, givenIndex, "that turn");
+        assert(lost.lostTo.giverId !== lost.combatantId, "by the one struck");
+    }
 });
 
 Deno.test("the walk refuses a fight that has not finished", () => {

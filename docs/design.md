@@ -29,8 +29,9 @@ What the old tree does that this design does not, measured on `develop` @ `fa1dc
   building a stateful object, a computation, building DOM, and composing Polish text.
 
 What is carried over unchanged: the data contract `BattleEvent` (`develop:src/core/battle-event.ts`,
-and changing it is `[ASK]`), the wrap semantics (the original first, its value untouched, one
-layer), the recording file format (§11) and the boundaries of `AGENTS.md`'s error rules.
+and changing it is `[ASK]`; `TurnLostEvent.stunReductionPercent` is this tree's, ADR 0069), the wrap
+semantics (the original first, its value untouched, one layer), the recording file format (§11) and
+the boundaries of `AGENTS.md`'s error rules.
 
 ## 2. Principles
 

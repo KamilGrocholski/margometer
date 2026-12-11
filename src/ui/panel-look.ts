@@ -1757,9 +1757,11 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsLogRow}:hover{background:${track};}` +
         `.${CLASS.detailsLogRow}.${CLASS.detailsChosen}{background:${track};` +
         `box-shadow:inset 0 0 0 ${RULE_WIDTH_PIXELS}px ${details};}` +
-        // A lost turn's edge is broken, as its stub on the line is short: no ink of its own.
+        // A lost turn's edge is broken, as its stub on the line is short: no ink of its own. What it
+        // was lost to runs past the column, which a lost turn's few parts leave room for.
         `.${CLASS.detailsLogLost}{border-left:${ROW_SIDE_WIDTH_PIXELS}px dashed ${border};}` +
-        `.${CLASS.detailsLogLost} .${CLASS.detailsLogWhat}{color:${quiet};font-style:italic;}` +
+        `.${CLASS.detailsLogLost} .${CLASS.detailsLogWhat}{color:${quiet};font-style:italic;` +
+        `width:auto;min-width:${LOG_WHAT_WIDTH_LETTERS * tokens.fontPixels}px;flex:0 1 auto;}` +
         `.${CLASS.detailsLogLost} .${CLASS.detailsLogWhat}::before{content:"\\2298  ";}` +
         `.${CLASS.detailsLogRow}>*{flex:none;overflow:hidden;text-overflow:ellipsis;}` +
         `.${CLASS.detailsLogOpener}{width:${LOG_OPENER_WIDTH_LETTERS * tokens.fontPixels}px;` +

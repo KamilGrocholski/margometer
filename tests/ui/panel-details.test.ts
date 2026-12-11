@@ -68,6 +68,7 @@ import {
     DETAILS_WORDS,
     formatFigure,
     getWordsForNothing,
+    LOST_CAUSE_WORDS,
 } from "#/src/ui/panel-words.ts";
 import { readRecordingFile, replayRecordedMaterial } from "#/tools/recorded-material.ts";
 
@@ -573,6 +574,56 @@ Deno.test("a log row says each thing its turn moved, each in its own tone", () =
     assert(log.some((row) => row.parts.length === 0), "a turn moved nothing, and says nothing");
 });
 
+/**
+ * ADR 0069: the row says what a turn was lost to as far as it is known, and the inspector which
+ * turn the key came in. The Amaimon recording holds all three verdicts, and every cause.
+ */
+Deno.test("a lost turn names its cause and giver, the cause alone, or that neither is known", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const log = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns }).blocks[0]?.turnLog ??
+        [];
+    const verdicts = new Set<string>();
+    const causes = new Set<string>();
+    for (const row of log) {
+        const lostTo = fight.fightTurns.turns[row.turnIndex]?.lostTo ?? null;
+        if (lostTo === null) {
+            assert(!row.what.startsWith(DETAILS_WORDS.turnLost), `#${row.turnIndex + 1}: taken`);
+            continue;
+        }
+        let said: string;
+        if (lostTo.cause === null) {
+            said = DETAILS_WORDS.causeUnknown;
+            verdicts.add("neither");
+        } else if (lostTo.giverId === null) {
+            said = `${LOST_CAUSE_WORDS[lostTo.cause]}, ${DETAILS_WORDS.giverUnknown}`;
+            verdicts.add("cause");
+        } else {
+            const giver = fight.view.roster.byId.get(lostTo.giverId)?.name;
+            assertExists(giver, "a giver is somebody in the fight");
+            said = `${LOST_CAUSE_WORDS[lostTo.cause]} ${DETAILS_WORDS.lostFrom} ${giver}`;
+            verdicts.add("both");
+            causes.add(lostTo.cause);
+        }
+        assertStrictEquals(
+            row.what,
+            `${DETAILS_WORDS.turnLost} · ${said}`,
+            `#${row.turnIndex + 1}`,
+        );
+        const inspector = presentDetails(fight, { ...OPENED, turnIndex: row.turnIndex }).inspector;
+        const [section] = inspector.sections;
+        assertStrictEquals(section?.heading, DETAILS_WORDS.lostHeading, "the inspector says why");
+        assertStrictEquals(section.rows[0]?.text, said, "in the row's words");
+        assertStrictEquals(section.rows[0].turnIndex, lostTo.givenTurnIndex, "and pins the turn");
+    }
+    assertEquals([...verdicts].sort(), ["both", "cause", "neither"], "every verdict is drawn");
+    assertEquals(causes.size, 4, "and every cause");
+    const taken = presentDetails(fight, { ...OPENED, turnIndex: 0 }).inspector;
+    assert(
+        taken.sections.every((section) => section.heading !== DETAILS_WORDS.lostHeading),
+        "a turn taken says nothing of a loss",
+    );
+});
+
 Deno.test("a lost turn says so, and a turn that healed names whom it healed", () => {
     const fight = readDetailsFight(AMAIMON);
     const log = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns }).blocks[0]?.turnLog ??
@@ -584,7 +635,7 @@ Deno.test("a lost turn says so, and a turn that healed names whom it healed", ()
     }
     const lost = log.find((row) => row.isLost);
     assertExists(lost, "the recording holds a lost turn");
-    assertStrictEquals(lost.what, DETAILS_WORDS.turnLost, "and its row says so in words");
+    assert(lost.what.startsWith(`${DETAILS_WORDS.turnLost} · `), "and its row says so in words");
     const restored = fight.course.totalsByFigure[COURSE_FIGURE.healthRestored];
     const healedRow = log.find((row) =>
         row.turnIndex > 0 &&

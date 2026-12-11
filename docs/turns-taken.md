@@ -249,6 +249,15 @@ measured. The witness is the fight: where anybody in it lost a turn the reading 
 and every other nought on that fight is a measurement. Where nobody did, the card falls back to
 `Tury wykonane` and the one figure it has. **develop ADR 0110.**
 
+### What a turn was lost to
+
+**The log of turns says what each lost turn was lost to, as far as the recording states it, and "not
+known" everywhere else** (ADR 0069). One blocking key standing on the loser since their last turn
+taken names its cause and its giver. Failing that, the stun reduction the game's sentence closes on
+names a stun with no giver, read by the same shape as the line itself and never by its words.
+Failing both, nothing is named. The three counts over the corpus are pinned in
+`tests/core/fight-turns.test.ts`, and none of them is a count of turns anybody was granted.
+
 ## Who else counts this
 
 Two independent readings stand beside this one, and neither is a source this repository can lean on

@@ -1415,6 +1415,31 @@ Deno.test("a turn lost is read by shape: the longest name, and never a sentence 
     );
 });
 
+/**
+ * The sentences are invented, and only their shape is the game's: a parenthesis closing on a
+ * percent, whose last word is the figure (ADR 0069).
+ */
+Deno.test("a turn lost carries the stun reduction its sentence closes on, and none otherwise", () => {
+    const roster = indexCombatantRoster([
+        { id: 1, name: "Gracz 1", side: 1, profession: "w", level: 1, healthMaximum: 100 },
+    ]);
+    const readReduction = (text: string) => {
+        const [lost] = decode([`0;0;txt=Gracz 1 - ${text}`], roster);
+        assert(lost?.kind === BATTLE_EVENT.turnLost, `${text} is a turn lost`);
+        return lost.stunReductionPercent;
+    };
+    assertStrictEquals(readReduction("x (y 50%)"), 50, "the figure the parenthesis closes on");
+    assertStrictEquals(readReduction("x (y z 0%)"), 0, "nothing reduced is a figure, and not none");
+    assertStrictEquals(readReduction("x (y -1%)"), null, "and below nothing is no percent");
+    assertStrictEquals(readReduction("x (y 1%)"), 1, "and one beside it");
+    assertStrictEquals(readReduction("x (y 100%)"), 100, "the whole of it");
+    assertStrictEquals(readReduction("x (y 101%)"), null, "past the whole is no percent");
+    assertStrictEquals(readReduction("x"), null, "a sentence closing on nothing");
+    assertStrictEquals(readReduction("x (y 50)"), null, "on a figure that is no percent");
+    assertStrictEquals(readReduction("x (y a%)"), null, "on a percent that is no figure");
+    assertStrictEquals(readReduction("x y 50%)"), null, "or on a parenthesis never opened");
+});
+
 /** Every message here is invented: no recording comes near either bound. */
 Deno.test("one message's parts are read up to their bound, and a part past it is unread", () => {
     const blow = (procs: number) =>

@@ -840,7 +840,7 @@ Deno.test("a cast's count holds whoever was seated by it, and nobody seated afte
 
 Deno.test("a turn lost is a turn that passed for whoever is carrying a cast", () => {
     const dated = composeStated([{ id: 264, turns: 8 }]);
-    const lost: BattleEvent = { kind: "turn-lost", combatantId: 1 };
+    const lost: BattleEvent = { kind: "turn-lost", combatantId: 1, stunReductionPercent: null };
     const held = replayStandings(
         [composeCast(1, 264, "+spell-taken_dmg-all"), lost],
         dated,

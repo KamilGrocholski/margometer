@@ -247,6 +247,15 @@ const NO_WINNER = "?";
  */
 const TURN_LOST_SEPARATOR = " - ";
 const SENTENCE_STOP = ".";
+/**
+ * How the sentence of a stunned combatant's turn closes: a parenthesis whose last word is a percent.
+ * Over `captures/` on 2026-12-11, 286 of 468 turns lost close so, and none follows a curse or a
+ * glare (ADR 0069).
+ */
+const STUN_REDUCTION_OPENER = " (";
+const STUN_REDUCTION_CLOSER = "%)";
+const WORD_SEPARATOR = " ";
+const PERCENT_WHOLE = 100;
 export const ENDS_MAXIMUM = 2;
 /** The longest message in `captures/` carries 42 segments, 2026-08-28. */
 export const SEGMENTS_MAXIMUM = 512;
@@ -983,7 +992,11 @@ function decodeDeclaration(
     if (parametersDecoded.declared.length === 0) return null;
     const turnLost = lookupTurnLostBy(parametersDecoded.declared, roster);
     if (turnLost !== null) {
-        return { kind: BATTLE_EVENT.turnLost, combatantId: turnLost.combatantId };
+        return {
+            kind: BATTLE_EVENT.turnLost,
+            combatantId: turnLost.combatantId,
+            stunReductionPercent: turnLost.stunReductionPercent,
+        };
     }
     const statedEnd = message.actor ?? message.target;
     assert(
@@ -1006,7 +1019,7 @@ function decodeDeclaration(
 function lookupTurnLostBy(
     declared: readonly DeclaredEffect[],
     roster: CombatantRoster | null,
-): { combatantId: number | null } | null {
+): { combatantId: number | null; stunReductionPercent: number | null } | null {
     if (roster === null) return null;
     if (declared.length !== 1) return null;
     const declaredEffect = declared[0];
@@ -1024,7 +1037,23 @@ function lookupTurnLostBy(
     }
     if (longest === null) return null;
     assert(text.length > longest.length, "the sentence says more than the name");
-    return { combatantId: lookupCombatantIdByName(roster, longest) };
+    return {
+        combatantId: lookupCombatantIdByName(roster, longest),
+        stunReductionPercent: parseStunReductionPercent(text.slice(longest.length)),
+    };
+}
+
+/** The percent a turn-lost sentence closes on, by shape alone: `null` where it closes otherwise. */
+function parseStunReductionPercent(text: string): number | null {
+    if (!text.endsWith(STUN_REDUCTION_CLOSER)) return null;
+    const opener = text.lastIndexOf(STUN_REDUCTION_OPENER);
+    if (opener === -1) return null;
+    const inside = text.slice(opener + STUN_REDUCTION_OPENER.length, -STUN_REDUCTION_CLOSER.length);
+    const percent = parseInteger(inside.slice(inside.lastIndexOf(WORD_SEPARATOR) + 1));
+    if (percent === null) return null;
+    if (percent < 0) return null;
+    if (percent > PERCENT_WHOLE) return null;
+    return percent;
 }
 
 function getNamedCombatantIds(message: ProtocolMessage): number[] {

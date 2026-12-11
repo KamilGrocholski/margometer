@@ -1,7 +1,8 @@
 /**
- * A finished fight turn by turn: who opened each turn and with what, where each status stood on its
- * bearer's own turns, and when each skill was waiting on its cooldown. Walked once, over the events
- * of a replayed fight and a mark the replay left after each payload (ADR 0058).
+ * A finished fight turn by turn: who opened each turn and with what, what a lost one was lost to,
+ * where each status stood on its bearer's own turns, and when each skill was waiting on its
+ * cooldown. Walked once, over the events of a replayed fight and a mark the replay left after each
+ * payload (ADR 0058).
  *
  * Every length here is counted on one combatant's own turns, never on the fight's: `CONTEXT.md`,
  * _Turn_. A cooldown is drawn only where it is known: from the game's own statement, or from the
@@ -16,6 +17,7 @@ import { STATUS_BITS_MAXIMUM } from "./carried-status.ts";
 import { COMBATANTS_MAXIMUM } from "./combatant-roster.ts";
 import type { FightView, StatedCooldown } from "./fight-session.ts";
 import { type FightStatistics, tallyBlowFigures } from "./fight-statistics.ts";
+import { lookupBlockingKey, LOST_CAUSE, type LostCause, PROC_END } from "./protocol-key.ts";
 import { addEventTurns, lookupTurnOpener, NO_TURN_STANDING } from "./turn-clock.ts";
 
 /** What opened a turn: a skill, a blow, a step, or nothing, where the turn was lost. */
@@ -65,6 +67,20 @@ export interface FightTurn {
      * _What comes ahead of an opener_). The turn runs from here to the next turn's.
      */
     eventsStart: number;
+    /** Why a turn lost was lost, and `null` on a turn taken. */
+    lostTo: LostTurnCause | null;
+}
+
+/**
+ * What a turn lost was lost to, by ADR 0069: the one key standing on its loser, with whoever gave
+ * it; else the stun the sentence states, given by nobody known; else nothing.
+ */
+export interface LostTurnCause {
+    cause: LostCause | null;
+    giverId: number | null;
+    /** The turn the key was given in, where it was given inside one. */
+    givenTurnIndex: number | null;
+    stunReductionPercent: number | null;
 }
 
 /** A health percent read during a turn, kept only where it moved. */
@@ -132,6 +148,14 @@ export interface FightTurns {
     cooldownLanes: readonly CooldownLane[];
 }
 
+/** Turns a key has yet to cost its loser, from one giver, last given at one event. */
+interface TurnBlock {
+    readonly cause: LostCause;
+    readonly giverId: number | null;
+    readonly turnsLeft: number;
+    readonly eventIndex: number;
+}
+
 export interface FightTurnTables {
     cooldownsBySkillId: ReadonlyMap<number, readonly number[]>;
     /** The client's name of each status, at the position that is its bit in the mask. */
@@ -148,6 +172,9 @@ export const PAYLOAD_MARKS_MAXIMUM = 2000;
 export const STATED_COOLDOWNS_MAXIMUM = 64;
 /** A percent read twice a blow at most: the striker's and the target's. */
 const READINGS_PER_EVENT_MAXIMUM = 2;
+const LOST_CAUSES = Object.values(LOST_CAUSE);
+/** One block a cause and a giver, the giver being anybody or nobody named. */
+const BLOCKS_STANDING_MAXIMUM = LOST_CAUSES.length * (COMBATANTS_MAXIMUM + 1);
 
 /** What one payload leaves behind for the walk: read off the view the payload was committed into. */
 export function composePayloadMark(
@@ -219,6 +246,7 @@ function replayTurnList(
     const healthPercentByCombatantId = new Map<number, number>();
     const deathTurnIndexByCombatantId = new Map<number, number>();
     const turnsByCombatantId = new Map<number, number>();
+    const blocksByLoserId = new Map<number, readonly TurnBlock[]>();
     let turnStanding = NO_TURN_STANDING;
     let payloadIndex = 0;
     for (const [eventIndex, event] of events.entries()) {
@@ -239,12 +267,57 @@ function replayTurnList(
                 turnTakerId,
                 turns.at(-1)?.eventIndex ?? -1,
             );
+            const blocks = blocksByLoserId.get(turnTakerId) ?? [];
+            const lostTo = event.kind === BATTLE_EVENT.turnLost
+                ? decodeLostTurnCause(blocks, event.stunReductionPercent, turns)
+                : null;
             turns.push(
                 createFightTurn(event, turnTakerId, turnsByCombatantId, payloadIndex, {
                     eventIndex,
                     eventsStart,
+                    lostTo,
                 }),
             );
+            // A turn lost spends the block standing first, and a turn taken ends them all, ahead of
+            // the blows it strikes: a glare it strikes into stands for the turn after. ⚠️ A block a
+            // lead-in gave ahead of the opener ends too, and that turn is said unknown; over
+            // `captures/` on 2026-12-11 three blows stand in a lead-in, and none blocks.
+            if (event.kind === BATTLE_EVENT.turnLost) {
+                blocksByLoserId.set(
+                    turnTakerId,
+                    blocks
+                        .map((block, index) =>
+                            index === 0 ? { ...block, turnsLeft: block.turnsLeft - 1 } : block
+                        )
+                        .filter((block) => block.turnsLeft > 0),
+                );
+            } else blocksByLoserId.delete(turnTakerId);
+        }
+        // What the blow costs a turn to come, one block a cause and a giver.
+        if (event.kind === BATTLE_EVENT.attack) {
+            for (const key of event.procs) {
+                const blocking = lookupBlockingKey(key);
+                if (blocking === null) continue;
+                const isActorLoser = blocking.end === PROC_END.actor;
+                const loserId = isActorLoser ? event.actorId : event.targetId;
+                const giverId = isActorLoser ? event.targetId : event.actorId;
+                if (loserId === null) continue;
+                const standing = blocksByLoserId.get(loserId) ?? [];
+                const same = standing.find((block) =>
+                    block.cause === blocking.cause && block.giverId === giverId
+                );
+                const given = {
+                    cause: blocking.cause,
+                    giverId,
+                    turnsLeft: blocking.turnsCost + (same?.turnsLeft ?? 0),
+                    eventIndex,
+                };
+                const kept = same === undefined
+                    ? [...standing, given]
+                    : standing.map((block) => block === same ? given : block);
+                assert(kept.length <= BLOCKS_STANDING_MAXIMUM, "one block a cause and a giver");
+                blocksByLoserId.set(loserId, kept);
+            }
         }
     }
     // What each event did in the turn it stands in, and the percents it read.
@@ -314,12 +387,45 @@ function isTurnLeadIn(event: BattleEvent, opener: BattleEvent, takerId: number):
     return announced.skillName === opener.skillName;
 }
 
+/**
+ * Why a turn was lost: the one block standing on its loser names the cause and the giver; failing
+ * that, the stun reduction the sentence closes on names a stun; failing that, nothing is known.
+ */
+function decodeLostTurnCause(
+    blocks: readonly TurnBlock[],
+    stunReductionPercent: number | null,
+    turns: readonly FightTurn[],
+): LostTurnCause {
+    assert(blocks.length <= BLOCKS_STANDING_MAXIMUM, "one block a cause and a giver");
+    const block = blocks.length === 1 ? blocks[0] : undefined;
+    if (block !== undefined) {
+        let givenTurnIndex: number | null = null;
+        for (let turnIndex = turns.length - 1; turnIndex >= 0; turnIndex -= 1) {
+            const turn = turns[turnIndex];
+            assert(turn !== undefined, "an index below the length reads a turn");
+            if (turn.eventsStart > block.eventIndex) continue;
+            givenTurnIndex = turnIndex;
+            break;
+        }
+        return { cause: block.cause, giverId: block.giverId, givenTurnIndex, stunReductionPercent };
+    }
+    if (stunReductionPercent !== null) {
+        return {
+            cause: LOST_CAUSE.stun,
+            giverId: null,
+            givenTurnIndex: null,
+            stunReductionPercent,
+        };
+    }
+    return { cause: null, giverId: null, givenTurnIndex: null, stunReductionPercent: null };
+}
+
 function createFightTurn(
     event: BattleEvent,
     combatantId: number,
     turnsByCombatantId: ReadonlyMap<number, number>,
     payloadIndex: number,
-    span: Readonly<{ eventIndex: number; eventsStart: number }>,
+    span: Readonly<{ eventIndex: number; eventsStart: number; lostTo: LostTurnCause | null }>,
 ): FightTurn {
     const ownTurn = turnsByCombatantId.get(combatantId) ?? 0;
     assert(ownTurn > 0, "a turn opened is a turn counted on its taker's clock");
@@ -335,7 +441,11 @@ function createFightTurn(
         payloadIndex,
         eventIndex: span.eventIndex,
         eventsStart: span.eventsStart,
+        lostTo: span.lostTo,
     };
+    if (event.kind === BATTLE_EVENT.turnLost) {
+        assert(span.lostTo !== null, "a turn lost says what it was lost to");
+    } else assert(span.lostTo === null, "and a turn taken says nothing of it");
     if (event.kind === BATTLE_EVENT.turnLost) turn.kind = TURN_KIND.lost;
     else if (event.kind === BATTLE_EVENT.skillUsed) {
         turn.kind = TURN_KIND.skill;
@@ -662,7 +772,18 @@ export function verifyFightTurns(
 ): void {
     const turnsByCombatantId = new Map<number, number>();
     let previousOpenerIndex = -1;
-    for (const turn of fightTurns.turns) {
+    for (const [turnIndex, turn] of fightTurns.turns.entries()) {
+        if (turn.kind === TURN_KIND.lost) assert(turn.lostTo !== null, "a turn lost says why");
+        else assert(turn.lostTo === null, "a turn taken was lost to nothing");
+        const givenTurnIndex = turn.lostTo?.givenTurnIndex ?? null;
+        if (givenTurnIndex !== null) {
+            assert(givenTurnIndex < turnIndex, "a key costs a turn after the one it came in");
+            assert(turn.lostTo?.cause !== null, "and a key is a cause");
+        }
+        if (turn.lostTo?.cause === null) {
+            assert(turn.lostTo.giverId === null, "nobody gave what is not known");
+            assert(turn.lostTo.stunReductionPercent === null, "and the sentence named no stun");
+        }
         assert(turn.eventsStart <= turn.eventIndex, "a turn starts no later than its opener");
         assert(turn.eventsStart > previousOpenerIndex, "turns never share an event");
         previousOpenerIndex = turn.eventIndex;

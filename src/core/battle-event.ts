@@ -176,8 +176,13 @@ export interface UnaccountedHealthEvent {
 /** A turn granted and spent on nothing, read off the game's own sentence. `develop ADR 0049`. */
 export interface TurnLostEvent {
     kind: typeof BATTLE_EVENT.turnLost;
-    /** The decoder resolves the name, and none of that sentence travels with it. */
+    /** The decoder resolves the name, and none of that sentence's words travel with it. */
     combatantId: number | null;
+    /**
+     * The stun reduction the sentence closes on, read by its shape; `null` where it closes on none.
+     * A sentence carrying it was a stun (ADR 0069).
+     */
+    stunReductionPercent: number | null;
 }
 
 /** A message left unread, carrying what it was so nothing about it is invented. */

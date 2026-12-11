@@ -53,6 +53,8 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
   mówi, kto w niej oberwał i ile, kogo uleczono, kto padł i czy tura przepadła — obrażenia na
   czerwono, leczenie na zielono, resztę dymek po najechaniu — i sama przewija się do tury wybranej
   na linii tur.
+- **Zmiana** — Utracona tura w oknie szczegółów mówi, co ją zabrało i kto to zrobił — ogłuszenie,
+  zamrożenie, klątwa albo oślepienie — a gdy walka tego nie zdradza, pisze wprost, że nie wiadomo.
 - **Zmiana** — Okno szczegółów zamyka się już tylko krzyżykiem, a nie prawym przyciskiem myszy.
 - **Zmiana** — W oknie szczegółów zakładka „Odnowienia” weszła do zakładki „Postać”, która pokazuje
   też, gdzie gra sama podała odnowienie.

@@ -45,6 +45,23 @@ export type ProcEnd = VocabularyWord<typeof PROC_END>;
 export const LEGENDARY_BONUS_SHOWING = { fired: "fired", held: "held" } as const;
 export type LegendaryBonusShowing = VocabularyWord<typeof LEGENDARY_BONUS_SHOWING>;
 
+/** What a turn is lost to, where one key standing on the one who lost it says so (ADR 0069). */
+export const LOST_CAUSE = {
+    stun: "stun",
+    freeze: "freeze",
+    curse: "curse",
+    glare: "glare",
+} as const;
+export type LostCause = VocabularyWord<typeof LOST_CAUSE>;
+
+/** A key that costs one end of its blow turns, given by the other end. */
+export interface BlockingKey {
+    readonly cause: LostCause;
+    readonly turnsCost: number;
+    /** The end that loses the turns; the blow's other end gave them. */
+    readonly end: ProcEnd;
+}
+
 /** Whose a legendary bonus is, read off the event it rides, and how it shows itself. */
 export interface LegendaryBonus {
     readonly end: ProcEnd;
@@ -147,6 +164,10 @@ const PUNCTURE_KEY = "+legbon_puncture";
 const CRITRED_KEY = "-legbon_critred";
 const FACADE_KEY = "-legbon_facade";
 const ANGUISH_KEY = "+legbon_anguish";
+/** A blow's stun, the five spellings of its kind costing two turns, and its freeze. */
+const STUN_KEY = "+stun";
+const STUN_TWICE_KEYS = ["+stun2", "+stun2-c", "+stun2-d", "+stun2-f", "+stun2-l"];
+const FREEZE_KEY = "+freeze";
 /** The reduction of healing the help scopes to the caster's opposing side. */
 export const HEALING_REDUCER_KEY = "lowheal_per-enemies";
 /** The key an announcement carries when it provokes: its value names the provoked. */
@@ -219,13 +240,9 @@ const PROC_END_BY_KEY: ReadonlyMap<string, ProcEnd> = new Map<string, ProcEnd>([
     [CRITICAL_OF_KEY, PROC_END.actor],
     ["+pierce", PROC_END.actor],
     ["-pierceb", PROC_END.target],
-    ["+stun", PROC_END.actor],
-    ["+stun2", PROC_END.actor],
-    ["+stun2-c", PROC_END.actor],
-    ["+stun2-d", PROC_END.actor],
-    ["+stun2-f", PROC_END.actor],
-    ["+stun2-l", PROC_END.actor],
-    ["+freeze", PROC_END.actor],
+    [STUN_KEY, PROC_END.actor],
+    ...STUN_TWICE_KEYS.map((key) => [key, PROC_END.actor] as const),
+    [FREEZE_KEY, PROC_END.actor],
     ["+wound", PROC_END.actor],
     ["+of_wound", PROC_END.actor],
     ["+woundpoison", PROC_END.actor],
@@ -452,6 +469,21 @@ const LEGENDARY_BONUS_BY_KEY: ReadonlyMap<string, LegendaryBonus> = new Map([
     }],
 ]);
 
+/**
+ * The keys that cost a turn, on the published help's word (article view,372, read 2026-08-09 and
+ * 2026-08-24): a stun and a freeze cost whoever was struck one, the `stun2` kind two; a curse costs
+ * whoever its holder struck, and a glare whoever struck its holder (`LEGENDARY_BONUS_BY_KEY`).
+ */
+const BLOCKING_KEY_BY_KEY: ReadonlyMap<string, BlockingKey> = new Map([
+    [STUN_KEY, { cause: LOST_CAUSE.stun, turnsCost: 1, end: PROC_END.target }],
+    ...STUN_TWICE_KEYS.map((key) =>
+        [key, { cause: LOST_CAUSE.stun, turnsCost: 2, end: PROC_END.target }] as const
+    ),
+    [FREEZE_KEY, { cause: LOST_CAUSE.freeze, turnsCost: 1, end: PROC_END.target }],
+    [CURSE_KEY, { cause: LOST_CAUSE.curse, turnsCost: 1, end: PROC_END.target }],
+    [GLARE_KEY, { cause: LOST_CAUSE.glare, turnsCost: 1, end: PROC_END.actor }],
+]);
+
 const KEY_MEANING_BY_KEY: ReadonlyMap<string, KeyMeaning> = indexKeyMeanings();
 /** Keyed by the defence an event names, which is the key with its sign taken off. */
 const DEFENCE_BY_DEFENCE: ReadonlyMap<string, Defence> = indexDefences();
@@ -474,6 +506,16 @@ export function lookupLegendaryBonus(key: string): LegendaryBonus | null {
         assert(!bonus.doesReachOtherEnd, "a held bonus names one blow of the many it acts on");
     }
     return bonus;
+}
+
+/** `null`: the key costs nobody a turn. */
+export function lookupBlockingKey(key: string): BlockingKey | null {
+    assert(key.length > 0, "a cost is asked of a key");
+    const blocking = BLOCKING_KEY_BY_KEY.get(key) ?? null;
+    if (blocking === null) return null;
+    assert(blocking.end !== PROC_END.unsettled, "a turn is lost by one end of the blow");
+    assert(blocking.turnsCost > 0, "a key here costs a turn at least");
+    return blocking;
 }
 
 /** Whether a key reaches more than one combatant, by its shape or by its meaning. */
