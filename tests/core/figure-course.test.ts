@@ -68,7 +68,7 @@ function replayRecordingCourse(path: string): WalkedRecording | null {
     const course = replayFigureCourse(
         reading.view.events,
         reading.figures.sideHealByEvent,
-        fightTurns.turns.map((turn) => turn.eventIndex),
+        fightTurns.turns.map((turn) => turn.eventsStart),
         [...reading.view.roster.byId.keys()],
     );
     return { reading, fightTurns, course };
@@ -81,7 +81,7 @@ Deno.test("a turn's totals are what tallying the events up to its end gives", ()
         const { reading, fightTurns, course } = recording;
         const events = reading.view.events;
         for (const [turnIndex] of fightTurns.turns.entries()) {
-            const eventsEnd = fightTurns.turns[turnIndex + 1]?.eventIndex ?? events.length;
+            const eventsEnd = fightTurns.turns[turnIndex + 1]?.eventsStart ?? events.length;
             const tallied = tallyFightStatistics(
                 events.slice(0, eventsEnd),
                 reading.figures.sideHealByEvent,
@@ -147,7 +147,7 @@ Deno.test("a course that is short, or leaves a figure out, is refused", () => {
     const shortened = replayFigureCourse(
         reading.view.events.slice(0, -40),
         reading.figures.sideHealByEvent,
-        fightTurns.turns.map((turn) => turn.eventIndex).filter((index) =>
+        fightTurns.turns.map((turn) => turn.eventsStart).filter((index) =>
             index < reading.view.events.length - 40
         ),
         [...reading.view.roster.byId.keys()],
@@ -156,7 +156,7 @@ Deno.test("a course that is short, or leaves a figure out, is refused", () => {
     const course = replayFigureCourse(
         reading.view.events,
         reading.figures.sideHealByEvent,
-        fightTurns.turns.map((turn) => turn.eventIndex),
+        fightTurns.turns.map((turn) => turn.eventsStart),
         [...reading.view.roster.byId.keys()],
     );
     verifyFigureCourse(course, reading.figures.statistics);
@@ -171,9 +171,8 @@ Deno.test("a course that is short, or leaves a figure out, is refused", () => {
 });
 
 Deno.test("what a turn adds to its taker's damage dealt is what the turn itself dealt", () => {
-    // 285 of Hildur's 289 turns agree, measured by `design/linia-tur/measure.ts` on 2026-12-09. In
-    // the other four, health lost inside the turn to a wound its taker laid is charged to them by
-    // the figures, and a turn counts only its blows.
+    // A wound its taker laid ticks at the start of its bearer's turn, and stands in that turn: four
+    // of Hildur's turns would otherwise be charged a tick they did not deal as a blow.
     const recording = replayRecordingCourse(HILDUR);
     assert(recording !== null, "Hildur's fight is finished");
     const { fightTurns, course } = recording;
@@ -184,5 +183,6 @@ Deno.test("what a turn adds to its taker's damage dealt is what the turn itself 
         const added = (totals[turnIndex] ?? 0) - (totals[turnIndex - 1] ?? 0);
         if (added === turn.damageDealt) agreeing += 1;
     }
-    assertStrictEquals(agreeing, 285);
+    assertStrictEquals(agreeing, fightTurns.turns.length);
+    assertStrictEquals(agreeing, 289);
 });

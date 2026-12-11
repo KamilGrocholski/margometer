@@ -8,12 +8,14 @@
 import { assert, assertEquals, assertStrictEquals, assertThrows } from "@std/assert";
 import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
+import { BATTLE_EVENT, type BattleEvent } from "#/src/core/battle-event.ts";
 import { HASTE_BIT_NAME } from "#/src/core/carried-figure.ts";
 import {
     COOLDOWN_PART,
     COOLDOWN_SOURCE,
     COOLDOWN_TURNS_MAXIMUM,
     type CooldownLane,
+    type FightTurn,
     type FightTurns,
     indexCooldownsBySkillId,
     replayFightTurns,
@@ -27,6 +29,10 @@ import { readRecordingFile, replayRecordedMaterial } from "#/tools/recorded-mate
 const HILDUR = "captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json";
 const AMAIMON = "captures/2026-09-21-luvia-grupa-vs-amaimon-Bb28FQty-0.17.0.json";
 const DUEL = "captures/2026-08-12-experimental-tancerz-vs-wojownik-1781609507010-none.json";
+const AMAIMON_LANDING = "captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json";
+const DRAUGR = "captures/2026-08-25-luvia-grupa-vs-draugr-none-none.json";
+/** Gracz 9 of the landing fight, whose poison ticks between Gracz 1's cast and his own move. */
+const LANDING_POISONED_ID = 53867;
 const TABLES = {
     cooldownsBySkillId: indexCooldownsBySkillId(FROZEN_SKILL_COOLDOWNS.skills),
     statusNames: FROZEN_STATUS_BITS.bits,
@@ -81,6 +87,121 @@ Deno.test("a turn is opened by what opened it: a skill names itself, and a lost 
             "a name a skill",
         );
     }
+});
+
+Deno.test("a turn starts with what its taker met ahead of its opener, and nothing else", () => {
+    const { reading, fightTurns } = replayRecordingTurns(AMAIMON_LANDING);
+    const events = reading.view.events;
+    const turns = fightTurns.turns;
+    // Turn 190 is Gracz 1's cast; the heal it states of the side stands ahead of it.
+    const cast = turns[189];
+    assert(cast !== undefined, "the landing fight runs past turn 190");
+    assertStrictEquals(cast.skillName, "Zdrowa atmosfera");
+    assertEquals(
+        events.slice(cast.eventsStart, cast.eventIndex).map((event) => event.kind),
+        [BATTLE_EVENT.unaccountedHealth],
+        "the share its own message states",
+    );
+    // Turn 191 is Gracz 9's, and the poison ticking on him before his move is its first event.
+    const poisoned = turns[190];
+    assert(poisoned !== undefined, "and past turn 191");
+    assertStrictEquals(poisoned.combatantId, LANDING_POISONED_ID);
+    const leadIn = events.slice(poisoned.eventsStart, poisoned.eventIndex);
+    assertStrictEquals(leadIn.length, 1, "one tick ahead of his move");
+    assert(leadIn[0]?.kind === BATTLE_EVENT.healthChange, "a change of health");
+    assertStrictEquals(leadIn[0].combatantId, LANDING_POISONED_ID, "on him");
+    assertStrictEquals(cast.eventIndex + 1, poisoned.eventsStart, "and none of the cast's");
+    for (const path of [AMAIMON_LANDING, HILDUR, AMAIMON, DUEL, DRAUGR]) {
+        const walked = replayRecordingTurns(path);
+        for (const turn of walked.fightTurns.turns) {
+            const ahead = walked.reading.view.events.slice(turn.eventsStart, turn.eventIndex);
+            const opener = walked.reading.view.events[turn.eventIndex];
+            assert(opener !== undefined, "a turn opens on an event");
+            for (const event of ahead) {
+                assert(
+                    isTakersLeadIn(event, opener, turn),
+                    `${path}: ${event.kind} is the taker's`,
+                );
+            }
+        }
+    }
+});
+
+/** The rule the walk keeps, spelled again here as the oracle it answers to. */
+function isTakersLeadIn(event: BattleEvent, opener: BattleEvent, turn: FightTurn): boolean {
+    if (!("announced" in event)) return false;
+    if (event.announced === null) {
+        if (event.kind !== BATTLE_EVENT.healthChange) return false;
+        return event.combatantId === turn.combatantId;
+    }
+    if (opener.kind !== BATTLE_EVENT.skillUsed) return false;
+    if (event.announced.actorId !== turn.combatantId) return false;
+    return event.announced.skillName === opener.skillName;
+}
+
+Deno.test("damage a skill's own message deals by name is that skill's turn's, and counted in it", () => {
+    const { reading, fightTurns } = replayRecordingTurns(HILDUR);
+    let named = 0;
+    for (const turn of fightTurns.turns) {
+        const ahead = reading.view.events.slice(turn.eventsStart, turn.eventIndex);
+        let dealt = 0;
+        for (const event of ahead) {
+            if (event.kind !== BATTLE_EVENT.damageToNamedCombatant) continue;
+            assertStrictEquals(event.actorId, turn.combatantId, "dealt by the turn's taker");
+            assertStrictEquals(turn.kind, TURN_KIND.skill, "in a turn a skill opened");
+            dealt += event.damage.amount;
+            named += 1;
+        }
+        assert(turn.damageDealt >= dealt, "and counted in what the turn dealt");
+    }
+    // Measured over this recording on 2026-12-11.
+    assertStrictEquals(named, 24);
+});
+
+Deno.test("a change of somebody else's health ahead of an opener stays in the turn before", () => {
+    // The one such change in `captures/` on 2026-12-11: a regeneration on a combatant who does
+    // not move next. A heal another's skill stated is the skill's, and moves with it.
+    const { reading, fightTurns } = replayRecordingTurns(DRAUGR);
+    const events = reading.view.events;
+    const kept = fightTurns.turns.filter((turn) => {
+        const before = events[turn.eventsStart - 1];
+        if (before?.kind !== BATTLE_EVENT.healthChange) return false;
+        return before.combatantId !== turn.combatantId;
+    });
+    assertStrictEquals(kept.length, 1, "one turn has somebody else's change right before it");
+    const [turn] = kept;
+    assert(turn !== undefined, "and it is walked");
+    assertStrictEquals(turn.eventsStart, turn.eventIndex, "which it never takes");
+    const healed = fightTurns.turns.filter((walked) =>
+        events.slice(walked.eventsStart, walked.eventIndex).some((event) =>
+            event.kind === BATTLE_EVENT.healthChange &&
+            event.combatantId !== walked.combatantId
+        )
+    );
+    assertStrictEquals(healed.length, 7, "seven heals the opener's skill stated of another");
+});
+
+Deno.test("a combatant felled by a tick ahead of their move falls in their own turn", () => {
+    const { reading } = replayRecordingTurns(AMAIMON_LANDING);
+    const tickIndex = reading.view.events.findIndex((event, eventIndex) =>
+        eventIndex > 400 &&
+        event.kind === BATTLE_EVENT.healthChange &&
+        event.combatantId === LANDING_POISONED_ID
+    );
+    const tick = reading.view.events[tickIndex];
+    assert(tick?.kind === BATTLE_EVENT.healthChange, "Gracz 9 is poisoned late in the fight");
+    const events = reading.view.events.with(tickIndex, { ...tick, healthPercent: 0 });
+    const fightTurns = replayFightTurns(
+        { ...reading.view, events },
+        reading.payloadMarks,
+        TABLES,
+    );
+    const fallen = fightTurns.deathTurnIndexByCombatantId.get(LANDING_POISONED_ID);
+    assert(fallen !== undefined, "the tick fells him");
+    const turn = fightTurns.turns[fallen];
+    assertStrictEquals(turn?.combatantId, LANDING_POISONED_ID, "in his own turn");
+    assert(turn.eventsStart <= tickIndex, "which the tick is part of");
+    assert(tickIndex < turn.eventIndex, "ahead of his move");
 });
 
 Deno.test("the walk refuses a fight that has not finished", () => {

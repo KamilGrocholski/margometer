@@ -60,6 +60,11 @@ export interface FightTurn {
     payloadIndex: number;
     /** The event that opened the turn, as its place among the fight's events. */
     eventIndex: number;
+    /**
+     * The turn's first event: its opener, or what its taker met ahead of it (`docs/reading-a-turn.md`,
+     * _What comes ahead of an opener_). The turn runs from here to the next turn's.
+     */
+    eventsStart: number;
 }
 
 /** A health percent read during a turn, kept only where it moved. */
@@ -228,23 +233,37 @@ function replayTurnList(
         turnStanding = addEventTurns(turnsByCombatantId, event, turnStanding);
         const turnTakerId = event.kind === BATTLE_EVENT.turnLost ? event.combatantId : openerId;
         if (turnTakerId !== null) {
+            const eventsStart = calculateTurnEventsStart(
+                events,
+                eventIndex,
+                turnTakerId,
+                turns.at(-1)?.eventIndex ?? -1,
+            );
             turns.push(
-                createFightTurn(event, turnTakerId, turnsByCombatantId, payloadIndex, eventIndex),
+                createFightTurn(event, turnTakerId, turnsByCombatantId, payloadIndex, {
+                    eventIndex,
+                    eventsStart,
+                }),
             );
         }
-        // What the event did in the turn standing, and the percents it read.
-        {
-            const turnIndex = turns.length - 1;
-            const turn = turns[turnIndex];
-            if (turn !== undefined) turn.damageDealt += calculateTurnDamage(event, turn);
-            for (const [combatantId, healthPercent] of lookupHealthPercents(event)) {
-                if (healthPercentByCombatantId.get(combatantId) === healthPercent) continue;
-                healthPercentByCombatantId.set(combatantId, healthPercent);
-                healthReadings.push({ turnIndex, combatantId, healthPercent });
-                if (healthPercent !== 0) continue;
-                if (deathTurnIndexByCombatantId.has(combatantId)) continue;
-                deathTurnIndexByCombatantId.set(combatantId, Math.max(0, turnIndex));
-            }
+    }
+    // What each event did in the turn it stands in, and the percents it read.
+    let turnIndex = -1;
+    for (const [eventIndex, event] of events.entries()) {
+        for (; turnIndex + 1 < turns.length; turnIndex += 1) {
+            const following = turns[turnIndex + 1];
+            assert(following !== undefined, "an index below the length reads a turn");
+            if (eventIndex < following.eventsStart) break;
+        }
+        const turn = turns[turnIndex];
+        if (turn !== undefined) turn.damageDealt += calculateTurnDamage(event, turn);
+        for (const [combatantId, healthPercent] of lookupHealthPercents(event)) {
+            if (healthPercentByCombatantId.get(combatantId) === healthPercent) continue;
+            healthPercentByCombatantId.set(combatantId, healthPercent);
+            healthReadings.push({ turnIndex, combatantId, healthPercent });
+            if (healthPercent !== 0) continue;
+            if (deathTurnIndexByCombatantId.has(combatantId)) continue;
+            deathTurnIndexByCombatantId.set(combatantId, Math.max(0, turnIndex));
         }
     }
     assert(turns.length <= events.length, "an event opens one turn at most");
@@ -255,15 +274,56 @@ function replayTurnList(
     return { turns, healthReadings, deathTurnIndexByCombatantId };
 }
 
+/**
+ * Where a turn starts: its opener, stepped back over what its taker met ahead of it, and never past
+ * the turn before.
+ */
+function calculateTurnEventsStart(
+    events: readonly BattleEvent[],
+    openerIndex: number,
+    takerId: number,
+    previousOpenerIndex: number,
+): number {
+    assert(previousOpenerIndex < openerIndex, "turns open in the events' order");
+    const opener = events[openerIndex];
+    assert(opener !== undefined, "a turn opens on an event of the fight");
+    let eventsStart = openerIndex;
+    for (; eventsStart - 1 > previousOpenerIndex; eventsStart -= 1) {
+        const ahead = events[eventsStart - 1];
+        assert(ahead !== undefined, "an index above the turn before reads an event");
+        if (!isTurnLeadIn(ahead, opener, takerId)) break;
+    }
+    assert(eventsStart <= openerIndex, "a turn starts at its opener or ahead of it");
+    assert(eventsStart > previousOpenerIndex, "and after the turn before opened");
+    return eventsStart;
+}
+
+/**
+ * True where an event ahead of an opener is its taker's: what the opener's skill announced in its
+ * own message, which the decoder stands ahead of the skill, or a change of the taker's health that
+ * no skill announced, which the game sends before their move.
+ */
+function isTurnLeadIn(event: BattleEvent, opener: BattleEvent, takerId: number): boolean {
+    const announced = "announced" in event ? event.announced : null;
+    if (announced === null) {
+        if (event.kind !== BATTLE_EVENT.healthChange) return false;
+        return event.combatantId === takerId;
+    }
+    if (opener.kind !== BATTLE_EVENT.skillUsed) return false;
+    if (announced.actorId !== takerId) return false;
+    return announced.skillName === opener.skillName;
+}
+
 function createFightTurn(
     event: BattleEvent,
     combatantId: number,
     turnsByCombatantId: ReadonlyMap<number, number>,
     payloadIndex: number,
-    eventIndex: number,
+    span: Readonly<{ eventIndex: number; eventsStart: number }>,
 ): FightTurn {
     const ownTurn = turnsByCombatantId.get(combatantId) ?? 0;
     assert(ownTurn > 0, "a turn opened is a turn counted on its taker's clock");
+    assert(span.eventsStart <= span.eventIndex, "a turn starts no later than its opener");
     const turn: FightTurn = {
         combatantId,
         ownTurn,
@@ -273,7 +333,8 @@ function createFightTurn(
         targetId: null,
         damageDealt: 0,
         payloadIndex,
-        eventIndex,
+        eventIndex: span.eventIndex,
+        eventsStart: span.eventsStart,
     };
     if (event.kind === BATTLE_EVENT.turnLost) turn.kind = TURN_KIND.lost;
     else if (event.kind === BATTLE_EVENT.skillUsed) {
@@ -600,7 +661,11 @@ export function verifyFightTurns(
     statistics: FightStatistics,
 ): void {
     const turnsByCombatantId = new Map<number, number>();
+    let previousOpenerIndex = -1;
     for (const turn of fightTurns.turns) {
+        assert(turn.eventsStart <= turn.eventIndex, "a turn starts no later than its opener");
+        assert(turn.eventsStart > previousOpenerIndex, "turns never share an event");
+        previousOpenerIndex = turn.eventIndex;
         const turnsTaken = (turnsByCombatantId.get(turn.combatantId) ?? 0) + 1;
         assert(turn.ownTurn === turnsTaken, "a combatant's turns are numbered in order");
         turnsByCombatantId.set(turn.combatantId, turnsTaken);

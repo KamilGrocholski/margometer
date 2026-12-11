@@ -849,7 +849,7 @@ export function replayDetailsWalk(
     const course = replayFigureCourse(
         view.events,
         fightState.figures.sideHealByEvent,
-        fightTurns.turns.map((turn) => turn.eventIndex),
+        fightTurns.turns.map((turn) => turn.eventsStart),
         [...view.roster.byId.keys()],
     );
     verifyFigureCourse(course, statistics);
@@ -874,7 +874,7 @@ export function replayDetailsStatistics(
     const nextTurn = turns[turnIndex + 1];
     if (nextTurn === undefined) return fightState.figures.statistics;
     const statistics = tallyFightStatistics(
-        view.events.slice(0, nextTurn.eventIndex),
+        view.events.slice(0, nextTurn.eventsStart),
         fightState.figures.sideHealByEvent,
     );
     verifyFightStatistics(statistics);

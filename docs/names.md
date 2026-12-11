@@ -1191,6 +1191,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `calculateTipPlace` — `src/ui/panel-element.ts`
 - `calculateTopShowingRow` — `src/ui/panel-element.ts`
 - `calculateTurnDamage` — `src/core/fight-turns.ts`
+- `calculateTurnEventsStart` — `src/core/fight-turns.ts`
 - `calculateTurnFigures` — `src/ui/panel-details.ts`
 - `calculateTurnVerdict` — `tools/turn-count.ts`
 - `calculateTurnsLeft` — `src/core/fight-turns.ts`
@@ -2187,6 +2188,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isFabricatedPath` — `tools/fabricated-fight.ts`
 - `isFightOver` — `tools/fabricated-fight.ts`
 - `isGuardedBody` — `tests/repository/handed-callbacks.test.ts`
+- `isHealInk` — `tests/ui/panel-details.test.ts`
 - `isHealingAnnouncerOnly` — `src/core/fight-decoder.ts`
 - `isHelperFiguresDisagreed` — `src/runtime/panel-frame.ts`
 - `isHexadecimalDigitAt` — `libs/html-text.ts`
@@ -2264,9 +2266,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isStunKey` — `tests/tools/turn-count.test.ts`
 - `isTagNameEndAt` — `libs/html-text.ts`
 - `isTagOpeningAt` — `libs/html-text.ts`
+- `isTakersLeadIn` — `tests/core/fight-turns.test.ts`
 - `isTightCharacter` — `tests/repository/browser-support.test.ts`
 - `isTooltipTargets` — `src/ports/margonem-engine-tooltip.ts`
 - `isTopLevel` — `tests/repository/name-register.test.ts`, `tests/repository/purity.test.ts`
+- `isTurnLeadIn` — `src/core/fight-turns.ts`
 - `isUndersized` — `tests/e2e/panel-targets.spec.ts`
 - `isUpperAt` — `tests/repository/names.test.ts`
 - `isUserscriptDocument` — `src/userscript-entry.ts`
@@ -5045,6 +5049,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ALPHABET` — `tests/ui/panel-palette.test.ts`
 - `ALTERNATIVE_SEPARATOR` — `tests/verb-purities.ts`
 - `AMAIMON` — `tests/core/fight-turns.test.ts`, `tests/ui/panel-details.test.ts`
+- `AMAIMON_LANDING` — `tests/core/fight-turns.test.ts`, `tests/ui/panel-details.test.ts`
 - `ANNOUNCED` — `tests/core/fight-statistics.test.ts`
 - `ANNOUNCEMENT` — in 5 files: `tests/`
 - `ANNOUNCEMENT_ELSEWHERE` — `tests/core/fight-decoder.test.ts`
@@ -5229,6 +5234,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `DOUBLE_BREATH` — `tests/core/fight-turns.test.ts`
 - `DOWN` — `tests/e2e/panel-drag.spec.ts`, `tests/e2e/panel-reload.spec.ts`
 - `DRAINED` — `tests/ui/panel-content.test.ts`
+- `DRAUGR` — `tests/core/fight-turns.test.ts`
 - `DUEL` — in 5 files: `tests/`
 - `DUET` — `tests/runtime/carried-tooltip.test.ts`
 - `ELSEWHERE` — `tests/tools/protocol-key-shape.test.ts`
@@ -5359,6 +5365,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `KEY_SEPARATOR` — `tests/tools/drill-report.test.ts`
 - `KEY_SUFFIX` — `tests/repository/browser-suite-keys.test.ts`
 - `KILLING_HIT` — `tests/core/message-grammar.test.ts`
+- `LANDING_POISONED_ID` — `tests/core/fight-turns.test.ts`
 - `LAST_RESCUED` — `tests/runtime/carried-tooltip.test.ts`
 - `LAYERED_KINDS` — `tests/repository/name-register.test.ts`
 - `LAYERS` — `tests/repository/name-register.test.ts`
@@ -5681,6 +5688,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `SIDES_ON_A_FIGHT` — `tests/e2e/panel-strips.spec.ts`
 - `SIDE_CHOICES` — `tests/ui/level-drawn.test.ts`
 - `SIDE_COUNTED` — `tests/tools/drill-report.test.ts`
+- `SIDE_HEAL_SKILL` — `tests/ui/panel-details.test.ts`
 - `SIDE_IN_THE_NAME` — `tests/core/aura-standing.test.ts`
 - `SIGNATURE_NODES` — `tests/repository/name-register.test.ts`,
   `tests/repository/name-shapes.test.ts`
@@ -5950,12 +5958,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `src/core/legendary-standing.ts`
 - `actorSegment` — `src/core/fight-decoder.ts`
 - `agreeing` — `src/core/fight-turns.ts`
+- `ahead` — `src/core/fight-turns.ts`
 - `amount` — in 4 files: `src/core/`
 - `amountByKey` — `src/core/aura-standing.ts`
 - `amountIndex` — `src/core/carried-figure.ts`
 - `amountText` — `src/core/fight-decoder.ts`
 - `amountsDescending` — `src/core/carried-figure.ts`
-- `announced` — `src/core/fight-decoder.ts`, `src/core/fight-statistics.ts`
+- `announced` — `src/core/fight-decoder.ts`, `src/core/fight-statistics.ts`,
+  `src/core/fight-turns.ts`
 - `announcedHere` — `src/core/fight-decoder.ts`
 - `announcedWound` — `src/core/fight-statistics.ts`
 - `announcementStanding` — `src/core/fight-decoder.ts`
@@ -6043,11 +6053,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `eventsAtSeatingByCombatantId` — `src/core/fight-session.ts`
 - `eventsBefore` — `src/core/fight-session.ts`
 - `eventsEnd` — `src/core/fight-statistics.ts`
+- `eventsStart` — `src/core/fight-turns.ts`
 - `existing` — `src/core/fight-statistics.ts`
 - `field` — `src/core/fight-statistics.ts`
 - `figure` — `src/core/fight-statistics.ts`
 - `figures` — `src/core/fight-statistics.ts`, `src/core/fight-turns.ts`
 - `firstUsedTurn` — `src/core/fight-turns.ts`
+- `following` — `src/core/fight-turns.ts`
 - `fraction` — `src/core/protocol-number.ts`
 - `from` — `src/core/fight-decoder.ts`
 - `gaps` — `src/core/fight-turns.ts`
@@ -6124,6 +6136,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `namedText` — `src/core/fight-decoder.ts`
 - `names` — `src/core/fight-decoder.ts`
 - `nextUsedTurn` — `src/core/fight-turns.ts`
+- `opener` — `src/core/fight-turns.ts`
 - `openerId` — `src/core/fight-statistics.ts`, `src/core/fight-turns.ts`
 - `openerIndex` — `src/core/fight-decoder.ts`
 - `options` — `src/core/fight-session.ts`
@@ -6145,6 +6158,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pointIndex` — `src/core/protocol-number.ts`
 - `preventedPart` — `src/core/fight-statistics.ts`
 - `preventedParts` — `src/core/fight-statistics.ts`
+- `previousOpenerIndex` — `src/core/fight-turns.ts`
 - `provocation` — `src/core/aura-standing.ts`
 - `provocationStandings` — `src/core/aura-standing.ts`
 - `provokedId` — `src/core/aura-standing.ts`
@@ -8030,6 +8044,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `agreed` — `tests/tools/develop-reports.test.ts`, `tests/tools/turn-count.test.ts`,
   `tests/ui/panel-content.test.ts`
 - `agreeing` — `tests/core/figure-course.test.ts`, `tests/repository/design-tokens.test.ts`
+- `ahead` — `tests/core/fight-turns.test.ts`
 - `aimed` — `tests/core/aura-standing.test.ts`, `tests/core/fight-statistics.test.ts`
 - `air` — `tests/e2e/panel-options.spec.ts`, `tests/ui/panel-look.test.ts`
 - `allowed` — `tests/e2e/panel-fixture.ts`, `tests/repository/layers.test.ts`
@@ -8109,7 +8124,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `baseline` — `tests/tools/shout-holding.test.ts`
 - `battle` — in 8 files: `tests/`
 - `bearerId` — `tests/runtime/carried-tooltip.test.ts`
-- `before` — in 24 files: `tests/`
+- `before` — in 25 files: `tests/`
 - `beforeMidnight` — `tests/ui/panel-words.test.ts`
 - `beforeTheHour` — `tests/ui/panel-words.test.ts`
 - `beforeTheYear` — `tests/ui/panel-words.test.ts`
@@ -8210,15 +8225,15 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `carries` — `tests/core/anguish-rule.test.ts`
 - `carrying` — in 5 files: `tests/`
 - `cases` — in 6 files: `tests/`
-- `cast` — in 10 files: `tests/`
+- `cast` — in 11 files: `tests/`
 - `castPast` — `tests/core/aura-standing.test.ts`
 - `caster` — `tests/core/absorption-destruction-rule.test.ts`, `tests/ui/panel-content.test.ts`
+- `casterGiven` — `tests/ui/panel-details.test.ts`
 - `casterUnknown` — `tests/core/combatant-health.test.ts`
 - `casters` — `tests/core/absorption-destruction-rule.test.ts`,
   `tests/tools/fabricated-fight.test.ts`
 - `castersSide` — `tests/tools/aura-standing.test.ts`
-- `casts` — `tests/core/aura-standing.test.ts`, `tests/core/combatant-health.test.ts`,
-  `tests/repository/type-assertions.test.ts`
+- `casts` — in 4 files: `tests/`
 - `cause` — `tests/simulation.ts`
 - `caveat` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-words.test.ts`
 - `cell` — in 8 files: `tests/`
@@ -8366,7 +8381,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `day` — `tests/tools/help-article.test.ts`
 - `deaf` — `tests/ui/helper-window.test.ts`
 - `dealer` — `tests/core/fight-statistics.test.ts`, `tests/runtime/fight-file.test.ts`
-- `dealt` — in 4 files: `tests/`
+- `dealt` — in 5 files: `tests/`
 - `dealtByKind` — `tests/core/fight-statistics.test.ts`
 - `dealtRows` — `tests/ui/panel-content.test.ts`
 - `dealtTogether` — `tests/ui/panel-content.test.ts`
@@ -8459,6 +8474,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `driver` — `tests/tools/preview-page.test.ts`
 - `dropped` — `tests/ui/view-failure.test.ts`
 - `duel` — `tests/tools/fabricated-fight.test.ts`
+- `during` — `tests/ui/panel-details.test.ts`
 - `earlier` — `tests/recorded-fights.ts`
 - `earliestSection` — `tests/repository/changelog.test.ts`
 - `early` — `tests/repository/changelog.test.ts`, `tests/ui/panel-element.test.ts`
@@ -8505,9 +8521,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/tools/recorded-material.test.ts`
 - `errorClass` — `tests/repository/throws.test.ts`
 - `escaped` — `tests/tools/preview-state.test.ts`
-- `event` — in 15 files: `tests/`
+- `event` — in 16 files: `tests/`
 - `eventIndex` — `tests/core/aura-standing.test.ts`
-- `events` — in 16 files: `tests/`
+- `events` — in 17 files: `tests/`
 - `eventsEnd` — `tests/core/figure-course.test.ts`
 - `everyTrapThrows` — `tests/runtime/margometer-runtime.test.ts`
 - `everyone` — `tests/ui/panel-content.test.ts`, `tests/ui/panel-details.test.ts`,
@@ -8531,7 +8547,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `failures` — in 10 files: `tests/`
 - `fakeElement` — `tests/fake-document.ts`
 - `faked` — `tests/fake-window.ts`
-- `fallen` — `tests/fake-window.ts`, `tests/runtime-world.ts`, `tests/ui/panel-details.test.ts`
+- `fallen` — in 4 files: `tests/`
 - `family` — `tests/tools/frozen-files.test.ts`
 - `far` — `tests/tools/help-article.test.ts`
 - `faulted` — `tests/simulation.test.ts`
@@ -8639,7 +8655,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `gaps` — `tests/core/fight-turns.test.ts`
 - `gesture` — `tests/e2e/panel-camera.ts`
 - `getShelf` — `tests/runtime/shelf-keeper.test.ts`
-- `given` — in 5 files: `tests/`
+- `given` — in 6 files: `tests/`
 - `givenFlags` — `tests/tools/panel-giving-way.test.ts`
 - `giver` — `tests/core/fight-statistics.test.ts`, `tests/ui/panel-content.test.ts`
 - `giverCount` — `tests/ui/panel-details.test.ts`
@@ -8693,7 +8709,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `heal` — `tests/core/combatant-health.test.ts`, `tests/core/last-heal-rule.test.ts`,
   `tests/core/legendary-standing.test.ts`
 - `healParts` — `tests/ui/panel-details.test.ts`
-- `healed` — in 5 files: `tests/`
+- `healed` — in 6 files: `tests/`
 - `healedIds` — `tests/ui/panel-details.test.ts`
 - `healedNames` — `tests/ui/panel-details.test.ts`
 - `healedRow` — `tests/ui/panel-details.test.ts`
@@ -8836,7 +8852,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `jumps` — `tests/ui/panel-details.test.ts`
 - `keeper` — `tests/runtime/live-fight.test.ts`, `tests/runtime/shelf-keeper.test.ts`
 - `keeping` — `tests/runtime/live-fight.test.ts`
-- `kept` — in 17 files: `tests/`
+- `kept` — in 18 files: `tests/`
 - `keptCalls` — `tests/runtime/live-fight.test.ts`
 - `keptOpenedAts` — `tests/runtime/margometer-runtime.test.ts`
 - `keptState` — `tests/runtime/shelf-keeper.test.ts`
@@ -8885,6 +8901,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `layered` — `tests/ports/margonem-engine-battle.test.ts`
 - `layers` — `tests/repository/name-register.test.ts`
 - `lead` — `tests/repository/documents.test.ts`
+- `leadIn` — `tests/core/fight-turns.test.ts`
 - `leader` — `tests/ui/view-failure.test.ts`
 - `leadingCharacter` — `tests/repository/changelog.test.ts`
 - `leaves` — `tests/ui/panel-element.test.ts`
@@ -9020,7 +9037,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `mute` — `tests/tools/capture-intake.test.ts`
 - `name` — in 44 files: `tests/`
 - `nameCell` — `tests/ui/panel-element.test.ts`
-- `named` — in 31 files: `tests/`
+- `named` — in 32 files: `tests/`
 - `nameless` — in 4 files: `tests/`
 - `names` — in 14 files: `tests/`
 - `namesRead` — `tests/repository/redacted-names.test.ts`
@@ -9120,7 +9137,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `openedClass` — `tests/e2e/panel-camera.ts`
 - `openedPart` — `tests/ui/level-drawn.test.ts`, `tests/ui/share-column.test.ts`
 - `openedShelf` — `tests/runtime/shelf.test.ts`
-- `opener` — in 10 files: `tests/`
+- `opener` — in 11 files: `tests/`
 - `openerId` — `tests/core/granted-blow-rule.test.ts`
 - `openerIndex` — `tests/style-sheet.ts`, `tests/ui/panel-look.test.ts`
 - `openerTally` — `tests/tools/turn-reading.test.ts`
@@ -9260,6 +9277,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pointedId` — `tests/ui/details-focus.test.ts`
 - `points` — in 4 files: `tests/`
 - `poisonLevel` — `tests/ui/panel-content.test.ts`
+- `poisoned` — `tests/core/fight-turns.test.ts`
 - `polish` — `tests/repository/readmes.test.ts`
 - `port` — `tests/ports/browser-console.test.ts`
 - `ports` — `tests/userscript-entry.test.ts`
@@ -9710,7 +9728,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `through` — `tests/e2e/panel-fixture.ts`
 - `throwing` — in 5 files: `tests/`
 - `thrown` — in 7 files: `tests/`
-- `tick` — `tests/core/injure-rule.test.ts`
+- `tick` — `tests/core/fight-turns.test.ts`, `tests/core/injure-rule.test.ts`
+- `tickIndex` — `tests/core/fight-turns.test.ts`
 - `ticked` — in 5 files: `tests/`
 - `ticking` — `tests/core/injure-rule.test.ts`
 - `ticks` — `tests/core/anguish-rule.test.ts`, `tests/core/injure-rule.test.ts`,
@@ -9773,7 +9792,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/ui/panel-details.test.ts`
 - `turnIndexes` — `tests/ui/panel-details.test.ts`
 - `turnStanding` — `tests/core/carried-figure.test.ts`
-- `turns` — in 7 files: `tests/`
+- `turns` — in 8 files: `tests/`
 - `turnsByCombatantId` — `tests/core/carried-figure.test.ts`, `tests/core/turn-clock.test.ts`
 - `turnsElapsed` — `tests/tools/shout-holding.test.ts`, `tests/ui/helper-window.test.ts`
 - `turnsLeft` — `tests/ui/helper-window.test.ts`
@@ -9876,8 +9895,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `waiting` — in 4 files: `tests/`
 - `walk` — in 7 files: `tests/`
 - `walkIndex` — `tests/fake-document.ts`
-- `walked` — `tests/core/figure-course.test.ts`, `tests/fake-document.ts`,
-  `tests/ui/level-drawn.test.ts`
+- `walked` — in 4 files: `tests/`
 - `walkedFile` — `tests/source-tree.ts`
 - `walks` — `tests/tools/turn-reading.test.ts`
 - `warned` — `tests/tools/preview-page.test.ts`, `tests/tools/preview-state.test.ts`
@@ -10027,7 +10045,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `end` — `src/core/fight-decoder.ts`
 - `entryHealthByCombatantId` — `src/core/combatant-health.ts`
 - `event` — in 6 files: `src/core/`
-- `eventIndex` — `src/core/aura-standing.ts`, `src/core/fight-turns.ts`
+- `eventIndex` — `src/core/aura-standing.ts`
 - `events` — in 8 files: `src/core/`
 - `eventsAtSeatingBefore` — `src/core/fight-session.ts`
 - `eventsAtSeatingByCombatantId` — `src/core/aura-standing.ts`
@@ -10068,6 +10086,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `src/core/fight-statistics.ts`
 - `namedBefore` — `src/core/fight-session.ts`
 - `nextUsedTurn` — `src/core/fight-turns.ts`
+- `opener` — `src/core/fight-turns.ts`
+- `openerIndex` — `src/core/fight-turns.ts`
 - `options` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`
 - `ordinal` — `src/core/charged-skill.ts`
 - `otherEndKey` — `src/core/fight-statistics.ts`
@@ -10077,6 +10097,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `payloadIndex` — `src/core/fight-turns.ts`
 - `percent` — `src/core/combatant-health.ts`
 - `prepared` — `src/core/fight-session.ts`
+- `previousOpenerIndex` — `src/core/fight-turns.ts`
 - `procs` — `src/core/fight-statistics.ts`
 - `raw` — `src/core/fight-statistics.ts`
 - `readerSide` — `src/core/fight-turns.ts`
@@ -10101,6 +10122,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `skillUses` — `src/core/fight-turns.ts`
 - `skills` — in 4 files: `src/core/`
 - `source` — `src/core/fight-statistics.ts`
+- `span` — `src/core/fight-turns.ts`
 - `stateBefore` — `src/core/fight-session.ts`
 - `stated` — `src/core/fight-statistics.ts`
 - `statedCooldowns` — `src/core/fight-turns.ts`
@@ -10114,6 +10136,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `stretchPart` — `src/core/fight-turns.ts`
 - `stretches` — `src/core/fight-turns.ts`
 - `tables` — `src/core/fight-decoder.ts`, `src/core/fight-session.ts`, `src/core/fight-turns.ts`
+- `takerId` — `src/core/fight-turns.ts`
 - `tallying` — `src/core/fight-statistics.ts`
 - `target` — `src/core/fight-statistics.ts`
 - `targetId` — `src/core/fight-statistics.ts`
@@ -11220,7 +11243,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `entries` — `tests/repository/event-entries.test.ts`
 - `entryNumber` — `tests/tools/panel-shots.test.ts`
 - `errorClass` — `tests/repository/throws.test.ts`
-- `event` — in 11 files: `tests/`
+- `event` — in 12 files: `tests/`
+- `eventIndex` — `tests/core/fight-turns.test.ts`
 - `events` — in 6 files: `tests/`
 - `eventsAtSeating` — `tests/core/aura-standing.test.ts`
 - `everyMilliseconds` — `tests/ports/browser-interval.test.ts`
@@ -11401,7 +11425,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `opened` — `tests/ui/panel-content.test.ts`
 - `openedAt` — in 6 files: `tests/`
 - `openedClasses` — `tests/e2e/panel-camera.ts`
-- `opener` — in 6 files: `tests/`
+- `opener` — in 7 files: `tests/`
 - `openerTally` — `tests/tools/turn-reading.test.ts`
 - `opening` — `tests/markdown-document.ts`
 - `operand` — `tests/repository/get-verb.test.ts`
@@ -11621,7 +11645,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `translate` — `tests/ui/panel-card.test.ts`
 - `tree` — `tests/repository/name-register.test.ts`
 - `trimmed` — `tests/core/aura-standing.test.ts`, `tests/repository/workflows.test.ts`
-- `turn` — `tests/core/figure-course.test.ts`, `tests/ui/details-focus.test.ts`
+- `turn` — `tests/core/fight-turns.test.ts`, `tests/core/figure-course.test.ts`,
+  `tests/ui/details-focus.test.ts`
 - `turnIndex` — `tests/ui/panel-details.test.ts`
 - `turnPart` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`
 - `turns` — `tests/core/aura-standing.test.ts`, `tests/tools/skill-table.test.ts`,
@@ -11649,6 +11674,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `vocabulary` — `tests/repository/name-register.test.ts`
 - `waiting` — `tests/runtime/panel-frame.test.ts`
 - `walk` — in 4 files: `tests/`
+- `walked` — `tests/core/fight-turns.test.ts`
 - `warned` — `tests/tools/preview-state.test.ts`
 - `warrior` — in 6 files: `tests/`
 - `warriorEntry` — `tests/ports/warrior-entries.test.ts`
@@ -11814,6 +11840,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `eventsAtSeatingByCombatantId` — `src/core/fight-session.ts`
 - `eventsEnd` — `src/core/fight-turns.ts`
 - `eventsMaximum` — `src/core/fight-session.ts`
+- `eventsStart` — `src/core/fight-turns.ts`
 - `fightOutcome` — `src/core/battle-event.ts`
 - `fired` — `src/core/protocol-key.ts`
 - `fled` — `src/core/battle-event.ts`, `src/core/protocol-key.ts`
@@ -14439,7 +14466,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/tools/preview-state.test.ts`
 - `entryIndex` — `tests/tools/preview-page.test.ts`
 - `episodes` — `tests/tools/shout-holding.test.ts`
-- `events` — in 4 files: `tests/`
+- `events` — in 5 files: `tests/`
 - `eventsAtSeatingByCombatantId` — `tests/core/aura-standing.test.ts`,
   `tests/core/carried-figure.test.ts`
 - `eventsMaximum` — `tests/core/fight-session.test.ts`
@@ -14558,7 +14585,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `healthGivenByReceiver` — `tests/ui/panel-content.test.ts`
 - `healthMaximum` — in 17 files: `tests/`
 - `healthNow` — `tests/recorded-fights.ts`
-- `healthPercent` — in 8 files: `tests/`
+- `healthPercent` — in 9 files: `tests/`
 - `healthReadings` — `tests/recorded-fights.ts`
 - `healthRestored` — `tests/core/fight-statistics.test.ts`, `tests/runtime/fight-file.test.ts`,
   `tests/ui/panel-card.test.ts`
@@ -17714,6 +17741,7 @@ suite's material.
 - `docs/adr/0065-the-log-of-turns-holds-every-turn-and-inks-what-each-took-and-gave.md`
 - `docs/adr/0066-the-details-ranking-is-entered-as-the-panel-s-and-stands-everyone-on-one-list.md`
 - `docs/adr/0067-the-suspect-mark-is-drawn-centred-in-a-square-ground-of-its-own.md`
+- `docs/adr/0068-a-turn-starts-at-the-first-event-of-its-taker-not-at-its-opener.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`

@@ -136,6 +136,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0065-the-log-of-turns-holds-every-turn-and-inks-what-each-took-and-gave.md`                  | the log of turns holds every turn, and inks what each took and gave                                                                                                  |
 | `docs/adr/0066-the-details-ranking-is-entered-as-the-panel-s-and-stands-everyone-on-one-list.md`       | the details ranking is entered as the panel's, and stands everyone on one list                                                                                       |
 | `docs/adr/0067-the-suspect-mark-is-drawn-centred-in-a-square-ground-of-its-own.md`                     | the suspect mark is drawn, centred in a square ground of its own                                                                                                     |
+| `docs/adr/0068-a-turn-starts-at-the-first-event-of-its-taker-not-at-its-opener.md`                     | a turn starts at the first event of its taker, not at its opener                                                                                                     |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |

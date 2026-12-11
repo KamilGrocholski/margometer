@@ -45,6 +45,34 @@ Four steps, and the rule is applied at the third:
 4. **The standing carries across payloads**, because the aggregate walks one flat list of events and
    a payload boundary leaves no mark on it.
 
+## What comes ahead of an opener
+
+**A turn starts before its opener where its taker's events came first.** Two kinds of event arrive
+ahead of the event that opens a turn, and both belong to that turn:
+
+- **What the opener's own message states besides the announcement.** The decoder stands a blow, the
+  health it moved, the damage dealt by name and a share of a side ahead of the announcement the
+  message carries. Sizing that share needs the percentages from before the cast
+  (`decodeMessageEvents` in `src/core/fight-decoder.ts`). Whatever the opener's skill announced is
+  that skill's, whoever it landed on. A blow glued to an earlier announcement is not, even when it
+  stands right ahead.
+- **What ticks on the taker before they move.** The game sends regeneration, poison, a wound and the
+  like on a combatant before that combatant's move, often in the payload of the move before. That
+  payload's `current` already names the combatant about to move (`docs/turns-taken.md`), not the one
+  who just moved.
+
+`calculateTurnEventsStart` in `src/core/fight-turns.ts` steps back from the opener over those events
+and stops at anything else, and never reaches the turn before. A turn still **opens** where step 3
+says, so the count is unchanged. What a turn added to the figures runs from that start to the next
+turn's start, and so does a fall. A change of somebody else's health with no skill of the opener's
+behind it stays in the turn before. Nothing in the message says it is the next taker's.
+
+Measured through `replayDetailsWalk` over the 37 finished recordings of `captures/` on 2026-12-11:
+3783 of 6826 turns start ahead of their opener, over 5076 events. Regeneration accounts for 2696 of
+those events and poison for 1019. 599 are what the opener's skill announced in its own message, 326
+of them damage dealt by name. One change of somebody else's health stands directly ahead of an
+opener and stays where it is.
+
 ## Where the standing is decided by something that is not a turn
 
 ⚠️ **An event that is nobody's action clears the standing.** `composeTurnStanding` answers a blow,

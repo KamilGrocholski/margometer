@@ -78,6 +78,9 @@ interface DetailsMaterial {
 }
 
 const AMAIMON = "captures/2026-09-21-luvia-grupa-vs-amaimon-Bb28FQty-0.17.0.json";
+/** The preview's landing fight, where a side's heal stood in the turn before its cast. */
+const AMAIMON_LANDING = "captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json";
+const SIDE_HEAL_SKILL = "Zdrowa atmosfera";
 const HILDUR = "captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json";
 const DUEL = "captures/2026-08-12-experimental-tancerz-vs-wojownik-1781609507010-none.json";
 const TABLES = {
@@ -601,6 +604,34 @@ Deno.test("a lost turn says so, and a turn that healed names whom it healed", ()
         .join(" ");
     for (const name of healedNames) {
         assertStringIncludes(healParts, `${name} +`, "the healed is named in health's ink");
+    }
+});
+
+Deno.test("a skill's heal of its side stands in its caster's turn, and none in the turn before", () => {
+    const { fight, reading, walk } = readDetailsMaterial(AMAIMON_LANDING);
+    const log = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns }).blocks[0]?.turnLog ??
+        [];
+    const given = fight.course.totalsByFigure[COURSE_FIGURE.healthGiven];
+    const casts = [...fight.fightTurns.turns.entries()].filter(([, turn]) =>
+        turn.skillName === SIDE_HEAL_SKILL
+    );
+    assertStrictEquals(casts.length, 2, "the recording casts it twice");
+    for (const [turnIndex, turn] of casts) {
+        const casterGiven = given.get(turn.combatantId);
+        assertExists(casterGiven, "the caster has a course");
+        const before = (casterGiven[turnIndex - 1] ?? 0) - (casterGiven[turnIndex - 2] ?? 0);
+        const during = (casterGiven[turnIndex] ?? 0) - (casterGiven[turnIndex - 1] ?? 0);
+        assertStrictEquals(before, 0, `#${turnIndex}: nothing given in the turn before`);
+        assert(during > 0, `#${turnIndex + 1}: the side is healed in the cast's own turn`);
+        const isHealInk = (row: (typeof log)[number] | undefined) =>
+            row?.parts.some((turnPart) => turnPart.tone === TURN_PART_TONE.heal) ?? false;
+        assert(isHealInk(log[turnIndex]), `#${turnIndex + 1}: its row inks the heal`);
+        const statistics = replayDetailsStatistics(reading, walk, turnIndex - 1);
+        assertStrictEquals(
+            statistics.byCombatantId.get(turn.combatantId)?.healthGiven ?? 0,
+            casterGiven[turnIndex - 1] ?? 0,
+            "the figures after the turn before hold none of the cast",
+        );
     }
 });
 
