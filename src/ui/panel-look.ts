@@ -289,6 +289,7 @@ export const CLASS = {
     detailsLegend: "details-legend",
     detailsNote: "details-note",
     detailsFacts: "details-facts",
+    detailsFactNote: "details-fact-note",
     detailsPress: "details-press",
     /** The cell of a list row that takes the room left, and gives way first. */
     detailsGrow: "details-grow",
@@ -317,6 +318,8 @@ export const CLASS = {
     detailsPartDamage: "details-part-damage",
     detailsPartHeal: "details-part-heal",
     detailsPartCritical: "details-part-critical",
+    detailsPartBonus: "details-part-bonus",
+    detailsPartStatus: "details-part-status",
     detailsPartDeath: "details-part-death",
     /** The card over a row of the log, telling the whole turn, and the class that shows it. */
     detailsTip: "details-tip",
@@ -484,6 +487,8 @@ export const TURN_PART_CLASSES: Readonly<Record<TurnPartTone, string>> = {
     heal: CLASS.detailsPartHeal,
     critical: CLASS.detailsPartCritical,
     death: CLASS.detailsPartDeath,
+    bonus: CLASS.detailsPartBonus,
+    status: CLASS.detailsPartStatus,
 };
 /**
  * How high a lost turn stands, against a taken one's whole band and half-row tick: low enough that
@@ -1727,6 +1732,9 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsFacts}>*>:first-child{color:${quiet};min-width:0;overflow:hidden;` +
         `text-overflow:ellipsis;white-space:nowrap;}` +
         `.${CLASS.detailsFacts} .${CLASS.detailsFigure}{flex:none;white-space:nowrap;}` +
+        // A note under a row is its own text, not a span, so it wraps rather than cuts.
+        `.${CLASS.detailsFacts}>.${CLASS.detailsFactNote}{margin-top:calc(-1 * ${half});` +
+        `color:${quiet};font-size:${tokens.fontSmallPixels}px;}` +
         `.${CLASS.detailsInspector} .${CLASS.detailsHeading}{display:block;white-space:nowrap;` +
         `overflow:hidden;text-overflow:ellipsis;}` +
         `.${CLASS.detailsSectionHidden}{display:none;}` +
@@ -1777,7 +1785,8 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsLogParts}>.${CLASS.detailsLogHidden}{display:none;}` +
         `.${CLASS.detailsPartDamage}{color:${damage};}` +
         `.${CLASS.detailsPartHeal}{color:${heal};}` +
-        `.${CLASS.detailsPartCritical}{color:${text};}` +
+        `.${CLASS.detailsPartCritical},.${CLASS.detailsPartBonus},` +
+        `.${CLASS.detailsPartStatus}{color:${text};}` +
         `.${CLASS.detailsPartDeath}{color:${text};font-weight:600;}` +
         `.${CLASS.detailsTip}{position:fixed;z-index:${LAYER.tip};display:none;box-sizing:border-box;` +
         `max-width:${tokens.inspectorWidthPixels * 2}px;padding:${small} ${wide};` +

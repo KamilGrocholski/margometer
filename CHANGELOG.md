@@ -55,6 +55,9 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
   na linii tur.
 - **Zmiana** — Utracona tura w oknie szczegółów mówi, co ją zabrało i kto to zrobił — ogłuszenie,
   zamrożenie, klątwa albo oślepienie — a gdy walka tego nie zdradza, pisze wprost, że nie wiadomo.
+- **Zmiana** — Kliknięta tura w oknie szczegółów pokazuje z boku wszystko, co się w niej stało —
+  każdy cios i z czego się składał, kto kogo uleczył i czym, który bonus legendarny zadziałał i kto
+  kogo ogłuszył, zamroził albo zranił — a wiersz dziennika liczy bonusy, ogłuszenia i rany znakami.
 - **Zmiana** — Okno szczegółów zamyka się już tylko krzyżykiem, a nie prawym przyciskiem myszy.
 - **Zmiana** — W oknie szczegółów zakładka „Odnowienia” weszła do zakładki „Postać”, która pokazuje
   też, gdzie gra sama podała odnowienie.

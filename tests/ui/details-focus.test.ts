@@ -116,6 +116,7 @@ function readDetailsFight(path: string): DetailsFight {
         statistics: reading.figures.statistics,
         fightTurns: walk.fightTurns,
         course: walk.course,
+        turnDetails: walk.turnDetails,
         statusNames: TABLES.statusNames,
         heading: "",
         ranking: null,

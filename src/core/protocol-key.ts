@@ -54,6 +54,15 @@ export const LOST_CAUSE = {
 } as const;
 export type LostCause = VocabularyWord<typeof LOST_CAUSE>;
 
+/** What a blow states it left on its target, given by its striker (ADR 0070). */
+export const GIVEN_STATUS = {
+    stun: "stun",
+    freeze: "freeze",
+    deepWound: "deep-wound",
+    injury: "injury",
+} as const;
+export type GivenStatus = VocabularyWord<typeof GIVEN_STATUS>;
+
 /** A key that costs one end of its blow turns, given by the other end. */
 export interface BlockingKey {
     readonly cause: LostCause;
@@ -168,6 +177,16 @@ const ANGUISH_KEY = "+legbon_anguish";
 const STUN_KEY = "+stun";
 const STUN_TWICE_KEYS = ["+stun2", "+stun2-c", "+stun2-d", "+stun2-f", "+stun2-l"];
 const FREEZE_KEY = "+freeze";
+/** A weapon's deep wound, off either hand, and the five a weakening names (`docs/protocol-keys.md`). */
+const DEEP_WOUND_KEYS = [
+    "+wound",
+    "+of_wound",
+    "+woundpoison",
+    "+woundfrost",
+    "+woundmagic",
+    "+of_woundpoison",
+    "+of_woundmagic",
+];
 /** The reduction of healing the help scopes to the caster's opposing side. */
 export const HEALING_REDUCER_KEY = "lowheal_per-enemies";
 /** The key an announcement carries when it provokes: its value names the provoked. */
@@ -243,13 +262,7 @@ const PROC_END_BY_KEY: ReadonlyMap<string, ProcEnd> = new Map<string, ProcEnd>([
     [STUN_KEY, PROC_END.actor],
     ...STUN_TWICE_KEYS.map((key) => [key, PROC_END.actor] as const),
     [FREEZE_KEY, PROC_END.actor],
-    ["+wound", PROC_END.actor],
-    ["+of_wound", PROC_END.actor],
-    ["+woundpoison", PROC_END.actor],
-    ["+woundfrost", PROC_END.actor],
-    ["+woundmagic", PROC_END.actor],
-    ["+of_woundpoison", PROC_END.actor],
-    ["+of_woundmagic", PROC_END.actor],
+    ...DEEP_WOUND_KEYS.map((key) => [key, PROC_END.actor] as const),
     ["+fastarrow", PROC_END.actor],
     ["+swing", PROC_END.actor],
     ["+acdmg_destroyed", PROC_END.actor],
@@ -484,6 +497,18 @@ const BLOCKING_KEY_BY_KEY: ReadonlyMap<string, BlockingKey> = new Map([
     [GLARE_KEY, { cause: LOST_CAUSE.glare, turnsCost: 1, end: PROC_END.actor }],
 ]);
 
+/**
+ * The statuses a blow names both ends of: its striker gave it and its target took it. A status a
+ * mask carries names no giver, and is not here (ADR 0070).
+ */
+const GIVEN_STATUS_BY_KEY: ReadonlyMap<string, GivenStatus> = new Map([
+    [STUN_KEY, GIVEN_STATUS.stun],
+    ...STUN_TWICE_KEYS.map((key) => [key, GIVEN_STATUS.stun] as const),
+    [FREEZE_KEY, GIVEN_STATUS.freeze],
+    ...DEEP_WOUND_KEYS.map((key) => [key, GIVEN_STATUS.deepWound] as const),
+    [WOUND_ANNOUNCEMENT_KEY, GIVEN_STATUS.injury],
+]);
+
 const KEY_MEANING_BY_KEY: ReadonlyMap<string, KeyMeaning> = indexKeyMeanings();
 /** Keyed by the defence an event names, which is the key with its sign taken off. */
 const DEFENCE_BY_DEFENCE: ReadonlyMap<string, Defence> = indexDefences();
@@ -516,6 +541,12 @@ export function lookupBlockingKey(key: string): BlockingKey | null {
     assert(blocking.end !== PROC_END.unsettled, "a turn is lost by one end of the blow");
     assert(blocking.turnsCost > 0, "a key here costs a turn at least");
     return blocking;
+}
+
+/** `null`: the key leaves nothing a blow names both ends of. */
+export function lookupGivenStatus(key: string): GivenStatus | null {
+    assert(key.length > 0, "a status is asked of a key");
+    return GIVEN_STATUS_BY_KEY.get(key) ?? null;
 }
 
 /** Whether a key reaches more than one combatant, by its shape or by its meaning. */

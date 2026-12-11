@@ -10,6 +10,8 @@ import { parseInteger } from "#/libs/number-text.ts";
 import { isOneOf, type VocabularyWord } from "#/libs/vocabulary.ts";
 import type { Combatant } from "#/src/core/combatant-roster.ts";
 import type { FightView } from "#/src/core/fight-session.ts";
+import { GIVEN_STATUS, type GivenStatus } from "#/src/core/protocol-key.ts";
+import type { TurnDetail } from "#/src/core/turn-detail.ts";
 import {
     COURSE_FIGURE,
     type CourseFigure,
@@ -68,9 +70,13 @@ import {
     DETAILS_NOTES,
     DETAILS_WORDS,
     formatCountedNoun,
+    formatDamageKind,
     formatFigure,
+    getWordsForHealthSource,
+    getWordsForLegendaryBonus,
     getWordsForNothing,
     getWordsForUnannounced,
+    GIVEN_STATUS_WORDS,
     LOST_CAUSE_WORDS,
     NEITHER_END_WORDS,
     PANEL_WORDS,
@@ -188,6 +194,8 @@ export const TURN_PART_TONE = {
     heal: "heal",
     critical: "critical",
     death: "death",
+    bonus: "bonus",
+    status: "status",
 } as const;
 export type TurnPartTone = VocabularyWord<typeof TURN_PART_TONE>;
 
@@ -365,6 +373,8 @@ export interface InspectorRow {
     figure: string;
     inspect: string | null;
     turnIndex: number | null;
+    /** What the row is made of, on a line under it, where it says more than its figure. */
+    note: string | null;
 }
 
 export interface InspectorSection {
@@ -421,6 +431,8 @@ export interface DetailsFight {
     statistics: FightStatistics;
     fightTurns: FightTurns;
     course: FigureCourse;
+    /** What each turn did, item by item, a detail a turn. */
+    turnDetails: readonly TurnDetail[];
     /** The client's name of each status, at the position that is its bit in the mask. */
     statusNames: readonly string[];
     heading: string;
@@ -478,6 +490,9 @@ const TURN_GLYPH = {
     restored: "+",
     critical: "✦",
     fall: "✕",
+    bonus: "★",
+    stun: "⊘",
+    wound: "◆",
 } as const;
 const STANDOUT_ROWS = 4;
 const TURNS_STEP_LONG = 10;
@@ -485,6 +500,8 @@ const TURNS_STEP_LONG = 10;
 const TICK_SPACINGS: readonly (readonly [number, number])[] = [[30, 5], [80, 10], [200, 20]];
 const TICK_SPACING_WIDEST = 50;
 const ROW_SEPARATOR = " · ";
+/** The statuses that cost a turn, counted under one mark; the wounds are the rest. */
+const STUN_STATUSES: readonly GivenStatus[] = [GIVEN_STATUS.stun, GIVEN_STATUS.freeze];
 const TAB_WORDS: Record<DetailsTab, string> = {
     ranking: DETAILS_WORDS.tabRanking,
     course: DETAILS_WORDS.tabCourse,
@@ -2384,6 +2401,21 @@ function presentTurnParts(
             text: `${presentWho(combatantId, TURN_GLYPH.critical)} ${formatFigure(count)}`,
         });
     }
+    // What the turn fired and left, counted whole: who did it is the card's (ADR 0070).
+    const detail = reading.fight.turnDetails[turnIndex];
+    const bonuses = detail?.bonuses.length ?? 0;
+    const statuses = detail?.statuses ?? [];
+    const stuns = statuses.filter((given) => STUN_STATUSES.includes(given.status)).length;
+    const wounds = statuses.length - stuns;
+    const marks: readonly [TurnPartTone, string, number][] = [
+        [TURN_PART_TONE.bonus, TURN_GLYPH.bonus, bonuses],
+        [TURN_PART_TONE.status, TURN_GLYPH.stun, stuns],
+        [TURN_PART_TONE.status, TURN_GLYPH.wound, wounds],
+    ];
+    for (const [tone, glyph, count] of marks) {
+        if (count === 0) continue;
+        parts.push({ tone, text: `${glyph} ${formatFigure(count)}` });
+    }
     return parts;
 }
 
@@ -2761,6 +2793,7 @@ function presentRankingSection(
             figure: added > 0 ? `${after} +${formatFigure(added)}` : after,
             inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
             turnIndex: null,
+            note: null,
         };
     });
     return {
@@ -2788,6 +2821,7 @@ function presentLifeSection(reading: Readonly<DetailsReading>): InspectorSection
             figure: said,
             inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
             turnIndex: null,
+            note: null,
         };
     });
     return { heading: `${DETAILS_WORDS.lifeAfter} #${pinned + 1}`, rows, figure: null };
@@ -2866,6 +2900,7 @@ function presentTurnInspector(
                 ownTurn: turn.ownTurn,
             }),
             turnIndex: null,
+            note: null,
         });
     }
     const cooldowns: InspectorRow[] = [];
@@ -2885,6 +2920,7 @@ function presentTurnInspector(
                 ownTurn: stretch.fromOwnTurn,
             }),
             turnIndex: null,
+            note: null,
         });
     }
     // Why the turn was lost, and the turn the key came in, which a click pins.
@@ -2901,10 +2937,13 @@ function presentTurnInspector(
                 figure,
                 inspect: null,
                 turnIndex: givenTurnIndex,
+                note: null,
             }],
             figure: null,
         });
     }
+    const card = presentTurnCard(reading, turn, turnIndex);
+    const isQuiet = card.every((section) => section.rows.length === 0);
     return composeInspector(
         DETAILS_WORDS.inspectTurn,
         `#${turnIndex + 1}${ROW_SEPARATOR}${name}`,
@@ -2914,9 +2953,11 @@ function presentTurnInspector(
             facts,
             sections: [
                 ...lostSections,
+                ...card,
                 { heading: DETAILS_WORDS.onHer, rows: onHer, figure: null },
                 { heading: DETAILS_WORDS.herCooldowns, rows: cooldowns, figure: null },
             ],
+            note: isQuiet ? DETAILS_NOTES.turnQuiet : null,
             actions: [
                 {
                     label: DETAILS_WORDS.showTrack,
@@ -2933,6 +2974,105 @@ function presentTurnInspector(
             ],
         },
     );
+}
+
+/**
+ * The whole of one turn, item by item: its blows and what each was made of, its heals with their
+ * givers, the legendary bonuses it fired and the statuses it left, and who fell (ADR 0070). Rows
+ * saying the same thing stand once, counted.
+ */
+function presentTurnCard(
+    reading: Readonly<DetailsReading>,
+    turn: Readonly<FightTurn>,
+    turnIndex: number,
+): InspectorSection[] {
+    const detail = reading.fight.turnDetails[turnIndex];
+    if (detail === undefined) return [];
+    const presentName = (combatantId: number | null) =>
+        combatantId === null
+            ? DETAILS_WORDS.nobody
+            : reading.names.get(combatantId) ?? DETAILS_WORDS.nobody;
+    // A blow by the turn's taker says only whom it struck: the heading names who struck.
+    const presentEnds = (fromId: number | null, toId: number | null) =>
+        fromId === turn.combatantId
+            ? `→ ${presentName(toId)}`
+            : `${presentName(fromId)} → ${presentName(toId)}`;
+    const blows = detail.blows.map((blow) => {
+        // An element the blow landed nothing in says nothing: the record states it at zero.
+        const parts = blow.elements.filter((landed) => landed.amount > 0).map((landed) =>
+            `${formatDamageKind(landed.element)} ${formatFigure(landed.amount)}`
+        );
+        if (blow.raw === null) parts.push(DETAILS_WORDS.besideBlow);
+        else parts.push(`${DETAILS_WORDS.rawPart} ${formatFigure(blow.raw)}`);
+        if ((blow.absorbed ?? 0) > 0) {
+            parts.push(`${DETAILS_WORDS.absorbedPart} ${formatFigure(blow.absorbed ?? 0)}`);
+        }
+        if ((blow.prevented ?? 0) > 0) {
+            parts.push(`${DETAILS_WORDS.preventedPart} ${formatFigure(blow.prevented ?? 0)}`);
+        }
+        if (blow.isCritical) parts.push(DETAILS_WORDS.criticalBlow);
+        return createCardRow(
+            presentEnds(blow.actorId, blow.targetId),
+            formatFigure(blow.amount),
+            parts.join(ROW_SEPARATOR),
+        );
+    });
+    const heals = detail.heals.map((heal) => {
+        let giver: string;
+        if (heal.giverId === null) giver = DETAILS_WORDS.healGiverUnknown;
+        else if (heal.giverId === heal.receiverId) giver = DETAILS_WORDS.healOwn;
+        else giver = `${DETAILS_WORDS.healFrom} ${presentName(heal.giverId)}`;
+        return createCardRow(
+            presentName(heal.receiverId),
+            `+${formatFigure(heal.amount)}`,
+            `${getWordsForHealthSource(heal.source)}${ROW_SEPARATOR}${giver}`,
+        );
+    });
+    const bonuses = detail.bonuses.map((firing) =>
+        createCardRow(
+            getWordsForLegendaryBonus(firing.key),
+            "",
+            firing.reachedId === null
+                ? presentName(firing.holderId)
+                : `${presentName(firing.holderId)} → ${presentName(firing.reachedId)}`,
+        )
+    );
+    const statuses = detail.statuses.map((given) =>
+        createCardRow(
+            GIVEN_STATUS_WORDS[given.status],
+            "",
+            `${presentName(given.giverId)} → ${presentName(given.receiverId)}`,
+        )
+    );
+    const fallen = lookupFallenIds(reading, turnIndex).map((combatantId) =>
+        createCardRow(presentName(combatantId), "", null)
+    );
+    return [
+        { heading: DETAILS_WORDS.blowsHeading, rows: countCardRows(blows), figure: null },
+        { heading: DETAILS_WORDS.healsHeading, rows: countCardRows(heals), figure: null },
+        { heading: DETAILS_WORDS.bonusesHeading, rows: countCardRows(bonuses), figure: null },
+        { heading: DETAILS_WORDS.statusesHeading, rows: countCardRows(statuses), figure: null },
+        { heading: DETAILS_WORDS.fallenHeading, rows: fallen, figure: null },
+    ];
+}
+
+function createCardRow(text: string, figure: string, note: string | null): InspectorRow {
+    return { text, figure, inspect: null, turnIndex: null, note };
+}
+
+/** Rows saying the same thing, once each, with how many times it was said after the first. */
+function countCardRows(rows: readonly InspectorRow[]): InspectorRow[] {
+    const countByRow = new Map<string, number>();
+    const firstByRow = new Map<string, InspectorRow>();
+    for (const row of rows) {
+        const said = `${row.text}\n${row.figure}\n${row.note ?? ""}`;
+        countByRow.set(said, (countByRow.get(said) ?? 0) + 1);
+        if (!firstByRow.has(said)) firstByRow.set(said, row);
+    }
+    return [...firstByRow].map(([said, row]) => {
+        const count = countByRow.get(said) ?? 1;
+        return count === 1 ? row : { ...row, text: `${row.text} ×${count}` };
+    });
 }
 
 /** Where one stretch of a cooldown stands at one of its user's turns. */
@@ -2983,6 +3123,7 @@ function presentPersonInspector(
             figure: formatCountedNoun(skillUses.ownTurns.length, COUNTED_NOUN_WORDS.uses),
             inspect: encodeInspected({ kind: INSPECTED.skill, skillName: skillUses.skillName }),
             turnIndex: null,
+            note: null,
         }));
     const carried: InspectorRow[] = reading.fight.fightTurns.statusLanes
         .filter((lane) => lane.combatantId === combatantId)
@@ -2992,6 +3133,7 @@ function presentPersonInspector(
                 `${DETAILS_WORDS.of} ${lane.marks.length}`,
             inspect: null,
             turnIndex: null,
+            note: null,
         }));
     return composeInspector(
         DETAILS_WORDS.inspectPerson,
@@ -3032,6 +3174,7 @@ function presentSkillInspector(
             figure: formatCountedNoun(uses?.ownTurns.length ?? 0, COUNTED_NOUN_WORDS.uses),
             inspect: encodeInspected({ kind: INSPECTED.person, combatantId: user.id }),
             turnIndex: null,
+            note: null,
         };
     });
     const unused: InspectorRow[] = lookupSkillNonUsers(reading, users).map((combatant) => ({
@@ -3039,6 +3182,7 @@ function presentSkillInspector(
         figure: DETAILS_WORDS.notUsed,
         inspect: encodeInspected({ kind: INSPECTED.person, combatantId: combatant.id }),
         turnIndex: null,
+        note: null,
     }));
     return composeInspector(
         DETAILS_WORDS.inspectSkill,
@@ -3149,6 +3293,7 @@ function presentCooldownInspector(
         figure: `#${turnIndex + 1}`,
         inspect: null,
         turnIndex,
+        note: null,
     }));
     let note: string | null = null;
     if (stretch?.part === COOLDOWN_PART.early) note = DETAILS_NOTES.earlyUse;

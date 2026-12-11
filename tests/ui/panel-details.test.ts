@@ -68,6 +68,7 @@ import {
     DETAILS_WORDS,
     formatFigure,
     getWordsForNothing,
+    GIVEN_STATUS_WORDS,
     LOST_CAUSE_WORDS,
 } from "#/src/ui/panel-words.ts";
 import { readRecordingFile, replayRecordedMaterial } from "#/tools/recorded-material.ts";
@@ -82,6 +83,8 @@ const AMAIMON = "captures/2026-09-21-luvia-grupa-vs-amaimon-Bb28FQty-0.17.0.json
 /** The preview's landing fight, where a side's heal stood in the turn before its cast. */
 const AMAIMON_LANDING = "captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json";
 const SIDE_HEAL_SKILL = "Zdrowa atmosfera";
+/** The one recording a turn of which repeats an item: two blows alike in its 226th. */
+const DRAUGR = "captures/2026-08-26-luvia-grupa-vs-draugr-53XkBRxF-0.8.1.json";
 const HILDUR = "captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json";
 const DUEL = "captures/2026-08-12-experimental-tancerz-vs-wojownik-1781609507010-none.json";
 const TABLES = {
@@ -138,6 +141,7 @@ function readDetailsMaterial(path: string): DetailsMaterial {
         statistics: reading.figures.statistics,
         fightTurns: walk.fightTurns,
         course: walk.course,
+        turnDetails: walk.turnDetails,
         statusNames: TABLES.statusNames,
         heading: "",
         ranking: null,
@@ -623,6 +627,102 @@ Deno.test("a lost turn names its cause and giver, the cause alone, or that neith
         "a turn taken says nothing of a loss",
     );
 });
+
+Deno.test("a turn's inspector states the whole turn, as the design round drew Amaimon's 292nd", () => {
+    const fight = readDetailsFight(AMAIMON);
+    const turnIndex = 291;
+    const amaimon = fight.view.roster.byId.get(fight.fightTurns.turns[turnIndex]?.combatantId ?? 0);
+    const struck = fight.view.roster.byId.get(
+        fight.turnDetails[turnIndex]?.blows[0]?.targetId ?? 0,
+    );
+    assertExists(amaimon, "the turn is somebody's");
+    assertExists(struck, "and strikes somebody");
+    const inspector = presentDetails(fight, { ...OPENED, turnIndex }).inspector;
+    const card = inspector.sections.slice(0, 5).map((section) => ({
+        heading: section.heading,
+        rows: section.rows.map((row) => [row.text, row.figure, row.note]),
+    }));
+    assertEquals(card, [
+        {
+            heading: DETAILS_WORDS.blowsHeading,
+            rows: [[
+                `→ ${struck.name}`,
+                formatFigure(2623),
+                `fizyczne ${formatFigure(555)} · zimno ${formatFigure(2068)} · ` +
+                `${DETAILS_WORDS.rawPart} ${formatFigure(3914)}`,
+            ]],
+        },
+        {
+            heading: DETAILS_WORDS.healsHeading,
+            rows: [[
+                amaimon.name,
+                `+${formatFigure(400)}`,
+                `przywracanie życia · ${DETAILS_WORDS.healOwn}`,
+            ]],
+        },
+        {
+            heading: DETAILS_WORDS.bonusesHeading,
+            rows: [["Oślepienie", "", `${struck.name} → ${amaimon.name}`]],
+        },
+        {
+            heading: DETAILS_WORDS.statusesHeading,
+            rows: [[GIVEN_STATUS_WORDS.stun, "", `${amaimon.name} → ${struck.name}`]],
+        },
+        { heading: DETAILS_WORDS.fallenHeading, rows: [] },
+    ]);
+    assertStrictEquals(inspector.note, null, "a turn with items says no more");
+    const log = presentDetails(fight, { ...OPENED, tab: DETAILS_TAB.turns }).blocks[0]?.turnLog ??
+        [];
+    const parts = log.find((row) => row.turnIndex === turnIndex)?.parts.map((said) => said.text);
+    assertExists(parts, "the turn has its row");
+    assertArrayIncludes(parts, ["★ 1", "⊘ 1"], "and the row counts the bonus and the stun");
+    assert(!parts.some((text) => text.startsWith("◆")), "and no wound it did not leave");
+});
+
+Deno.test("a turn's inspector counts every item once, and says so where a turn has none", () => {
+    const headings = [
+        DETAILS_WORDS.blowsHeading,
+        DETAILS_WORDS.healsHeading,
+        DETAILS_WORDS.bonusesHeading,
+        DETAILS_WORDS.statusesHeading,
+    ];
+    const verdicts = { counted: 0, quiet: 0 };
+    for (const [turnIndex, detail, fight] of readCardedTurns([AMAIMON, HILDUR, DUEL, DRAUGR])) {
+        const inspector = presentDetails(fight, { ...OPENED, turnIndex }).inspector;
+        const items = [detail.blows, detail.heals, detail.bonuses, detail.statuses];
+        for (const [index, heading] of headings.entries()) {
+            const rows = inspector.sections.find((section) => section.heading === heading)?.rows ??
+                [];
+            const said = rows.reduce((total, row) => {
+                const times = row.text.lastIndexOf(" ×");
+                if (times === -1) return total + 1;
+                verdicts.counted += 1;
+                return total + Number(row.text.slice(times + 2));
+            }, 0);
+            assertStrictEquals(said, items[index]?.length, `#${turnIndex + 1}: ${heading}`);
+        }
+        const isEmpty = items.every((listed) => listed.length === 0);
+        const fell = fight.fightTurns.deathTurnIndexByCombatantId;
+        const hasFallen = [...fell.values()].includes(turnIndex);
+        const isQuiet = isEmpty ? !hasFallen : false;
+        assertStrictEquals(
+            inspector.note,
+            isQuiet ? DETAILS_NOTES.turnQuiet : null,
+            `#${turnIndex + 1}: quiet`,
+        );
+        if (isQuiet) verdicts.quiet += 1;
+    }
+    // Over `captures/` on 2026-12-11 one turn repeats an item, a blow in the Draugr's 226th.
+    assertStrictEquals(verdicts.counted, 1, "the recordings repeat one item within a turn");
+    assert(verdicts.quiet > 0, "and holds a turn with nothing in it");
+});
+
+function readCardedTurns(paths: readonly string[]) {
+    return paths.flatMap((path) => {
+        const fight = readDetailsFight(path);
+        return fight.turnDetails.map((detail, turnIndex) => [turnIndex, detail, fight] as const);
+    });
+}
 
 Deno.test("a lost turn says so, and a turn that healed names whom it healed", () => {
     const fight = readDetailsFight(AMAIMON);

@@ -138,6 +138,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0067-the-suspect-mark-is-drawn-centred-in-a-square-ground-of-its-own.md`                        | the suspect mark is drawn, centred in a square ground of its own                                                                                                     |
 | `docs/adr/0068-a-turn-starts-at-the-first-event-of-its-taker-not-at-its-opener.md`                        | a turn starts at the first event of its taker, not at its opener                                                                                                     |
 | `docs/adr/0069-a-lost-turn-is-charged-to-the-one-key-standing-then-to-the-game-s-stun-then-to-nothing.md` | a lost turn is charged to the one key standing, then to the game's stun, then to nothing                                                                             |
+| `docs/adr/0070-a-turn-s-inspector-states-the-whole-turn-item-by-item-with-its-givers.md`                  | a turn's inspector states the whole turn, item by item, with its givers                                                                                              |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |
@@ -190,6 +191,7 @@ the map only when a file comes or goes (ADR 0010).
 | `src/core/protocol-key.ts`       | what a protocol key means: the one owner of it                                                               |
 | `src/core/protocol-number.ts`    | the numbers the protocol states, in the shapes it states them in                                             |
 | `src/core/turn-clock.ts`         | whose turn an event opens, the one clock every figure and status counts turns on                             |
+| `src/core/turn-detail.ts`        | what each turn did, item by item: its blows, heals, legendary bonuses and the statuses it left               |
 
 | Path                                      | For                                                                                        |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------ |

@@ -617,6 +617,19 @@ asserted equal to them after the last (ADR 0061). The marks are taken while the 
 kept fight (`replayFightPayloads`), so a live fight has none and nothing here runs on the game's
 stack. The bounds are asserted, as tallying's are.
 
+```ts
+export function replayTurnDetails(
+    events: readonly BattleEvent[],
+    sideHealByEvent: ReadonlyMap<BattleEvent, SideHeal>,
+    turns: readonly FightTurn[],
+): TurnDetail[];
+/** The items add up to the figures: heals, critical blows, bonuses fired (assertions only). */
+export function verifyTurnDetails(…): void;
+```
+
+Each turn item by item, off its own events and through the same tallies: its blows, its heals with
+their givers, the legendary bonuses it fired, and the statuses a blow names both ends of (ADR 0070).
+
 ## 7. The game's edge
 
 ```ts
@@ -1078,7 +1091,7 @@ listener ─ reads a PanelIntent off data-* (isOneOf; unknown → GestureDropped
 1. replayAuraStandings → presentTooltipRows → tooltip.writeRows → a failure → a "region" defect
 2. replayAuraStandings → presentHelper → renderHelper → undrawn → "region" defects
 3. a details window open → replayDetailsWalk (replayFightTurns → verifyFightTurns →
-   replayFigureCourse → verifyFigureCourse), once for each kept fight (ADR 0061) → presentDetails →
+   replayFigureCourse → verifyFigureCourse → replayTurnDetails → verifyTurnDetails), once for each kept fight (ADR 0061) → presentDetails →
    renderDetails, again only where the choice or the kept fight changed; a broken invariant → a
    "reading" defect and the window saying it could not be read
 4. the ledger as it stands → the panel's defects, drawn this frame

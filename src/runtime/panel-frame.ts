@@ -29,6 +29,7 @@ import {
     replayFightTurns,
     verifyFightTurns,
 } from "#/src/core/fight-turns.ts";
+import { replayTurnDetails, type TurnDetail, verifyTurnDetails } from "#/src/core/turn-detail.ts";
 import type { MargonemEngineTooltipPort } from "#/src/ports/margonem-engine-tooltip.ts";
 import type { FightPlace } from "#/src/ports/fight-place.ts";
 import type { BrowserClock } from "#/src/ports/browser-time.ts";
@@ -195,6 +196,7 @@ export interface DetailsWalk {
     fightState: Readonly<KeptFightState>;
     fightTurns: FightTurns;
     course: FigureCourse;
+    turnDetails: readonly TurnDetail[];
 }
 
 interface LiveRow {
@@ -413,6 +415,7 @@ function presentDetailsForFrame(
         statistics: fightState.figures.statistics,
         fightTurns: walk.fightTurns,
         course: walk.course,
+        turnDetails: walk.turnDetails,
         statusNames: parts.detailsTables.statusNames,
         heading,
         ranking,
@@ -853,7 +856,10 @@ export function replayDetailsWalk(
         [...view.roster.byId.keys()],
     );
     verifyFigureCourse(course, statistics);
-    return { fightState, fightTurns, course };
+    const sideHealByEvent = fightState.figures.sideHealByEvent;
+    const turnDetails = replayTurnDetails(view.events, sideHealByEvent, fightTurns.turns);
+    verifyTurnDetails(turnDetails, view.events, sideHealByEvent, fightTurns.turns);
+    return { fightState, fightTurns, course, turnDetails };
 }
 
 /**

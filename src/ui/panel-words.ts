@@ -17,7 +17,7 @@ import type { PanelMetric, PanelNoun, PanelSideChoice } from "./panel-screen.ts"
 import type { HelperAbsence, StandingTurnState } from "./panel-helper.ts";
 import type { ChargedSkillState } from "#/src/core/charged-skill.ts";
 import { HASTE_BIT_NAME, SLOW_BIT_NAME } from "#/src/core/carried-figure.ts";
-import type { LostCause } from "#/src/core/protocol-key.ts";
+import { GIVEN_STATUS, type GivenStatus, type LostCause } from "#/src/core/protocol-key.ts";
 import { HOLYTOUCH_HEALS_STATED } from "#/src/core/legendary-standing.ts";
 import { HOLYTOUCH_DECLARATION_KEY, LASTHEAL_KEY } from "#/src/core/protocol-key.ts";
 import { KIND_ELEMENTS_SEPARATOR } from "#/src/core/fight-statistics.ts";
@@ -748,6 +748,19 @@ export const DETAILS_WORDS = {
     giverUnknown: "sprawca nie wiadomo",
     causeUnknown: "powód nie wiadomo",
     givenInTurn: "z tury",
+    blowsHeading: "Ciosy",
+    healsHeading: "Leczenie",
+    bonusesHeading: "Bonusy legendarne",
+    statusesHeading: "Stany zadane",
+    fallenHeading: "Padli",
+    criticalBlow: "krytyk",
+    absorbedPart: "wchłonięte",
+    preventedPart: "zablokowane",
+    rawPart: "przed redukcją",
+    besideBlow: "obok ciosu",
+    healOwn: "własne",
+    healFrom: "od",
+    healGiverUnknown: "nie wiadomo od kogo",
     figuresHeading: "Walka w liczbach",
     figuresSub: "każda liczba to postać albo jej tury",
     combatants: "Postaci",
@@ -784,7 +797,8 @@ export const DETAILS_WORDS = {
     turnsSub: "kreska to tura w kolorze profesji tej, która ją otworzyła",
     logHeading: "Dziennik",
     logSub: "każda tura walki: Σ zadane, − otrzymane, ✚ leczenie oddane, + otrzymane, " +
-        "✦ krytyki, ✕ zgon; najechanie pokazuje całą turę, klik ją przypina",
+        "✦ krytyki, ✕ zgon, ★ bonusy legendarne, ⊘ ogłuszenia i zamrożenia, ◆ rany; " +
+        "najechanie pokazuje całą turę, klik ją przypina",
     more: "więcej",
     first: "⇤ Początek",
     last: "Koniec ⇥",
@@ -882,6 +896,14 @@ export const DETAILS_WORDS = {
 } as const;
 
 /** What a turn was lost to, where one key says so or the game's sentence names a stun (ADR 0069). */
+/** The status a blow left, by what its key names (ADR 0070). */
+export const GIVEN_STATUS_WORDS: Record<GivenStatus, string> = {
+    [GIVEN_STATUS.stun]: "ogłuszenie",
+    [GIVEN_STATUS.freeze]: "zamrożenie",
+    [GIVEN_STATUS.deepWound]: "głęboka rana",
+    [GIVEN_STATUS.injury]: "zranienie",
+};
+
 export const LOST_CAUSE_WORDS: Record<LostCause, string> = {
     stun: "ogłuszenie",
     freeze: "zamrożenie",
@@ -894,6 +916,7 @@ export const DETAILS_NOTES = {
     unread: "Tej walki nie da się już odczytać.",
     notOver: "Ta walka jeszcze trwa: szczegóły pokażą się, gdy się skończy.",
     pickHint: "Kliknij turę, pas, romb albo wiersz, a tu pojawi się wszystko, co o nim wiadomo.",
+    turnQuiet: "Ta tura nie ma ciosu, leczenia, bonusu ani stanu.",
     auras: "Aura nie dostaje pasa na noszących, bo jej długość liczy się w turach rzucającej.",
     computedTrack: "To nie twoja postać, więc tor jest wyliczony z tabeli gry i z jej użyć.",
     statedTrack: "To twoja postać: gdzie gra podała odnowienie, tor bierze je od gry.",

@@ -289,6 +289,26 @@ test("a lost turn says what it was lost to, and the inspector pins the turn the 
     await panel.expectHonest("a lost turn, and the turn its key came in");
 });
 
+test("a turn's inspector states its blows, each with what it was made of under it", async ({ panel }) => {
+    await openDetails(panel);
+    await panel.at(`${WINDOW} [data-details-tab="turns"]`).click();
+    const taken = panel.at(`${WINDOW} .details-log-row:not(.details-log-lost)`);
+    await taken.nth(2).click();
+    const notes = panel.at(`${INSPECTOR} .details-facts > .details-fact-note`);
+    await expect(notes.first(), "a blow's note stands under its row").toBeVisible();
+    const noteBox = await notes.first().boundingBox();
+    const rowBox = await notes.first().locator("xpath=preceding-sibling::*[1]").boundingBox();
+    expect(noteBox, "the note is drawn").not.toBeNull();
+    expect(rowBox, "and so is its row").not.toBeNull();
+    expect(noteBox?.y ?? 0, "under it, not beside it").toBeGreaterThanOrEqual(
+        (rowBox?.y ?? 0) + (rowBox?.height ?? 0) - 1,
+    );
+    const parts = await panel.at(`${WINDOW} .details-log-parts`).allTextContents();
+    expect(parts.some((said) => said.includes("★") || said.includes("⊘")), "a row counts marks")
+        .toBe(true);
+    await panel.expectHonest("a turn's whole card in the inspector");
+});
+
 test("the window closes on its control, and not on the other button inside it", async ({ panel }) => {
     await openDetails(panel);
     await panel.at(TURN_COLUMN).nth(3).click({ force: true });

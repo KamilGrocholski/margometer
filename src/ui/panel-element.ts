@@ -1698,6 +1698,7 @@ function renderDetailsBody(
             figure: said,
             inspect: null,
             turnIndex: null,
+            note: null,
         }));
         if (facts.length > 0) element.append(renderDetailsFacts(document, facts, register));
         for (const section of inspector.sections) {
@@ -2109,6 +2110,8 @@ function renderDetailsFacts(
         const personId = lookupInspectedPerson(row.inspect);
         if (personId !== null) addFocusElement(register.rowsByPerson, personId, pair);
         element.append(pair);
+        if (row.note === null) continue;
+        element.append(renderText(document, "div", CLASS.detailsFactNote, row.note));
     }
     return element;
 }
