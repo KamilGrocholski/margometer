@@ -17,18 +17,36 @@
 
 
 ## In Progress
+- [ ] Chore: Find a better way to release - command instead of skill or command first then skill.
 - [ ] Data: !!!IMPORTANT!!! Get more combat data — higher levels, more enemies, and 10vs10 player vs. player fights (I really need this for further development, now I only know 1-93lvl)
-- [ ] Feat: Add fight action history per character, per team, per selection, and global.
-- [ ] Feat: Add turn by turn analyzer - a separate panel
-- [ ] Feat: Add cooldowns tracker for each player - a window on hover
 
 ## Up Next
+- [ ] Feat: Maybe add another settings just for details?
 - [ ] Refactor: Is the Intent an ok way? Reading an intent might be complicated later.
 - [ ] Fix: A click on a row in `Pomocnik` selects its text
 - [ ] Check: Do a manual audit
 - [ ] Plan: Mobile version???
 
 ## Done
+- [x] Fix: Not all legends (key to symbol) are listed/explained
+- [x] Fix: Legends (key to symbol) SHOULD be visible without scrolling
+- [x] Fix: Include 'Nieznany sprawca', 'Nieznany cel' etc. in details
+- [x] Legendary bonuses and statuses (freeze, stun, …) as a view of their own:
+    how many fired, filterable by kind, by whom they were given and on whom
+    they landed, per combatant, per side and per fight.
+- [x] More detail per turn, on the row of the log of turns and on its card:
+    where each heal came from, what each blow was made of, which legendary
+    bonuses fired in that turn (whose, on whom, which — a very critical blow
+    included), and statuses given or taken. A row carries a short summary at
+    its right edge, and the card carries the rest.
+- [x] A turn lost says why, and whom it was lost to, where the log states it
+    outright or the turn can be worked out from what it does state. Where it
+    cannot, the row says it is not known, and gives no guess.
+- [x] Fix: Weird rectangle behind warning/error/info icons. Adjust x and y position of the icon relative to it's rectangle
+- [x] Feat: Add fight details with turnline (timeline but for turns).
+- [x] Feat: Add fight action history per character, per team, per selection, and global.
+- [x] Feat: Add turn by turn analyzer - a separate panel
+- [x] Feat: Add cooldowns tracker for each player - a window on hover
 - [x] Dev: Create an easier way to install dev version - maybe use dev preview and from there? Use suffix with date as it's name.
 - [x] Feat: (Shelf) use colors to inform user about a fight's outcome, tell more on hover - the ranking view SHOULD still show text
 - [x] Feat: Character tooltip rows are written like the game's own - "Dotyk anioła: 1/3", provocation shows "(2 tury)"
