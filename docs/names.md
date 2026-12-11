@@ -2097,6 +2097,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeStyleSheet` — `src/ui/panel-look.ts`
 - `composeStyleSheetForTokens` — `src/ui/panel-look.ts`
 - `composeSubstitutionOrder` — `tools/capture-intake.ts`
+- `composeSuspectMarkRule` — `src/ui/panel-look.ts`
 - `composeSuspicionsOfReading` — `src/runtime/panel-frame.ts`
 - `composeSwap` — `tests/ui/card-window.test.ts`
 - `composeTall` — `tests/ui/card-window.test.ts`
@@ -4555,6 +4556,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `STYLE_ATTRIBUTE` — `src/ui/panel-document.ts`
 - `SURFACE` — `src/ui/panel-look.ts`
 - `SUSPECT_MARK` — `src/ui/panel-words.ts`
+- `SUSPECT_MARK_DRAWING` — `src/ui/panel-look.ts`
+- `SUSPECT_MARK_INSET_PIXELS` — `src/ui/panel-look.ts`
 - `SUSPICIONS_MAXIMUM` — `src/ui/panel-content.ts`
 - `TABLE_CELL_WIDTH_LETTERS` — `src/ui/panel-look.ts`
 - `TAB_WORDS` — `src/ui/panel-details.ts`
@@ -6791,7 +6794,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `down` — `src/ui/panel-look.ts`
 - `dragOptions` — `src/ui/panel-element.ts`
 - `drawing` — `src/ui/panel-element.ts`
-- `drawn` — `src/ui/panel-element.ts`
+- `drawn` — `src/ui/panel-element.ts`, `src/ui/panel-look.ts`
 - `drawnCard` — `src/ui/panel-element.ts`
 - `drawnGroup` — `src/ui/panel-element.ts`
 - `drawnLine` — `src/ui/panel-element.ts`
@@ -9759,6 +9762,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `travel` — `tests/ui/panel-element.test.ts`
 - `travelled` — `tests/core/absorption-destruction-rule.test.ts`
 - `tree` — `tests/repository/name-register.test.ts`
+- `triangle` — `tests/ui/panel-look.test.ts`
 - `tried` — in 6 files: `tests/`
 - `trimmed` — `tests/core/aura-standing.test.ts`, `tests/repository/comment-share.test.ts`,
   `tests/ui/panel-words.test.ts`
@@ -17709,6 +17713,7 @@ suite's material.
 - `docs/adr/0064-a-person-s-cooldowns-stand-on-their-own-tab-which-no-other-repeats.md`
 - `docs/adr/0065-the-log-of-turns-holds-every-turn-and-inks-what-each-took-and-gave.md`
 - `docs/adr/0066-the-details-ranking-is-entered-as-the-panel-s-and-stands-everyone-on-one-list.md`
+- `docs/adr/0067-the-suspect-mark-is-drawn-centred-in-a-square-ground-of-its-own.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`

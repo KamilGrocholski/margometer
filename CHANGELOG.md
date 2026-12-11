@@ -56,6 +56,8 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 - **Zmiana** — Okno szczegółów zamyka się już tylko krzyżykiem, a nie prawym przyciskiem myszy.
 - **Zmiana** — W oknie szczegółów zakładka „Odnowienia” weszła do zakładki „Postać”, która pokazuje
   też, gdzie gra sama podała odnowienie.
+- **Poprawka** — Znak ostrzeżenia przed nazwą w rankingu stoi na środku swojego kwadratowego tła, a
+  nie przy jego lewej krawędzi.
 
 ## [0.25.0] — 2026-12-08
 

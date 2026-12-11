@@ -581,6 +581,17 @@ const PIN_STAR_PATH = "M5 0.93L6.01 4.04H9.28L6.63 5.96L7.65 9.07L5 7.15L2.35 9.
 /** The air between the pin's star and its row's edge, above and below. */
 const PIN_INSET_PIXELS = 6;
 /**
+ * The suspect mark's triangle on the ten-unit square, its frame about the middle, and the `!`
+ * standing in it. Drawn rather than spelled: a face's `⚠` stood two pixels left of its ground's
+ * middle, with the trailing space and the padding inside the ground, in Chrome 154 on 2026-12-11
+ * at every step (ADR 0067).
+ */
+const SUSPECT_MARK_DRAWING = "<path stroke-width='1' stroke-linejoin='round' " +
+    "d='M5 1.2L9.3 8.8H0.7Z'/>" +
+    "<path stroke-width='1.1' stroke-linecap='round' d='M5 3.9V6.1M5 7.55V7.6'/>";
+/** The air between the suspect mark's triangle and its ground's edge, on every side. */
+const SUSPECT_MARK_INSET_PIXELS = 1;
+/**
  * The corner a window is sized by, drawn inside the window's own corner. Inside, because a box
  * standing past the window is overflow the window then reports, measured in Chrome 154 on
  * 2026-09-28; and at twelve it covers the air under the sides' figures at the panel's foot, and in
@@ -1193,9 +1204,7 @@ function composeRowRules(tokens: TypeTokens): string {
         // taking width from it every row would be the cost develop ADR 0023 refused. This one is
         // drawn on the rows a suspicion reaches: none of the 1,348 ranking rows the 37
         // recordings of `captures/` draw on the four screens, measured on 2026-10-06.
-        `.${CLASS.rowSuspect}{position:relative;color:var(${VARIABLE_PREFIX}suspect);flex:none;` +
-        `padding-right:var(${VARIABLE_PREFIX}small);background:var(${VARIABLE_PREFIX}track);` +
-        `border-radius:var(${VARIABLE_PREFIX}radius-small);}` +
+        composeSuspectMarkRule(tokens) +
         // Beside the suspect mark and under the same argument: it reaches the row closing a damage
         // section and no other. A mark on every row was measured and refused: `DESIGN.md`
         // has the share, `develop ADR 0089` the decision. The ring is drawn once for both places
@@ -1251,6 +1260,24 @@ function composeRowRules(tokens: TypeTokens): string {
         `-45deg,var(${VARIABLE_PREFIX}mask) 0 ${MASK_STRIPE_PIXELS}px,` +
         `transparent ${MASK_STRIPE_PIXELS}px ${2 * MASK_STRIPE_PIXELS}px);}` +
         `.${CLASS.row}.${CLASS.rowApart} .${CLASS.barCap}{opacity:0.7;}`;
+}
+
+/**
+ * The suspect mark: a square as large as the caveat ring, so the two stand alike, with the triangle
+ * centred in it as a mask over the mark's own ink. Its ground is the box itself, and the air after
+ * it a margin, so nothing but the triangle stands on the ground. The `⚠` stays the element's text at
+ * no size, for whoever copies the row.
+ */
+function composeSuspectMarkRule(tokens: TypeTokens): string {
+    const drawn = tokens.markSizePixels - 2 * SUSPECT_MARK_INSET_PIXELS;
+    return `.${CLASS.rowSuspect}{position:relative;color:var(${VARIABLE_PREFIX}suspect);flex:none;` +
+        `margin-right:var(${VARIABLE_PREFIX}small);background:var(${VARIABLE_PREFIX}track);` +
+        `border-radius:var(${VARIABLE_PREFIX}radius-small);` +
+        `box-sizing:border-box;display:inline-flex;align-self:center;` +
+        `align-items:center;justify-content:center;font-size:0;` +
+        `width:${tokens.markSizePixels}px;height:${tokens.markSizePixels}px;}` +
+        `.${CLASS.rowSuspect}::before{content:"";flex:none;width:${drawn}px;height:${drawn}px;` +
+        `background:currentColor;${composeMaskImage("fill='none'", SUSPECT_MARK_DRAWING)}}`;
 }
 
 /**

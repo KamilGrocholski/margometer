@@ -323,16 +323,20 @@ on 2026-09-15, on `develop`'s 11px panel (`fa1dcce`) — a 10px ring and the air
 rather than reasoned about: what every row wearing it takes off a level's longest skill name is
 `tests/e2e/panel-marks.spec.ts`'s to say. **develop ADR 0089.**
 
-**And it is the one mark this panel draws rather than spells**: no font can be relied on for the
-codepoint `ⓘ`, which comes to a vertical sliver beside a figure. The measurement stands beside the
-rule in `src/ui/panel-look.ts`, and the sweep it was taken over in **develop ADR 0092**. A ring with
-a border is a circle wherever the panel is opened, which a codepoint is not. ⚠️ The **cell** keeps
-its width whatever shape stands inside it, so a width measured off the cell says nothing about the
-mark. **develop ADR 0092.**
+**And it is drawn rather than spelled**: no font can be relied on for the codepoint `ⓘ`, which comes
+to a vertical sliver beside a figure. The measurement stands beside the rule in
+`src/ui/panel-look.ts`, and the sweep it was taken over in **develop ADR 0092**. A ring with a
+border is a circle wherever the panel is opened, which a codepoint is not. ⚠️ The **cell** keeps its
+width whatever shape stands inside it, so a width measured off the cell says nothing about the mark.
+**develop ADR 0092.**
 
 **The letter in the ring is drawn too**: a dot over a stem, a clear pixel from the ring above and
 below. A face's `i` stands where the face puts it, which is not the ring's middle. The `i` stays the
 mark's text, at no size, so a copy of the row still reads it. **ADR 0036.**
+
+**The suspect mark is drawn too**: a triangle one pixel inside a square ground as large as the ring,
+with the air after it standing outside the ground. A face's `⚠` stood off its ground's middle, and
+the ground ran on over the air. The `⚠` stays the mark's text, at no size. **ADR 0067.**
 
 **A row whose own figure is short wears the suspect mark**, before the name and drawn only there. It
 is not the second channel the paragraph above refuses: that one would stand on every row to say a

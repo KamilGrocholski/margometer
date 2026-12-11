@@ -282,7 +282,27 @@ const SHEET_DEPARTURES: readonly SheetDeparture[] = [
     // own, and no word drawn through an opacity (ADR 0048).
     { develop: ".sides-label", here: ".sides-label", moved: ["opacity"] },
     { develop: ".row-rank", here: ".row-rank", moved: ["color"] },
-    { develop: ".row-suspect", here: ".row-suspect", moved: ["background", "border-radius"] },
+    // And the suspect mark is drawn, centred in a square ground, with the air after it outside
+    // the ground (ADR 0067).
+    {
+        develop: ".row-suspect",
+        here: ".row-suspect",
+        moved: [
+            "background",
+            "border-radius",
+            "padding-right",
+            "margin-right",
+            "box-sizing",
+            "display",
+            "align-self",
+            "align-items",
+            "justify-content",
+            "font-size",
+            "width",
+            "height",
+        ],
+    },
+    { develop: null, here: ".row-suspect::before" },
     { develop: ".row-caveat", here: ".row-caveat", moved: ["background"] },
     { develop: ".row-turn", here: ".row-turn", moved: ["color"] },
     { develop: ".row-share", here: ".row-share", moved: ["color"] },
@@ -1873,6 +1893,70 @@ Deno.test("the caveat mark's letter is drawn in the middle of its ring, at every
             dotTop,
             inside - stemTop - stemHeight,
             `${step}: as much air under the letter as over it`,
+        );
+    }
+});
+
+/**
+ * ⚠️ **The `⚠` stood two pixels left of its ground's middle**, with its trailing space and the
+ * row's air inside the ground, in Chrome 154 on 2026-12-11 (ADR 0067). The triangle is drawn
+ * instead, centred in a square as large as the ring beside it, and the air after the mark stands
+ * outside its ground.
+ */
+Deno.test("the suspect mark's triangle is drawn in the middle of a ground of its own", () => {
+    for (const step of TYPE_STEPS) {
+        const sheet = composeStyleSheet(step);
+        const mark = getRuleBody(sheet, `.${CLASS.rowSuspect}`);
+        assertStrictEquals(
+            getDeclaration(mark, "font-size"),
+            UNSHOWN_SIZE,
+            `${step}: the glyph is kept and not shown`,
+        );
+        assertStrictEquals(
+            getDeclaration(mark, "background"),
+            `var(${VARIABLE_OPENER}track)`,
+            `${step}: the mark stands on a ground no bar reaches`,
+        );
+        const size = getPixels(getDeclaration(mark, "width") ?? "");
+        assertStrictEquals(
+            getPixels(getDeclaration(mark, "height") ?? ""),
+            size,
+            `${step}: the ground is a square`,
+        );
+        assertStrictEquals(
+            getDeclaration(getRuleBody(sheet, CAVEAT_MARKS), "width"),
+            getDeclaration(mark, "width"),
+            `${step}: as large as the ring beside it`,
+        );
+        assertStrictEquals(
+            getDeclaration(mark, "padding-right"),
+            null,
+            `${step}: no air stands inside the ground`,
+        );
+        assertExists(getDeclaration(mark, "margin-right"), `${step}: the air stands after it`);
+        for (const axis of ["justify-content", "align-items"]) {
+            assertStrictEquals(
+                getDeclaration(mark, axis),
+                "center",
+                `${step}: the triangle is centred`,
+            );
+        }
+        const triangle = getRuleBody(sheet, `.${CLASS.rowSuspect}::before`);
+        const drawn = getPixels(getDeclaration(triangle, "width") ?? "");
+        assertStrictEquals(
+            getPixels(getDeclaration(triangle, "height") ?? ""),
+            drawn,
+            `${step}: the triangle stands in a square`,
+        );
+        const air = (size - drawn) / 2;
+        assertGreater(air, 0, `${step}: clear of its ground's edges`);
+        assert(Number.isInteger(air), `${step}: ${drawn}px stands in ${size}px on whole pixels`);
+        const mask = getDeclaration(triangle, "mask-image");
+        assertStringIncludes(mask ?? "", "data:image/svg+xml,", `${step}: the triangle is drawn`);
+        assertStrictEquals(
+            getDeclaration(triangle, "-webkit-mask-image"),
+            mask,
+            `${step}: and drawn where only the prefix is read`,
         );
     }
 });
