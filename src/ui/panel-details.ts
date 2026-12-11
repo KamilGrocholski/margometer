@@ -219,6 +219,13 @@ export const TURN_PART_TONE = {
 } as const;
 export type TurnPartTone = VocabularyWord<typeof TURN_PART_TONE>;
 
+/** The ink a sign of a key is written in: a log part's, the ranking's added figure's, or none. */
+export const GLYPH_INK = { ...TURN_PART_TONE, added: "added", plain: "plain" } as const;
+export type GlyphInk = VocabularyWord<typeof GLYPH_INK>;
+
+/** What one entry of a key shows: a chart's mark, a sign in the text, a person's line, the pin. */
+export const LEGEND_KIND = { mark: "mark", glyph: "glyph", line: "line", pin: "pin" } as const;
+
 /** How high a chart row stands: a strip for a few marks, a row, or two for a person. */
 export const ROW_SIZE = { thin: "thin", regular: "regular", tall: "tall" } as const;
 export type RowSize = VocabularyWord<typeof ROW_SIZE>;
@@ -324,12 +331,26 @@ export interface TurnLogRow {
 /** What one turn moved, a figure at a time: whose figure, and by how much, the largest first. */
 type TurnFigures = Readonly<Record<CourseFigure, readonly (readonly [number, number])[]>>;
 
-export interface LegendEntry {
-    shape: MarkShape;
-    tone: MarkTone;
-    /** The ink of the first mark of its kind the chart draws, so the key looks as the marks do. */
-    colour: Colour | null;
-    label: string;
+/** A mark's entry carries the ink of the first mark of its kind drawn, so it looks as they do. */
+export type LegendEntry =
+    | {
+        kind: typeof LEGEND_KIND.mark;
+        shape: MarkShape;
+        tone: MarkTone;
+        colour: Colour | null;
+        label: string;
+    }
+    | { kind: typeof LEGEND_KIND.glyph; glyph: string; ink: GlyphInk; label: string }
+    | { kind: typeof LEGEND_KIND.line; isBroken: boolean; label: string }
+    | { kind: typeof LEGEND_KIND.pin; label: string };
+
+/**
+ * A run of a key under the word of the rows it keys, where one mark means one thing on one row and
+ * another on the next; a key with one run has no word.
+ */
+export interface LegendGroup {
+    heading: string;
+    entries: readonly LegendEntry[];
 }
 
 /** One cell of the ranking: the figure after the pinned turn, and what that one turn added. */
@@ -386,7 +407,8 @@ export interface DetailsBlock {
     table: DetailsTable | null;
     list: readonly DetailsListRow[];
     turnLog: readonly TurnLogRow[];
-    legend: readonly LegendEntry[];
+    /** Every sign the block draws, keyed over its parts and kept in view (ADR 0072). */
+    legend: readonly LegendGroup[];
     note: string | null;
 }
 
@@ -532,7 +554,7 @@ const OPENED_PARTS = Object.values(OPENED_PART);
 const INSPECT_SEPARATOR = ":";
 const PERCENT_WHOLE = 100;
 /** The signs a log row's parts are worded with, so a part says what it is without its ink. */
-const TURN_GLYPH = {
+export const TURN_GLYPH = {
     dealt: "Σ",
     taken: "−",
     given: "✚",
@@ -663,65 +685,119 @@ const COURSE_SHAPE_SUBS: Record<CourseShape, string> = {
     cumulative: DETAILS_WORDS.courseCumulativeSub,
     people: DETAILS_WORDS.coursePeopleSub,
 };
-const TURN_LINE_LEGEND: readonly LegendEntry[] = [
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.solid, colour: null, label: DETAILS_WORDS.turnSkill },
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.faint, colour: null, label: DETAILS_WORDS.turnBlow },
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.lost, colour: null, label: DETAILS_WORDS.turnLost },
-    { shape: MARK_SHAPE.cross, tone: MARK_TONE.solid, colour: null, label: DETAILS_WORDS.fell },
-    {
-        shape: MARK_SHAPE.tick,
-        tone: MARK_TONE.quiet,
-        colour: null,
-        label: DETAILS_WORDS.stepBorder,
-    },
-];
 const TURN_KIND_TONES: Record<TurnKind, MarkTone> = {
     skill: MARK_TONE.solid,
     blow: MARK_TONE.faint,
     step: MARK_TONE.faint,
     lost: MARK_TONE.lost,
 };
-const COOLDOWN_LEGEND: readonly LegendEntry[] = [
-    {
-        shape: MARK_SHAPE.diamond,
-        tone: MARK_TONE.solid,
-        colour: null,
-        label: DETAILS_WORDS.legendUsed,
-    },
-    {
-        shape: MARK_SHAPE.diamond,
-        tone: MARK_TONE.early,
-        colour: null,
-        label: DETAILS_WORDS.legendEarly,
-    },
-    {
-        shape: MARK_SHAPE.band,
-        tone: MARK_TONE.faint,
-        colour: null,
-        label: DETAILS_WORDS.legendWaiting,
-    },
-    {
-        shape: MARK_SHAPE.band,
-        tone: MARK_TONE.ready,
-        colour: null,
-        label: DETAILS_WORDS.legendReady,
-    },
+const TURN_LINE_LEGEND: readonly LegendGroup[] = [{
+    heading: "",
+    entries: [
+        composeMarkEntry(MARK_SHAPE.band, MARK_TONE.solid, DETAILS_WORDS.turnSkill),
+        composeMarkEntry(MARK_SHAPE.band, MARK_TONE.faint, DETAILS_WORDS.keyBlowOrStep),
+        composeMarkEntry(MARK_SHAPE.band, MARK_TONE.lost, DETAILS_WORDS.turnLost),
+        composeMarkEntry(MARK_SHAPE.cross, MARK_TONE.solid, DETAILS_WORDS.death),
+        composeMarkEntry(MARK_SHAPE.tick, MARK_TONE.quiet, DETAILS_WORDS.stepBorder),
+        { kind: LEGEND_KIND.pin, label: DETAILS_WORDS.keyPinned },
+    ],
+}];
+const OWN_TURN_ENTRIES: readonly LegendEntry[] = [
+    composeMarkEntry(MARK_SHAPE.band, MARK_TONE.solid, DETAILS_WORDS.turnSkill),
+    composeMarkEntry(MARK_SHAPE.band, MARK_TONE.faint, DETAILS_WORDS.keyBlowOrStep),
+    composeMarkEntry(MARK_SHAPE.band, MARK_TONE.lost, DETAILS_WORDS.turnLost),
 ];
-const STATUS_LEGEND: readonly LegendEntry[] = [
-    {
-        shape: MARK_SHAPE.band,
-        tone: MARK_TONE.solid,
-        colour: null,
-        label: DETAILS_WORDS.legendStood,
-    },
-    {
-        shape: MARK_SHAPE.band,
-        tone: MARK_TONE.stripes,
-        colour: null,
-        label: DETAILS_WORDS.legendShifted,
-    },
-    { shape: MARK_SHAPE.band, tone: MARK_TONE.gap, colour: null, label: DETAILS_WORDS.legendGap },
+const COOLDOWN_ENTRIES: readonly LegendEntry[] = [
+    composeMarkEntry(MARK_SHAPE.diamond, MARK_TONE.solid, DETAILS_WORDS.legendUsed),
+    composeMarkEntry(MARK_SHAPE.diamond, MARK_TONE.early, DETAILS_WORDS.legendEarly),
+    composeMarkEntry(MARK_SHAPE.band, MARK_TONE.faint, DETAILS_WORDS.legendWaiting),
+    composeMarkEntry(MARK_SHAPE.band, MARK_TONE.ready, DETAILS_WORDS.legendReady),
 ];
+const STATUS_ENTRIES: readonly LegendEntry[] = [
+    composeMarkEntry(MARK_SHAPE.band, MARK_TONE.solid, DETAILS_WORDS.legendStood),
+    composeMarkEntry(MARK_SHAPE.band, MARK_TONE.stripes, DETAILS_WORDS.legendShifted),
+    composeMarkEntry(MARK_SHAPE.band, MARK_TONE.gap, DETAILS_WORDS.legendGap),
+];
+const SKILLS_LEGEND: readonly LegendGroup[] = [{
+    heading: "",
+    entries: [
+        ...COOLDOWN_ENTRIES,
+        composeMarkEntry(MARK_SHAPE.band, MARK_TONE.quiet, DETAILS_WORDS.notUsed),
+    ],
+}];
+const EFFECTS_LEGEND: readonly LegendGroup[] = [{ heading: "", entries: STATUS_ENTRIES }];
+/** The person tab's runs, one a kind of row: its health and turns always, the rest where drawn. */
+const PERSON_LEGEND = {
+    health: {
+        heading: DETAILS_WORDS.health,
+        entries: [composeMarkEntry(MARK_SHAPE.band, MARK_TONE.faint, DETAILS_WORDS.keyHealth)],
+    },
+    turns: { heading: DETAILS_WORDS.ownTurns, entries: OWN_TURN_ENTRIES },
+    cooldowns: { heading: DETAILS_WORDS.keyCooldowns, entries: COOLDOWN_ENTRIES },
+    stated: {
+        heading: DETAILS_WORDS.gameStated,
+        entries: [composeMarkEntry(MARK_SHAPE.dot, MARK_TONE.solid, DETAILS_WORDS.keyStated)],
+    },
+    statuses: { heading: DETAILS_WORDS.keyStatuses, entries: STATUS_ENTRIES },
+} satisfies Record<string, LegendGroup>;
+const OVERVIEW_LEGEND: readonly LegendGroup[] = [{
+    heading: "",
+    entries: [
+        composeMarkEntry(MARK_SHAPE.band, MARK_TONE.faint, DETAILS_WORDS.health),
+        composeMarkEntry(MARK_SHAPE.tick, MARK_TONE.solid, DETAILS_WORDS.ownTurn),
+        composeMarkEntry(MARK_SHAPE.tick, MARK_TONE.lost, DETAILS_WORDS.turnLost),
+        composeMarkEntry(MARK_SHAPE.diamond, MARK_TONE.quiet, DETAILS_WORDS.turnSkill),
+        composeMarkEntry(MARK_SHAPE.cross, MARK_TONE.solid, DETAILS_WORDS.death),
+    ],
+}];
+const PEOPLE_LEGEND: readonly LegendGroup[] = [{
+    heading: "",
+    entries: [
+        { kind: LEGEND_KIND.line, isBroken: false, label: DETAILS_WORDS.sideReader },
+        { kind: LEGEND_KIND.line, isBroken: true, label: DETAILS_WORDS.sideOpposing },
+        {
+            kind: LEGEND_KIND.glyph,
+            glyph: "+",
+            ink: GLYPH_INK.plain,
+            label: DETAILS_WORDS.keyAdded,
+        },
+    ],
+}];
+const RANKING_LEGEND: readonly LegendGroup[] = [{
+    heading: "",
+    entries: [
+        {
+            kind: LEGEND_KIND.glyph,
+            glyph: "+",
+            ink: GLYPH_INK.added,
+            label: DETAILS_WORDS.keyAdded,
+        },
+    ],
+}];
+/** The log's signs, in the order its parts stand, then the lost turn's. */
+const LOG_LEGEND: readonly LegendGroup[] = [{
+    heading: "",
+    entries: [
+        composeGlyphEntry(TURN_GLYPH.dealt, GLYPH_INK.damage, DETAILS_WORDS.keyDealt),
+        composeGlyphEntry(TURN_GLYPH.fall, GLYPH_INK.death, DETAILS_WORDS.death),
+        composeGlyphEntry(TURN_GLYPH.taken, GLYPH_INK.damage, DETAILS_WORDS.keyTaken),
+        composeGlyphEntry(TURN_GLYPH.given, GLYPH_INK.heal, DETAILS_WORDS.keyGiven),
+        composeGlyphEntry(TURN_GLYPH.restored, GLYPH_INK.heal, DETAILS_WORDS.keyRestored),
+        composeGlyphEntry(TURN_GLYPH.critical, GLYPH_INK.critical, DETAILS_WORDS.criticalBlow),
+        composeGlyphEntry(TURN_GLYPH.bonus, GLYPH_INK.bonus, DETAILS_WORDS.keyBonus),
+        composeGlyphEntry(TURN_GLYPH.stun, GLYPH_INK.status, DETAILS_WORDS.keyStun),
+        composeGlyphEntry(TURN_GLYPH.wound, GLYPH_INK.status, DETAILS_WORDS.keyWound),
+        composeGlyphEntry(TURN_GLYPH.stun, GLYPH_INK.plain, DETAILS_WORDS.turnLost),
+    ],
+}];
+const BONUSES_LEGEND: readonly LegendGroup[] = [{
+    heading: "",
+    entries: [
+        composeGlyphEntry(TURN_GLYPH.bonus, GLYPH_INK.plain, DETAILS_WORDS.keyBonus),
+        composeGlyphEntry(TURN_GLYPH.stun, GLYPH_INK.plain, DETAILS_WORDS.keyStunOrLost),
+        composeGlyphEntry(TURN_GLYPH.wound, GLYPH_INK.plain, DETAILS_WORDS.keyWound),
+    ],
+}];
 
 export function presentDetails(
     fight: Readonly<DetailsFight>,
@@ -1126,7 +1202,11 @@ function presentRankingBlock(reading: Readonly<DetailsReading>): DetailsBlock {
     return composeBlock(
         `${DETAILS_WORDS.rankingHeading} #${pinned + 1}`,
         DETAILS_WORDS.rankingSub,
-        { controls, table: { heading: DETAILS_WORDS.person, columns, rows, isCompact: false } },
+        {
+            controls,
+            table: { heading: DETAILS_WORDS.person, columns, rows, isCompact: false },
+            legend: RANKING_LEGEND,
+        },
     );
 }
 
@@ -1518,9 +1598,21 @@ function presentCourseBlock(reading: Readonly<DetailsReading>): DetailsBlock {
         }
     }
     rows.push(...presentLegendaryRows(reading));
+    const bar = shape === COURSE_SHAPE.cumulative
+        ? DETAILS_WORDS.keyRunningSum
+        : DETAILS_WORDS.keyTurnAdded;
+    const legend: LegendGroup[] = [{
+        heading: "",
+        entries: [
+            composeMarkEntry(MARK_SHAPE.band, MARK_TONE.solid, bar),
+            composeMarkEntry(MARK_SHAPE.tick, MARK_TONE.solid, DETAILS_WORDS.keyBonus),
+            composeMarkEntry(MARK_SHAPE.cross, MARK_TONE.solid, DETAILS_WORDS.death),
+        ],
+    }];
     return composeBlock(DETAILS_WORDS.courseTabHeading, COURSE_SHAPE_SUBS[shape], {
         controls,
         chart: composeFollowingChart(reading, rows),
+        legend,
     });
 }
 
@@ -1592,6 +1684,7 @@ function presentPeopleCourseBlock(
         controls: [...shapeControls, ...figureControls],
         chart: composeFollowingChart(reading, [plot]),
         list,
+        legend: PEOPLE_LEGEND,
     });
 }
 
@@ -1777,6 +1870,7 @@ function presentOverviewBlocks(reading: Readonly<DetailsReading>): DetailsBlock[
         composeBlock(DETAILS_WORDS.figuresHeading, DETAILS_WORDS.figuresSub, { tiles }),
         composeBlock(DETAILS_WORDS.courseHeading, DETAILS_WORDS.courseSub, {
             chart: composeGlobalChart(reading, rows),
+            legend: OVERVIEW_LEGEND,
         }),
         composeBlock(DETAILS_WORDS.standoutHeading, DETAILS_WORDS.standoutSub, {
             list: standout,
@@ -1800,27 +1894,52 @@ function composeBlock(
         table: parts.table ?? null,
         list: parts.list ?? [],
         turnLog: parts.turnLog ?? [],
-        legend: (parts.legend ?? []).map((legendEntry) => ({
-            ...legendEntry,
-            colour: lookupLegendColour(parts.chart ?? null, legendEntry),
-        })),
+        legend: composeLegend(parts.legend ?? [], parts.chart ?? null),
         note: parts.note ?? null,
     };
 }
 
-/** The ink of the first mark a chart draws in an entry's shape and tone, where one has an ink. */
-function lookupLegendColour(
+/**
+ * The key of what a block draws: a mark's entry where its chart draws one of that shape and tone,
+ * in the ink of the first inked, a line's where a line of its kind stands, the pin where a turn is
+ * pinned, and a run with nothing left in it dropped. A sign in the text is keyed whole.
+ */
+function composeLegend(
+    groups: readonly LegendGroup[],
     chart: Readonly<DetailsChart> | null,
-    legendEntry: Readonly<LegendEntry>,
-): Colour | null {
-    for (const row of chart?.rows ?? []) {
-        const mark = row.marks
-            .filter((candidate) => candidate.shape === legendEntry.shape)
-            .filter((candidate) => candidate.tone === legendEntry.tone)
-            .find((candidate) => candidate.colour !== null);
-        if (mark !== undefined) return mark.colour;
+): LegendGroup[] {
+    const marks = (chart?.rows ?? []).flatMap((row) => row.marks);
+    const lines = (chart?.rows ?? []).flatMap((row) => row.lines);
+    const keyed: LegendGroup[] = [];
+    for (const group of groups) {
+        const entries: LegendEntry[] = [];
+        for (const legendEntry of group.entries) {
+            if (legendEntry.kind === LEGEND_KIND.mark) {
+                const drawn = marks
+                    .filter((mark) => mark.shape === legendEntry.shape)
+                    .filter((mark) => mark.tone === legendEntry.tone);
+                if (drawn.length === 0) continue;
+                const colour = drawn.find((mark) => mark.colour !== null)?.colour ?? null;
+                entries.push({ ...legendEntry, colour });
+            } else if (legendEntry.kind === LEGEND_KIND.line) {
+                if (!lines.some((line) => line.isBroken === legendEntry.isBroken)) continue;
+                entries.push(legendEntry);
+            } else if (legendEntry.kind === LEGEND_KIND.pin) {
+                if ((chart?.pinnedColumn ?? null) === null) continue;
+                entries.push(legendEntry);
+            } else entries.push(legendEntry);
+        }
+        if (entries.length > 0) keyed.push({ heading: group.heading, entries });
     }
-    return null;
+    return keyed;
+}
+
+function composeMarkEntry(shape: MarkShape, tone: MarkTone, label: string): LegendEntry {
+    return { kind: LEGEND_KIND.mark, shape, tone, colour: null, label };
+}
+
+function composeGlyphEntry(glyph: string, ink: GlyphInk, label: string): LegendEntry {
+    return { kind: LEGEND_KIND.glyph, glyph, ink, label };
 }
 
 /** One person over the whole fight: health, a tick a turn, a diamond a skill, a cross a fall. */
@@ -2150,7 +2269,7 @@ function presentSkillsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
     }
     return composeBlock(DETAILS_WORDS.skillsHeading, DETAILS_WORDS.skillsSub, {
         chart: composeGlobalChart(reading, rows),
-        legend: COOLDOWN_LEGEND,
+        legend: SKILLS_LEGEND,
     });
 }
 
@@ -2291,7 +2410,7 @@ function presentEffectsBlock(reading: Readonly<DetailsReading>): DetailsBlock {
     }
     return composeBlock(DETAILS_WORDS.effectsHeading, DETAILS_WORDS.effectsSub, {
         chart: composeGlobalChart(reading, rows),
-        legend: STATUS_LEGEND,
+        legend: EFFECTS_LEGEND,
         note: DETAILS_NOTES.auras,
     });
 }
@@ -2365,7 +2484,12 @@ function presentTurnsBlocks(reading: Readonly<DetailsReading>): DetailsBlock[] {
     const turnLog = reading.turns.map((turn, turnIndex) =>
         presentTurnLogRow(reading, turn, turnIndex)
     );
-    return [composeBlock(DETAILS_WORDS.logHeading, DETAILS_WORDS.logSub, { turnLog })];
+    return [
+        composeBlock(DETAILS_WORDS.logHeading, DETAILS_WORDS.logSub, {
+            turnLog,
+            legend: LOG_LEGEND,
+        }),
+    ];
 }
 
 /** One turn's row: who opened it, what with, and everything it moved. */
@@ -2634,6 +2758,7 @@ function presentBonusesBlock(reading: Readonly<DetailsReading>): DetailsBlock {
                 : held.length === 0
                 ? null
                 : `${DETAILS_WORDS.heldBonuses}: ${held.join(", ")}.`,
+            legend: rows.length === 0 ? [] : BONUSES_LEGEND,
         },
     );
 }
@@ -2828,6 +2953,11 @@ function presentPersonBlock(reading: Readonly<DetailsReading>): DetailsBlock {
     const stated = lanes.filter((lane) => lane.statementsRead > 0);
     if (stated.length > 0) rows.push(presentStatedRow(reading, combatant, stated));
     for (const lane of statuses) rows.push(presentStatusRow(reading, combatant, lane, true));
+    // A run keys only rows the tab draws: one swatch is a skill turn and a status standing.
+    const legend: LegendGroup[] = [PERSON_LEGEND.health, PERSON_LEGEND.turns];
+    if (lanes.length > 0) legend.push(PERSON_LEGEND.cooldowns);
+    if (stated.length > 0) legend.push(PERSON_LEGEND.stated);
+    if (statuses.length > 0) legend.push(PERSON_LEGEND.statuses);
     let note: string;
     if (lanes.length === 0) note = DETAILS_NOTES.noCooldowns;
     else if (stated.length > 0) note = DETAILS_NOTES.statedTrack;
@@ -2836,7 +2966,7 @@ function presentPersonBlock(reading: Readonly<DetailsReading>): DetailsBlock {
         choosers,
         tiles,
         chart: composeOwnChart(reading, combatant, rows),
-        legend: [...COOLDOWN_LEGEND, ...STATUS_LEGEND],
+        legend,
         note,
     });
 }

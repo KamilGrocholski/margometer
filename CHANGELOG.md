@@ -66,6 +66,8 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
   też, gdzie gra sama podała odnowienie.
 - **Poprawka** — Znak ostrzeżenia przed nazwą w rankingu stoi na środku swojego kwadratowego tła, a
   nie przy jego lewej krawędzi.
+- **Poprawka** — Każda zakładka okna szczegółów objaśnia wszystkie swoje znaki, a objaśnienie stoi
+  nad wykresem i nie znika przy przewijaniu.
 
 ## [0.25.0] — 2026-12-08
 

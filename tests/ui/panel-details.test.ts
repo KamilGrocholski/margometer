@@ -45,11 +45,13 @@ import {
     type FiringScope,
     INSPECTED,
     type Inspected,
+    LEGEND_KIND,
     parseDrillStep,
     parseFiringFilter,
     parseInspected,
     presentDetails,
     ROW_SIZE,
+    TURN_GLYPH,
     TURN_PART_TONE,
     type TurnPartTone,
 } from "#/src/ui/panel-details.ts";
@@ -88,6 +90,8 @@ const AMAIMON = "captures/2026-09-21-luvia-grupa-vs-amaimon-Bb28FQty-0.17.0.json
 /** The preview's landing fight, where a side's heal stood in the turn before its cast. */
 const AMAIMON_LANDING = "captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json";
 const SIDE_HEAL_SKILL = "Zdrowa atmosfera";
+/** An earlier Amaimon, one of whose people carries no status for the whole fight. */
+const AMAIMON_EARLY = "captures/2026-08-27-luvia-grupa-vs-amaimon-53XkBRxF-0.9.0.json";
 /** The one recording a turn of which repeats an item: two blows alike in its 226th. */
 const DRAUGR = "captures/2026-08-26-luvia-grupa-vs-draugr-53XkBRxF-0.8.1.json";
 const HILDUR = "captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json";
@@ -473,7 +477,8 @@ Deno.test("no mark is inked in a signal about a figure or the panel, and the key
             for (const mark of marks) {
                 assert(!signals.includes(mark.colour ?? SIGNAL.ours), `${tab}: ${mark.tone}`);
             }
-            for (const legendEntry of block.legend) {
+            for (const legendEntry of block.legend.flatMap((group) => group.entries)) {
+                if (legendEntry.kind !== LEGEND_KIND.mark) continue;
                 const drawn = marks.find((mark) =>
                     mark.shape === legendEntry.shape &&
                     mark.tone === legendEntry.tone &&
@@ -488,12 +493,149 @@ Deno.test("no mark is inked in a signal about a figure or the panel, and the key
         }
     }
     const line = presentDetails(fight, RANKING).turnLine;
-    const coloured = line.legend.filter((legendEntry) => legendEntry.colour !== null);
+    const coloured = line.legend.flatMap((group) => group.entries).filter((legendEntry) =>
+        legendEntry.kind === LEGEND_KIND.mark ? legendEntry.colour !== null : false
+    );
     assert(coloured.length > 2, "the turn line's key stands in its takers' inks");
     const steps = line.chart?.rows.at(-1);
     assertStrictEquals(steps?.label, DETAILS_WORDS.steps, "the game's steps close the line");
     assertStrictEquals(steps?.size, ROW_SIZE.thin, "as a strip");
 });
+
+Deno.test("every sign a block draws is keyed in its block, and the key names nothing not drawn", () => {
+    // Amaimon's turn line keys the pin; the landing fight wounds somebody, which Amaimon's does
+    // not; and in the earlier one somebody carries no status.
+    let unstatused = 0;
+    for (const path of [AMAIMON, AMAIMON_LANDING, AMAIMON_EARLY]) {
+        unstatused += expectFightKeyed(readDetailsMaterial(path));
+    }
+    assert(unstatused > 0, "somebody carries no status, so the run's absence is checked");
+});
+
+/**
+ * Fails unless every tab of a fight, in every shape and on every side, keys what it draws; answers
+ * how many of its people carry no status.
+ */
+function expectFightKeyed(material: DetailsMaterial): number {
+    const fight = material.fight;
+    const pinnedIndex = Math.floor(fight.fightTurns.turns.length / 2);
+    const skillName = fight.fightTurns.cooldownLanes[0]?.skillName ?? null;
+    assertExists(skillName, "the fight has a skill with a cooldown, to open onto its users");
+    const sides = new Set([...fight.view.roster.byId.values()].map((combatant) => combatant.side));
+    const choices: DetailsChoice[] = [];
+    for (const tab of DETAILS_TABS) {
+        for (const turnIndex of [null, pinnedIndex]) choices.push({ ...OPENED, tab, turnIndex });
+    }
+    for (const courseShape of COURSE_SHAPES) {
+        choices.push({ ...OPENED, tab: DETAILS_TAB.course, courseShape });
+    }
+    choices.push({ ...OPENED, tab: DETAILS_TAB.skills, skillName });
+    for (const combatant of fight.view.roster.byId.values()) {
+        if (!sides.delete(combatant.side)) continue;
+        choices.push({ ...OPENED, tab: DETAILS_TAB.person, combatantId: combatant.id });
+    }
+    // A person's key runs under the statuses only where a status stood on them: a skill turn's
+    // band is a standing status's swatch, so a run keyed by the swatch alone would name both.
+    let unstatused = 0;
+    for (const combatant of fight.view.roster.byId.values()) {
+        const choice = { ...OPENED, tab: DETAILS_TAB.person, combatantId: combatant.id };
+        const headings = presentDetails(fight, choice).blocks[0]?.legend.map((group) =>
+            group.heading
+        );
+        const hasStatuses = fight.fightTurns.statusLanes.some((lane) =>
+            lane.combatantId === combatant.id
+        );
+        if (!hasStatuses) unstatused += 1;
+        assertStrictEquals(
+            headings?.includes(DETAILS_WORDS.keyStatuses),
+            hasStatuses,
+            `${combatant.id}: the statuses are keyed where they stand`,
+        );
+    }
+    let keyed = 0;
+    for (const choice of choices) {
+        const details = choice.tab === DETAILS_TAB.ranking
+            ? presentRanked(material, choice)
+            : presentDetails(fight, choice);
+        for (const block of [details.turnLine, ...details.blocks]) {
+            keyed += expectBlockKeyed(block, `${choice.tab} ${choice.courseShape}`);
+        }
+    }
+    assert(keyed > choices.length, "the blocks draw signs to key");
+    const line = presentDetails(fight, { ...OPENED, turnIndex: pinnedIndex }).turnLine.legend;
+    const pins = line.flatMap((group) => group.entries).filter((legendEntry) =>
+        legendEntry.kind === LEGEND_KIND.pin
+    );
+    assertStrictEquals(pins.length, 1, "a pinned turn's line keys its pin");
+    const unpinned = presentDetails(fight, OPENED).turnLine.legend;
+    assert(
+        !unpinned.flatMap((group) => group.entries).some((legendEntry) =>
+            legendEntry.kind === LEGEND_KIND.pin
+        ),
+        "and with nothing pinned there is no pin to key",
+    );
+    return unstatused;
+}
+
+/**
+ * Fails unless every mark, line and sign a block draws has its entry in the block's key, every
+ * mark the key names is drawn, and no subtitle keys a sign itself; answers the signs it checked.
+ */
+function expectBlockKeyed(block: DetailsBlock, context: string): number {
+    const entries = block.legend.flatMap((group) => group.entries);
+    const rows = block.chart?.rows ?? [];
+    const marks = rows.flatMap((row) => row.marks);
+    for (const mark of marks) {
+        const isKeyed = entries.some((legendEntry) =>
+            legendEntry.kind === LEGEND_KIND.mark
+                ? legendEntry.shape === mark.shape && legendEntry.tone === mark.tone
+                : false
+        );
+        assert(isKeyed, `${context}: a ${mark.tone} ${mark.shape} on "${block.title}" is keyed`);
+    }
+    for (const legendEntry of entries) {
+        if (legendEntry.kind !== LEGEND_KIND.mark) continue;
+        const isDrawn = marks.some((mark) =>
+            mark.shape === legendEntry.shape && mark.tone === legendEntry.tone
+        );
+        assert(isDrawn, `${context}: "${legendEntry.label}" is keyed only where it is drawn`);
+    }
+    for (const chartLine of rows.flatMap((row) => row.lines)) {
+        const isKeyed = entries.some((legendEntry) =>
+            legendEntry.kind === LEGEND_KIND.line
+                ? legendEntry.isBroken === chartLine.isBroken
+                : false
+        );
+        assert(isKeyed, `${context}: a line broken ${chartLine.isBroken} is keyed`);
+    }
+    const texts = [
+        ...block.turnLog.flatMap((row) => row.parts.map((turnPart) => turnPart.text)),
+        ...(block.table?.rows ?? []).flatMap((row) => [
+            row.label,
+            ...row.cells.map((cell) => cell.added),
+        ]),
+        ...block.list.map((row) => row.tag),
+    ];
+    const glyphs = entries.flatMap((legendEntry) =>
+        legendEntry.kind === LEGEND_KIND.glyph ? [legendEntry.glyph] : []
+    );
+    let signs = marks.length;
+    for (const glyph of Object.values(TURN_GLYPH)) {
+        assert(!block.subtitle.includes(glyph), `${context}: "${block.title}" keys ${glyph} once`);
+        if (!texts.some((text) => text.includes(glyph))) continue;
+        assertArrayIncludes(glyphs, [glyph], `${context}: ${glyph} on "${block.title}" is keyed`);
+        signs += 1;
+    }
+    if (block.turnLog.some((row) => row.isLost)) {
+        const isKeyed = entries.some((legendEntry) =>
+            legendEntry.kind === LEGEND_KIND.glyph
+                ? legendEntry.label === DETAILS_WORDS.turnLost
+                : false
+        );
+        assert(isKeyed, `${context}: the log keys a lost turn's row`);
+    }
+    return signs;
+}
 
 Deno.test("the course alone pins the turn under the pointer, in each of its shapes", () => {
     const fight = readDetailsFight(AMAIMON);

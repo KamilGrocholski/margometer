@@ -76,6 +76,8 @@ const NARROW_PART_PIXELS = 100;
 const ROW_PITCH_PIXELS = 10;
 /** How tall every scrolling column of it is: a few rows of a duel's log. */
 const VIEW_HEIGHT_PIXELS = 50;
+/** Further down than anything a duel's window lays out, so every row stands above it. */
+const SCROLLED_PAST_PIXELS = 1_000_000;
 
 Deno.test("a person pointed at is centred on, and whoever else is drawn is not", () => {
     const fight = readDetailsFight(DUEL);
@@ -287,6 +289,17 @@ Deno.test("a pin that moves brings its row into view, and a redraw on the same p
         moved.row.offsetTop + ROW_PITCH_PIXELS - VIEW_HEIGHT_PIXELS,
         "a pin moved scrolls to its row",
     );
+
+    // The laid-out document draws every redraw further down, so the column is scrolled past it.
+    moved.main.scrollTop = SCROLLED_PAST_PIXELS;
+    panel.renderDetails(presentDetails(fight, { ...pinned, turnIndex: 0 }));
+    const above = lookupLaidOut(host);
+    assert(above.row.offsetTop < SCROLLED_PAST_PIXELS, "the first turn's row stands above");
+    assertStrictEquals(
+        above.main.scrollTop,
+        above.row.offsetTop - ROW_PITCH_PIXELS,
+        "a pin above scrolls its row to just under the key standing over the column",
+    );
 });
 
 /** A document that lays every element out a pitch under the one drawn before it. */
@@ -316,6 +329,29 @@ function lookupLaidOut(host: FakeElement): { main: FakeElement; row: FakeElement
     assertExists(row, "the log draws the pinned row");
     return { main, row };
 }
+
+Deno.test("a block's key stands under its heading, before everything it keys", () => {
+    const fight = readDetailsFight(DUEL);
+    let keyed = 0;
+    for (const tab of [DETAILS_TAB.effects, DETAILS_TAB.turns, DETAILS_TAB.person]) {
+        const { elements } = renderDetailsWindow(fight, { ...RANKING, tab, turnIndex: 1 });
+        const blocks = elements.filter((element) => element.className === CLASS.detailsBlock);
+        for (const block of blocks) {
+            const keyIndex = block.children.findIndex((child) =>
+                child.className === CLASS.detailsLegend
+            );
+            if (keyIndex === -1) continue;
+            assertStrictEquals(keyIndex, 1, `${tab}: the key is the block's second part`);
+            assertStrictEquals(
+                block.children[0]?.className,
+                CLASS.detailsHeading,
+                "after its heading",
+            );
+            keyed += 1;
+        }
+    }
+    assert(keyed > 3, "the line and each tab's block draw a key");
+});
 
 Deno.test("a row of the log keeps the parts it holds whole, and counts the rest at its end", () => {
     const fight = readDetailsFight(DUEL);

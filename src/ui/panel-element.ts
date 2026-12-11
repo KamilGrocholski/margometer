@@ -66,6 +66,8 @@ import {
     INSPECTED,
     type InspectorRow,
     isDetailsOffered,
+    LEGEND_KIND,
+    type LegendEntry,
     MARK_SHAPE,
     parseInspected,
     type RowSize,
@@ -91,6 +93,7 @@ import {
     DETAILS_FOCUS,
     FOCUS_ROLE,
     type FocusRole,
+    GLYPH_INK_CLASSES,
     PLACE,
     ROWS_VARIABLE,
     TIP_VARIABLES,
@@ -286,6 +289,8 @@ interface DetailsFocusRegister {
     scrolled: PanelElement[];
     /** The log's row of the turn pinned, which a pin moved brings into view. */
     pinnedRow: { element: PanelElement; turnIndex: number } | null;
+    /** The log's key, which stays over the top of the column and covers what scrolls under it. */
+    logLegend: PanelElement | null;
     /** What each row of the log tells in its card, by its turn. */
     tipsByTurn: Map<number, readonly string[]>;
     /** Each row's parts and the cell counting those past its edge, measured once it is laid out. */
@@ -1609,8 +1614,15 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
                 }
                 const main = register.scrolled[0];
                 if (main === undefined) return;
-                main.scrollTop = calculateTopShowingRow(
-                    { left: 0, top: main.scrollTop, width: 0, height: main.clientHeight },
+                // The key standing over the column's top hides what scrolls under it.
+                const covered = register.logLegend?.offsetHeight ?? 0;
+                main.scrollTop = -covered + calculateTopShowingRow(
+                    {
+                        left: 0,
+                        top: main.scrollTop + covered,
+                        width: 0,
+                        height: main.clientHeight - covered,
+                    },
                     {
                         left: 0,
                         top: pinnedRow.element.offsetTop,
@@ -1740,6 +1752,25 @@ function renderDetailsBlock(
     heading.append(renderText(document, "span", "", block.title));
     heading.append(renderText(document, "span", CLASS.detailsQuiet, block.subtitle));
     element.append(heading);
+    // Draw the key under the heading, a run under its word each, every entry as it is drawn.
+    if (block.legend.length > 0) {
+        const legend = renderElement(document, "div", CLASS.detailsLegend);
+        for (const group of block.legend) {
+            const run = renderElement(document, "span", CLASS.detailsLegendGroup);
+            if (group.heading.length > 0) {
+                run.append(renderText(document, "span", CLASS.detailsLegendHeading, group.heading));
+            }
+            for (const legendEntry of group.entries) {
+                const said = renderElement(document, "span", "");
+                said.append(renderLegendSwatch(document, legendEntry));
+                said.append(renderText(document, "span", "", legendEntry.label));
+                run.append(said);
+            }
+            legend.append(run);
+        }
+        if (block.turnLog.length > 0) register.logLegend = legend;
+        element.append(legend);
+    }
     if (block.controls.length > 0) {
         element.append(renderDetailsControls(document, block.controls));
     }
@@ -1921,25 +1952,39 @@ function renderDetailsBlock(
         }
         element.append(log);
     }
-    if (block.legend.length > 0) {
-        const legend = renderElement(document, "div", CLASS.detailsLegend);
-        for (const legendEntry of block.legend) {
-            const said = renderElement(document, "span", "");
-            const shown = composeDetailsMarkClass(legendEntry.shape, legendEntry.tone);
-            const swatch = renderElement(document, "span", shown);
-            if (legendEntry.colour !== null) {
-                swatch.setAttribute(STYLE_ATTRIBUTE, `color:${formatColour(legendEntry.colour)}`);
-            }
-            said.append(swatch);
-            said.append(renderText(document, "span", "", legendEntry.label));
-            legend.append(said);
-        }
-        element.append(legend);
-    }
     if (block.note !== null) {
         element.append(renderText(document, "div", CLASS.detailsNote, block.note));
     }
     return element;
+}
+
+/** What an entry of the key shows before its word: the mark, the sign, the line or the pin. */
+function renderLegendSwatch(document: PanelDocument, legendEntry: LegendEntry): PanelElement {
+    if (legendEntry.kind === LEGEND_KIND.glyph) {
+        const ink = GLYPH_INK_CLASSES[legendEntry.ink];
+        return renderText(
+            document,
+            "span",
+            `${CLASS.detailsLegendGlyph}${ink.length > 0 ? ` ${ink}` : ""}`,
+            legendEntry.glyph,
+        );
+    }
+    if (legendEntry.kind === LEGEND_KIND.line) {
+        const broken = legendEntry.isBroken ? ` ${CLASS.detailsLegendBroken}` : "";
+        return renderElement(document, "span", `${CLASS.detailsLegendLine}${broken}`);
+    }
+    if (legendEntry.kind === LEGEND_KIND.pin) {
+        return renderElement(document, "span", CLASS.detailsPin);
+    }
+    const swatch = renderElement(
+        document,
+        "span",
+        composeDetailsMarkClass(legendEntry.shape, legendEntry.tone),
+    );
+    if (legendEntry.colour !== null) {
+        swatch.setAttribute(STYLE_ATTRIBUTE, `color:${formatColour(legendEntry.colour)}`);
+    }
+    return swatch;
 }
 
 /** A control of the window: a tab, a side, a person, a step along the turns. */
@@ -2133,6 +2178,7 @@ function createDetailsFocusRegister(): DetailsFocusRegister {
         sectionsByFigure: new Map(),
         scrolled: [],
         pinnedRow: null,
+        logLegend: null,
         tipsByTurn: new Map(),
         logParts: [],
     };

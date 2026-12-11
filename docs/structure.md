@@ -140,6 +140,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0069-a-lost-turn-is-charged-to-the-one-key-standing-then-to-the-game-s-stun-then-to-nothing.md` | a lost turn is charged to the one key standing, then to the game's stun, then to nothing                                                                             |
 | `docs/adr/0070-a-turn-s-inspector-states-the-whole-turn-item-by-item-with-its-givers.md`                  | a turn's inspector states the whole turn, item by item, with its givers                                                                                              |
 | `docs/adr/0071-an-eighth-tab-counts-what-a-key-states-with-both-its-ends.md`                              | an eighth tab counts what a key states, with both its ends                                                                                                           |
+| `docs/adr/0072-every-sign-the-details-window-draws-is-keyed-once-above-what-it-keys.md`                   | every sign the details window draws is keyed once, above what it keys                                                                                                |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |

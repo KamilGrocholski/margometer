@@ -246,6 +246,17 @@ test("the log holds every turn, a pin on the line scrolls to it, and a row tells
     expect(shown.y + shown.height, "and holds it whole").toBeLessThanOrEqual(
         column.y + column.height + 1,
     );
+    // ADR 0072: a pin above the view brings its row in under the key, which stays over the column.
+    await columns.nth(1).click({ force: true });
+    const key = await panel.at(`${WINDOW} .details-main .details-legend`).boundingBox();
+    const early = await pinned.boundingBox();
+    expect(key, "the log draws its key").not.toBeNull();
+    expect(early, "and the row pinned near the start").not.toBeNull();
+    const [keyed, risen] = [key ?? { y: 0, height: 0 }, early ?? { y: 0, height: 0 }];
+    expect(keyed.y, "the key stands at the column's top").toBeGreaterThanOrEqual(column.y - 1);
+    expect(risen.y, "and the row stands under it, not behind it").toBeGreaterThanOrEqual(
+        keyed.y + keyed.height - 1,
+    );
 
     await rows.first().hover();
     await expect(panel.at(`${WINDOW} .details-tip.details-tip-shown`), "the card tells the turn")
@@ -254,6 +265,36 @@ test("the log holds every turn, a pin on the line scrolls to it, and a row tells
     await expect(panel.at(`${WINDOW} .details-tip.details-tip-shown`), "and goes off the log")
         .toHaveCount(0);
     await panel.expectHonest("the log of turns");
+});
+
+test("a tab's key stands over its chart, and stays in view as the column scrolls to its end", async ({ panel }) => {
+    await openDetails(panel);
+    const main = panel.at(`${WINDOW} .details-main`);
+    let scrolledCount = 0;
+    for (const tab of ["skills", "effects", "person", "course"]) {
+        await panel.at(`${WINDOW} [data-details-tab="${tab}"]`).click();
+        const key = panel.at(`${WINDOW} .details-main .details-legend`).first();
+        await expect(key, `${tab}: the tab keys its signs`).toBeVisible();
+        const scrolled = await main.evaluate((element) => {
+            element.scrollTop = element.scrollHeight;
+            return element.scrollTop;
+        });
+        if (scrolled > 0) scrolledCount += 1;
+        const column = await main.boundingBox();
+        const shown = await key.boundingBox();
+        expect(column, `${tab}: the main column stands`).not.toBeNull();
+        expect(shown, `${tab}: and its key`).not.toBeNull();
+        const [area, box] = [column ?? { y: 0, height: 0 }, shown ?? { y: 0, height: 0 }];
+        expect(box.y, `${tab}: the key is not scrolled off the top`).toBeGreaterThanOrEqual(
+            area.y - 1,
+        );
+        expect(box.y + box.height, `${tab}: nor below the bottom`).toBeLessThanOrEqual(
+            area.y + area.height + 1,
+        );
+    }
+    expect(scrolledCount, "a tab ran past the column, so the key was held through a scroll")
+        .toBeGreaterThan(0);
+    await panel.expectHonest("the keys of the tabs");
 });
 
 /**

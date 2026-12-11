@@ -20,6 +20,7 @@ import {
 import { type Colour, formatColour, SIGNAL } from "./panel-palette.ts";
 import { RANKING_ROWS } from "./panel-content.ts";
 import {
+    type GlyphInk,
     MARK_SHAPE,
     MARK_TONE,
     type MarkShape,
@@ -287,6 +288,13 @@ export const CLASS = {
     detailsList: "details-list",
     detailsListRow: "details-list-row",
     detailsLegend: "details-legend",
+    /** A run of the key under the word of the rows it keys, and that word. */
+    detailsLegendGroup: "details-legend-group",
+    detailsLegendHeading: "details-legend-heading",
+    detailsLegendGlyph: "details-legend-glyph",
+    /** A person's line in the key, whole for the reader's side and broken for the other. */
+    detailsLegendLine: "details-legend-line",
+    detailsLegendBroken: "details-legend-broken",
     detailsNote: "details-note",
     detailsFacts: "details-facts",
     detailsFactNote: "details-fact-note",
@@ -492,6 +500,12 @@ export const TURN_PART_CLASSES: Readonly<Record<TurnPartTone, string>> = {
     death: CLASS.detailsPartDeath,
     bonus: CLASS.detailsPartBonus,
     status: CLASS.detailsPartStatus,
+};
+/** The class a sign of the key wears, so it stands in the ink it has where it is drawn. */
+export const GLYPH_INK_CLASSES: Readonly<Record<GlyphInk, string>> = {
+    ...TURN_PART_CLASSES,
+    added: CLASS.detailsAdded,
+    plain: "",
 };
 /**
  * How high a lost turn stands, against a taken one's whole band and half-row tick: low enough that
@@ -1721,14 +1735,34 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsListRow}.${CLASS.detailsChosen}{background:${track};}` +
         `.${CLASS.detailsPress}{cursor:pointer;}` +
         `.${CLASS.detailsPress}:hover{color:${text};}` +
-        `.${CLASS.detailsLegend}{display:flex;flex-wrap:wrap;gap:${wide};margin-top:${small};` +
+        // The key stands under its block's heading and stays at the top of the column while the
+        // block scrolls under it, over the chart's columns, marks and pin. Chrome sticks it inside
+        // the column's padding, which would leave a strip of chart over it: it rises by that much.
+        `.${CLASS.detailsLegend}{position:sticky;` +
+        `top:calc(-1 * var(${VARIABLE_PREFIX}region-down));z-index:4;` +
+        `display:flex;flex-wrap:wrap;gap:${half} ${wide};margin:${small} 0;padding:${half} 0;` +
+        `background:${surface};border-bottom:${rule};` +
         `font-size:${tokens.fontSmallPixels}px;color:${quiet};}` +
-        `.${CLASS.detailsLegend}>*{display:inline-flex;align-items:center;}` +
+        `.${CLASS.detailsLine} .${CLASS.detailsLegend}{position:relative;}` +
+        `.${CLASS.detailsLegendGroup}{display:flex;flex-wrap:wrap;align-items:center;` +
+        `gap:${half} ${wide};}` +
+        `.${CLASS.detailsLegendGroup}+.${CLASS.detailsLegendGroup}{padding-left:${wide};` +
+        `border-left:${rule};}` +
+        `.${CLASS.detailsLegendGroup}>*{display:inline-flex;align-items:center;}` +
+        `.${CLASS.detailsLegendHeading}{font-weight:600;color:${text};}` +
+        `.${CLASS.detailsLegendGlyph}{margin-right:${half};}` +
         `.${CLASS.detailsLegend} ${mark}{position:relative;display:inline-flex;` +
         `width:${tokens.fontPixels}px;height:${tokens.fontSmallPixels}px;margin-right:${half};}` +
+        // A tick in the key is its line alone, against its word, so it reads as no divider.
+        `.${CLASS.detailsLegend} ${tick}{width:${RULE_WIDTH_PIXELS}px;margin-left:${half};}` +
         `.${CLASS.detailsLegend} ${lost}{height:${
             Math.round(tokens.fontSmallPixels * LOST_HEIGHT_PERCENT / PERCENT_WHOLE)
         }px;align-self:flex-end;}` +
+        `.${CLASS.detailsLegend} .${CLASS.detailsPin}{position:relative;display:inline-flex;` +
+        `height:${tokens.fontSmallPixels}px;margin:0 ${half} 0 0;}` +
+        `.${CLASS.detailsLegendLine}{display:inline-flex;width:${tokens.fontPixels * 2}px;` +
+        `margin-right:${half};border-top:${PLOT_STROKE_PIXELS}px solid ${text};}` +
+        `.${CLASS.detailsLegendBroken}{border-top:${PLOT_STROKE_PIXELS}px dashed ${text};}` +
         `.${CLASS.detailsFacts}{display:flex;flex-direction:column;gap:${half};` +
         `margin:${small} 0;}` +
         `.${CLASS.detailsFacts}>*{display:flex;justify-content:space-between;gap:${wide};}` +
