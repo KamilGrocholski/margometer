@@ -948,6 +948,7 @@ export const LOST_CAUSE_WORDS: Record<LostCause, string> = {
 export const DETAILS_NOTES = {
     unread: "Tej walki nie da się już odczytać.",
     notOver: "Ta walka jeszcze trwa: szczegóły pokażą się, gdy się skończy.",
+    typeStepFollowed: "Dopóki nie wybierzesz tu rozmiaru, okno ma rozmiar czcionki panelu.",
     pickHint: "Kliknij turę, pas, romb albo wiersz, a tu pojawi się wszystko, co o nim wiadomo.",
     turnQuiet: "Ta tura nie ma ciosu, leczenia, bonusu ani stanu.",
     noFirings: "W tym wyborze nic nie zadziałało.",

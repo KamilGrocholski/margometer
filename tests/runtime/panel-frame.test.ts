@@ -110,7 +110,7 @@ function composeFrameWorld(fight: KeptFight, reading: KeptFightState | null) {
     // The ledger keeps the first failure of a kind, so every one added is kept here as well.
     const added: Defect[] = [];
     const parts: FrameParts = {
-        screen: createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES),
+        screen: createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES),
         keeper: {
             getFights: () => [fight],
             getChoice: () => STORAGE_CHOICE.local,
@@ -450,6 +450,7 @@ Deno.test("a kept fight is walked once, and a turn pinned on it is only presente
         isSplit: false,
         giverScope: SIDE_CHOICE.everyone,
         receiverScope: SIDE_CHOICE.everyone,
+        isOnOptions: false,
         drill: DRILL_NONE,
     };
     world.parts.screen.details = opened;

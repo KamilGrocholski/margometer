@@ -90,7 +90,7 @@ function composeSheetConstructs(): StyleConstructs {
         selectors: new Set(),
     };
     for (const step of TYPE_STEPS) {
-        const stepConstructs = parseStyleConstructs(composeStyleSheet(step));
+        const stepConstructs = parseStyleConstructs(composeStyleSheet(step, step));
         for (const property of stepConstructs.properties) spelled.properties.add(property);
         for (const pair of stepConstructs.pairs) spelled.pairs.add(pair);
         for (const name of stepConstructs.functions) spelled.functions.add(name);
@@ -338,7 +338,7 @@ Deno.test("a property an engine answers only under a prefix is spelled as often 
         const prefixed = PREFIX + bare;
         assert(prefixedNames.includes(prefixed), `${bare} has ${prefixed} registered beside it`);
         for (const step of TYPE_STEPS) {
-            const sheet = composeStyleSheet(step);
+            const sheet = composeStyleSheet(step, step);
             const bareCount = countPropertyDeclarations(sheet, bare);
             assert(bareCount > 0, `${bare} is a property the ${step} sheet spells`);
             assertStrictEquals(

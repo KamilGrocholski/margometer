@@ -294,7 +294,12 @@ export function renderFrame(parts: FrameParts): void {
             memo.choice = choice;
             memo.fightState = fightState;
         }
-        addUndrawnDefects(parts.defects, parts.view.renderDetails(memo.drawn));
+        const screen = parts.screen;
+        const typeStep = {
+            step: screen.detailsTypeStep ?? screen.typeStep,
+            isOwn: screen.detailsTypeStep !== null,
+        };
+        addUndrawnDefects(parts.defects, parts.view.renderDetails(memo.drawn, typeStep));
     }
     const defects = getPanelDefects(parts.defects);
     // Draw the panel, or waiting where there is nothing to stand on — no fight and an empty shelf —

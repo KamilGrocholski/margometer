@@ -1,7 +1,8 @@
 /**
  * What a reader chose about the panel, kept in the store field by field (`docs/design.md` §8):
- * where the shelf is kept, the size the type is drawn at, and for each of the two windows where it
- * stands, how big it was made and whether it is folded.
+ * where the shelf is kept, the size the type is drawn at in the two windows and in the details
+ * window, and for each of the two windows where it stands, how big it was made and whether it is
+ * folded.
  *
  * Each field is its own key, so one that reads back broken costs that field alone. An absent field
  * is the reader having chosen nothing, which is the default and no failure; a field that does not
@@ -41,6 +42,7 @@ export const SETTING_KEY = {
     helperFolded: "helper-folded",
     meterSize: "meter-size",
     helperSize: "helper-size",
+    detailsTypeStep: "details-type-step",
 } as const;
 export type SettingKey = VocabularyWord<typeof SETTING_KEY>;
 
@@ -83,6 +85,7 @@ const STORE_KEY_BY_SETTING: { readonly [Key in SettingKey]: StoreKey } = {
     [SETTING_KEY.helperFolded]: STORE_KEY.helperFolded,
     [SETTING_KEY.meterSize]: STORE_KEY.meterSize,
     [SETTING_KEY.helperSize]: STORE_KEY.helperSize,
+    [SETTING_KEY.detailsTypeStep]: STORE_KEY.detailsTypeStep,
 };
 const FOLD_SETTING_BY_WINDOW: { readonly [Window in PanelWindow]: SettingKey } = {
     [PANEL_WINDOW.meter]: SETTING_KEY.meterFolded,
@@ -131,6 +134,24 @@ export function readTypeStep(store: KeyValueStore): TypeStep | SettingFailure {
 
 export function writeTypeStep(store: KeyValueStore, step: TypeStep): undefined | SettingFailure {
     return store.write(STORE_KEY_BY_SETTING[SETTING_KEY.typeStep], step);
+}
+
+/** The details window's own size of type, or null where it follows the panel's (ADR 0073). */
+export function readDetailsTypeStep(store: KeyValueStore): TypeStep | null | SettingFailure {
+    const storedText = store.read(STORE_KEY_BY_SETTING[SETTING_KEY.detailsTypeStep]);
+    if (storedText instanceof Error) return storedText;
+    if (storedText === null) return null;
+    if (!isOneOf(TYPE_STEPS, storedText)) {
+        return new SettingUnreadable(SETTING_KEY.detailsTypeStep);
+    }
+    return storedText;
+}
+
+export function writeDetailsTypeStep(
+    store: KeyValueStore,
+    step: TypeStep,
+): undefined | SettingFailure {
+    return store.write(STORE_KEY_BY_SETTING[SETTING_KEY.detailsTypeStep], step);
 }
 
 export function readWindowCollapsed(

@@ -254,6 +254,8 @@ export const CLASS = {
     detailsControl: "details-control",
     detailsChosen: "details-chosen",
     detailsClose: "details-close",
+    detailsOptions: "details-options",
+    detailsOptionsView: "details-options-view",
     detailsBody: "details-body",
     detailsMain: "details-main",
     detailsInspector: "details-inspector",
@@ -851,16 +853,21 @@ export function composeDetailsLineImage(
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
-export function composeStyleSheet(step: TypeStep): string {
-    return composeStyleSheetForTokens(TYPE_TOKENS[step]);
+/** The two windows at the panel's step, and the details window at its own (ADR 0073). */
+export function composeStyleSheet(step: TypeStep, detailsStep: TypeStep): string {
+    return composeStyleSheetForTokens(TYPE_TOKENS[step], TYPE_TOKENS[detailsStep]);
 }
 
-/** The sheet at any row of measurements: a step's, or the one size `develop` drew at. */
-export function composeStyleSheetForTokens(tokens: Readonly<TypeTokens>): string {
+/** The sheet at any rows of measurements: a step's, or the one size `develop` drew at. */
+export function composeStyleSheetForTokens(
+    tokens: Readonly<TypeTokens>,
+    detailsTokens: Readonly<TypeTokens>,
+): string {
     return `${composeFrameRules(tokens)}${composeRegionRules(tokens)}` +
         `${composeOptionsRules(tokens)}` +
         `${composeListRules(tokens)}${composeRowRules(tokens)}${composeUnderListRules()}` +
-        `${composeCardRules(tokens)}${composeHelperRules(tokens)}${composeDetailsRules(tokens)}`;
+        `${composeCardRules(tokens)}${composeHelperRules(tokens)}` +
+        `${composeDetailsRules(detailsTokens)}`;
 }
 
 /**
@@ -940,10 +947,7 @@ function composeFrameRules(tokens: TypeTokens): string {
  * the bare property an unmasked icon is a solid square, which is a defect and not a look.
  */
 function composeBarIconRules(tokens: TypeTokens): string {
-    // As tall as the title's line less its air, so an icon grows with the type its bar is set
-    // in, and even: the control's inside is, and an odd icon in it stands on a half pixel.
-    const lined = tokens.lineHeightTitlePixels - 2 * BAR_ICON_INSET_PIXELS;
-    const size = lined + lined % 2;
+    const size = calculateBarIconPixels(tokens);
     let rules = `.${CLASS.control}::before{content:"";flex:none;` +
         `width:${size}px;height:${size}px;background:currentColor;}`;
     for (const icon of BAR_ICONS) {
@@ -951,6 +955,15 @@ function composeBarIconRules(tokens: TypeTokens): string {
             `${composeMaskImage("fill='none'", BAR_ICON_DRAWINGS[icon])}}`;
     }
     return rules;
+}
+
+/**
+ * As tall as the title's line less its air, so an icon grows with the type its bar is set in, and
+ * even: the control's inside is, and an odd icon in it stands on a half pixel.
+ */
+function calculateBarIconPixels(tokens: Readonly<TypeTokens>): number {
+    const lined = tokens.lineHeightTitlePixels - 2 * BAR_ICON_INSET_PIXELS;
+    return lined + lined % 2;
 }
 
 /** A drawing on the ten-unit square, inked in black, as the mask an icon's box wears. */
@@ -997,11 +1010,16 @@ function composeVariables(tokens: TypeTokens): string {
         composeVariable("region-down", `${SPACE_PIXELS.regionDown}px`),
         composeVariable("region-across", `${SPACE_PIXELS.regionAcross}px`),
         composeVariable("wide", `${SPACE_PIXELS.wide}px`),
-        composeVariable("row-height", `${tokens.rowHeightPixels}px`),
+        composeStepVariables(tokens),
         composeVariable("radius", `${SHAPE.radiusPixels}px`),
         composeVariable("radius-small", `${SHAPE.radiusSmallPixels}px`),
     ].join("");
     return stated;
+}
+
+/** What a rule reads off the step of type, which the details window states again at its own. */
+function composeStepVariables(tokens: Readonly<TypeTokens>): string {
+    return composeVariable("row-height", `${tokens.rowHeightPixels}px`);
 }
 
 function composeVariable(name: string, variableValue: string): string {
@@ -1603,7 +1621,7 @@ function composeDetailsRules(tokens: TypeTokens): string {
     // wrapped the sixth.
     const tileWidth = Math.round(tokens.inspectorWidthPixels / 3);
     return `:host(.${CLASS.detailsStanding}){z-index:${PLACE.detailsLayer};}` +
-        `.${CLASS.details}{position:fixed;box-sizing:border-box;` +
+        `.${CLASS.details}{${composeStepVariables(tokens)}position:fixed;box-sizing:border-box;` +
         `left:0;right:0;top:0;bottom:0;margin:auto;z-index:${LAYER.details};` +
         `width:min(${tokens.detailsWidthPixels}px,calc(100vw - ${inset}px));` +
         `height:min(${tokens.detailsHeightPixels}px,calc(100vh - ${inset}px));` +
@@ -1635,6 +1653,17 @@ function composeDetailsRules(tokens: TypeTokens): string {
         `.${CLASS.detailsControl}.${CLASS.detailsChosen}{color:${text};background:${track};` +
         `box-shadow:inset 0 -${ROW_SIDE_WIDTH_PIXELS}px 0 ${text};}` +
         `.${CLASS.detailsClose}{margin-left:auto;}` +
+        // The options stand at the bar's end beside the close, as the panel's stand on its bar.
+        `.${CLASS.detailsOptions}{margin-left:auto;padding:0;font-size:0;}` +
+        `.${CLASS.detailsOptions}~.${CLASS.detailsClose}{margin-left:0;}` +
+        `.${CLASS.detailsOptions}::before{content:"";flex:none;` +
+        `width:${calculateBarIconPixels(tokens)}px;height:${calculateBarIconPixels(tokens)}px;` +
+        `background:currentColor;}` +
+        // The panel's question, at the window's own type and no wider than the panel draws it.
+        `.${CLASS.detailsOptionsView}{max-width:${tokens.meterWidthPixels}px;}` +
+        `.${CLASS.detailsOptionsView} .${CLASS.optionsHeading}{` +
+        `font-size:${tokens.fontSmallPixels}px;}` +
+        `.${CLASS.detailsOptionsView} .${CLASS.detailsNote}{margin-top:${half};}` +
         `.${CLASS.detailsBody}{flex:1 1 auto;min-height:0;display:flex;}` +
         `.${CLASS.detailsMain},.${CLASS.detailsInspector}{min-height:0;overflow-y:auto;` +
         `overscroll-behavior:contain;box-sizing:border-box;padding:${region};}` +

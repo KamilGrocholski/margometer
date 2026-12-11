@@ -36,6 +36,7 @@ export function initTestView(
     return initPanelView(document, {
         addOnVersion: TEST_VERSION,
         typeStep: TYPE_STEP_DEFAULT,
+        detailsTypeStep: TYPE_STEP_DEFAULT,
         onIntent: () => {},
         onFailure: () => {},
         meterPlacement: null,

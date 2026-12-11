@@ -446,3 +446,31 @@ test("a ranking row pressed is entered as the panel's is, and the way back leave
     await expect(heading, "and back is the ranking it was entered from").toHaveText(ranking ?? "");
     await expect(panel.at(`${WINDOW} [data-details-back]`), "with no way back left").toHaveCount(0);
 });
+
+test("the window's own size of type is chosen in its options, and comes back after a reload", async ({ panel }) => {
+    await openDetails(panel);
+    const window = panel.at(WINDOW);
+    await expect(window, "the window opens in the panel's type").toHaveCSS("font-size", "13px");
+    await panel.at(`${WINDOW} [data-details-options]`).click();
+    const steps = panel.at(`${WINDOW} [data-details-type-step]`);
+    await expect(steps, "its options ask the size of its type").toHaveCount(3);
+    const note = panel.at(`${WINDOW} .details-options-view .details-note`);
+    await expect(note, "and say it follows the panel's").toHaveCount(1);
+    await panel.expectHonest("the details window's options");
+    await panel.at(`${WINDOW} [data-details-type-step="large"]`).click();
+    await expect(window, "the window takes the step chosen").toHaveCSS("font-size", "14px");
+    await expect(panel.at(".meter"), "and the panel keeps its own").toHaveCSS("font-size", "13px");
+    expect(await panel.stored("MargoMeter-details-type-step"), "which is kept").toBe("large");
+    await expect(note, "and it follows the panel no longer").toHaveCount(0);
+    // The inset `PLACE` keeps the window from each edge of the browser, twice.
+    const bound = await panel.page.evaluate(() => globalThis.innerWidth - 16);
+    const box = await window.boundingBox();
+    expect(box?.width, "as wide as its own step, or the browser").toBe(Math.min(1464, bound));
+    await panel.at(`${WINDOW} [data-details-tab="turns"]`).click();
+    await expect(panel.at(`${WINDOW} .details-options-view`), "a tab puts the options away")
+        .toHaveCount(0);
+    await panel.page.reload();
+    await openDetails(panel);
+    await expect(window, "a reader who comes back reads it at that step")
+        .toHaveCSS("font-size", "14px");
+});

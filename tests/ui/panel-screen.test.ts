@@ -64,7 +64,7 @@ Deno.test("a name no screen answers to moves nothing", () => {
 });
 
 Deno.test("a panel opens on a screen it can draw, folded as the reader last left it", () => {
-    const state = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    const state = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
     assertArrayIncludes(SCREEN_ORDER, [state.metric], "the opening screen is one of them");
     assertStrictEquals(state.metric, PANEL_METRIC.damageDealt, "and it is what the reader did");
     assertStrictEquals(
@@ -78,7 +78,7 @@ Deno.test("a panel opens on a screen it can draw, folded as the reader last left
         "and a reader who folded nothing away opens unfolded",
     );
     assertStrictEquals(
-        createScreenState(true, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES).isMeterCollapsed,
+        createScreenState(true, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES).isMeterCollapsed,
         true,
         "while one who did opens folded",
     );
@@ -195,7 +195,7 @@ Deno.test("the side strip offers every choice there is, one of them marked", () 
 });
 
 Deno.test("a place a reader stands in is named, and every field of it counts", () => {
-    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
     const placeName = composeListName(screen, FIGHT);
     assertStrictEquals(
         composeListName(screen, FIGHT),
@@ -222,7 +222,7 @@ Deno.test("a place a reader stands in is named, and every field of it counts", (
 });
 
 Deno.test("a part names its own kind, so two of them never share a place", () => {
-    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
     screen.openPart = { kind: OPENED_PART.skill, name: "Cios" };
     const skill = composeListName(screen, FIGHT);
     screen.openPart = { kind: OPENED_PART.source, source: "Cios" };
@@ -233,7 +233,7 @@ Deno.test("a part names its own kind, so two of them never share a place", () =>
 });
 
 Deno.test("the ends the protocol leaves out are places of their own", () => {
-    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
     const ranking = composeListName(screen, FIGHT);
     screen.openUnnamedEnd = UNNAMED_END.actor;
     const actor = composeListName(screen, FIGHT);
@@ -243,7 +243,7 @@ Deno.test("the ends the protocol leaves out are places of their own", () => {
 });
 
 Deno.test("the shelf is a place of its own, whatever screen stands under it", () => {
-    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
     screen.isOnShelf = true;
     const shelf = composeListName(screen, FIGHT);
     screen.metric = PANEL_METRIC.healthGiven;
@@ -259,7 +259,7 @@ Deno.test("the shelf is a place of its own, whatever screen stands under it", ()
 });
 
 Deno.test("the options are a place of their own, and not the shelf's", () => {
-    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
     screen.isOnShelf = true;
     const shelf = composeListName(screen, FIGHT);
     screen.isOnShelf = false;
@@ -276,7 +276,7 @@ Deno.test("the options are a place of their own, and not the shelf's", () => {
 });
 
 Deno.test("a fight is part of the place, so a new one is nobody's position", () => {
-    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
     const placeName = composeListName(screen, FIGHT);
     assert(composeListName(screen, FIGHT + 1) !== placeName, "another fight is another place");
     assertStrictEquals(

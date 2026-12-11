@@ -63,6 +63,7 @@ import {
     type DetailsChart,
     type DetailsContent,
     type DetailsControl,
+    type DetailsTypeStep,
     INSPECTED,
     type InspectorRow,
     isDetailsOffered,
@@ -172,6 +173,7 @@ import {
     CAVEAT_MARK,
     CAVEATS,
     DEFECT_MARK,
+    DETAILS_NOTES,
     DETAILS_WORDS,
     FIGHT_CARD_WORDS,
     formatCardSubtitle,
@@ -502,7 +504,7 @@ export interface ShownScreen {
     shelf: readonly ShelfRow[];
     /** Null while the options are away, which is every screen but the one cover. */
     options: OptionsContent | null;
-    /** The size the type is drawn at, both windows at once. */
+    /** The size the type is drawn at in both windows; the details window is handed its own. */
     typeStep: TypeStep;
     /** How big a reader made each window by its corner, which a frame hands to both. */
     windowSizes: WindowSizes;
@@ -546,8 +548,14 @@ export interface PanelView {
      * reading, said in one sentence where the reading would stand.
      */
     renderHelper(helper: HelperContent | HelperAbsence, isCollapsed: boolean): RenderReport;
-    /** The details window a kept fight opened, its absence, or null where none stands open. */
-    renderDetails(details: DetailsContent | DetailsAbsence | null): RenderReport;
+    /**
+     * The details window a kept fight opened, its absence, or null where none stands open, at the
+     * size of type it is drawn at (ADR 0073).
+     */
+    renderDetails(
+        details: DetailsContent | DetailsAbsence | null,
+        typeStep: Readonly<DetailsTypeStep>,
+    ): RenderReport;
 }
 
 export interface PanelViewOptions {
@@ -555,6 +563,8 @@ export interface PanelViewOptions {
     addOnVersion: string;
     /** The size the first draw is made at, so a window opens where that size centres it. */
     typeStep: TypeStep;
+    /** The details window's, which follows `typeStep` where the reader chose none. */
+    detailsTypeStep: TypeStep;
     onIntent: (intent: PanelIntent) => void;
     /** What failed while no render was running: a gesture, a card, a window's opening place. */
     onFailure: (failure: ViewFailure) => void;
@@ -611,6 +621,7 @@ interface PanelDrawing {
     sheet: PanelElement;
     getTypeStep(): TypeStep;
     setTypeStep(typeStep: TypeStep): void;
+    getDetailsTypeStep(): TypeStep;
     regions: PanelRegions;
     frame: PanelElement;
     renderInPlace: PanelRedraw;
@@ -1005,6 +1016,7 @@ const OUTCOME_INK_CLASS: Record<OutcomeResult, string> = {
 
 export function initPanelView(document: PanelDocument, options: PanelViewOptions): PanelView {
     let typeStep = options.typeStep;
+    let detailsTypeStep = options.detailsTypeStep;
     const host = document.createElement("div");
     let root: PanelRoot;
     let sheet: PanelElement;
@@ -1018,7 +1030,7 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
         host.setAttribute(VERSION_ATTRIBUTE, options.addOnVersion);
         root = host.attachShadow({ mode: "open" });
         sheet = document.createElement("style");
-        sheet.textContent = composeStyleSheet(typeStep);
+        sheet.textContent = composeStyleSheet(typeStep, detailsTypeStep);
         root.append(sheet);
     }
     const regions: PanelRegions = {
@@ -1381,6 +1393,7 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
         sheet,
         getTypeStep,
         setTypeStep: (typeStepChosen: TypeStep) => typeStep = typeStepChosen,
+        getDetailsTypeStep: () => detailsTypeStep,
         regions,
         frame,
         renderInPlace,
@@ -1538,11 +1551,25 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
             if (refused !== null) report.add(PANEL_REGION.card, refused);
             helperDrag?.holdBarRedrawn();
         });
-    const renderDetails = (details: DetailsContent | DetailsAbsence | null): RenderReport =>
+    const renderDetails = (
+        details: DetailsContent | DetailsAbsence | null,
+        typeStepChosen: Readonly<DetailsTypeStep>,
+    ): RenderReport =>
         report.collect(() => {
+            // Write the sheet where the window's size of type moved, which every row is laid out in.
+            const isTypeStepMoved = typeStepChosen.step !== detailsTypeStep;
+            if (isTypeStepMoved) {
+                executeRegionStep(report, PANEL_REGION.details, () => {
+                    sheet.textContent = composeStyleSheet(typeStep, typeStepChosen.step);
+                    detailsTypeStep = typeStepChosen.step;
+                });
+            }
             // The same reading handed again is the window as it stands: a payload of the live
-            // fight redraws the panel, and nothing in a kept fight moved with it.
-            if (details === detailsDrawn) return;
+            // fight redraws the panel, and nothing in a kept fight moved with it. A window whose
+            // type moved is drawn again, because the log keeps the parts that fitted its rows.
+            if (details === detailsDrawn) {
+                if (!isTypeStepMoved) return;
+            }
             // A press redraws the whole window, so the places scrolled to are read before it and
             // written back after, where the tab stands where it stood: a new tab opens at its top.
             const tops = detailsHover.register.scrolled.map((scrolled) => scrolled.scrollTop);
@@ -1563,7 +1590,7 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
             detailsBody = renderInPlace(
                 detailsBody,
                 PANEL_REGION.details,
-                () => renderDetailsBody(document, details, register),
+                () => renderDetailsBody(document, details, typeStepChosen, register),
             );
             // Stand on what was pinned, among the elements drawn now.
             {
@@ -1656,6 +1683,7 @@ function readCardKey(target: PanelTarget | null): string | null {
 function renderDetailsBody(
     document: PanelDocument,
     details: DetailsContent | DetailsAbsence | null,
+    typeStep: Readonly<DetailsTypeStep>,
     register: DetailsFocusRegister,
 ): PanelElement {
     // Closed, the body is rendered empty rather than rendered and hidden, as the helper's fold is.
@@ -1682,8 +1710,44 @@ function renderDetailsBody(
         for (const control of controls) strip.append(renderDetailsControl(document, control));
         bar.append(strip);
     }
+    const chosen = details.isOnOptions ? ` ${CLASS.detailsChosen}` : "";
+    const options = renderText(
+        document,
+        "span",
+        `${CLASS.detailsControl} ${CLASS.detailsOptions} ` +
+            `${composeBarIconClass(BAR_ICON.options)}${chosen}`,
+        OPTIONS_MARK,
+    );
+    options.setAttribute(DETAILS_MARK.options, "");
+    bar.append(options);
     bar.append(close);
     body.append(bar);
+    // Ask the size of the window's type, as the panel's options ask their own (ADR 0015).
+    if (details.isOnOptions) {
+        const region = renderElement(
+            document,
+            "div",
+            `${CLASS.options} ${CLASS.detailsOptionsView}`,
+        );
+        const question = renderOptionsQuestion(document, PANEL_WORDS.typeSize);
+        const steps = renderElement(document, "div", CLASS.optionsSteps);
+        for (const step of TYPE_STEPS) {
+            const marked = step === typeStep.step ? ` ${CLASS.stripCurrent}` : "";
+            const className = `${CLASS.optionsStep} ${composeOptionsStepClass(step)}${marked}`;
+            const answer = renderText(document, "div", className, getWordsForTypeStep(step));
+            answer.setAttribute(DETAILS_MARK.typeStep, step);
+            steps.append(answer);
+        }
+        question.append(steps);
+        if (!typeStep.isOwn) {
+            question.append(
+                renderText(document, "div", CLASS.detailsNote, DETAILS_NOTES.typeStepFollowed),
+            );
+        }
+        region.append(question);
+        body.append(region);
+        return body;
+    }
     const line = renderElement(document, "div", CLASS.detailsLine);
     line.append(renderDetailsBlock(document, details.turnLine, register, details.focusByTurn));
     body.append(line);
@@ -3480,7 +3544,10 @@ function renderFold(
         const before = errors.attempt(() => readWindowWidths(panelDrawing));
         if (before instanceof Error) panelDrawing.report.add(PANEL_REGION.helper, before);
         executeRegionStep(panelDrawing.report, PANEL_REGION.header, () => {
-            panelDrawing.sheet.textContent = composeStyleSheet(typeStep);
+            panelDrawing.sheet.textContent = composeStyleSheet(
+                typeStep,
+                panelDrawing.getDetailsTypeStep(),
+            );
             panelDrawing.setTypeStep(typeStep);
         });
         // The window beside the panel keeps the side it stood on as both change size.

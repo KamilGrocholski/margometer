@@ -27,7 +27,10 @@ export interface WindowSize {
 /** Null is a window nobody sized, which stands as wide as its type and as tall as its rows. */
 export type WindowSizes = { readonly [Window in PanelWindow]: WindowSize | null };
 
-/** The sizes the type is drawn at, both windows at once; each is measured, none scaled (ADR 0013). */
+/**
+ * The sizes the type is drawn at: the meter and the helper at one, and the details window at its
+ * own (ADR 0073). Each is measured, none scaled (ADR 0013).
+ */
 export const TYPE_STEP = { small: "small", medium: "medium", large: "large" } as const;
 export type TypeStep = VocabularyWord<typeof TYPE_STEP>;
 

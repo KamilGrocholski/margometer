@@ -21,6 +21,7 @@ export const STORE_KEY = {
     typeStep: "MargoMeter-type-step",
     meterSize: "MargoMeter-meter-size",
     helperSize: "MargoMeter-helper-size",
+    detailsTypeStep: "MargoMeter-details-type-step",
 } as const;
 export type StoreKey = VocabularyWord<typeof STORE_KEY>;
 

@@ -29,7 +29,7 @@ Deno.test("a person's row and the end their figure left out open at once are the
     );
     assertExists(person, "and somebody whose figure left that end out");
     const screen = {
-        ...createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES),
+        ...createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES),
         metric: metric,
     };
 
@@ -86,7 +86,7 @@ Deno.test("an end left out whose keys fall short of it opens nothing", () => {
     const drill = presentOpenedLevel(statistics, view.roster, metric, person);
     assertStrictEquals(drill?.byOtherEnd.halfNamed?.doesOpenPair, false, "the row no longer opens");
     const screen = {
-        ...createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES),
+        ...createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES),
         metric: metric,
     };
     const both = presentOpenedLevels(statistics, view, {

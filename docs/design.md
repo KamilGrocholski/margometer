@@ -334,6 +334,7 @@ export const STORE_KEY = {
     typeStep: "MargoMeter-type-step",
     meterSize: "MargoMeter-meter-size",
     helperSize: "MargoMeter-helper-size",
+    detailsTypeStep: "MargoMeter-details-type-step",
 } as const;
 export type StoreKey = VocabularyWord<typeof STORE_KEY>;
 export type StoreFailure =
@@ -756,14 +757,18 @@ export interface DefectCount {
     first: RuntimeFailure;
 }
 
-// Settings: field by field — the storage choice, the type step, and per window its fold, its
-// position and its size; a failure falls back to the default and leaves a defect
+// Settings: field by field — the storage choice, the type step and the details window's own, and
+// per window its fold, its position and its size; a failure falls back to the default and leaves a
+// defect
 /**
  * One reader and one writer per field rather than a generic pair: a value typed by its key needs a
  * conditional type, and narrowing into one needs a cast, which C13 refuses in `src/`.
  */
 export function readStorageChoice(store: KeyValueStore): StorageChoice | SettingFailure;
 export function readTypeStep(store: KeyValueStore): TypeStep | SettingFailure;
+export function readDetailsTypeStep(
+    store: KeyValueStore,
+): TypeStep | null | SettingFailure; // null: it follows the panel's step (ADR 0073)
 export function readWindowCollapsed(
     store: KeyValueStore,
     window: PanelWindow,
@@ -776,8 +781,8 @@ export function readWindowSize(
     store: KeyValueStore,
     window: PanelWindow,
 ): WindowSize | null | SettingFailure; // null: the window stands as its type draws it
-// and `writeStorageChoice`, `writeTypeStep`, `writeWindowCollapsed`, `writeWindowPosition`,
-// `writeWindowSize` and `deleteWindowSize` beside them
+// and `writeStorageChoice`, `writeTypeStep`, `writeDetailsTypeStep`, `writeWindowCollapsed`,
+// `writeWindowPosition`, `writeWindowSize` and `deleteWindowSize` beside them
 export type SettingFailure = StoreFailure | SettingUnreadable | SettingTooLong; // each names its `key`
 
 // The shelf
@@ -932,6 +937,7 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
 export interface PanelViewOptions {
     addOnVersion: string;
     typeStep: TypeStep; // the first sheet, and where a window nobody moved opens
+    detailsTypeStep: TypeStep; // the details window's in the first sheet: its own, or `typeStep`
     onIntent: (intent: PanelIntent) => void;
     /** What failed while no render was running: a gesture, a card, a window's opening place. */
     onFailure: (failure: ViewFailure) => void;
@@ -944,8 +950,11 @@ export interface PanelView {
     render(shown: ShownScreen): RenderReport;
     renderWaiting(waiting: WaitingContent): RenderReport;
     renderHelper(helper: HelperContent | HelperAbsence, isCollapsed: boolean): RenderReport;
-    /** The details window of a kept fight, or none drawn (ADR 0058). */
-    renderDetails(details: DetailsContent | DetailsAbsence | null): RenderReport;
+    /** The details window of a kept fight, or none drawn (ADR 0058), at its step (ADR 0073). */
+    renderDetails(
+        details: DetailsContent | DetailsAbsence | null,
+        typeStep: DetailsTypeStep, // { step, isOwn }: its own, or the panel's while it has none
+    ): RenderReport;
 }
 /** A region that could not draw stands undrawn in place. */
 export interface RenderReport {
@@ -983,17 +992,20 @@ export type PanelIntent =
     | { kind: "details-side"; side: PanelSideChoice }
     | { kind: "pin-turn"; turnIndex: number }
     | { kind: "choose-person"; combatantId: number }
-    | { kind: "inspect"; inspected: Inspected };
+    | { kind: "inspect"; inspected: Inspected }
+    | { kind: "details-options" }
+    | { kind: "details-type-step"; step: TypeStep };
 ```
 
 The intents carry `develop`'s presses, its two folds as one `fold` naming the window, and add what
 `develop` had no press for: moving and sizing a window, the type step, the options and the way back
-to the live fight. `pin` toggles, as `develop`'s does, so it carries no state, and there is no
-`remove-kept`, because `develop` has no such press. A press is read off one `data-*` mark per
-control (`PANEL_MARK`), never a class; a mark stating a value nothing of ours writes is
-`MarkValueUnknown`, which the listener reports as a dropped gesture, with it as the `cause`. A
-`PanelDefect` the panel states is `{ kind, region, count }`, one per row of the ledger: a kind
-leaving two regions undrawn is two lines, each naming its region (null where a kind is none's).
+to the live fight, and the details window's own options and type step. `pin` toggles, as `develop`'s
+does, so it carries no state, and there is no `remove-kept`, because `develop` has no such press. A
+press is read off one `data-*` mark per control (`PANEL_MARK`), never a class; a mark stating a
+value nothing of ours writes is `MarkValueUnknown`, which the listener reports as a dropped gesture,
+with it as the `cause`. A `PanelDefect` the panel states is `{ kind, region, count }`, one per row
+of the ledger: a kind leaving two regions undrawn is two lines, each naming its region (null where a
+kind is none's).
 
 The UI returns failures beside its values, and a `RenderReport`, and neither throws nor asserts. An
 exception out of the DOM is caught by `errors.attempt` inside its region. A listener reads an intent

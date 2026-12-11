@@ -30,6 +30,7 @@ import { TYPE_STEP, TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
 import { STANDING_TURN_STATE } from "#/src/ui/panel-helper.ts";
 import {
     DEFECT_MARK,
+    DETAILS_NOTES,
     EVERY_SLOT_PINNED_ANSWER,
     FIGHT_CARD_WORDS,
     formatDefect,
@@ -1612,13 +1613,21 @@ Deno.test("a size of type chosen redraws both windows in it, and comes back afte
     const sheet = () =>
         getElementsWithin(host).find((fakeElement) => fakeElement.tag === "style")?.textContent;
     const drawn = sheet();
-    assertStrictEquals(drawn, composeStyleSheet(TYPE_STEP_DEFAULT), "it opens at the default");
+    assertStrictEquals(
+        drawn,
+        composeStyleSheet(TYPE_STEP_DEFAULT, TYPE_STEP_DEFAULT),
+        "it opens at the default",
+    );
     assertStrictEquals(world.held.get(STORE_KEY.typeStep), undefined, "with nothing stored");
     openOptions(world);
     const large = findByMark(host, "data-type-step", TYPE_STEP.large);
     assertExists(large, "the options offer the largest step");
     world.press(large);
-    assertStrictEquals(sheet(), composeStyleSheet(TYPE_STEP.large), "the sheet is that step's");
+    assertStrictEquals(
+        sheet(),
+        composeStyleSheet(TYPE_STEP.large, TYPE_STEP.large),
+        "the sheet is that step's",
+    );
     assertStrictEquals(
         world.held.get(STORE_KEY.typeStep),
         TYPE_STEP.large,
@@ -1637,7 +1646,7 @@ Deno.test("a size of type chosen redraws both windows in it, and comes back afte
     );
     assertStrictEquals(
         style?.textContent,
-        composeStyleSheet(TYPE_STEP.large),
+        composeStyleSheet(TYPE_STEP.large, TYPE_STEP.large),
         "a reader who comes back reads at the step they chose",
     );
 });
@@ -1649,7 +1658,123 @@ Deno.test("a size of type the browser kept unreadable costs that size, and says 
     });
     const host = world.getHost();
     const style = getElementsWithin(host).find((fakeElement) => fakeElement.tag === "style");
-    assertStrictEquals(style?.textContent, composeStyleSheet(TYPE_STEP_DEFAULT), "the default");
+    assertStrictEquals(
+        style?.textContent,
+        composeStyleSheet(TYPE_STEP_DEFAULT, TYPE_STEP_DEFAULT),
+        "the default",
+    );
+    for (const payload of readUpdates(HILDUR)) world.update(payload);
+    assertEquals(
+        getTextsByClass(host, CLASS.defect),
+        [`${DEFECT_MARK}${formatDefect(PANEL_DEFECT_KIND.kept, null, 1)}`],
+        "and the panel says what it had kept could not be read",
+    );
+});
+
+/**
+ * The details window draws at a size of type of its own once the reader chose one in it, and at
+ * the panel's until then (ADR 0073).
+ */
+Deno.test("the details window follows the panel's type until a size is chosen in it", () => {
+    const world = playRecordedFight();
+    const host = world.getHost();
+    const sheet = () =>
+        getElementsWithin(host).find((fakeElement) => fakeElement.tag === "style")?.textContent;
+    const opener = findByMark(host, "data-details");
+    assertExists(opener, "a fight that ended opens its details off the bar");
+    world.press(opener);
+    const options = findByMark(host, "data-details-options");
+    assertExists(options, "the window's bar carries its options");
+    world.press(options);
+    assertExists(findByMark(host, "data-details-type-step"), "which ask the size of its type");
+    assertEquals(
+        getTextsByClass(host, CLASS.detailsNote),
+        [DETAILS_NOTES.typeStepFollowed],
+        "and say the window follows the panel while none is chosen",
+    );
+    // Move the panel's type: a window with none of its own moves with it.
+    {
+        openOptions(world);
+        const large = findByMark(host, "data-type-step", TYPE_STEP.large);
+        assertExists(large, "the panel's options offer the largest step");
+        world.press(large);
+        assertStrictEquals(
+            sheet(),
+            composeStyleSheet(TYPE_STEP.large, TYPE_STEP.large),
+            "both windows take the panel's step",
+        );
+        const marked = findByMark(host, "data-details-type-step", TYPE_STEP.large);
+        assertStringIncludes(marked?.className ?? "", CLASS.stripCurrent, "and the window says so");
+    }
+    const small = findByMark(host, "data-details-type-step", TYPE_STEP.small);
+    assertExists(small, "the window offers the smallest step");
+    world.press(small);
+    assertStrictEquals(
+        sheet(),
+        composeStyleSheet(TYPE_STEP.large, TYPE_STEP.small),
+        "the window takes its own step, and the panel keeps its",
+    );
+    assertStrictEquals(world.held.get(STORE_KEY.detailsTypeStep), TYPE_STEP.small, "kept");
+    assertStrictEquals(world.held.get(STORE_KEY.typeStep), TYPE_STEP.large, "beside the panel's");
+    assertEquals(getTextsByClass(host, CLASS.detailsNote), [], "which it follows no longer");
+    const title = getElementsWithin(host).find((fakeElement) =>
+        fakeElement.className.includes(CLASS.detailsTitle)
+    );
+    const again = findByMark(host, "data-details-type-step", TYPE_STEP.small);
+    assertExists(again, "the step chosen stands where it was pressed");
+    world.press(again);
+    assertStrictEquals(title?.replacedBy, null, "and the same step again redraws nothing");
+    // Move the panel's type again: a window with a step of its own keeps it.
+    {
+        const medium = findByMark(host, "data-type-step", TYPE_STEP.medium);
+        assertExists(medium, "the panel's options still stand");
+        world.press(medium);
+        assertStrictEquals(
+            sheet(),
+            composeStyleSheet(TYPE_STEP.medium, TYPE_STEP.small),
+            "the window keeps its own",
+        );
+    }
+    const reloaded = reloadRuntimeWorld(world);
+    const style = getElementsWithin(reloaded.getHost()).find((fakeElement) =>
+        fakeElement.tag === "style"
+    );
+    assertStrictEquals(
+        style?.textContent,
+        composeStyleSheet(TYPE_STEP.medium, TYPE_STEP.small),
+        "a reader who comes back reads each window at the step they chose",
+    );
+});
+
+Deno.test("the step the details window follows, chosen in it, is its own though nothing moves", () => {
+    const world = playRecordedFight();
+    const host = world.getHost();
+    const opener = findByMark(host, "data-details");
+    assertExists(opener, "a fight that ended opens its details off the bar");
+    world.press(opener);
+    const options = findByMark(host, "data-details-options");
+    assertExists(options, "the window's bar carries its options");
+    world.press(options);
+    const followed = findByMark(host, "data-details-type-step", TYPE_STEP_DEFAULT);
+    assertExists(followed, "the step it follows is offered");
+    world.press(followed);
+    assertStrictEquals(world.held.get(STORE_KEY.detailsTypeStep), TYPE_STEP_DEFAULT, "kept");
+    assertEquals(getTextsByClass(host, CLASS.detailsNote), [], "and the window says so at once");
+});
+
+Deno.test("a details size the browser kept unreadable follows the panel, and says so", () => {
+    const world = initRuntimeWorld(composeBattlePage(), (built) => {
+        built.held.set(STORE_KEY.typeStep, TYPE_STEP.large);
+        built.held.set(STORE_KEY.detailsTypeStep, "enormous");
+        return {};
+    });
+    const host = world.getHost();
+    const style = getElementsWithin(host).find((fakeElement) => fakeElement.tag === "style");
+    assertStrictEquals(
+        style?.textContent,
+        composeStyleSheet(TYPE_STEP.large, TYPE_STEP.large),
+        "the window stands at the panel's step",
+    );
     for (const payload of readUpdates(HILDUR)) world.update(payload);
     assertEquals(
         getTextsByClass(host, CLASS.defect),

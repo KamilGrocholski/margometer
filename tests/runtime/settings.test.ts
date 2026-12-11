@@ -25,6 +25,7 @@ import {
 } from "#/src/ports/browser-store.ts";
 import {
     deleteWindowSize,
+    readDetailsTypeStep,
     readStorageChoice,
     readTypeStep,
     readWindowCollapsed,
@@ -35,6 +36,7 @@ import {
     SettingTooLong,
     SettingUnreadable,
     STORAGE_DEFAULT,
+    writeDetailsTypeStep,
     writeStorageChoice,
     writeTypeStep,
     writeWindowCollapsed,
@@ -118,6 +120,31 @@ Deno.test("the size of type a reader chose reads back, and nothing chosen is the
     expectSettingUnreadable(readTypeStep(store), SETTING_KEY.typeStep, "nor the empty word");
     expectStoreRefused(readTypeStep(composeRefusingStore()), "the store's answer is kept");
     expectStoreRefused(writeTypeStep(composeRefusingStore(), TYPE_STEP.large), "on writing too");
+});
+
+Deno.test("the details window's size of type is its own, and nothing chosen follows the panel", () => {
+    const store = initMemoryStore();
+    assertStrictEquals(readDetailsTypeStep(store), null, "nothing stored follows the panel");
+    writeTypeStep(store, TYPE_STEP.large);
+    assertStrictEquals(readDetailsTypeStep(store), null, "whatever the panel's is");
+    for (const step of TYPE_STEPS) {
+        writeDetailsTypeStep(store, step);
+        assertStrictEquals(readDetailsTypeStep(store), step, `${step} reads back as itself`);
+        assertStrictEquals(
+            store.read(STORE_KEY.detailsTypeStep),
+            step,
+            "and is stored as its own word",
+        );
+        assertStrictEquals(readTypeStep(store), TYPE_STEP.large, "beside the panel's, untouched");
+    }
+    const key = SETTING_KEY.detailsTypeStep;
+    store.write(STORE_KEY.detailsTypeStep, "14");
+    expectSettingUnreadable(readDetailsTypeStep(store), key, "a size is not a pixel count");
+    store.write(STORE_KEY.detailsTypeStep, "");
+    expectSettingUnreadable(readDetailsTypeStep(store), key, "nor the empty word");
+    expectStoreRefused(readDetailsTypeStep(composeRefusingStore()), "the store's answer is kept");
+    const written = writeDetailsTypeStep(composeRefusingStore(), TYPE_STEP.small);
+    expectStoreRefused(written, "on writing too");
 });
 
 Deno.test("a window's size reads back per window, and goes when it is given back", () => {

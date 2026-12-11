@@ -153,9 +153,10 @@ worst pairing across the palette becomes 6.12:1. Past 0.77 the blue fails again.
 The panel inherits nothing and asks for nothing: no web font, no download, no layout shift. It uses
 the reader's system UI stack, with weight and colour carrying the hierarchy instead of scale, at one
 of three sizes the reader chooses in the options: 12px, 13px, which a reader who chose none reads
-(ADR 0017), or 14px (ADR 0054). Both windows and the card are drawn at the one size chosen. Each
-size is a row of its own measurements (ADR 0013), and a figure this page quotes in pixels is the
-small size's unless it says which, or is dated with what it was measured on.
+(ADR 0017), or 14px (ADR 0054). Both windows and the card are drawn at the one size chosen; the
+details window at a size of its own once one is chosen in it, and at that one until then (ADR 0073).
+Each size is a row of its own measurements (ADR 0013), and a figure this page quotes in pixels is
+the small size's unless it says which, or is dated with what it was measured on.
 
 - **Figures** — the reader's eye target. Full `text`, tabular where columns must align.
 - **Names** — same size, same weight, `text`.
@@ -430,6 +431,11 @@ the shape they need** (ADR 0015):
 The answer taken stands in `text`, in weight, on `track`, and a row answer carries a ✓ besides.
 Every answer is one row inside the panel at every step. What the browser answered back stands under
 the questions.
+
+**The details window asks its own size of type under its own options**, a control with the options
+icon before its close (ADR 0073). Pressed, they cover the window's tabs as the panel's cover its
+screens, with the three steps shaped as the panel's are, no wider than the panel, and a line saying
+the window follows the panel's size while none is chosen.
 
 **Three levels, and the third has two shapes.** The ranking lists people; pressing one opens their
 own figure cut by the other end of each movement, by what it was announced with, and by what it was

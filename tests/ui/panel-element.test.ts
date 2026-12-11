@@ -75,6 +75,7 @@ import {
     CAVEAT,
     CHOICE_REFUSED_ANSWER,
     DEFECT_MARK,
+    DETAILS_NOTES,
     DETAILS_WORDS,
     FIGHT_CARD_WORDS,
     formatCardSubtitle,
@@ -1384,7 +1385,7 @@ Deno.test("a page that throws as a size of type is read costs the helper, and on
     const sheet = getElementsWithin(host).find((drawn) => drawn.tag === "style");
     assertStrictEquals(
         sheet?.textContent,
-        composeStyleSheet(TYPE_STEP.large),
+        composeStyleSheet(TYPE_STEP.large, TYPE_STEP_DEFAULT),
         "in the type the reader asked for",
     );
 });
@@ -2220,6 +2221,32 @@ Deno.test("the chart on the bar opens a fight that ended, and says why it opens 
     }
 });
 
+/**
+ * A window with nothing in it has nothing to draw larger: its bar offers the close and no options,
+ * and redraws when only its size of type moved (ADR 0073).
+ */
+Deno.test("a details window that does not read offers no options, and takes its type all the same", () => {
+    const panel = initTestView(composeFakeDocument());
+    const host = panel.element as FakeElement;
+    const absence = { title: DETAILS_WORDS.title, note: DETAILS_NOTES.unread };
+    panel.renderDetails(absence, { step: TYPE_STEP_DEFAULT, isOwn: false });
+    const marks = () => getElementsWithin(host).flatMap((drawn) => [...drawn.attributes.keys()]);
+    assert(marks().includes(PANEL_MARK.detailsClose), "the window closes on its control");
+    assert(!marks().includes(PANEL_MARK.detailsOptions), "and offers no options");
+    const sheet = () => getElementsWithin(host).find((drawn) => drawn.tag === "style");
+    const note = () => getElementsWithin(host).find((drawn) => drawn.className === CLASS.empty);
+    const drawnNote = note();
+    panel.renderDetails(absence, { step: TYPE_STEP.large, isOwn: true });
+    assertStrictEquals(
+        sheet()?.textContent,
+        composeStyleSheet(TYPE_STEP_DEFAULT, TYPE_STEP.large),
+        "the same window at another step is written in it",
+    );
+    assertNotStrictEquals(note(), drawnNote, "and drawn again in it");
+    panel.renderDetails(absence, { step: TYPE_STEP.large, isOwn: true });
+    assertStrictEquals(note()?.replacedBy ?? null, null, "and the same step again draws nothing");
+});
+
 Deno.test("a folded panel is its bar and nothing else, and offers the way back", () => {
     const document = composeFakeDocument();
     const pressed: PanelIntent[] = [];
@@ -2339,7 +2366,7 @@ Deno.test("a region hanging off the root states its own type and its own ink", (
         "the detail window hangs there with the rest of them",
     );
     assertEquals(
-        getUndressedRegions(composeStyleSheet(TYPE_STEP_DEFAULT), regions),
+        getUndressedRegions(composeStyleSheet(TYPE_STEP_DEFAULT, TYPE_STEP_DEFAULT), regions),
         [],
         "`all: initial` reaches a root's children, so a ground of its own needs an ink of its own",
     );

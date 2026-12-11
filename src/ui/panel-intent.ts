@@ -86,6 +86,8 @@ export const PANEL_MARK = {
     detailsBack: DETAILS_MARK.back,
     detailsSplit: DETAILS_MARK.split,
     detailsScope: DETAILS_MARK.scope,
+    detailsOptions: DETAILS_MARK.options,
+    detailsTypeStep: DETAILS_MARK.typeStep,
 } as const;
 export type PanelMark = VocabularyWord<typeof PANEL_MARK>;
 
@@ -121,6 +123,8 @@ export const PANEL_INTENT = {
     detailsBack: "details-back",
     detailsSplit: "details-split",
     detailsScope: "details-scope",
+    detailsOptions: "details-options",
+    detailsTypeStep: "details-type-step",
 } as const;
 
 export type PanelIntent =
@@ -154,7 +158,9 @@ export type PanelIntent =
     | { kind: typeof PANEL_INTENT.detailsDrill; step: DrillStep }
     | { kind: typeof PANEL_INTENT.detailsBack }
     | { kind: typeof PANEL_INTENT.detailsSplit }
-    | { kind: typeof PANEL_INTENT.detailsScope; end: FiringEnd; scope: FiringScope };
+    | { kind: typeof PANEL_INTENT.detailsScope; end: FiringEnd; scope: FiringScope }
+    | { kind: typeof PANEL_INTENT.detailsOptions }
+    | { kind: typeof PANEL_INTENT.detailsTypeStep; step: TypeStep };
 
 /** A mark of ours stating a value nothing of ours writes: a stray, and never the first choice. */
 export class MarkValueUnknown extends Error {
@@ -246,6 +252,14 @@ export function readPanelIntent(target: PanelTarget): IntentReading {
             const parsed = parseFiringFilter(filter);
             if (parsed === null) return new MarkValueUnknown(PANEL_MARK.detailsScope);
             return { kind: PANEL_INTENT.detailsScope, end: parsed[0], scope: parsed[1] };
+        }
+        if (target.getAttribute(PANEL_MARK.detailsOptions) !== null) {
+            return { kind: PANEL_INTENT.detailsOptions };
+        }
+        const step = target.getAttribute(PANEL_MARK.detailsTypeStep);
+        if (step !== null) {
+            if (!isOneOf(TYPE_STEPS, step)) return new MarkValueUnknown(PANEL_MARK.detailsTypeStep);
+            return { kind: PANEL_INTENT.detailsTypeStep, step };
         }
         const inspect = target.getAttribute(PANEL_MARK.detailsInspect);
         if (inspect !== null) {
@@ -379,6 +393,7 @@ function composeNameForIntent(intent: Readonly<PanelIntent>): string {
     if (intent.kind === PANEL_INTENT.resetSize) return `${intent.kind}:${intent.window}`;
     if (intent.kind === PANEL_INTENT.storage) return `${intent.kind}:${intent.choice}`;
     if (intent.kind === PANEL_INTENT.typeStep) return `${intent.kind}:${intent.step}`;
+    if (intent.kind === PANEL_INTENT.detailsTypeStep) return `${intent.kind}:${intent.step}`;
     if (intent.kind === PANEL_INTENT.showKept) return `${intent.kind}:${intent.openedAt}`;
     if (intent.kind === PANEL_INTENT.pin) return `${intent.kind}:${intent.openedAt}`;
     if (intent.kind === PANEL_INTENT.openDetails) return `${intent.kind}:${intent.openedAt}`;

@@ -81,6 +81,8 @@ export interface ScreenState extends RankingRungs {
     isHelperCollapsed: boolean;
     /** The size the type is drawn at, which a reader chose once for both windows (ADR 0013). */
     typeStep: TypeStep;
+    /** The details window's own, and null where it follows `typeStep` (ADR 0073). */
+    detailsTypeStep: TypeStep | null;
     /** How big a reader made each window by its corner, kept beside the folds (ADR 0013). */
     windowSizes: WindowSizes;
     /** The details window a kept fight opened, and what the reader chose in it (ADR 0058). */
@@ -161,6 +163,7 @@ export function createScreenState(
     isMeterCollapsed: boolean,
     isHelperCollapsed: boolean,
     typeStep: TypeStep,
+    detailsTypeStep: TypeStep | null,
     windowSizes: WindowSizes,
 ): ScreenState {
     const state: ScreenState = {
@@ -176,6 +179,7 @@ export function createScreenState(
         isMeterCollapsed,
         isHelperCollapsed,
         typeStep,
+        detailsTypeStep,
         windowSizes,
         details: null,
     };

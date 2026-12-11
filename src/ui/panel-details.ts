@@ -53,6 +53,7 @@ import {
     type ShelfRow,
     UNNAMED_ENDS,
 } from "./panel-content.ts";
+import type { TypeStep } from "./panel-choice.ts";
 import { type Colour, lookupColourForProfession, SIGNAL } from "./panel-palette.ts";
 import {
     getNounForMetric,
@@ -144,6 +145,8 @@ export const DETAILS_MARK = {
     split: "data-details-split",
     /** A filter of the bonuses tab, written by `encodeFiringFilter`. */
     scope: "data-details-scope",
+    options: "data-details-options",
+    typeStep: "data-details-type-step",
 } as const;
 export type DetailsMark = VocabularyWord<typeof DETAILS_MARK>;
 
@@ -184,6 +187,14 @@ export interface DetailsChoice {
     /** Whose firings the bonuses tab counts, by who gave them and on whom (ADR 0071). */
     giverScope: FiringScope;
     receiverScope: FiringScope;
+    /** Whether the window's options cover its tabs, as the panel's cover its screens. */
+    isOnOptions: boolean;
+}
+
+/** The size the window's type is drawn at: its own, or the panel's while it has none (ADR 0073). */
+export interface DetailsTypeStep {
+    step: TypeStep;
+    isOwn: boolean;
 }
 
 /** How a mark on a chart is drawn: its shape, and the fill that says what it is. */
@@ -461,6 +472,8 @@ export interface DetailsContent {
     /** What hovering a turn says, by the turn's place in the record. */
     readouts: ReadonlyMap<number, string>;
     readoutIdle: string;
+    /** Whether the window's options cover its tabs; what they answer is the draw's (ADR 0073). */
+    isOnOptions: boolean;
 }
 
 /** A kept fight the window cannot read: its title, and why there is nothing under it. */
@@ -838,6 +851,7 @@ export function presentDetails(
         readoutIdle: choice.tab === DETAILS_TAB.course
             ? DETAILS_WORDS.readoutFollowing
             : DETAILS_WORDS.readoutIdle,
+        isOnOptions: choice.isOnOptions,
     };
 }
 

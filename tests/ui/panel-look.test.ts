@@ -322,7 +322,7 @@ const SHEET_DEPARTURES: readonly SheetDeparture[] = [
     { develop: null, here: `.${CLASS.rowPin}::before` },
     { develop: null, here: `.${CLASS.rowPin}.${CLASS.rowPinSet}::before` },
     // The details window, a component `develop` never drew: every rule of it is new (ADR 0058).
-    ...readRules(composeStyleSheetForTokens(DEVELOP_TYPE))
+    ...readRules(composeStyleSheetForTokens(DEVELOP_TYPE, DEVELOP_TYPE))
         .filter((rule) => rule.selector.includes(DETAILS_SELECTOR_WORD))
         .map((rule) => ({ develop: null, here: rule.selector })),
 ];
@@ -415,7 +415,7 @@ const SHORTENING = ["min-width", "overflow", "text-overflow", "white-space"] as 
  */
 Deno.test("a row refuses to have its text selected, in either window", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const rule = sheet.slice(sheet.indexOf(`.${CLASS.row}{`));
         const own = rule.slice(0, rule.indexOf("}"));
         assertStringIncludes(own, "user-select:none", "a press leaves no selection behind it");
@@ -488,7 +488,7 @@ Deno.test("a ratio runs from one, for a colour on itself, to twenty-one", () => 
 
 Deno.test("every ink the sheet paints with clears its floor over the ground it is drawn on", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const values = readSheetVariables(sheet);
         assertStrictEquals(
             values.get("surface"),
@@ -749,7 +749,7 @@ Deno.test("an ink is read through the opacity it is drawn at, and an unnamed one
  */
 Deno.test("every cell a bar reaches clears AA over every bar the panel draws", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const values = readSheetVariables(sheet);
         const bars = readBarGrounds(sheet, values);
         let checked = 0;
@@ -1013,7 +1013,11 @@ Deno.test("the style sheet is develop's, but for the rules its decision records 
         develop = develop.replaceAll(was, is);
     }
     assertEquals(
-        findSheetDepartures(develop, composeStyleSheetForTokens(DEVELOP_TYPE), SHEET_DEPARTURES),
+        findSheetDepartures(
+            develop,
+            composeStyleSheetForTokens(DEVELOP_TYPE, DEVELOP_TYPE),
+            SHEET_DEPARTURES,
+        ),
         [],
         `the sheet develop @ ${DEVELOP_REVISION} ships, but for what a record names`,
     );
@@ -1148,7 +1152,7 @@ Deno.test("a rule moved away from develop's is found, and one a record names is 
 
 Deno.test("the sheet shuts the game out, and every class it selects is one the panel wears", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         assert(sheet.startsWith(":host{all:initial;"), "the reset comes before anything of ours");
         for (const [name, spelling] of Object.entries(CLASS)) {
             assertStringIncludes(sheet, `.${spelling}`, `${name} is a class no rule selects`);
@@ -1162,7 +1166,7 @@ Deno.test("the sheet shuts the game out, and every class it selects is one the p
 
 Deno.test("a value is written once, and every rule spends it by name", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         // A value stated twice is the bug this catches, wherever the second one sits: the host's own
         // declarations spend tokens like any other rule, so one occurrence is the whole allowance.
         const twice: string[] = [];
@@ -1187,7 +1191,7 @@ Deno.test("the card stands over the window beside the panel, and both over the f
     // ⚠️ The window carried the host's own layer and the card carried none, so a window dragged
     // over the panel covered the card a reader had just pointed at. `develop ADR 0068`.
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const layerOf = (selector: string) => {
             const selectorIndex = sheet.indexOf(selector);
             assert(selectorIndex >= 0, `the sheet spells ${selector}`);
@@ -1226,7 +1230,7 @@ Deno.test("the card stands over the window beside the panel, and both over the f
 
 Deno.test("a folded panel is drawn by the one region the fold hides", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         // The bug this catches was photographed rather than reasoned: a bare `.folded` ties with the
         // region's own rule at one class apiece, and the region wins on source order, so a folded
         // panel stood 49 pixels tall against the bar's 23. Two classes in the selector is what makes
@@ -1255,7 +1259,7 @@ Deno.test("what stands over a region's first bar is what stands under its last",
     // bottom one, measured in Chrome 152 on 2026-08-29. Every guard stayed green: none of them
     // lays anything out, and none of them adds up what a rule spends either.
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const margin = getDeclaration(getRuleBody(sheet, `.${CLASS.row}`), "margin-bottom");
         assertExists(margin, "a row carries its own margin, which the last row carries too");
         const carried = getPixels(margin);
@@ -1358,7 +1362,7 @@ Deno.test("a rule between two regions has the same air on either side of it", ()
     // measured in Chrome 152 on 2026-08-29. A region being even says nothing about the seam
     // between two of them, and the seam is what a reader sees as a line drawn off centre.
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const stated = getDeclaration(getRuleBody(sheet, `.${CLASS.row}`), "margin-bottom");
         assertExists(stated, "a row carries its own margin into the space under the last bar");
         const margin = getPixels(stated);
@@ -1396,7 +1400,7 @@ function getAirAround(sheet: string, selector: string, margin: number): number[]
 
 Deno.test("a list is as tall as the rows it promises, and carries no term besides", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const stated = getDeclaration(getRuleBody(sheet, `.${CLASS.list}`), "height");
         assertExists(stated, "the list states a height rather than taking one");
         // `:host` resets `box-sizing` to `content-box` and this rule does not set it, so a term added
@@ -1437,7 +1441,7 @@ Deno.test("the panel's rhythm is whole pixels, so a bar and its ink round togeth
     // device rows over the figures and 5 under, while the same rows one level down read 4 and 6,
     // in Chrome 152 on 2026-08-29 against `dist/preview.html`. `develop ADR 0015`.
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const stated = getLineHeights(sheet);
         const factors = stated.filter((height) => !height.endsWith("px"));
         assertEquals(
@@ -1473,7 +1477,7 @@ Deno.test("a row drops its ink onto its middle and stays the height the list cou
     // on 2026-08-29. The drop answers that, and the parity below is what keeps the answer whole:
     // a cell that lands on a half pixel is a cell the browser rounds. `develop ADR 0015`.
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const body = getRuleBody(sheet, `.${CLASS.row}`);
         assertStrictEquals(
             getDeclaration(body, "box-sizing"),
@@ -1522,7 +1526,7 @@ function readSheetVariable(sheet: string, name: string): string {
  */
 Deno.test("every step draws both windows and the card in its own type, at its own widths", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const tokens = TYPE_TOKENS[step];
         const body = `${tokens.fontPixels}px/${tokens.lineHeightPixels}px`;
         for (const drawn of [CLASS.meter, CLASS.helper, CLASS.card]) {
@@ -1573,8 +1577,43 @@ Deno.test("every step draws both windows and the card in its own type, at its ow
     }
 });
 
+/** The details window at a step of its own, and the two windows at theirs (ADR 0073). */
+Deno.test("the details window draws at its own step, and the panel at its", () => {
+    const rowHeight = "--MargoMeter-row-height";
+    for (const step of TYPE_STEPS) {
+        for (const detailsStep of TYPE_STEPS) {
+            const sheet = composeStyleSheet(step, detailsStep);
+            const tokens = TYPE_TOKENS[step];
+            const detailsTokens = TYPE_TOKENS[detailsStep];
+            const pair = `${step} beside ${detailsStep}`;
+            const meterFont = getDeclaration(getRuleBody(sheet, `.${CLASS.meter}`), "font") ?? "";
+            assert(meterFont.startsWith(`${tokens.fontPixels}px/`), `${pair}: the panel's type`);
+            const window = getRuleBody(sheet, `.${CLASS.details}`);
+            const font = getDeclaration(window, "font") ?? "";
+            assert(font.startsWith(`${detailsTokens.fontPixels}px/`), `${pair}: the window's`);
+            assertStringIncludes(
+                getDeclaration(window, "width") ?? "",
+                `${detailsTokens.detailsWidthPixels}px`,
+                `${pair}: the window is as wide as its own step says`,
+            );
+            assertStrictEquals(
+                getDeclaration(window, rowHeight),
+                `${detailsTokens.rowHeightPixels}px`,
+                `${pair}: and every row inside it is as tall as its step says`,
+            );
+            const host = readRules(sheet).find((rule) => rule.selector === ":host");
+            assertExists(host, `${pair}: the host states the panel's own`);
+            assertStrictEquals(
+                getDeclaration(host.body, rowHeight),
+                `${tokens.rowHeightPixels}px`,
+                `${pair}: which the window states again rather than inherits`,
+            );
+        }
+    }
+});
+
 Deno.test("two columns stand only where the sheet leaves them their width", () => {
-    const sheet = composeStyleSheet(TYPE_STEP_DEFAULT);
+    const sheet = composeStyleSheet(TYPE_STEP_DEFAULT, TYPE_STEP_DEFAULT);
     const stated = getDeclaration(getRuleBody(sheet, `.${CLASS.card}.${CLASS.cardWide}`), "width");
     assertExists(stated, "the sheet states how wide a card of two columns stands");
     const twoWide = calculateCardWidthForColumns(TYPE_TOKENS[TYPE_STEP_DEFAULT], 2);
@@ -1605,7 +1644,7 @@ Deno.test("two columns stand only where the sheet leaves them their width", () =
 });
 
 Deno.test("a card is trimmed to the room the sheet leaves it, the window less its air", () => {
-    const sheet = composeStyleSheet(TYPE_STEP_DEFAULT);
+    const sheet = composeStyleSheet(TYPE_STEP_DEFAULT, TYPE_STEP_DEFAULT);
     const stated = getDeclaration(getRuleBody(sheet, `.${CLASS.card}`), "max-height");
     assertExists(stated, "the sheet holds a card inside the window");
     const opener = "calc(100vh - ";
@@ -1658,7 +1697,7 @@ Deno.test("the name a card opens with folds rather than shortening", () => {
     );
 
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         assertStrictEquals(
             getShorteningMissing(sheet, `.${CLASS.cardName}`).length,
             SHORTENING.length,
@@ -1708,7 +1747,7 @@ Deno.test("a cell carrying a figure refuses to fold, and its neighbour shortens"
     );
 
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         for (const selector of [`.${CLASS.figure}`, `.${CLASS.rowValue}`]) {
             const body = getRuleBody(sheet, selector);
             assertStrictEquals(getDeclaration(body, "white-space"), "nowrap", `${selector} folds`);
@@ -1752,7 +1791,7 @@ Deno.test("the reader adds up a rule rather than matching one", () => {
 
 Deno.test("the hatch is worn by the row standing apart, and spelled once", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const bar = getRuleBody(sheet, `.${CLASS.row}.${CLASS.rowApart} .${CLASS.bar}`);
         const hatch = getDeclaration(bar, "mask-image");
         assertExists(hatch, "a row with no place in the ranking hatches its bar");
@@ -1784,7 +1823,7 @@ Deno.test("the hatch is worn by the row standing apart, and spelled once", () =>
  */
 Deno.test("every control on a bar is one box with its icon centred, at every step", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const control = getRuleBody(sheet, `.${CLASS.control}`);
         assertStrictEquals(
             getDeclaration(control, "padding"),
@@ -1838,7 +1877,7 @@ Deno.test("every control on a bar is one box with its icon centred, at every ste
  */
 Deno.test("a row and a bar control are each a target's least or more, at every step", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         assertGreaterOrEqual(
             getPixels(readSheetVariable(sheet, "row-height")),
             TARGET_PIXELS_MINIMUM,
@@ -1862,7 +1901,7 @@ Deno.test("a row and a bar control are each a target's least or more, at every s
  */
 Deno.test("the caveat mark's letter is drawn in the middle of its ring, at every step", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const ring = getRuleBody(sheet, CAVEAT_MARKS);
         const size = getPixels(getDeclaration(ring, "width") ?? "");
         assertStrictEquals(
@@ -1905,7 +1944,7 @@ Deno.test("the caveat mark's letter is drawn in the middle of its ring, at every
  */
 Deno.test("the suspect mark's triangle is drawn in the middle of a ground of its own", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const mark = getRuleBody(sheet, `.${CLASS.rowSuspect}`);
         assertStrictEquals(
             getDeclaration(mark, "font-size"),
@@ -1968,7 +2007,7 @@ Deno.test("the suspect mark's triangle is drawn in the middle of a ground of its
  */
 Deno.test("the pin's star is drawn larger than the row's type and in the middle of its box", () => {
     for (const step of TYPE_STEPS) {
-        const sheet = composeStyleSheet(step);
+        const sheet = composeStyleSheet(step, step);
         const pin = getRuleBody(sheet, `.${CLASS.rowPin}`);
         assertStrictEquals(
             getDeclaration(pin, "font-size"),

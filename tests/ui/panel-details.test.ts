@@ -113,6 +113,7 @@ const OPENED: DetailsChoice = {
     isSplit: false,
     giverScope: SIDE_CHOICE.everyone,
     receiverScope: SIDE_CHOICE.everyone,
+    isOnOptions: false,
     drill: DRILL_NONE,
 };
 const RANKING: DetailsChoice = { ...OPENED, tab: DETAILS_TAB.ranking };

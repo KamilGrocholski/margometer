@@ -107,6 +107,11 @@ Deno.test("every mark the panel writes states the intent the runtime is handed",
         }],
         [PANEL_MARK.detailsBack, "", { kind: PANEL_INTENT.detailsBack }],
         [PANEL_MARK.detailsSplit, "", { kind: PANEL_INTENT.detailsSplit }],
+        [PANEL_MARK.detailsOptions, "", { kind: PANEL_INTENT.detailsOptions }],
+        [PANEL_MARK.detailsTypeStep, TYPE_STEP.large, {
+            kind: PANEL_INTENT.detailsTypeStep,
+            step: TYPE_STEP.large,
+        }],
     ] as const;
     for (const [mark, markValue, intent] of cases) {
         assertEquals(readMark(mark, markValue), intent, `${mark}="${markValue}"`);
@@ -143,6 +148,7 @@ Deno.test("a value no mark of ours writes is a failure naming the mark, never a 
         [PANEL_MARK.detailsFigure, "turnsTaken"],
         [PANEL_MARK.detailsShape, "lines"],
         [PANEL_MARK.detailsDrill, "row:Gracz 1"],
+        [PANEL_MARK.detailsTypeStep, "14"],
     ] as const;
     for (const [mark, markValue] of strays) {
         const failure = readMark(mark, markValue);

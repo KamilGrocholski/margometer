@@ -47,6 +47,7 @@ import { initLiveFight, type LiveFight } from "./live-fight.ts";
 import { type DetailsMemo, renderFrame } from "./panel-frame.ts";
 import {
     deleteWindowSize,
+    readDetailsTypeStep,
     readStorageChoice,
     readTypeStep,
     readWindowCollapsed,
@@ -54,6 +55,7 @@ import {
     readWindowSize,
     type SettingFailure,
     STORAGE_DEFAULT,
+    writeDetailsTypeStep,
     writeTypeStep,
     writeWindowCollapsed,
     writeWindowPosition,
@@ -224,6 +226,7 @@ export function initRuntime(ports: RuntimePorts, options: RuntimeOptions): Runti
         readFoldSetting(ports, defects, PANEL_WINDOW.meter),
         readFoldSetting(ports, defects, PANEL_WINDOW.helper),
         recoverSetting(defects, readTypeStep(ports.settings), TYPE_STEP_DEFAULT),
+        recoverSetting(defects, readDetailsTypeStep(ports.settings), null),
         {
             meter: readSizeSetting(ports, defects, PANEL_WINDOW.meter),
             helper: readSizeSetting(ports, defects, PANEL_WINDOW.helper),
@@ -268,6 +271,7 @@ export function initRuntime(ports: RuntimePorts, options: RuntimeOptions): Runti
         const view = initPanelView(ports.document, {
             addOnVersion: options.addOnVersion,
             typeStep: screen.typeStep,
+            detailsTypeStep: screen.detailsTypeStep ?? screen.typeStep,
             onIntent: (intent) => onRuntimeIntent(state, intent),
             // Count the failure the view met. One met outside a frame — a gesture dropped, a card
             // that would not draw under a pointer — asks for the frame that says it, or a reader
@@ -573,6 +577,16 @@ function onRuntimeIntent(state: RuntimeState, intent: PanelIntent): void {
         case PANEL_INTENT.typeStep: {
             const hasMoved = executeScreenIntent(state.screen, intent);
             if (hasMoved) void writeTypeStep(state.ports.settings, state.screen.typeStep);
+            shouldDraw = hasMoved;
+            break;
+        }
+        case PANEL_INTENT.detailsTypeStep: {
+            const hasMoved = executeScreenIntent(state.screen, intent);
+            const step = state.screen.detailsTypeStep;
+            if (hasMoved) {
+                assert(step !== null, "a step chosen in the window is the window's own");
+                void writeDetailsTypeStep(state.ports.settings, step);
+            }
             shouldDraw = hasMoved;
             break;
         }
@@ -908,6 +922,7 @@ export function executeScreenIntent(screen: ScreenState, intent: PanelIntent): b
                     drill: DRILL_NONE,
                     giverScope: SIDE_CHOICE.everyone,
                     receiverScope: SIDE_CHOICE.everyone,
+                    isOnOptions: false,
                 };
                 hasMoved = true;
                 break;
@@ -985,8 +1000,20 @@ function executeDetailsIntent(screen: ScreenState, intent: PanelIntent): boolean
     const details = screen.details;
     if (details === null) return false;
     switch (intent.kind) {
+        // A tab pressed over the window's options is the tab, as a screen pressed over the panel's.
         case PANEL_INTENT.detailsTab:
-            screen.details = { ...details, tab: intent.tab };
+            screen.details = { ...details, tab: intent.tab, isOnOptions: false };
+            return true;
+        case PANEL_INTENT.detailsOptions:
+            screen.details = { ...details, isOnOptions: !details.isOnOptions };
+            return true;
+        // The same step asked for again is no choice, and one the window followed becomes its own.
+        // ⚠️ The window is presented again even where its step did not move: the step it followed,
+        // chosen, draws the same sheet, and only a new choice takes its options' note away.
+        case PANEL_INTENT.detailsTypeStep:
+            if (screen.detailsTypeStep === intent.step) return false;
+            screen.detailsTypeStep = intent.step;
+            screen.details = { ...details };
             return true;
         case PANEL_INTENT.detailsSide: {
             // A side decides who is on the list, so nothing entered under it stands.

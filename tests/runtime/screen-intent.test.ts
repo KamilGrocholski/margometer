@@ -10,7 +10,7 @@ import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
 import { COURSE_SHAPE, DETAILS_TAB, DRILL_STEP, INSPECTED } from "#/src/ui/panel-details.ts";
 import { PANEL_INTENT } from "#/src/ui/panel-intent.ts";
 import { UNNAMED_END } from "#/src/ui/panel-content.ts";
-import { NO_WINDOW_SIZES, TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
+import { NO_WINDOW_SIZES, TYPE_STEP, TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
 import {
     createScreenState,
     OPENED_PART,
@@ -24,7 +24,7 @@ const KEPT = 1786000000000;
 
 Deno.test("the end a person's figure left out opens under them, and closes before they do", () => {
     const screen = {
-        ...createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES),
+        ...createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES),
         metric: PANEL_METRIC.damageTaken,
     };
     executeScreenIntent(screen, { kind: PANEL_INTENT.openRow, combatantId: PERSON });
@@ -54,7 +54,7 @@ Deno.test("the end a person's figure left out opens under them, and closes befor
 });
 
 Deno.test("a pinned row still opens from the ranking and closes in one step", () => {
-    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
     executeScreenIntent(screen, { kind: PANEL_INTENT.openUnnamed, end: UNNAMED_END.actor });
     assertStrictEquals(screen.openedCombatantId, null, "nobody's row is open under a pinned one");
     assertStrictEquals(screen.openUnnamedEnd, UNNAMED_END.actor, "the pinned row is");
@@ -64,7 +64,7 @@ Deno.test("a pinned row still opens from the ranking and closes in one step", ()
 
 Deno.test("an end left out is pressed from the level over it, never beside a pair or a part", () => {
     const paired = {
-        ...createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES),
+        ...createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES),
         openedCombatantId: PERSON,
         pairCombatantId: OTHER,
     };
@@ -75,7 +75,7 @@ Deno.test("an end left out is pressed from the level over it, never beside a pai
         "pressed from the level over it",
     );
     const parted = {
-        ...createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES),
+        ...createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES),
         openedCombatantId: PERSON,
         openPart: { kind: OPENED_PART.plain },
     };
@@ -86,7 +86,7 @@ Deno.test("an end left out is pressed from the level over it, never beside a pai
         "never from a part's level",
     );
     const opened = {
-        ...createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES),
+        ...createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES),
         openedCombatantId: PERSON,
         openUnnamedEnd: UNNAMED_END.actor,
     };
@@ -99,7 +99,7 @@ Deno.test("an end left out is pressed from the level over it, never beside a pai
 });
 
 Deno.test("the details window opens on a fight's ranking, and every choice in it moves only it", () => {
-    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
     assertStrictEquals(
         executeScreenIntent(screen, { kind: PANEL_INTENT.detailsTab, tab: DETAILS_TAB.turns }),
         false,
@@ -160,7 +160,7 @@ Deno.test("the details window opens on a fight's ranking, and every choice in it
 });
 
 Deno.test("the window's ranking is entered rung by rung, and its side and figure close what they name", () => {
-    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, NO_WINDOW_SIZES);
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
     executeScreenIntent(screen, { kind: PANEL_INTENT.openDetails, openedAt: KEPT });
     assertStrictEquals(screen.details?.isSplit, false, "everyone opens as one list");
     executeScreenIntent(screen, { kind: PANEL_INTENT.detailsSplit });
@@ -218,4 +218,33 @@ Deno.test("the window's ranking is entered rung by rung, and its side and figure
         step: { kind: DRILL_STEP.unnamed, end: UNNAMED_END.target },
     });
     assertStrictEquals(screen.details?.inspected, null, "until an end nobody stands behind opens");
+});
+
+Deno.test("the window's options cover its tabs, and a step chosen there is the window's alone", () => {
+    const screen = createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES);
+    const large = { kind: PANEL_INTENT.detailsTypeStep, step: TYPE_STEP.large } as const;
+    assertStrictEquals(executeScreenIntent(screen, large), false, "no window, no choice");
+    assertStrictEquals(screen.detailsTypeStep, null, "and nothing chosen");
+    executeScreenIntent(screen, { kind: PANEL_INTENT.openDetails, openedAt: KEPT });
+    assertStrictEquals(screen.details?.isOnOptions, false, "the window opens on its tabs");
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsOptions });
+    assertStrictEquals(screen.details?.isOnOptions, true, "its options cover them when asked");
+    assertStrictEquals(executeScreenIntent(screen, large), true, "a step chosen moves the window");
+    assertStrictEquals(screen.detailsTypeStep, TYPE_STEP.large, "to that step");
+    assertStrictEquals(screen.typeStep, TYPE_STEP_DEFAULT, "and never the panel's");
+    assertStrictEquals(executeScreenIntent(screen, large), false, "the same step again is none");
+    // One the window was following becomes its own, and moves it all the same.
+    {
+        const followed = createScreenState(false, false, TYPE_STEP.small, null, NO_WINDOW_SIZES);
+        executeScreenIntent(followed, { kind: PANEL_INTENT.openDetails, openedAt: KEPT });
+        const small = { kind: PANEL_INTENT.detailsTypeStep, step: TYPE_STEP.small } as const;
+        assertStrictEquals(executeScreenIntent(followed, small), true, "the panel's step chosen");
+        assertStrictEquals(followed.detailsTypeStep, TYPE_STEP.small, "is the window's own now");
+    }
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsOptions });
+    assertStrictEquals(screen.details?.isOnOptions, false, "the control puts them away again");
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsOptions });
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsTab, tab: DETAILS_TAB.turns });
+    assertStrictEquals(screen.details?.isOnOptions, false, "and so does a tab pressed over them");
+    assertStrictEquals(screen.details?.tab, DETAILS_TAB.turns, "which opens");
 });
