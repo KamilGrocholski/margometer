@@ -64,6 +64,11 @@ export interface PreviewInstallNeed {
     isSilent: boolean;
 }
 
+/** A button that is somebody else's picture, which `label` says aloud. */
+export interface PreviewPictureOffer extends PreviewOffer {
+    pictureAddress: string;
+}
+
 /** The band a published page opens with, for a reader who arrived having installed nothing. */
 export interface PreviewInstall {
     name: string;
@@ -74,6 +79,9 @@ export interface PreviewInstall {
     offer: PreviewOffer;
     versionLine: string;
     afterLine: string;
+    /** Under the sentence over the recording: GitHub's mark alone, `label` its tooltip. */
+    source: PreviewOffer;
+    support: PreviewPictureOffer;
 }
 
 export interface PreviewPageOptions {
@@ -136,6 +144,13 @@ export const SPLIT_FROM_PIXELS = 2 * (WINDOWS_ACROSS_PIXELS + SEAM_GUTTER_PIXELS
 const SPLIT_SHORT_PIXELS = 780;
 /** Past which nobody reads as far as the button (S11). */
 const INSTALL_NEEDS_MAXIMUM = 4;
+/**
+ * Buy Me a Coffee's picture is 217 by 60 as its generator hands it over; drawn at two thirds, so
+ * it stays under the band's own button.
+ */
+const SUPPORT_WIDTH_PIXELS = 145;
+const SUPPORT_HEIGHT_PIXELS = 40;
+const SOURCE_MARK_PIXELS = 32;
 /** What a pressed replay runs for, whatever the recording holds; the step falls out of it. */
 const PLAY_SECONDS = 12;
 const PLAY_STEP_MILLISECONDS_MINIMUM = 90;
@@ -152,6 +167,9 @@ const SILENT_MARK = '<svg class="preview-mark" viewBox="0 0 18 18" aria-hidden="
     '<path d="M9 2.4 16.2 15H1.8Z"></path><path d="M9 7v4"></path>' +
     '<path d="M9 13.2v.1"></path></svg>';
 
+/** GitHub's mark from Octicons (`mark-github`), inlined rather than one more thing fetched. */
+const GITHUB_MARK = '<svg class="preview-icon" viewBox="0 0 16 16" aria-hidden="true">' +
+    '<path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>';
 export function composePreviewPage(options: PreviewPageOptions): string {
     assert(options.calls.length > 0, "a page draws a fight that has something in it");
     assert(options.entryIndex <= options.calls.length, "and stops somewhere inside that fight");
@@ -226,7 +244,8 @@ function composePreviewBody(options: PreviewPageOptions): string {
     const said = options.install === null
         ? `${tips}${introduction}`
         : `<main class="preview-split"><div class="preview-said">${band}
-${introduction}</div><div class="preview-stage"></div></main>
+${introduction}
+${composePreviewLinks(options.install)}</div><div class="preview-stage"></div></main>
 ${tips}`;
     return `<style>
 ${composePreviewStyle()}
@@ -254,6 +273,23 @@ ${composePreviewInstallNeeds(install)}
     <span class="preview-version">${install.versionLine}</span></p>
   <p class="preview-after">${install.afterLine}</p>
 </header>`;
+}
+
+/** Where the code stands, as GitHub's mark, and Buy Me a Coffee's own button beside it. */
+function composePreviewLinks(install: PreviewInstall): string {
+    for (const offer of [install.source, install.support]) {
+        assert(offer.label.length > 0, "a button says what it leads to");
+        assert(offer.address.startsWith("https://"), "and leads off the page, not to a path on it");
+    }
+    assert(install.support.pictureAddress.startsWith("https://"), "its picture is fetched whole");
+    const source = install.source;
+    const support = install.support;
+    return `<p class="preview-links">` +
+        `<a class="preview-source" href="${source.address}" title="${source.label}"` +
+        ` aria-label="${source.label}">${GITHUB_MARK}</a>` +
+        `<a class="preview-coffee" href="${support.address}">` +
+        `<img src="${support.pictureAddress}" alt="${support.label}"` +
+        ` width="${SUPPORT_WIDTH_PIXELS}" height="${SUPPORT_HEIGHT_PIXELS}"></a></p>`;
 }
 
 /** Numbered, with the step whose failure is silent marked where it stands (`develop ADR 0099`). */
@@ -304,6 +340,12 @@ function composePreviewStyle(): string {
   stroke-linejoin: round; }
 .preview-after { margin: 8px 0 0; color: ${formatColour(TEXT.quiet)}; }
 .preview-install + .preview-intro { padding-top: 14px; }
+.preview-links { margin: 0; padding: 0 20px 18px; display: flex; flex-wrap: wrap;
+  align-items: center; gap: 18px; }
+.preview-links a { display: inline-flex; }
+.preview-source { color: ${formatColour(TEXT.plain)}; }
+.preview-icon { width: ${SOURCE_MARK_PIXELS}px; height: ${SOURCE_MARK_PIXELS}px;
+  fill: currentColor; }
 .preview-said > :first-child { padding-top: 0; }
 ${composeStripStyle()}`;
     assertStringIncludes(
@@ -368,7 +410,8 @@ function composeSplitStyle(): string {
   .preview-take { margin-top: 24px; text-align: center; }
   .preview-version { display: block; margin: 10px 0 0; }
   .preview-lede { margin: 10px 0 22px; font-size: 15px; color: ${formatColour(TEXT.plain)}; }
-  .preview-intro { padding-left: 0; padding-right: 0; }
+  .preview-intro, .preview-links { padding-left: 0; padding-right: 0; }
+  .preview-links { justify-content: center; }
   .preview-install h1, .preview-lede, .preview-needs-line, .preview-after,
   .preview-intro { text-align: center; }
   .preview-strip { left: 50vw; right: 0; border-left: 1px solid ${border}; }

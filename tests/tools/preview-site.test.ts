@@ -164,7 +164,13 @@ Deno.test("nothing on a published page asks a domain root, or a process, for any
     assert(!page.includes(`src="/`), "an absolute address asks for a file of no project");
     assert(!page.includes("EventSource"), "a page nobody rebuilds reconnects to nothing");
     assert(!page.includes("build ok"), "and says nothing about a build nobody ran");
-    assertEquals(readLoadedMarks(page), [], "no font, no picture and no counter arrives");
+    const picture = `src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"`;
+    assertStrictEquals(page.split(picture).length, 2, "Buy Me a Coffee's button, fetched once");
+    assertEquals(
+        readLoadedMarks(page.replace(picture, "")),
+        [],
+        "and past it no font, no other picture and no counter arrives",
+    );
 });
 
 /**
@@ -253,9 +259,18 @@ Deno.test("the button hands over the file an installed copy polls for its next v
     assertStringIncludes(encodeUserscriptBanner(VERSION), asset, "and the file it hands polls");
 });
 
-Deno.test("the introduction offers a coffee as a link, which loads nothing", () => {
-    const address = "https://buymeacoffee.com/kamilgrocholski";
-    assertStringIncludes(composeLandingPage(), `<a href="${address}">`, "a link a reader presses");
+Deno.test("the page offers its code and a coffee, each behind its own picture", () => {
+    const page = composeLandingPage();
+    assertStringIncludes(
+        page,
+        `<a class="preview-source" href="https://github.com/KamilGrocholski/margometer"`,
+        "the code, behind GitHub's mark",
+    );
+    assertStringIncludes(
+        page,
+        `<a class="preview-coffee" href="https://www.buymeacoffee.com/KamilGrocholski">`,
+        "and a coffee, beside it",
+    );
 });
 
 Deno.test("the band states the version behind its button", () => {

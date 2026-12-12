@@ -55,7 +55,9 @@ export const LANDING_RECORDING = "captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9
 const OUTPUT_DIRECTORY = "dist/preview";
 const LANDING_PAGE = "index.html";
 const HOMEPAGE = "https://github.com/KamilGrocholski/margometer";
-const SUPPORT_ADDRESS = "https://buymeacoffee.com/kamilgrocholski";
+const SUPPORT_ADDRESS = "https://www.buymeacoffee.com/KamilGrocholski";
+/** The picture Buy Me a Coffee's button generator hands over, the one thing the page fetches. */
+const SUPPORT_PICTURE_ADDRESS = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png";
 const RELEASE_FLAG = "release";
 /** Three rows of one fighter under the heading; less than that reads as a column cut off. */
 const TIPS_TALL_PIXELS_MINIMUM = 140;
@@ -86,11 +88,9 @@ export const PREVIEW_SITE_WORDS: PreviewWords = {
 };
 
 /** That this is a recording, that the panel answers a pointer, and what the right half shows. */
-const PREVIEW_SITE_INTRODUCTION = [
+const PREVIEW_SITE_INTRODUCTION =
     "Obok nagrana walka: zobaczysz panel oraz dymki postaci, zmienione przez dodatek." +
-    " Kliknij wiersz albo najedź na postać.",
-    `<a href="${HOMEPAGE}">kod źródłowy</a> · <a href="${SUPPORT_ADDRESS}">postaw kawę</a>`,
-].join(" ");
+    " Kliknij wiersz albo najedź na postać.";
 
 /** Every file of the site: the page, the bundle it runs, and the decoy it takes a build id off. */
 export async function composePreviewSiteFiles(version: string): Promise<PreviewSiteFile[]> {
@@ -168,6 +168,12 @@ function composeSiteInstall(version: string): PreviewInstall {
         versionLine: `wersja ${version}`,
         // `obok`: the page takes both windows to the corner, so the panel stands right of this.
         afterLine: "Potem zacznij walkę — panel pojawi się sam, jak ten obok.",
+        source: { label: "Kod źródłowy", address: HOMEPAGE },
+        support: {
+            label: "Buy Me a Coffee",
+            address: SUPPORT_ADDRESS,
+            pictureAddress: SUPPORT_PICTURE_ADDRESS,
+        },
     };
 }
 
