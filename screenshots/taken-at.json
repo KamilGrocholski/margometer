@@ -1,8 +1,8 @@
 {
-    "commit": "d1f88d7e0f1368334ca9f70406f765d2af3d82e5",
-    "version": "0.26.0",
+    "commit": "96a1d31f101efff12a9ba84acfa85d7fcd88cff0",
+    "version": "0.26.0-dev",
     "fight": "2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0",
-    "takenAt": "2026-12-12T12:06:27.001Z",
+    "takenAt": "2026-12-12T14:09:21.422Z",
     "shots": [
         {
             "name": "panel-ranking.png",
@@ -29,7 +29,35 @@
             "entry": 99
         },
         {
-            "name": "panel-details.png",
+            "name": "panel-details-ranking.png",
+            "entry": 99
+        },
+        {
+            "name": "panel-details-course.png",
+            "entry": 99
+        },
+        {
+            "name": "panel-details-overview.png",
+            "entry": 99
+        },
+        {
+            "name": "panel-details-skills.png",
+            "entry": 99
+        },
+        {
+            "name": "panel-details-effects.png",
+            "entry": 99
+        },
+        {
+            "name": "panel-details-bonuses.png",
+            "entry": 99
+        },
+        {
+            "name": "panel-details-turns.png",
+            "entry": 99
+        },
+        {
+            "name": "panel-details-person.png",
             "entry": 99
         }
     ]

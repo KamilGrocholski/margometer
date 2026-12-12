@@ -11,6 +11,7 @@ import { isRecord } from "#/libs/unknown-value.ts";
 import { CHARGED_SKILL_STATE } from "#/src/core/charged-skill.ts";
 import { type FightView, SESSION_OPTIONS } from "#/src/core/fight-session.ts";
 import { replayFightPayloads } from "#/src/runtime/fight-state.ts";
+import { DETAILS_TABS } from "#/src/ui/panel-details.ts";
 import { PANEL_MARK } from "#/src/ui/panel-intent.ts";
 import { PLACE, TYPE_TOKENS } from "#/src/ui/panel-look.ts";
 import { TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
@@ -145,24 +146,31 @@ Deno.test("a moment is where in the fight the picture is taken", () => {
 Deno.test("the set is taken at both moments, and the shelf and the details at only the end", () => {
     const shots = composePanelShots();
     assert(shots.every((shot) => shot.name.endsWith(".png")), "every picture is named as one");
-    const underway = shots.filter((shot) => shot.moment === SHOT_MOMENT.underway);
-    assertStrictEquals(underway.length, shots.length - 2, "every picture but two is of it going");
     const over = shots.filter((shot) => shot.moment === SHOT_MOMENT.over).map((shot) => shot.name);
+    const underway = shots.filter((shot) => shot.moment === SHOT_MOMENT.underway);
+    assertStrictEquals(underway.length, shots.length - over.length, "every other is of it going");
     assertEquals(
         over,
-        ["panel-shelf.png", "panel-details.png"],
+        ["panel-shelf.png", ...DETAILS_TABS.map((tab) => `panel-details-${tab}.png`)],
         "and those are what a fight kept where it ends opens: its shelf, and its details",
     );
 });
 
-Deno.test("the details are photographed opened, by the one press that opens them", () => {
-    const details = composePanelShots().find((shot) => shot.name === "panel-details.png");
-    assertExists(details, "the set has a picture of the details window");
-    assertEquals(
-        details.steps,
-        [{ doesHover: false, mark: PANEL_MARK.detailsOpen, at: 0 }],
-        "the bar's chart, with the shelf shut so that no row's mark comes first",
-    );
+Deno.test("each tab of the details is photographed, opened and then pressed where it stands", () => {
+    for (const [tabIndex, tab] of DETAILS_TABS.entries()) {
+        const details = composePanelShots().find((shot) =>
+            shot.name === `panel-details-${tab}.png`
+        );
+        assertExists(details, `the set has a picture of the ${tab} tab`);
+        assertEquals(
+            details.steps,
+            [
+                { doesHover: false, mark: PANEL_MARK.detailsOpen, at: 0 },
+                { doesHover: false, mark: PANEL_MARK.detailsTab, at: tabIndex },
+            ],
+            "the bar's chart, with the shelf shut so that no row's mark comes first, then the tab",
+        );
+    }
 });
 
 Deno.test("the card is photographed over a person's row, never over the fight's line", () => {

@@ -9962,8 +9962,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `switchAt` — `tests/tools/preview-site.test.ts`
 - `swung` — `tests/ui/panel-content.test.ts`
 - `synchronous` — `tests/repository/synchronous-bundle.test.ts`
-- `tab` — `tests/e2e/panel-details.spec.ts`, `tests/ui/details-focus.test.ts`,
-  `tests/ui/panel-details.test.ts`
+- `tab` — in 4 files: `tests/`
+- `tabIndex` — `tests/tools/panel-shots.test.ts`
 - `table` — `tests/core/granted-blow-rule.test.ts`, `tests/ui/panel-details.test.ts`,
   `tests/ui/panel-words.test.ts`
 - `tableRows` — `tests/repository/captured-fight-register.test.ts`
@@ -11343,6 +11343,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `subject` — `tools/margonem-readings.ts`
 - `substitutions` — `tools/capture-intake.ts`
 - `sum` — `tools/fabricated-fight.ts`, `tools/payload-cost.ts`
+- `tab` — `tools/panel-shots.ts`
+- `tabIndex` — `tools/panel-shots.ts`
 - `tag` — `tools/build-userscript.ts`
 - `tallies` — `tools/turn-reading.ts`
 - `tally` — in 6 files: `tools/`
@@ -11924,6 +11926,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `surrounded` — `tests/repository/handed-callbacks.test.ts`
 - `suspicion` — `tests/runtime/margometer-runtime.test.ts`
 - `suspicions` — `tests/ui/panel-element.test.ts`
+- `tab` — `tests/tools/panel-shots.test.ts`
 - `tables` — in 4 files: `tests/`
 - `tag` — in 4 files: `tests/`
 - `tally` — `tests/core/fight-decoder.test.ts`
@@ -18350,7 +18353,14 @@ suite's material.
 - `project/browser-lib.lock`
 - `screenshots/panel-card.png`
 - `screenshots/panel-deep.png`
-- `screenshots/panel-details.png`
+- `screenshots/panel-details-bonuses.png`
+- `screenshots/panel-details-course.png`
+- `screenshots/panel-details-effects.png`
+- `screenshots/panel-details-overview.png`
+- `screenshots/panel-details-person.png`
+- `screenshots/panel-details-ranking.png`
+- `screenshots/panel-details-skills.png`
+- `screenshots/panel-details-turns.png`
 - `screenshots/panel-half-named.png`
 - `screenshots/panel-opened.png`
 - `screenshots/panel-ranking.png`

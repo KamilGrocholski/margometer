@@ -57,9 +57,9 @@ deno task panel:shots             # marked -dev
 deno task panel:shots --release   # a release, and only a release
 ```
 
-Six pictures into `screenshots/` with `taken-at.json` beside them. It refuses while `src/` carries
-anything no commit holds, and a failed run leaves the previous set alone. Open every one: no machine
-can say whether the state in a picture is reachable.
+One picture per state `composePanelShots` names, into `screenshots/` with `taken-at.json` beside
+them. It refuses while `src/` carries anything no commit holds, and a failed run leaves the previous
+set alone. Open every one: no machine can say whether the state in a picture is reachable.
 
 ## Reading the panel back out
 

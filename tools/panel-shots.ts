@@ -18,6 +18,7 @@ import type { VocabularyWord } from "#/libs/vocabulary.ts";
 import { PANEL_MARK, type PanelMark } from "#/src/ui/panel-intent.ts";
 import { STORE_KEY } from "#/src/ports/browser-store.ts";
 import { TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
+import { DETAILS_TABS } from "#/src/ui/panel-details.ts";
 import { CLASS, PLACE, TYPE_TOKENS } from "#/src/ui/panel-look.ts";
 import { composePanelPage, MARGONEM_ENGINE_PRESENCE } from "#/tests/e2e/margonem-page.ts";
 import {
@@ -128,12 +129,18 @@ export function composePanelShots(): PanelShot[] {
             moment: SHOT_MOMENT.over,
             steps: [{ doesHover: false, mark: PANEL_MARK.shelf, at: 0 }],
         },
-        {
-            // The bar's chart, the one mark of its kind while the shelf stays shut.
-            name: "panel-details.png",
+        // The details window once per tab, opened by the bar's chart, the one mark of its kind
+        // while the shelf stays shut. ⚠️ A tab is pressed by its place in the strip, which only
+        // holds while the window is fresh: a pinned turn or skill adds actions wearing the same
+        // mark, and they stand after the strip.
+        ...DETAILS_TABS.map((tab, tabIndex) => ({
+            name: `panel-details-${tab}.png`,
             moment: SHOT_MOMENT.over,
-            steps: [{ doesHover: false, mark: PANEL_MARK.detailsOpen, at: 0 }],
-        },
+            steps: [
+                { doesHover: false, mark: PANEL_MARK.detailsOpen, at: 0 },
+                { doesHover: false, mark: PANEL_MARK.detailsTab, at: tabIndex },
+            ],
+        })),
     ];
     assert(shots.length <= SHOTS_MAXIMUM, "a set stays inside its bound");
     assertStrictEquals(new Set(shots.map((shot) => shot.name)).size, shots.length, "each once");
