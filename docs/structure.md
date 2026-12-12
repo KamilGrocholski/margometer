@@ -144,6 +144,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0073-the-details-window-draws-at-a-size-of-type-of-its-own-chosen-in-its-own-bar.md`            | the details window draws at a size of type of its own, chosen in its own bar                                                                                         |
 | `docs/adr/0074-the-details-window-reads-large-until-its-reader-chooses-a-size-in-it.md`                   | the details window reads large until its reader chooses a size in it                                                                                                 |
 | `docs/adr/0075-the-live-fight-opens-in-the-details-window-and-follows-it-call-by-call.md`                 | the live fight opens in the details window, replayed from its capture in the frame at each call kept                                                                 |
+| `docs/adr/0076-what-opens-a-fight-s-details-closes-them-again.md`                                         | a press on the chart or the row button that opened a fight's details closes them where the window stands on that fight                                               |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |

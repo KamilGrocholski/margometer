@@ -67,7 +67,8 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 - **Zmiana** — Kliknięta tura w oknie szczegółów pokazuje z boku wszystko, co się w niej stało —
   każdy cios i z czego się składał, kto kogo uleczył i czym, który bonus legendarny zadziałał i kto
   kogo ogłuszył, zamroził albo zranił — a wiersz dziennika liczy bonusy, ogłuszenia i rany znakami.
-- **Zmiana** — Okno szczegółów zamyka się już tylko krzyżykiem, a nie prawym przyciskiem myszy.
+- **Zmiana** — Okno szczegółów zamyka się krzyżykiem albo ponownym kliknięciem ikony wykresu lub
+  przycisku „Szczegóły”, którym je otwarto, a już nie prawym przyciskiem myszy.
 - **Zmiana** — W oknie szczegółów zakładka „Odnowienia” weszła do zakładki „Postać”, która pokazuje
   też, gdzie gra sama podała odnowienie.
 - **Poprawka** — Znak ostrzeżenia przed nazwą w rankingu stoi na środku swojego kwadratowego tła, a

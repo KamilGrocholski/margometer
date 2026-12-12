@@ -33,6 +33,7 @@ export function composeShownScreen(
         hasFightToSave: true,
         detailsOpenedAt: null,
         areDetailsAhead: true,
+        detailsShownAt: null,
         shelfAnswers: [],
         defects: [],
         opened: null,

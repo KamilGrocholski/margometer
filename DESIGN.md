@@ -38,7 +38,8 @@ Quotable, and each one settles a real argument.
   no `alert`, `confirm`, `prompt`, modal, overlay, stolen focus or sound. Detail appears on demand
   and disappears the same way. **One exception, by size and layer**: the details window a fight
   opens from the shelf covers part of the game and stands over its windows, and still dims nothing,
-  takes no focus and closes on its own control alone (ADR 0058, ADR 0059, ADR 0062).
+  takes no focus and closes on its own control, or on a press of what opened it (ADR 0058, ADR 0059,
+  ADR 0062, ADR 0076).
 - **The Section Is Its Own Size Rule.** A failure replaces its own section in place. It never blanks
   the panel and never resizes what still drew.
 - **The Frame Is Not A Screen Rule.** A screenshot is a crop of a real screen. Two halves, held by
@@ -244,7 +245,9 @@ options, the shelf and the hand-over have no state to say, so their marks read t
 **The chart is the one control in a colour of its own**, `details`, and wears it only where a press
 opens a fight's details: the fight drawn is live, or has ended and is kept (ADR 0075). Before any
 fight, the chart stands in the quiet ink of the rest, states no fight, and its card says the details
-come once a fight begins, so a reader learns the window is there before it can open. **ADR 0060.**
+come once a fight begins, so a reader learns the window is there before it can open. Where the
+window stands open on the fight drawn, a press on the chart closes it, and its card says so (ADR
+0076). **ADR 0060.**
 
 **Inside the details window the same colour marks the turn pinned**: the pin, the pinned column, and
 the `+` that says what that turn added beside a figure. It says the details there as it does on the

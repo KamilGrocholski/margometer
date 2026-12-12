@@ -200,6 +200,34 @@ Deno.test("the details window opens on a fight's ranking, and every choice in it
     );
 });
 
+/**
+ * What opened a fight's details closes them where the window stands open on that fight, and moves
+ * the window onto its own fight where it stands on another (ADR 0076). The first moment there is
+ * toggles as any other, and is not taken for no window (**W5**).
+ */
+Deno.test("a press on what opened a fight's details closes them, and opens another fight's", () => {
+    const screen = createScreenState(
+        false,
+        false,
+        TYPE_STEP_DEFAULT,
+        DETAILS_TYPE_STEP_DEFAULT,
+        NO_WINDOW_SIZES,
+    );
+    const pressOpener = (openedAt: number) =>
+        executeScreenIntent(screen, { kind: PANEL_INTENT.openDetails, openedAt });
+    for (const openedAt of [0, KEPT]) {
+        assertStrictEquals(pressOpener(openedAt), true, `${openedAt}: a press opens the window`);
+        assertStrictEquals(screen.details?.openedAt, openedAt, `${openedAt}: on its fight`);
+        assertStrictEquals(pressOpener(openedAt), true, `${openedAt}: the same press again`);
+        assertStrictEquals(screen.details, null, `${openedAt}: closes it`);
+    }
+    pressOpener(KEPT);
+    executeScreenIntent(screen, { kind: PANEL_INTENT.detailsTab, tab: DETAILS_TAB.turns });
+    assertStrictEquals(pressOpener(KEPT + 1), true, "another fight's opener pressed");
+    assertStrictEquals(screen.details?.openedAt, KEPT + 1, "moves the window onto its fight");
+    assertStrictEquals(screen.details?.tab, DETAILS_TAB.ranking, "opened afresh on its ranking");
+});
+
 Deno.test("the window's ranking is entered rung by rung, and its side and figure close what they name", () => {
     const screen = createScreenState(
         false,

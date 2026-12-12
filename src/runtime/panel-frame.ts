@@ -364,6 +364,7 @@ export function renderFrame(parts: FrameParts): void {
                 detailsOpenedAt: null,
                 // Before any fight, the chart waits for one; on a kept fight unread, it never opens.
                 areDetailsAhead: unreadKeptFight === undefined,
+                detailsShownAt: screen.details?.openedAt ?? null,
             };
             const renderedWaiting = parts.view.renderWaiting({
                 ...waiting,
@@ -413,6 +414,7 @@ export function renderFrame(parts: FrameParts): void {
         hasFightToSave,
         detailsOpenedAt: null,
         areDetailsAhead: false,
+        detailsShownAt: parts.screen.details?.openedAt ?? null,
         isFightUnread: true,
         keptUnread: null,
         options: presentOptions(parts),
@@ -669,6 +671,7 @@ function presentFrameScreen(
         detailsOpenedAt,
         // A fight drawn opens its details or never will: only a panel before any fight waits.
         areDetailsAhead: false,
+        detailsShownAt: screen.details?.openedAt ?? null,
         shelfAnswers: presentShelfAnswers(keeper.getAnswers()),
         defects,
         isOnShelf: screen.isOnShelf,

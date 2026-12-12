@@ -999,12 +999,12 @@ export type PanelIntent =
 The intents carry `develop`'s presses, its two folds as one `fold` naming the window, and add what
 `develop` had no press for: moving and sizing a window, the type step, the options and the way back
 to the live fight, and the details window's own options and type step. `pin` toggles, as `develop`'s
-does, so it carries no state, and there is no `remove-kept`, because `develop` has no such press. A
-press is read off one `data-*` mark per control (`PANEL_MARK`), never a class; a mark stating a
-value nothing of ours writes is `MarkValueUnknown`, which the listener reports as a dropped gesture,
-with it as the `cause`. A `PanelDefect` the panel states is `{ kind, region, count }`, one per row
-of the ledger: a kind leaving two regions undrawn is two lines, each naming its region (null where a
-kind is none's).
+does, so it carries no state, and so does `open-details` over the fight the window stands open on
+(ADR 0076), and there is no `remove-kept`, because `develop` has no such press. A press is read off
+one `data-*` mark per control (`PANEL_MARK`), never a class; a mark stating a value nothing of ours
+writes is `MarkValueUnknown`, which the listener reports as a dropped gesture, with it as the
+`cause`. A `PanelDefect` the panel states is `{ kind, region, count }`, one per row of the ledger: a
+kind leaving two regions undrawn is two lines, each naming its region (null where a kind is none's).
 
 The UI returns failures beside its values, and a `RenderReport`, and neither throws nor asserts. An
 exception out of the DOM is caught by `errors.attempt` inside its region. A listener reads an intent

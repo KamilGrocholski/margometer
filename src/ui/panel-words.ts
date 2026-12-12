@@ -722,6 +722,7 @@ export const DETAILS_WORDS = {
     title: "Szczegóły walki",
     open: "Szczegóły",
     openHint: "Szczegóły walki: tura po turze",
+    closeHint: "Zamknij szczegóły tej walki",
     barOpen: "Szczegóły tej walki: tura po turze, umiejętności, efekty i odnowienia",
     barAhead: "Szczegóły walki otworzą się, gdy walka się zacznie",
     barClosed: "Tej walki nie da się otworzyć w szczegółach",

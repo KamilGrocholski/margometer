@@ -767,13 +767,14 @@ Deno.test("the live row carries the moment it was given, and none where the cloc
 
 /**
  * The chart on the bar opens the live fight it draws while the fight goes on, by its moment, and
- * where the clock gave none it says it does not open rather than that it waits (ADR 0075).
+ * where the clock gave none it says it does not open rather than that it waits (ADR 0075). The
+ * panel is told which fight the window stands open on, so the chart can say it closes it.
  */
 Deno.test("the chart opens the live fight drawn, and never waits where the clock gave no moment", () => {
     const recorded = lookupRecordedFight(HILDUR);
-    const readChart = (openedAt: number | null) => {
+    const readChart = (openedAt: number | null, isWindowOpen = false) => {
         const world = composeLiveDetailsWorld();
-        world.parts.screen.details = null;
+        if (!isWindowOpen) world.parts.screen.details = null;
         world.parts.live.session = replayRecordedFight({
             ...recorded,
             updates: recorded.updates.slice(0, CALLS_UNDER_WAY),
@@ -783,16 +784,25 @@ Deno.test("the chart opens the live fight drawn, and never waits where the clock
         const shown = world.shown[0];
         assertExists(shown, "the live fight is drawn");
         assert(shown.turnHolderId !== null, "while it goes on");
-        return { detailsOpenedAt: shown.detailsOpenedAt, areDetailsAhead: shown.areDetailsAhead };
+        return {
+            detailsOpenedAt: shown.detailsOpenedAt,
+            areDetailsAhead: shown.areDetailsAhead,
+            detailsShownAt: shown.detailsShownAt,
+        };
     };
     assertEquals(
         readChart(LIVE_OPENED_AT),
-        { detailsOpenedAt: LIVE_OPENED_AT, areDetailsAhead: false },
+        { detailsOpenedAt: LIVE_OPENED_AT, areDetailsAhead: false, detailsShownAt: null },
         "a live fight with a moment opens by it",
     );
     assertEquals(
+        readChart(LIVE_OPENED_AT, true),
+        { detailsOpenedAt: LIVE_OPENED_AT, areDetailsAhead: false, detailsShownAt: LIVE_OPENED_AT },
+        "and the window standing open on it is named to the panel, whose chart closes it (ADR 0076)",
+    );
+    assertEquals(
         readChart(null),
-        { detailsOpenedAt: null, areDetailsAhead: false },
+        { detailsOpenedAt: null, areDetailsAhead: false, detailsShownAt: null },
         "and one with none opens nothing, and waits for nothing",
     );
 });

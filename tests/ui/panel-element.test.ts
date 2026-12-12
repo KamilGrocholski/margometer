@@ -2209,6 +2209,22 @@ Deno.test("the chart on the bar opens a fight that ended, and says why it opens 
             `${openedAt}: and a press opens that fight's details`,
         );
     }
+    // The window open on the fight drawn: the chart says it closes it, and a press asks the same.
+    for (const openedAt of [0, 1786000000000]) {
+        pressed.length = 0;
+        panel.render({ ...shown, detailsOpenedAt: openedAt, detailsShownAt: openedAt });
+        pointAtElement(host, "pointermove", chart(), 20);
+        assertEquals(readCard(host).name, [DETAILS_WORDS.closeHint], `${openedAt}: says it closes`);
+        clickElement(host, chart());
+        assertEquals(
+            pressed,
+            [{ kind: PANEL_INTENT.openDetails, openedAt }],
+            `${openedAt}: and its press is the one that opened them (ADR 0076)`,
+        );
+        panel.render({ ...shown, detailsOpenedAt: openedAt, detailsShownAt: openedAt + 1 });
+        pointAtElement(host, "pointermove", chart(), 20);
+        assertEquals(readCard(host).name, [DETAILS_WORDS.barOpen], `${openedAt}: open elsewhere`);
+    }
     const cases = [[true, DETAILS_WORDS.barAhead], [false, DETAILS_WORDS.barClosed]] as const;
     for (const [areDetailsAhead, words] of cases) {
         pressed.length = 0;
@@ -3018,6 +3034,26 @@ Deno.test("the live row is pressed and pointed at by its word, with a moment and
         );
         clickElement(host, row);
         assertEquals(pressed, [{ kind: PANEL_INTENT.showLive }], `${said}: a press shows it`);
+        // The row's button says it closes the details where the window stands open on its fight.
+        for (const offer of offers) {
+            const offeredAt = offer.attributes.get(PANEL_MARK.detailsOpen);
+            const hints = [[17, DETAILS_WORDS.closeHint], [18, DETAILS_WORDS.openHint]] as const;
+            for (const [shownAt, hint] of hints) {
+                panel.render({
+                    ...composeShownScreen(readFight()),
+                    shelf: [shelfRow],
+                    isOnShelf: true,
+                    detailsShownAt: shownAt,
+                });
+                const drawnOffer = getElementsWithin(host).find((element) => {
+                    if (!element.className.split(" ").includes(CLASS.detailsControl)) return false;
+                    return element.attributes.get(PANEL_MARK.detailsOpen) === offeredAt;
+                });
+                assertExists(drawnOffer, `${said}: the button stands`);
+                pointAtElement(host, "pointermove", drawnOffer, 4);
+                assertEquals(readCard(host).name, [hint], `${said}, window on ${shownAt}: says so`);
+            }
+        }
     }
 });
 

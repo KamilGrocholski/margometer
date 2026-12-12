@@ -2716,6 +2716,19 @@ Deno.test("the live fight opens its details off the bar, and the window follows 
         turnsBefore,
         "and a window opened over the kept fight draws the turns the live one had drawn",
     );
+    // The chart that opened the window closes it, and opens it again (ADR 0076).
+    for (const isOpenAfter of [false, true]) {
+        const chart = findByMark(host, "data-details");
+        assertExists(chart, "the chart stands on the bar");
+        world.press(chart);
+        assertStrictEquals(
+            getTextsByClass(host, CLASS.detailsTitle).length,
+            isOpenAfter ? 1 : 0,
+            isOpenAfter
+                ? "a second press opens it again"
+                : "a press on the chart closes the window",
+        );
+    }
 });
 
 /** The turns the details window's line of turns draws, one column each. */

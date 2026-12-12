@@ -455,10 +455,12 @@ export interface WaitingContent {
     hasFightToSave: boolean;
     /** A fight arrived and could not be turned into a screen. Never "there has been no fight". */
     isFightUnread: boolean;
-    /** The kept fight the bar's chart opens, or null where it opens nothing yet (ADR 0060). */
+    /** The fight the bar's chart opens, or null where it opens nothing (ADR 0060, ADR 0075). */
     detailsOpenedAt: number | null;
-    /** Whether a fight still to end is why the chart opens nothing, rather than one unread. */
+    /** Whether no fight yet is why the chart opens nothing, rather than one that will not open. */
     areDetailsAhead: boolean;
+    /** The fight the details window stands open on, which a press on its opener closes (ADR 0076). */
+    detailsShownAt: number | null;
     /** The kept fight the panel stands on, where it no longer reads: when and where it was. */
     keptUnread: KeptUnread | null;
     /** A reader may want the options before any fight has come, and they are drawn then too. */
@@ -508,10 +510,12 @@ export interface ShownScreen {
     windowSizes: WindowSizes;
     /** Whether the bar draws its save. False leaves no control rather than a dead one. */
     hasFightToSave: boolean;
-    /** The kept fight the bar's chart opens, or null where it opens nothing yet (ADR 0060). */
+    /** The fight the bar's chart opens, or null where it opens nothing (ADR 0060, ADR 0075). */
     detailsOpenedAt: number | null;
-    /** Whether a fight still to end is why the chart opens nothing, rather than one unread. */
+    /** Whether no fight yet is why the chart opens nothing, rather than one that will not open. */
     areDetailsAhead: boolean;
+    /** The fight the details window stands open on, which a press on its opener closes (ADR 0076). */
+    detailsShownAt: number | null;
     shelfAnswers: readonly string[];
     /**
      * What the panel could not do, as the ledger stood before this draw began, so a defect this
@@ -2844,7 +2848,10 @@ function renderListLevel(
                     DETAILS_WORDS.open,
                 );
                 const detailsKey = composeCardKey(CARD_KEY_PREFIX.details, `${fight.openedAt}`);
-                register.add(detailsKey, () => presentNamedCard(DETAILS_WORDS.openHint));
+                const detailsHint = fight.openedAt === shown.detailsShownAt
+                    ? DETAILS_WORDS.closeHint
+                    : DETAILS_WORDS.openHint;
+                register.add(detailsKey, () => presentNamedCard(detailsHint));
                 details.setAttribute(CARD_ATTRIBUTE, detailsKey);
                 details.setAttribute(PANEL_MARK.detailsOpen, `${fight.openedAt}`);
                 row.append(details);
@@ -3522,6 +3529,7 @@ function renderFold(
         hasFightToSave: boolean;
         detailsOpenedAt: number | null;
         areDetailsAhead: boolean;
+        detailsShownAt: number | null;
         typeStep: TypeStep;
         windowSizes: WindowSizes;
     },
@@ -3567,8 +3575,11 @@ function renderFold(
     const foldWords = isMeterCollapsed ? PANEL_WORDS.expand : PANEL_WORDS.collapse;
     register.add(FOLD_CARD_KEY, () => presentNamedCard(foldWords));
     let detailsWords: string = DETAILS_WORDS.barClosed;
-    if (drawn.detailsOpenedAt !== null) detailsWords = DETAILS_WORDS.barOpen;
-    else if (drawn.areDetailsAhead) detailsWords = DETAILS_WORDS.barAhead;
+    if (drawn.detailsOpenedAt === null) {
+        if (drawn.areDetailsAhead) detailsWords = DETAILS_WORDS.barAhead;
+    } else if (drawn.detailsOpenedAt === drawn.detailsShownAt) {
+        detailsWords = DETAILS_WORDS.closeHint;
+    } else detailsWords = DETAILS_WORDS.barOpen;
     register.add(DETAILS_CARD_KEY, () => presentNamedCard(detailsWords));
     panelDrawing.regions.title = panelDrawing.renderInPlace(
         panelDrawing.regions.title,

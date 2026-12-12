@@ -922,6 +922,12 @@ export function executeScreenIntent(screen: ScreenState, intent: PanelIntent): b
                 break;
             case PANEL_INTENT.openDetails:
                 assert(Number.isSafeInteger(intent.openedAt), "a fight is opened by a moment");
+                // What opened a fight's details closes them, over that fight alone (ADR 0076).
+                if (screen.details?.openedAt === intent.openedAt) {
+                    screen.details = null;
+                    hasMoved = true;
+                    break;
+                }
                 screen.details = {
                     openedAt: intent.openedAt,
                     tab: DETAILS_TAB.ranking,

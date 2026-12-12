@@ -26,6 +26,7 @@ export const NOTHING_WAITING: WaitingContent = {
     hasFightToSave: false,
     detailsOpenedAt: null,
     areDetailsAhead: true,
+    detailsShownAt: null,
     isFightUnread: false,
     keptUnread: null,
     options: null,
