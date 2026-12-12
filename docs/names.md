@@ -5092,6 +5092,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `STYLE_NAME_CHARACTERS` — `tools/build-userscript.ts`
 - `STYLE_URL_OPEN` — `tools/build-userscript.ts`
 - `SUBSTITUTED_COUNT` — `tools/capture-intake.ts`
+- `SUPPORT_ADDRESS` — `tools/preview-site.ts`
 - `SWITCH_ANCHOR` — `tools/protocol-key-table.ts`
 - `SWITCH_SUBJECT_TAIL` — `tools/protocol-key-table.ts`
 - `TAB_DAMAGE_TAKEN` — `tools/panel-shots.ts`
@@ -8229,6 +8230,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `addOn` — `tests/repository/captured-fight-register.test.ts`
 - `added` — in 4 files: `tests/`
 - `addon` — `tests/tools/preview-page.test.ts`
+- `address` — `tests/tools/preview-site.test.ts`
 - `adds` — `tests/tools/turn-reading.test.ts`
 - `admitted` — `tests/runtime/fight-file.test.ts`
 - `after` — in 21 files: `tests/`
@@ -17911,6 +17913,7 @@ suite's material.
 
 - `"captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json"` — `LANDING_RECORDING`
 - `"dist/preview"` — `OUTPUT_DIRECTORY`
+- `"https://buymeacoffee.com/kamilgrocholski"` — `SUPPORT_ADDRESS`
 - `"https://github.com/KamilGrocholski/margometer"` — `HOMEPAGE`
 - `"index.html"` — `LANDING_PAGE`
 - `"release"` — `RELEASE_FLAG`
@@ -18125,6 +18128,7 @@ suite's material.
 - `.agents/skills/write-document/SKILL.md`
 - `.claude/settings.json`
 - `.claude/skills`
+- `.github/FUNDING.yml`
 - `.github/workflows/check.yml`
 - `.github/workflows/pages.yml`
 - `.github/workflows/release.yml`

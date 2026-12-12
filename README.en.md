@@ -72,3 +72,9 @@ An installed copy checks for a newer version on its own.
 [latest]: https://github.com/KamilGrocholski/margometer/releases/latest
 [tampermonkey]: https://www.tampermonkey.net/
 [violentmonkey]: https://violentmonkey.github.io/
+
+## Support
+
+If MargoMeter is useful to you, you can [buy me a coffee][coffee].
+
+[coffee]: https://buymeacoffee.com/kamilgrocholski

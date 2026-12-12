@@ -70,3 +70,9 @@ Zainstalowana kopia sama sprawdza, czy jest nowsza wersja.
 [latest]: https://github.com/KamilGrocholski/margometer/releases/latest
 [tampermonkey]: https://www.tampermonkey.net/
 [violentmonkey]: https://violentmonkey.github.io/
+
+## Wsparcie
+
+Jeśli MargoMeter Ci się przydaje, możesz [postawić mi kawę][coffee].
+
+[coffee]: https://buymeacoffee.com/kamilgrocholski

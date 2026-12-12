@@ -49,6 +49,7 @@ the map only when a file comes or goes (ADR 0010).
 
 | Path                            | For                                                                      |
 | ------------------------------- | ------------------------------------------------------------------------ |
+| `.github/FUNDING.yml`           | the repository's Sponsor button, pointing at Buy Me a Coffee             |
 | `.github/workflows/check.yml`   | the gate on every push and pull request: `deno task check`               |
 | `.github/workflows/pages.yml`   | publishes the preview page to GitHub Pages from `main`, after the gate   |
 | `.github/workflows/release.yml` | turns a tag into a release carrying the userscript and its metadata file |

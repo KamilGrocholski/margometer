@@ -55,6 +55,7 @@ export const LANDING_RECORDING = "captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9
 const OUTPUT_DIRECTORY = "dist/preview";
 const LANDING_PAGE = "index.html";
 const HOMEPAGE = "https://github.com/KamilGrocholski/margometer";
+const SUPPORT_ADDRESS = "https://buymeacoffee.com/kamilgrocholski";
 const RELEASE_FLAG = "release";
 /** Three rows of one fighter under the heading; less than that reads as a column cut off. */
 const TIPS_TALL_PIXELS_MINIMUM = 140;
@@ -88,7 +89,7 @@ export const PREVIEW_SITE_WORDS: PreviewWords = {
 const PREVIEW_SITE_INTRODUCTION = [
     "Obok nagrana walka: zobaczysz panel oraz dymki postaci, zmienione przez dodatek." +
     " Kliknij wiersz albo najedź na postać.",
-    `<a href="${HOMEPAGE}">kod źródłowy</a>`,
+    `<a href="${HOMEPAGE}">kod źródłowy</a> · <a href="${SUPPORT_ADDRESS}">postaw kawę</a>`,
 ].join(" ");
 
 /** Every file of the site: the page, the bundle it runs, and the decoy it takes a build id off. */

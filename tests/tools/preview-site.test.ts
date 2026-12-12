@@ -253,6 +253,11 @@ Deno.test("the button hands over the file an installed copy polls for its next v
     assertStringIncludes(encodeUserscriptBanner(VERSION), asset, "and the file it hands polls");
 });
 
+Deno.test("the introduction offers a coffee as a link, which loads nothing", () => {
+    const address = "https://buymeacoffee.com/kamilgrocholski";
+    assertStringIncludes(composeLandingPage(), `<a href="${address}">`, "a link a reader presses");
+});
+
 Deno.test("the band states the version behind its button", () => {
     const band = readInstallBand(composeLandingPage());
     assertExists(band, "the page opens with the band");
