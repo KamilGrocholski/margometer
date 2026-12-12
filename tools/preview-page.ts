@@ -84,6 +84,18 @@ export interface PreviewInstall {
     support: PreviewPictureOffer;
 }
 
+/** One tab of the details window, told to somebody who has not opened it. */
+export interface PreviewDetailsTab {
+    name: string;
+    text: string;
+}
+
+/** How to open the details window, then a line on each tab, in the window's own order. */
+export interface PreviewDetails {
+    opening: string;
+    tabs: readonly PreviewDetailsTab[];
+}
+
 export interface PreviewPageOptions {
     fightName: string;
     /** Where the replay stops. The caller clamps it; nothing here reads text into a number. */
@@ -97,6 +109,7 @@ export interface PreviewPageOptions {
     scriptDirectory: string;
     words: PreviewWords;
     introduction: string | null;
+    details: PreviewDetails | null;
     /**
      * Whether the address carries the entry, the screen and the store (`tools/preview-state.ts`).
      */
@@ -236,15 +249,17 @@ function composePreviewBody(options: PreviewPageOptions): string {
     const introduction = options.introduction === null
         ? ""
         : `<p class="preview-intro">${options.introduction}</p>`;
+    const details = options.details === null ? "" : composePreviewDetails(options.details);
     const band = options.install === null ? "" : composePreviewInstall(options.install);
     const tips = composePreviewTooltips(options.words);
     const tipsStyle = options.install === null
         ? composePreviewTooltipsStyle()
         : composePreviewTooltipsPlacedStyle();
     const said = options.install === null
-        ? `${tips}${introduction}`
+        ? `${tips}${introduction}${details}`
         : `<main class="preview-split"><div class="preview-said">${band}
 ${introduction}
+${details}
 ${composePreviewLinks(options.install)}</div><div class="preview-stage"></div></main>
 ${tips}`;
     return `<style>
@@ -254,6 +269,20 @@ ${tipsStyle}
 </style>
 ${said}
 ${composePreviewStrip(options.words, options.fights.length > 0, options.developmentInstall)}`;
+}
+
+function composePreviewDetails(details: Readonly<PreviewDetails>): string {
+    assert(details.opening.length > 0, "the window is told how it opens before what it holds");
+    assert(details.tabs.length > 0, "and it holds a tab to tell of");
+    const items = details.tabs.map((tab) =>
+        `    <li><strong>${tab.name}</strong> — ${tab.text}</li>`
+    ).join("\n");
+    return `<section class="preview-details">
+  <p>${details.opening}</p>
+  <ul>
+${items}
+  </ul>
+</section>`;
 }
 
 function composePreviewInstall(install: PreviewInstall): string {
@@ -316,6 +345,12 @@ function composePreviewStyle(): string {
   color: ${formatColour(TEXT.plain)}; font: 13px/1.5 ui-sans-serif, system-ui, sans-serif; }
 .preview-intro { margin: 0; padding: 18px 20px; max-width: ${COLUMN_WIDTH_MAXIMUM};
   color: ${formatColour(TEXT.quiet)}; }
+.preview-details { margin: 0; padding: 0 20px 18px; max-width: ${COLUMN_WIDTH_MAXIMUM};
+  color: ${formatColour(TEXT.quiet)}; }
+.preview-details p { margin: 0 0 8px; }
+.preview-details ul { margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column;
+  gap: 4px; }
+.preview-details strong { font-weight: 600; color: ${formatColour(TEXT.plain)}; }
 .preview-intro a, .preview-install a { color: ${formatColour(SIGNAL.caveat)}; }
 .preview-install { padding: 20px 20px 0; max-width: ${COLUMN_WIDTH_MAXIMUM}; }
 .preview-install h1 { margin: 0; font-size: 21px; color: ${formatColour(TEXT.plain)}; }
@@ -410,10 +445,10 @@ function composeSplitStyle(): string {
   .preview-take { margin-top: 24px; text-align: center; }
   .preview-version { display: block; margin: 10px 0 0; }
   .preview-lede { margin: 10px 0 22px; font-size: 15px; color: ${formatColour(TEXT.plain)}; }
-  .preview-intro, .preview-links { padding-left: 0; padding-right: 0; }
+  .preview-intro, .preview-details, .preview-links { padding-left: 0; padding-right: 0; }
   .preview-links { justify-content: center; }
   .preview-install h1, .preview-lede, .preview-needs-line, .preview-after,
-  .preview-intro { text-align: center; }
+  .preview-intro, .preview-details p { text-align: center; }
   .preview-strip { left: 50vw; right: 0; border-left: 1px solid ${border}; }
   .preview-strip select { width: auto; flex: 1 1 14em; min-width: 0; }
   .preview-title { display: none; }

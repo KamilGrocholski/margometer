@@ -15,6 +15,8 @@ import {
     assertThrows,
 } from "@std/assert";
 import { STORE_KEY } from "#/src/ports/browser-store.ts";
+import { DETAILS_TABS, type DetailsTab } from "#/src/ui/panel-details.ts";
+import { DETAILS_WORDS } from "#/src/ui/panel-words.ts";
 import {
     encodeUserscriptBanner,
     parseDeclaredVersion,
@@ -54,6 +56,17 @@ const LOOKUP_OPENINGS = [`getElementById("`, `getPreviewElement("`];
 const LOOKED_UP_BY_HELPER = "preview-next";
 /** The picker the served page draws, which a published one leaves out and its script tolerates. */
 const PICKER_ID = "preview-fight";
+/** The window's own tab names, spelled here apart from the site so the two are held to each other. */
+const DETAILS_TAB_WORDS: Record<DetailsTab, string> = {
+    ranking: DETAILS_WORDS.tabRanking,
+    course: DETAILS_WORDS.tabCourse,
+    overview: DETAILS_WORDS.tabOverview,
+    skills: DETAILS_WORDS.tabSkills,
+    effects: DETAILS_WORDS.tabEffects,
+    bonuses: DETAILS_WORDS.tabBonuses,
+    turns: DETAILS_WORDS.tabTurns,
+    person: DETAILS_WORDS.tabPerson,
+};
 
 Deno.test("every column of text on the page ends before the windows do", () => {
     const widths = composeWidthsBySelector(composeLandingPage());
@@ -229,6 +242,21 @@ function isWrittenInPolish(text: string): boolean {
     }
     return false;
 }
+
+Deno.test("the page tells of every tab of the details window, in the window's order", () => {
+    const page = composeLandingPage();
+    const opened = page.indexOf('<section class="preview-details">');
+    assert(opened > 0, "the published page tells of the details window");
+    const told = page.slice(opened, page.indexOf("</section>", opened));
+    assert(isWrittenInPolish(told), "in the language a player reads");
+    let after = 0;
+    for (const tab of DETAILS_TABS) {
+        const name = `<strong>${DETAILS_TAB_WORDS[tab]}</strong>`;
+        const toldAt = told.indexOf(name, after);
+        assert(toldAt > after, `${tab} is told, under the window's own name, after the one before`);
+        after = toldAt;
+    }
+});
 
 Deno.test("the reader of a language flags a Polish sentence and not an English one", () => {
     assertStrictEquals(

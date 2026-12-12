@@ -2042,6 +2042,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composePlacedPage` — `tests/runtime/margometer-runtime.test.ts`
 - `composePositionStyle` — `src/ui/panel-drag.ts`
 - `composePreviewBody` — `tools/preview-page.ts`
+- `composePreviewDetails` — `tools/preview-page.ts`
 - `composePreviewDriver` — `tools/preview-page.ts`
 - `composePreviewInstall` — `tools/preview-page.ts`
 - `composePreviewInstallNeeds` — `tools/preview-page.ts`
@@ -3786,6 +3787,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `PanelFight` — `tools/drill-report.ts`
 - `PanelShot` — `tools/panel-shots.ts`
 - `PanelShotRecord` — `tools/panel-shots.ts`
+- `PreviewDetails` — `tools/preview-page.ts`
+- `PreviewDetailsTab` — `tools/preview-page.ts`
 - `PreviewFightLink` — `tools/preview-page.ts`
 - `PreviewInstall` — `tools/preview-page.ts`
 - `PreviewInstallNeed` — `tools/preview-page.ts`
@@ -5012,6 +5015,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `PREVIEW_HOSTNAME` — `tools/preview-server.ts`
 - `PREVIEW_INSTALL_OPENING` — `tools/preview-page.ts`
 - `PREVIEW_SAID_SELECTOR` — `tools/preview-page.ts`
+- `PREVIEW_SITE_DETAILS` — `tools/preview-site.ts`
+- `PREVIEW_SITE_DETAILS_TABS` — `tools/preview-site.ts`
 - `PREVIEW_SITE_INTRODUCTION` — `tools/preview-site.ts`
 - `PREVIEW_SITE_WORDS` — `tools/preview-site.ts`
 - `PREVIEW_SPLIT_SELECTOR` — `tools/preview-page.ts`
@@ -5343,6 +5348,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `DESCENDING` — `tests/e2e/panel-crawler.ts`
 - `DESIGN_PATH` — `tests/repository/design-tokens.test.ts`, `tests/repository/event-entries.test.ts`
 - `DETAILS_SELECTOR_WORD` — `tests/ui/panel-look.test.ts`
+- `DETAILS_TAB_WORDS` — `tests/tools/preview-site.test.ts`
 - `DEVELOP_MARK` — `tests/repository/cited-paths.test.ts`
 - `DEVELOP_REVISION` — `tests/recording-sources.ts`
 - `DEVELOP_ROOT_PREFIX` — `tests/ui/panel-look.test.ts`
@@ -7715,7 +7721,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `depth` — `tools/build-userscript.ts`, `tools/protocol-key-table.ts`
 - `described` — `tools/capture-intake.ts`
 - `descriptionAt` — `tools/capture-intake.ts`
-- `details` — `tools/fight-figures.ts`
+- `details` — `tools/fight-figures.ts`, `tools/preview-page.ts`
 - `develop` — `tools/develop-reports.ts`
 - `developCount` — `tools/develop-reports.ts`
 - `developFigures` — `tools/develop-reports.ts`
@@ -8241,7 +8247,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `addon` — `tests/tools/preview-page.test.ts`
 - `adds` — `tests/tools/turn-reading.test.ts`
 - `admitted` — `tests/runtime/fight-file.test.ts`
-- `after` — in 21 files: `tests/`
+- `after` — in 22 files: `tests/`
 - `afterAnother` — `tests/core/turn-clock.test.ts`
 - `afterBlow` — `tests/core/charged-skill.test.ts`
 - `afterRow` — `tests/e2e/panel-drag.spec.ts`
@@ -8817,6 +8823,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `firstFight` — `tests/e2e/panel-shelf.spec.ts`, `tests/ports/recorded-session.test.ts`
 - `firstFile` — `tests/tools/frozen-files.test.ts`
 - `firstKind` — `tests/ui/panel-element.test.ts`
+- `firstLine` — `tests/tools/preview-page.test.ts`
 - `firstPinned` — `tests/runtime/shelf.test.ts`
 - `firstReading` — `tests/tools/turn-reading.test.ts`
 - `firstRegistry` — `tests/ports/margonem-engine-tooltip.test.ts`
@@ -9744,6 +9751,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `secondFight` — `tests/e2e/panel-shelf.spec.ts`, `tests/ports/recorded-session.test.ts`
 - `secondFile` — `tests/tools/frozen-files.test.ts`
 - `secondId` — `tests/core/fight-decoder.test.ts`
+- `secondLine` — `tests/tools/preview-page.test.ts`
 - `secondName` — `tests/core/fight-decoder.test.ts`
 - `secondRegistry` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `secondShape` — `tests/e2e/panel-drill.spec.ts`
@@ -9962,7 +9970,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `switchAt` — `tests/tools/preview-site.test.ts`
 - `swung` — `tests/ui/panel-content.test.ts`
 - `synchronous` — `tests/repository/synchronous-bundle.test.ts`
-- `tab` — in 4 files: `tests/`
+- `tab` — in 5 files: `tests/`
 - `tabIndex` — `tests/tools/panel-shots.test.ts`
 - `table` — `tests/core/granted-blow-rule.test.ts`, `tests/ui/panel-details.test.ts`,
   `tests/ui/panel-words.test.ts`
@@ -10031,7 +10039,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `together` — `tests/ui/panel-content.test.ts`
 - `token` — `tests/repository/design-tokens.test.ts`, `tests/ui/panel-look.test.ts`
 - `tokens` — `tests/ui/panel-drag.test.ts`, `tests/ui/panel-look.test.ts`
-- `told` — in 5 files: `tests/`
+- `told` — in 7 files: `tests/`
+- `toldAt` — `tests/tools/preview-site.test.ts`
 - `tolerance` — `tests/core/combatant-health.test.ts`, `tests/core/health-witness.test.ts`
 - `tone` — `tests/ui/panel-details.test.ts`
 - `tooMany` — `tests/runtime/margometer-runtime.test.ts`
@@ -11122,6 +11131,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `dateField` — `tools/frozen-files.ts`
 - `declared` — `tools/aura-standing.ts`, `tools/shout-holding.ts`
 - `delta` — `tools/turn-count.ts`
+- `details` — `tools/preview-page.ts`
 - `develop` — `tools/develop-reports.ts`
 - `developLines` — `tools/develop-reports.ts`
 - `developNames` — `tools/develop-reports.ts`
@@ -11343,7 +11353,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `subject` — `tools/margonem-readings.ts`
 - `substitutions` — `tools/capture-intake.ts`
 - `sum` — `tools/fabricated-fight.ts`, `tools/payload-cost.ts`
-- `tab` — `tools/panel-shots.ts`
+- `tab` — `tools/panel-shots.ts`, `tools/preview-page.ts`, `tools/preview-site.ts`
 - `tabIndex` — `tools/panel-shots.ts`
 - `tag` — `tools/build-userscript.ts`
 - `tallies` — `tools/turn-reading.ts`
@@ -14162,6 +14172,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `bit` — `tools/aura-lifetime.ts`, `tools/margonem-readings.ts`
 - `bitName` — `tools/aura-lifetime.ts`
 - `blowsGrantedMinimum` — `tools/skill-table.ts`
+- `bonuses` — `tools/preview-site.ts`
 - `boolean` — in 8 files: `tools/`
 - `boundary` — `tools/turn-reading.ts`
 - `bounded` — `tools/turn-count.ts`
@@ -14197,12 +14208,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `count` — `tools/frozen-files.ts`
 - `counted` — `tools/turn-count.ts`, `tools/turn-reading.ts`
 - `counts` — `tools/help-article.ts`
+- `course` — `tools/preview-site.ts`
 - `coverageMinimum` — `tools/aura-standing.ts`, `tools/skill-table.ts`
 - `current` — `tools/margonem-readings.ts`
 - `cwd` — `tools/build-userscript.ts`, `tools/develop-reports.ts`
 - `date` — `tools/frozen-files.ts`
 - `dealtSign` — `tools/protocol-key-table.ts`
 - `declaredVersion` — `tools/margometer-tool-error.ts`
+- `details` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
 - `developLines` — `tools/develop-reports.ts`
 - `developReport` — `tools/margometer-tool-error.ts`
 - `development` — `tools/margonem-client-source.ts`
@@ -14220,7 +14233,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `doesStartFromEmpty` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
 - `drillReport` — `tools/margometer-tool-error.ts`
 - `edition` — `tools/preview-server.ts`
-- `effects` — `tools/skill-table.ts`
+- `effects` — `tools/preview-site.ts`, `tools/skill-table.ts`
 - `element` — `tools/drill-report.ts`
 - `elsewhere` — `tools/turn-count.ts`
 - `end` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
@@ -14359,6 +14372,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `openerId` — `tools/turn-reading.ts`
 - `openerKey` — `tools/turn-reading.ts`
 - `openerKind` — `tools/turn-reading.ts`
+- `opening` — `tools/preview-page.ts`, `tools/preview-site.ts`
 - `opens` — `tools/drill-report.ts`
 - `opisow` — `tools/capture-intake.ts`
 - `opposing` — `tools/fabricated-fight.ts`
@@ -14367,6 +14381,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `otherLevel` — `tools/fabricated-fight.ts`
 - `outcome` — `tools/turn-count.ts`
 - `over` — `tools/panel-shots.ts`, `tools/turn-count.ts`
+- `overview` — `tools/preview-site.ts`
 - `ownTurns` — `tools/aura-lifetime.ts`
 - `ownTurnsCommon` — `tools/aura-lifetime.ts`
 - `ownTurnsCommonRuns` — `tools/aura-lifetime.ts`
@@ -14386,7 +14401,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `payloadMicroseconds` — `tools/payload-cost.ts`
 - `payloads` — `tools/decoding-status.ts`
 - `perSide` — `tools/fabricated-fight.ts`
-- `person` — `tools/drill-report.ts`
+- `person` — `tools/drill-report.ts`, `tools/preview-site.ts`
 - `phrases` — `tools/help-claim-register.ts`
 - `pictureAddress` — `tools/preview-page.ts`, `tools/preview-site.ts`
 - `place` — `tools/panel-shots.ts`, `tools/preview-page.ts`, `tools/turn-reading.ts`
@@ -14416,7 +14431,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `przy` — `tools/capture-intake.ts`
 - `pseudonimow` — `tools/capture-intake.ts`
 - `quoted` — `tools/protocol-key-table.ts`
-- `ranking` — `tools/drill-report.ts`
+- `ranking` — `tools/drill-report.ts`, `tools/preview-site.ts`
 - `raport` — `tools/capture-intake.ts`
 - `raw` — `tools/fabricated-fight.ts`
 - `reach` — `tools/aura-standing.ts`
@@ -14468,7 +14483,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `skillId` — `tools/aura-standing.ts`
 - `skillName` — `tools/aura-standing.ts`
 - `skillTable` — `tools/margometer-tool-error.ts`
-- `skills` — `tools/recorded-material.ts`, `tools/skill-table.ts`
+- `skills` — `tools/preview-site.ts`, `tools/recorded-material.ts`, `tools/skill-table.ts`
 - `skillsComboMaximum` — `tools/fabricated-fight.ts`
 - `skillsDisabled` — `tools/fabricated-fight.ts`
 - `sometimes` — `tools/drill-report.ts`, `tools/turn-count.ts`
@@ -14494,6 +14509,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `support` — `tools/preview-page.ts`, `tools/preview-site.ts`
 - `swiat` — `tools/capture-intake.ts`
 - `tables` — `tools/turn-reading.ts`
+- `tabs` — `tools/preview-page.ts`, `tools/preview-site.ts`
 - `taken` — `tools/turn-count.ts`
 - `takenAt` — `tools/panel-shots.ts`
 - `tallyMicroseconds` — `tools/payload-cost.ts`
@@ -14509,7 +14525,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tooltips` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
 - `turnCount` — `tools/margometer-tool-error.ts`
 - `turnReading` — `tools/margometer-tool-error.ts`
-- `turns` — `tools/skill-table.ts`, `tools/turn-count.ts`, `tools/turn-reading.ts`
+- `turns` — in 4 files: `tools/`
 - `turnsAtLighting` — `tools/aura-lifetime.ts`
 - `turnsAtShout` — `tools/shout-holding.ts`
 - `turnsElapsed` — `tools/aura-lifetime.ts`, `tools/shout-holding.ts`
@@ -14677,7 +14693,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `blowsStruck` — `tests/ui/panel-card.test.ts`
 - `blowsWithoutSkill` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-words.test.ts`
 - `body` — in 6 files: `tests/`
-- `bonuses` — `tests/core/turn-detail.test.ts`
+- `bonuses` — `tests/core/turn-detail.test.ts`, `tests/tools/preview-site.test.ts`
 - `border` — `tests/repository/design-tokens.test.ts`
 - `both` — `tests/core/fight-turns.test.ts`
 - `bothReduced` — `tests/core/fight-turns.test.ts`
@@ -14784,8 +14800,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `count` — in 7 files: `tests/`
 - `counted` — `tests/e2e/panel-card.spec.ts`, `tests/tools/turn-reading.test.ts`,
   `tests/ui/panel-details.test.ts`
-- `course` — `tests/core/figure-course.test.ts`, `tests/ui/details-focus.test.ts`,
-  `tests/ui/panel-details.test.ts`
+- `course` — in 4 files: `tests/`
 - `courseShape` — `tests/runtime/panel-frame.test.ts`, `tests/ui/details-focus.test.ts`,
   `tests/ui/panel-details.test.ts`
 - `coverageMinimum` — `tests/core/aura-standing.test.ts`, `tests/tools/aura-standing.test.ts`,
@@ -14852,8 +14867,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `descriptionsRemoved` — `tests/tools/capture-intake.test.ts`
 - `destroyed` — in 10 files: `tests/`
 - `detail` — in 4 files: `tests/`
-- `details` — `tests/core/turn-detail.test.ts`, `tests/repository/design-tokens.test.ts`,
-  `tests/ui/panel-look.test.ts`
+- `details` — in 4 files: `tests/`
 - `detailsHeight` — `tests/repository/design-tokens.test.ts`
 - `detailsHeightPixels` — `tests/ui/panel-look.test.ts`
 - `detailsLayer` — `tests/repository/design-tokens.test.ts`
@@ -14898,7 +14912,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `edge` — `tests/tools/preview-state.test.ts`, `tests/ui/card-window.test.ts`,
   `tests/ui/panel-drag.test.ts`
 - `effect` — in 8 files: `tests/`
-- `effects` — `tests/tools/frozen-files.test.ts`
+- `effects` — `tests/tools/frozen-files.test.ts`, `tests/tools/preview-site.test.ts`
 - `either` — `tests/verb-purities.ts`
 - `eitherKind` — `tests/ui/panel-words.test.ts`
 - `element` — in 16 files: `tests/`
@@ -15308,6 +15322,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `openedAtRefusal` — `tests/runtime/panel-frame.test.ts`
 - `openedCombatantId` — `tests/runtime/opened-readings.test.ts`,
   `tests/runtime/screen-intent.test.ts`, `tests/ui/panel-details.test.ts`
+- `opening` — `tests/tools/preview-page.test.ts`
 - `operator` — `tests/source-tree.ts`
 - `opposing` — `tests/ui/panel-element.test.ts`
 - `option` — `tests/e2e/panel-fixture.ts`
@@ -15328,6 +15343,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `over` — `tests/e2e/panel-options.spec.ts`, `tests/tools/preview-state.test.ts`,
   `tests/tools/turn-count.test.ts`
 - `overflow` — `tests/e2e/panel-size.spec.ts`
+- `overview` — `tests/tools/preview-site.test.ts`
 - `ownTurn` — `tests/ui/panel-details.test.ts`
 - `ownTurnsCommon` — `tests/tools/aura-lifetime.test.ts`
 - `ownTurnsCommonRuns` — `tests/tools/aura-lifetime.test.ts`
@@ -15367,6 +15383,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `percentAfter` — `tests/core/health-witness.test.ts`
 - `percentBefore` — `tests/core/health-witness.test.ts`, `tests/core/last-heal-rule.test.ts`
 - `percentByName` — `tests/core/last-heal-rule.test.ts`
+- `person` — `tests/tools/preview-site.test.ts`
 - `pictureAddress` — `tests/tools/preview-page.test.ts`
 - `pinned` — `tests/ui/panel-element.test.ts`
 - `pipSizePixels` — `tests/ui/panel-look.test.ts`
@@ -15413,7 +15430,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `range` — `tests/repository/declaration-order.test.ts`, `tests/source-tree.ts`
 - `rank` — `tests/ui/panel-element.test.ts`
 - `rankWidthPixels` — `tests/ui/panel-look.test.ts`
-- `ranking` — in 5 files: `tests/`
+- `ranking` — in 6 files: `tests/`
 - `raw` — in 10 files: `tests/`
 - `reach` — `tests/core/carried-figure.test.ts`, `tests/tools/aura-standing.test.ts`
 - `reachedId` — `tests/core/turn-detail.test.ts`
@@ -15549,7 +15566,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `skillId` — in 9 files: `tests/`
 - `skillName` — in 17 files: `tests/`
 - `skillUses` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-words.test.ts`
-- `skills` — `tests/tools/capture-intake.test.ts`, `tests/ui/panel-words.test.ts`
+- `skills` — `tests/tools/capture-intake.test.ts`, `tests/tools/preview-site.test.ts`,
+  `tests/ui/panel-words.test.ts`
 - `snapshotBefore` — `tests/runtime/panel-frame.test.ts`
 - `source` — in 12 files: `tests/`
 - `sourceCode` — `tests/source-tree.ts`
@@ -15629,6 +15647,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tab` — in 5 files: `tests/`
 - `table` — `tests/core/granted-blow-rule.test.ts`
 - `tables` — in 21 files: `tests/`
+- `tabs` — `tests/tools/preview-page.test.ts`
 - `tag` — `tests/fake-document.ts`
 - `taken` — `tests/tools/turn-count.test.ts`
 - `takenFrom` — `tests/ui/panel-words.test.ts`
@@ -15684,7 +15703,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `turnOrdinal` — `tests/ui/view-failure.test.ts`
 - `turnState` — `tests/ui/view-failure.test.ts`
 - `turnStatement` — in 4 files: `tests/`
-- `turns` — in 8 files: `tests/`
+- `turns` — in 9 files: `tests/`
 - `turnsAtCastByCombatantId` — `tests/core/carried-figure.test.ts`
 - `turnsByCombatantId` — `tests/core/aura-standing.test.ts`, `tests/core/carried-figure.test.ts`
 - `turnsElapsed` — in 11 files: `tests/`

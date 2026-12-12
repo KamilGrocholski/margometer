@@ -12,6 +12,8 @@ import { assert, assertStrictEquals } from "@std/assert";
 import { parseArgs } from "@std/cli";
 import { CLASS, PLACE } from "#/src/ui/panel-look.ts";
 import { PANEL_WINDOW } from "#/src/ui/panel-choice.ts";
+import { DETAILS_TABS, type DetailsTab } from "#/src/ui/panel-details.ts";
+import { DETAILS_WORDS } from "#/src/ui/panel-words.ts";
 import { GRIP_ATTRIBUTE, HELPER_GAP_PIXELS } from "#/src/ui/panel-drag.ts";
 import {
     HOST_SELECTOR,
@@ -36,6 +38,8 @@ import {
     PREVIEW_STRIP_SELECTOR,
     PREVIEW_TIPS_ID,
     PREVIEW_TIPS_WIDTH_PIXELS,
+    type PreviewDetails,
+    type PreviewDetailsTab,
     type PreviewInstall,
     type PreviewWords,
     SEAM_GUTTER_PIXELS,
@@ -92,6 +96,45 @@ const PREVIEW_SITE_INTRODUCTION =
     "Obok nagrana walka: zobaczysz panel oraz dymki postaci, zmienione przez dodatek." +
     " Kliknij wiersz albo najedź na postać.";
 
+/**
+ * The details window, which the recording beside it opens from the chart on the panel's bar. Each
+ * tab under the name the window gives it, so the page and the window never call one tab two things.
+ */
+const PREVIEW_SITE_DETAILS_TABS: Record<DetailsTab, PreviewDetailsTab> = {
+    ranking: {
+        name: DETAILS_WORDS.tabRanking,
+        text: "kto ile zadał, otrzymał i wyleczył po wybranej turze.",
+    },
+    course: {
+        name: DETAILS_WORDS.tabCourse,
+        text: "obrażenia i leczenie obu stron, tura po turze.",
+    },
+    overview: {
+        name: DETAILS_WORDS.tabOverview,
+        text: "walka w liczbach i życie każdej postaci przez całą walkę.",
+    },
+    skills: {
+        name: DETAILS_WORDS.tabSkills,
+        text: "każde użycie każdej umiejętności, z odnowieniem.",
+    },
+    effects: { name: DETAILS_WORDS.tabEffects, text: "co na kim stało i przez ile jego tur." },
+    bonuses: {
+        name: DETAILS_WORDS.tabBonuses,
+        text: "bonusy legendarne, ogłuszenia, zamrożenia, rany i utracone tury: kto komu.",
+    },
+    turns: { name: DETAILS_WORDS.tabTurns, text: "dziennik walki, tura po turze." },
+    person: {
+        name: DETAILS_WORDS.tabPerson,
+        text: "jedna postać przez jej tury: życie, umiejętności i statusy.",
+    },
+};
+const PREVIEW_SITE_DETAILS: PreviewDetails = {
+    opening:
+        "Ikona wykresu na pasku panelu otwiera okno szczegółów tej walki. Kliknięcie na linii" +
+        " tur u góry przypina turę, a każda zakładka pokazuje walkę po niej:",
+    tabs: DETAILS_TABS.map((tab) => PREVIEW_SITE_DETAILS_TABS[tab]),
+};
+
 /** Every file of the site: the page, the bundle it runs, and the decoy it takes a build id off. */
 export async function composePreviewSiteFiles(version: string): Promise<PreviewSiteFile[]> {
     assert(version.length > 0, "a published page states the build it draws");
@@ -126,6 +169,7 @@ export function composeSitePage(fight: RecordedFight, version: string): string {
         scriptDirectory: "./",
         words: PREVIEW_SITE_WORDS,
         introduction: PREVIEW_SITE_INTRODUCTION,
+        details: PREVIEW_SITE_DETAILS,
         doesAddressCarryState: false,
         doesStartFromEmpty: false,
         install: composeSiteInstall(version),

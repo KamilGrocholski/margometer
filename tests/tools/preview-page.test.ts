@@ -90,6 +90,7 @@ function composeOptions(calls: readonly unknown[]): PreviewPageOptions {
         doesStartFromEmpty: true,
         words: WORDS,
         introduction: null,
+        details: null,
         install: null,
         developmentInstall: null,
         appendedScript: null,
@@ -259,6 +260,23 @@ Deno.test("the second half of the driver is the caller's, and so is the sentence
         "after the page has been fed to where it opens",
     );
     assertStringIncludes(dressed, "what this is", "and the sentence stands over the page");
+});
+
+Deno.test("the details window is told of where the caller asks, a tab to a line, in order", () => {
+    const bare = composePreviewPage(composeOptions(CALLS));
+    assert(!bare.includes('class="preview-details"'), "a page asked for nothing tells nothing");
+    const told = composePreviewPage({
+        ...composeOptions(CALLS),
+        details: {
+            opening: "how it opens",
+            tabs: [{ name: "First", text: "one" }, { name: "Second", text: "two" }],
+        },
+    });
+    assertStringIncludes(told, "<p>how it opens</p>", "the opening stands over the tabs");
+    const firstLine = told.indexOf("<li><strong>First</strong> — one</li>");
+    const secondLine = told.indexOf("<li><strong>Second</strong> — two</li>");
+    assert(firstLine > told.indexOf("how it opens"), "each tab is a line of its own, under it");
+    assert(secondLine > firstLine, "in the order they were handed");
 });
 
 Deno.test("the page's own script keeps its names off the page the bundle stands on", () => {

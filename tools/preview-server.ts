@@ -331,6 +331,7 @@ async function answerPreviewRequest(state: PreviewState, url: URL): Promise<Resp
             scriptDirectory: "/",
             words: PREVIEW_WORDS,
             introduction: null,
+            details: null,
             doesAddressCarryState: true,
             doesStartFromEmpty: true,
             install: null,
