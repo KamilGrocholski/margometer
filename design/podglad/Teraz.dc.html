@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Strona podglądu dziś</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1120px; box-sizing: border-box; padding: 40px; background: #0f161d; color: #e3e7ea; font: 15px/1.5 ui-sans-serif, system-ui, sans-serif; display: flex; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; width: 960px">
+<h1 style="margin: 0; font-size: 28px">Dziś, 1440 × 900</h1>
+<img src="/_blob/42eceeef9187493f19d9d8dbfd097a02" alt="Obecna strona podglądu przy szerokości 1440 pikseli" style="width: 960px; height: 600px; border: 1px solid #232b33; border-radius: 6px; display: block">
+<ul style="margin: 6px 0 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 10px">
+<li><strong>Okno szczegółów jest zamknięte.</strong> Osiem zakładek opisuje lista zdań; żadnej nie widać, dopóki gość sam nie znajdzie ikony wykresu na pasku panelu.</li>
+<li><strong>Przycisk stoi pod dwoma krokami</strong>, z cichym krokiem oznaczonym (develop ADR 0099). Każdy kierunek to zachowuje.</li>
+<li><strong>Kolory to paleta panelu i kolor strony gry</strong> (<code>tools/preview-page.ts</code>). Każdy kierunek też.</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; width: 520px">
+<h1 style="margin: 0; font-size: 28px">Dziś, 390 px</h1>
+<div style="display: flex; gap: 20px">
+<div style="width: 220px; height: 900px; overflow: hidden; border: 1px solid #232b33; border-radius: 6px; flex: none">
+<img src="/_blob/3ab81662f4307d67979523ea6f1bae91" alt="Obecna strona podglądu przy szerokości 390 pikseli, rozsypana" style="width: 220px; height: auto; display: block">
+</div>
+<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 12px">
+<li><strong>Strona się sypie.</strong> Panel i Pomocnik stoją na tekście instalacji.</li>
+<li><strong>Jedno słowo na linię.</strong> Kolumna tekstu kończy się przed oknami (<code>COLUMN_WIDTH_MAXIMUM</code>: szerokość ekranu minus okna minus 58 px), a przy 390 px to mniej niż zero.</li>
+<li><strong>3986 px wysokości</strong>, z czego większość to lista zakładek po słowie.</li>
+<li>Przycisk instalacji jest w połowie tej długości.</li>
+</ul>
+</div>
+<p style="margin: 0; font-size: 13px; color: #979fa8">Zrzuty: <code>deno task preview:site</code> z drzewa 5dfab46e, Chrome przez Playwright, 2026-12-12, 1,2 s po wejściu (przed odtworzeniem). Ucięte na 900 px.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

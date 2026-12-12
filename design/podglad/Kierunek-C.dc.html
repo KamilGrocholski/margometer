@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Kierunek C — galeria funkcji</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#14171c}
+a{color:#6bb5ff}a:hover{color:#9fd0ff}
+.mm-item{font:inherit;text-align:left;width:100%;min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid transparent;background:none;color:#979fa8;cursor:pointer;display:flex;flex-direction:column}
+.mm-item:hover{color:#e3e7ea;background:#171e25}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #14171c; color: #e3e7ea; font: 14px/1.5 ui-sans-serif, system-ui, sans-serif">
+<div style="max-width: 1440px; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside style="flex: 1 1 300px; max-width: 360px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.1">MargoMeter</h1>
+<p style="margin: 0">Licznik obrażeń do Margonem: kto ile zadał, kto ile oberwał i czym.</p>
+</div>
+<div style="padding: 14px; background: #0f161d; border: 1px solid #232b33; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<span>1. <a href="https://www.tampermonkey.net/">Tampermonkey</a> albo <a href="https://violentmonkey.github.io/">Violentmonkey</a></span>
+<span style="color: #ed9c00">⚠ 2. W Chrome i Edge włącz obsługę skryptów użytkownika w chrome://extensions. Bez tego nic się nie uruchomi i nic o tym nie powie.</span>
+<a href="#" style="display: inline-flex; justify-content: center; align-items: center; min-height: 44px; border-radius: 6px; background: #00d083; color: #0d1319; font-weight: 600; font-size: 15px; text-decoration: none">Zainstaluj MargoMeter</a>
+<span style="color: #979fa8; text-align: center">wersja 0.26.0</span>
+</div>
+<nav aria-label="Co pokazuje dodatek" style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ groups }}" as="group" hint-placeholder-count="2">
+<span style="margin: 10px 0 2px 12px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #979fa8">{{ group.name }}</span>
+<sc-for list="{{ group.items }}" as="item" hint-placeholder-count="5">
+<sc-if value="{{ item.isPicked }}" hint-placeholder-val="{{ false }}">
+<button class="mm-item" aria-current="true" onClick="{{ item.pick }}" style="background: #1b232a; border-color: #232b33; color: #e3e7ea"><strong>{{ item.name }}</strong></button>
+</sc-if>
+<sc-if value="{{ item.isOther }}" hint-placeholder-val="{{ true }}">
+<button class="mm-item" onClick="{{ item.pick }}">{{ item.name }}</button>
+</sc-if>
+</sc-for>
+</sc-for>
+</nav>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 60px">
+<h2 style="margin: 0; font-size: 22px">{{ picked.name }}</h2>
+<p style="margin: 2px 0 0; color: #979fa8">{{ picked.text }}</p>
+</div>
+<div style="background: #0f161d; border: 1px solid #232b33; border-radius: 8px; padding: 12px; display: flex; justify-content: center">
+<img src="{{ picked.src }}" alt="{{ picked.name }}" style="max-width: 100%; max-height: 760px; height: auto; display: block">
+</div>
+<p style="margin: 0; font-size: 13px; color: #979fa8">Każde zdjęcie z tej samej nagranej walki. <a href="https://github.com/KamilGrocholski/margometer">Kod źródłowy</a> · <a href="https://www.buymeacoffee.com/KamilGrocholski">Buy Me a Coffee</a></p>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [
+      ['Panel', [
+        ['ranking', 'Ranking', 'Kto ile zadał i oberwał: my, oni albo wszyscy.', '/_blob/3a7bbcf862f1adce30be52d5e46a3280'],
+        ['opened', 'Kliknij postać', 'Od kogo dostała i czym.', '/_blob/23fb310fd5e046f14ba8b00d26901c70'],
+        ['deep', 'Jeszcze głębiej', 'Czym zadał i jakim typem obrażeń.', '/_blob/bf8d0caeaf876168a97a957e31fcb7b5'],
+        ['card', 'Karta postaci', 'Najedź na wiersz: cała walka jednej postaci.', '/_blob/2a39b1352d6304ed8795e7f3bae0c03b'],
+        ['shelf', 'Zapisane walki', 'Wróć do walki i otwórz jej szczegóły.', '/_blob/05d19f2c1cea87a683f230075495bd03'],
+      ]],
+      ['Okno szczegółów', [
+        ['d-ranking', 'Ranking', 'Kto ile zadał, otrzymał i wyleczył po wybranej turze.', '/_blob/e0441f5ed261a1cbbbcdfaa92fba5d98'],
+        ['d-course', 'Przebieg', 'Obrażenia i leczenie obu stron, tura po turze.', '/_blob/7bbdecf79a7f668cea3571fa563be72a'],
+        ['d-overview', 'Przegląd', 'Walka w liczbach i życie każdej postaci przez całą walkę.', '/_blob/1438a4259d0f5ed47e0c9a8ffc15a4de'],
+        ['d-skills', 'Umiejętności', 'Każde użycie każdej umiejętności, z odnowieniem.', '/_blob/ec6a11fc6a98e9473f1d1f6b100bdf24'],
+        ['d-effects', 'Efekty', 'Co na kim stało i przez ile jego tur.', '/_blob/9d7fe5adc24e82b76f25d2e3b0de7b26'],
+        ['d-bonuses', 'Bonusy i stany', 'Bonusy legendarne, ogłuszenia, zamrożenia, rany i utracone tury: kto komu.', '/_blob/b3f211f1b200a6901f75f98abd86d25d'],
+        ['d-turns', 'Tury', 'Dziennik walki, tura po turze.', '/_blob/b6819e37af56c4fce04800a19cc0c235'],
+        ['d-person', 'Postać', 'Jedna postać przez jej tury: życie, umiejętności i statusy.', '/_blob/8db0ae1fb35b843e01935ce8be17628a'],
+      ]],
+    ];
+    const chosen = (this.state && this.state.item) || 'ranking';
+    let picked = null;
+    const groups = raw.map(([name, items]) => ({
+      name,
+      items: items.map(([id, label, text, src]) => {
+        const item = { id, name: label, text, src, isPicked: id === chosen, isOther: id !== chosen, pick: () => this.setState({ item: id }) };
+        if (item.isPicked) picked = item;
+        return item;
+      }),
+    }));
+    return { groups, picked: picked || groups[0].items[0] };
+  }
+}
+</script>
+</body>
+</html>

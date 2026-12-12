@@ -7,12 +7,16 @@
 
 import { assert, assertEquals, assertStrictEquals, assertStringIncludes } from "@std/assert";
 import { ENVELOPE_KEYS, WARRIOR_FIELDS } from "#/src/ports/payload-envelope.ts";
-import { MARGONEM_CLIENT_SCRIPT_NAME } from "#/tests/e2e/margonem-page.ts";
+import { PANEL_MARK } from "#/src/ui/panel-intent.ts";
+import { HOST_SELECTOR, MARGONEM_CLIENT_SCRIPT_NAME } from "#/tests/e2e/margonem-page.ts";
 import { USERSCRIPT_NAME } from "#/tools/build-userscript.ts";
 import {
+    COLUMN_PIXELS_MINIMUM,
     composePreviewPage,
     composePreviewPicksHandlers,
     composePreviewStore,
+    PREVIEW_GUIDE_BUBBLE_ID,
+    PREVIEW_GUIDE_RING_ID,
     PREVIEW_INSTALL_OPENING,
     type PreviewFightLink,
     type PreviewInstall,
@@ -28,7 +32,7 @@ const INSTALL: PreviewInstall = {
     sentence: "what it counts",
     offer: { label: "take it", address: "https://example.test/margometer.user.js" },
     versionLine: "version 1.2.3",
-    needsLine: "what has to be true",
+    picture: { address: "./panel.png", description: "the panel", caption: "a picture" },
     needs: [
         { text: "a manager first", isSilent: false },
         { text: "the switch nothing tells you about", isSilent: true },
@@ -92,6 +96,8 @@ function composeOptions(calls: readonly unknown[]): PreviewPageOptions {
         introduction: null,
         details: null,
         install: null,
+        dictionary: null,
+        guide: null,
         developmentInstall: null,
         appendedScript: null,
     };
@@ -389,29 +395,32 @@ Deno.test("the column is drawn after the frames run, opposing side first", () =>
     );
 });
 
-Deno.test("a published page stands its band in the middle of its half, heading and all", () => {
+Deno.test("a published page shows a picture of the panel where the live one has no room", () => {
+    const bare = composePreviewPage(composeOptions(CALLS));
+    assert(!bare.includes(`class="preview-picture"`), "a served page has no picture to show");
     const dressed = composePreviewPage({ ...composeOptions(CALLS), install: INSTALL });
-    const opened = dressed.indexOf(".preview-said { width: 50vw;");
-    assert(opened > 0, "the half the band stands in is styled once the page splits");
-    const said = dressed.slice(opened, dressed.indexOf("}", opened));
-    assertStringIncludes(said, "align-items: center", "the band stands in the middle of the half");
-    const centred = dressed.indexOf("{ text-align: center; }");
-    assert(centred > 0, "the lines of the band are centred");
-    assertStringIncludes(
-        dressed.slice(dressed.lastIndexOf("}", centred) + 1, centred),
-        ".preview-install h1",
-        "the heading among them",
+    const opened = dressed.indexOf(`@media (max-width: ${SPLIT_FROM_PIXELS - 1}px) {`);
+    assert(opened > 0, "the page says what it does below the width it splits from");
+    const narrow = dressed.slice(opened, dressed.indexOf("\n}", opened));
+    assertStringIncludes(narrow, `${HOST_SELECTOR}, `, "the panel is not drawn there");
+    assertStringIncludes(narrow, "display: none !important", "whatever the add-on states on it");
+    assertStringIncludes(narrow, ".preview-picture { display: block; }", "and the picture is");
+    assertStringIncludes(dressed, `<img src="${INSTALL.picture.address}"`, "the one handed");
+    assert(
+        dressed.indexOf(`class="preview-picture"`) < dressed.indexOf(`<ol class="preview-needs">`),
+        "standing over the steps, so a reader sees what they install before how",
     );
 });
 
-Deno.test("the page splits only where the half past the seam holds both windows", () => {
-    const half = SPLIT_FROM_PIXELS / 2;
+Deno.test("the page splits only where the stage past the narrowest column holds both windows", () => {
+    const stage = SPLIT_FROM_PIXELS - COLUMN_PIXELS_MINIMUM;
     assert(
-        half >= WINDOWS_ACROSS_PIXELS + SEAM_GUTTER_PIXELS,
-        `a half of ${half}px at the split cannot hold the pair and the gutter off the seam`,
+        stage >= WINDOWS_ACROSS_PIXELS + 2 * SEAM_GUTTER_PIXELS,
+        `a stage of ${stage}px at the split cannot hold the pair with a gutter on either side`,
     );
     const dressed = composePreviewPage({ ...composeOptions(CALLS), install: INSTALL });
     assertStringIncludes(dressed, `@media (min-width: ${SPLIT_FROM_PIXELS}px)`, "at that width");
+    assertStringIncludes(dressed, `clamp(${COLUMN_PIXELS_MINIMUM}px`, "and the column no narrower");
 });
 
 Deno.test("what has to be true stands above the offer, numbered, and what follows below", () => {
@@ -462,4 +471,51 @@ Deno.test("the page module speaks neither language, because every word is a valu
     }
     assertEquals(letters, [], "L2: the language of a page is the caller's to choose");
     assertStringIncludes(source, "PreviewWords", "which is what the words being a type is for");
+});
+
+Deno.test("the lookup a page stands in for answers its own category, from the words handed", () => {
+    const bare = composePreviewPage(composeOptions(CALLS));
+    assert(!bare.includes(`window["_t"]`), "a page asked for no lookup stands none in");
+    const labels = new Map([["speed_up", "faster"]]);
+    const page = composePreviewPage({
+        ...composeOptions(CALLS),
+        dictionary: { category: "buff", labels },
+    });
+    const opened = page.indexOf(`<script>window["_t"]`);
+    assert(opened > 0, "the lookup stands where the client's would");
+    assert(opened < page.indexOf(`src="/${USERSCRIPT_NAME}"`), "before the add-on asks it");
+    const source = page.slice(opened + "<script>".length, page.indexOf("</script>", opened));
+    const stood: Record<string, unknown> = {};
+    new Function("window", source)(stood);
+    const translate = stood["_t"];
+    assert(typeof translate === "function", "it is a function, as the client's is");
+    assertStrictEquals(translate("speed_up", null, "buff"), "faster", "a word handed, answered");
+    assertStrictEquals(translate("speed_up", null, "default"), undefined, "never filed elsewhere");
+    assertStrictEquals(translate("deep_wound", null, "buff"), undefined, "nor a word not handed");
+    assertStrictEquals(translate("toString", null, "buff"), undefined, "nor an object's own");
+});
+
+Deno.test("the guide is drawn only where asked, over the panel, and walks the marks it draws", () => {
+    const bare = composePreviewPage(composeOptions(CALLS));
+    assert(!bare.includes(`id="${PREVIEW_GUIDE_RING_ID}"`), "a page asked for no guide has none");
+    const page = composePreviewPage({
+        ...composeOptions(CALLS),
+        guide: { steps: ["a row", "the icon", "the tabs"], skip: "skip" },
+    });
+    assertStringIncludes(page, `id="${PREVIEW_GUIDE_RING_ID}"`, "the ring is drawn");
+    assertStringIncludes(page, `id="${PREVIEW_GUIDE_BUBBLE_ID}"`, "and the bubble");
+    assertStringIncludes(page, `"guide":{"steps":["a row","the icon","the tabs"]`, "in its words");
+    for (const mark of [PANEL_MARK.row, PANEL_MARK.detailsOpen, PANEL_MARK.detailsTab]) {
+        assertStringIncludes(
+            page,
+            `[${mark}]`,
+            `${mark} is looked for under the mark the panel draws`,
+        );
+    }
+    assertStringIncludes(page, "if (probe.remaining() > 0) return true;", "once the fight is fed");
+    assertStringIncludes(
+        page,
+        `getPreviewElement("preview-opening").textContent !== ""`,
+        "and its opening replay is over",
+    );
 });

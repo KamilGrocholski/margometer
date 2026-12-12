@@ -1,0 +1,202 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T15:44:24Z"
+  },
+  "title": "Strona podglądu — od zera",
+  "launch": {
+    "view": "canvas",
+    "page": "propozycja"
+  },
+  "pages": [
+    {
+      "id": "propozycja",
+      "name": "Propozycja"
+    },
+    {
+      "id": "teraz",
+      "name": "Teraz"
+    },
+    {
+      "id": "kierunki",
+      "name": "Kierunki A, C, D"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2900,
+      "title": "Walka na pierwszym ekranie, 1440",
+      "page": "propozycja",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Main-390.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 4100,
+      "title": "Ta sama strona przy 390 px",
+      "page": "propozycja",
+      "is_interactive": true
+    },
+    "Teraz.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 1120,
+      "title": "Dziś: 1440 i 390 px",
+      "page": "teraz"
+    },
+    "Kierunek-A.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A · okno szczegółów na wierzchu",
+      "page": "kierunki"
+    },
+    "Kierunek-C.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "C · galeria funkcji",
+      "page": "kierunki",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Kierunek-D.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "D · najpierw instalacja",
+      "page": "kierunki",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Kierunek-C-390.dc.html": {
+      "x": 1520,
+      "y": 1520,
+      "w": 390,
+      "h": 1650,
+      "title": "C przy 390 px",
+      "page": "kierunki",
+      "is_interactive": true
+    },
+    "Kierunek-D-390.dc.html": {
+      "x": 3040,
+      "y": 1520,
+      "w": 390,
+      "h": 1200,
+      "title": "D przy 390 px",
+      "page": "kierunki",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Main-390.dc.html",
+    "Teraz.dc.html",
+    "Kierunek-A.dc.html",
+    "Kierunek-C.dc.html",
+    "Kierunek-D.dc.html",
+    "Kierunek-C-390.dc.html",
+    "Kierunek-D-390.dc.html"
+  ],
+  "notes": {
+    "propozycja-tytul": {
+      "x": 0,
+      "y": -300,
+      "text": "Propozycja: nagrana walka na pierwszym ekranie",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "propozycja"
+    },
+    "propozycja-co": {
+      "x": 1990,
+      "y": 0,
+      "w": 420,
+      "fill": "green",
+      "page": "propozycja",
+      "text": "Propozycja\n\nPierwszy ekran: po lewej zdanie, trzy kroki i przycisk do pliku. Po prawej nagrana walka na żywym dodatku, większa niż dziś, z dwiema podpowiedziami przy samym panelu: (1) kliknij wiersz, (2) ikona wykresu otwiera okno szczegółów. Okno stoi otwarte na pustym miejscu pod Pomocnikiem.\n\nNiżej: panel w czterech zdjęciach, galeria ośmiu zakładek okna (klikalna, Play) i przycisk „Do instalacji”.\n\nPrzy 390 px (obok): zamiast żywej walki jej zdjęcie i zdanie, że żywą obejrzysz na komputerze.\n\nNa makiecie walka to zdjęcie; na stronie stoi tam prawdziwy bundle, jak dziś."
+    },
+    "propozycja-koszt": {
+      "x": 1990,
+      "y": 640,
+      "w": 420,
+      "fill": "orange",
+      "page": "propozycja",
+      "text": "Koszt\n\n• develop ADR 0099 zostaje: walka pod ręką jako dowód, kroki przed przyciskiem, przycisk daje plik. Zmienia się tylko to, co jest pod pierwszym ekranem.\n• Okno szczegółów otwarte od wejścia albo otwierane samo po odtworzeniu: nowe zachowanie preview-site.ts, do wyboru.\n• Podpowiedzi 1 i 2 przy żywym panelu muszą trafić w jego ikonę i wiersz: przywiązane do panelu, nie do strony.\n• 13 zdjęć z screenshots/ to nowe pliki strony: composePreviewSiteFiles, pages.yml i panel:shots --release przed każdym wydaniem. Razem ok. 1,5 MB PNG (rozmiary plików, 2026-12-12).\n• Wąski ekran bez żywego panelu: nowe zachowanie."
+    },
+    "propozycja-odmowy": {
+      "x": 1990,
+      "y": 1340,
+      "w": 420,
+      "fill": "gray",
+      "page": "propozycja",
+      "text": "Odmowy (wszystkie kierunki)\n\n• Bez pętli: walka gra raz po wejściu i zostaje na rankingu (develop ADR 0028, 0099).\n• Bez stanu w adresie i w pamięci przeglądarki.\n• Bez sieci poza obrazkiem Buy Me a Coffee.\n• Żadnej liczby spoza nagrania: wszystko na zdjęciach to panel nad walką Amaimon (2026-09-11).\n• Bez prozy gry i bez zrzutów cudzych stron: krok 2 opisany słowami, nie zdjęciem Chrome."
+    },
+    "propozycja-otwarte": {
+      "x": 1990,
+      "y": 1960,
+      "w": 420,
+      "fill": "blue",
+      "page": "propozycja",
+      "text": "Otwarte, Twoje\n\n• Czy okno szczegółów stoi otwarte od wejścia, otwiera się samo po walce, czy czeka na kliknięcie.\n• Czy strona dostaje zdjęcia jako pliki (galeria niżej), czy zostaje sam żywy panel.\n• README: osobna runda."
+    },
+    "teraz-tytul": {
+      "x": 0,
+      "y": -300,
+      "text": "Teraz: strona z 5dfab46e",
+      "kind": "title1",
+      "maxW": 1600,
+      "page": "teraz"
+    },
+    "kierunki-tytul": {
+      "x": 0,
+      "y": -300,
+      "text": "Kierunki A, C, D przy 1440 px",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "kierunki"
+    },
+    "kierunki-390-tytul": {
+      "x": 0,
+      "y": 1220,
+      "text": "Przy 390 px",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "kierunki"
+    },
+    "a-koszt": {
+      "x": 0,
+      "y": 1520,
+      "w": 460,
+      "fill": "orange",
+      "page": "kierunki",
+      "text": "A · okno na wierzchu\n\nPrzy 390 px tego kierunku nie ma: okno szczegółów ma 1280 px szerokości, a przy 1024 zasłania panel.\n\nKoszt: strona sama otwiera okno, naciskając ikonę wykresu, tak jak dziś przesuwa okna ich własnymi paskami (develop ADR 0099). Instalacja ściśnięta w jeden pasek: kroki stoją przed przyciskiem, ale zdanie o cichym kroku się skraca."
+    },
+    "c-koszt": {
+      "x": 1990,
+      "y": 1520,
+      "w": 420,
+      "fill": "orange",
+      "page": "kierunki",
+      "text": "C · galeria\n\nKoszt: znika żywa walka. Łamie develop ADR 0099 („The replay stays directly beneath as the proof”) i to, po co strona powstała: panel nad nagraniem (develop ADR 0017). Zostają same zdjęcia.\n\nZysk: każda z 13 rzeczy jednym kliknięciem, działa przy 390 px. Kliknij listę (Play)."
+    },
+    "d-koszt": {
+      "x": 3510,
+      "y": 1520,
+      "w": 420,
+      "fill": "orange",
+      "page": "kierunki",
+      "text": "D · kreator\n\nKoszt: jeden krok naraz, a develop ADR 0099 mówi „Nothing is folded behind a disclosure”. Kto nie kliknie Dalej, nie przeczyta kroku 2, czyli tego cichego.\n\nWersja z czterema krokami naraz to już sekcja Instalacja z propozycji. Kliknij kroki albo Wstecz/Dalej (Play)."
+    }
+  },
+  "designSystems": []
+}

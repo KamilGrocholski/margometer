@@ -335,6 +335,8 @@ async function answerPreviewRequest(state: PreviewState, url: URL): Promise<Resp
             doesAddressCarryState: true,
             doesStartFromEmpty: true,
             install: null,
+            dictionary: null,
+            guide: null,
             developmentInstall: state.isInstallOffered
                 ? { label: "install MargoMeter Dev", address: `/${DEVELOPMENT_USERSCRIPT_NAME}` }
                 : null,

@@ -146,6 +146,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0074-the-details-window-reads-large-until-its-reader-chooses-a-size-in-it.md`                   | the details window reads large until its reader chooses a size in it                                                                                                 |
 | `docs/adr/0075-the-live-fight-opens-in-the-details-window-and-follows-it-call-by-call.md`                 | the live fight opens in the details window, replayed from its capture in the frame at each call kept                                                                 |
 | `docs/adr/0076-what-opens-a-fight-s-details-closes-them-again.md`                                         | a press on the chart or the row button that opened a fight's details closes them where the window stands on that fight                                               |
+| `docs/adr/0077-the-published-page-is-a-column-beside-the-live-fight-and-a-picture-on-a-phone.md`          | the published page is a column of steps beside the live fight, centred past 1680px, a picture of the panel below the split, and a guide once the fight has played    |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |
@@ -274,7 +275,7 @@ the map only when a file comes or goes (ADR 0010).
 | `tools/payload-cost.ts`           | what one payload costs in the game's stack, and the frame's tally, over the recordings: `fight:cost`                     |
 | `tools/panel-giving-way.ts`       | the panel with a region that will not draw, built from a copy of the tree: `preview:giveway`, `panel:giveway`            |
 | `tools/panel-shots.ts`            | photographs the panel in each state worth showing into `screenshots/`: `panel:shots`                                     |
-| `tools/preview-page.ts`           | the page both previews draw: the game page, the bar, the tooltips column, a store that forgets, and the install band     |
+| `tools/preview-page.ts`           | the page both previews draw: the game page, the bar, the tooltips column, a store that forgets, the install column       |
 | `tools/preview-server.ts`         | serves the preview with a picker, rebuilt and reloaded on change, saying a failed build: `preview`, `preview:fabricated` |
 | `tools/preview-site.ts`           | builds the one-page preview GitHub Pages publishes, which keeps nothing and plays its fight once: `preview:site`         |
 | `tools/preview-state.ts`          | what `deno task preview` carries in its address across a reload                                                          |
@@ -307,6 +308,7 @@ the map only when a file comes or goes (ADR 0010).
 | --------------------- | ------------------------------------------------------------------------------------------------------- |
 | `design/bonusy-tury/` | a design round: a tab of legendary bonuses and statuses, a richer log of turns, and why a turn was lost |
 | `design/linia-tur/`   | a design round: a turn line over the details window and the ranking after a turn, and what they draw    |
+| `design/podglad/`     | a design round: the published preview page drawn again from scratch, in several directions              |
 | `design/szczegoly/`   | a design round: the fight details window, its canvas's sheets and the figures they draw                 |
 
 | Path           | For                                                                                                  |

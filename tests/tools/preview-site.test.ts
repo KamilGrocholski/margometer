@@ -16,7 +16,7 @@ import {
 } from "@std/assert";
 import { STORE_KEY } from "#/src/ports/browser-store.ts";
 import { DETAILS_TABS, type DetailsTab } from "#/src/ui/panel-details.ts";
-import { DETAILS_WORDS } from "#/src/ui/panel-words.ts";
+import { DETAILS_WORDS, STATUS_CATEGORY, STATUS_WORD_BY_KEY } from "#/src/ui/panel-words.ts";
 import {
     encodeUserscriptBanner,
     parseDeclaredVersion,
@@ -25,6 +25,7 @@ import {
 } from "#/tools/build-userscript.ts";
 import {
     COLUMN_WIDTH_MAXIMUM,
+    PAGE_PIXELS_MAXIMUM,
     PREVIEW_INSTALL_OPENING,
     PREVIEW_TIPS_ID,
 } from "#/tools/preview-page.ts";
@@ -42,8 +43,10 @@ import { PreviewServeError } from "#/tools/margometer-tool-error.ts";
 const VERSION = "1.2.3";
 const BAND_CLOSING = "</header>";
 const WIDTH_DECLARATION = "max-width: ";
-/** The bar bounds itself: it spans the half it drives, and the windows stand under it. */
+/** The bar bounds itself: it spans the stage it drives, and the windows stand under it. */
 const BOUNDED_BY_ITSELF = ".preview-strip";
+/** The block the column and the stage stand in together, which a wide screen centres. */
+const BOUNDED_BY_PAGE = ".preview-split";
 const LINK_OPENING = "<link ";
 /** An address inside the document, which loads nothing from anywhere. */
 const LINK_INLINE = `href="data:`;
@@ -68,27 +71,34 @@ const DETAILS_TAB_WORDS: Record<DetailsTab, string> = {
     person: DETAILS_WORDS.tabPerson,
 };
 
-Deno.test("every column of text on the page ends before the windows do", () => {
+Deno.test("every column of text on the page ends where a line is still read whole", () => {
     const widths = composeWidthsBySelector(composeLandingPage());
     assert(widths.size > 1, "the sheet states more than one width, or this reads nothing");
+    assertStrictEquals(
+        widths.get(BOUNDED_BY_PAGE),
+        `${PAGE_PIXELS_MAXIMUM}px`,
+        "the page stops spreading at its own bound",
+    );
     const unbounded: string[] = [];
     for (const [selector, width] of widths) {
         if (selector === BOUNDED_BY_ITSELF) continue;
+        if (selector === BOUNDED_BY_PAGE) continue;
         if (width === COLUMN_WIDTH_MAXIMUM) continue;
         unbounded.push(`${selector}: ${width}`);
     }
-    assertEquals(unbounded, [], "a column not bounded by the corner runs under the windows");
+    assertEquals(unbounded, [], "a column with no bound runs across a phone held sideways");
 });
 
 function composeLandingPage(): string {
     return composeSitePage(lookupRecordedFight(LANDING_RECORDING), VERSION);
 }
 
-/** Every selector whose rule states a width, with the width it states. */
+/** Every selector whose rule states a width, with the width it states; a media query is no rule. */
 function composeWidthsBySelector(sheet: string): Map<string, string> {
     const widths = new Map<string, string>();
     let selector = "";
     for (const line of sheet.split("\n")) {
+        if (line.trimStart().startsWith("@")) continue;
         const opened = line.indexOf(" {");
         if (opened > 0) selector = line.slice(0, opened).trim();
         const stated = line.indexOf(WIDTH_DECLARATION);
@@ -102,8 +112,10 @@ function composeWidthsBySelector(sheet: string): Map<string, string> {
 
 Deno.test("the reader of widths finds a capped rule and an uncapped one alike", () => {
     const widths = composeWidthsBySelector(
-        `.one { margin: 0; max-width: ${COLUMN_WIDTH_MAXIMUM}; }\n.other { max-width: 46em; }`,
+        `@media (max-width: 9px) {\n.one { margin: 0; max-width: ${COLUMN_WIDTH_MAXIMUM}; }\n` +
+            `.other { max-width: 46em; }`,
     );
+    assertStrictEquals(widths.size, 2, "the query a rule stands in is no rule of its own");
     assertStrictEquals(
         widths.get(".one"),
         COLUMN_WIDTH_MAXIMUM,
@@ -385,16 +397,28 @@ Deno.test("a page that finds no panel says so once, when the wait runs out", () 
     assert(given > waited, "and the try past the bound is a console line, not silence");
 });
 
-Deno.test("the site is one page and the two scripts it names", async () => {
+Deno.test("the site is one page, the two scripts it names and the picture it shows", async () => {
     const files = await composePreviewSiteFiles(VERSION);
     assertEquals(files.map((file) => file.name), [
         "index.html",
         USERSCRIPT_NAME,
         "main.min1785244275300.js",
+        "panel-ranking.png",
     ]);
-    assertStringIncludes(
-        files[1]!.text,
-        `// @version      ${VERSION}`,
-        "the bundle at that version",
-    );
+    const bundle = files[1]!.contents;
+    assert(typeof bundle === "string", "the bundle is text");
+    assertStringIncludes(bundle, `// @version      ${VERSION}`, "the bundle at that version");
+    const page = files[0]!.contents;
+    assert(typeof page === "string", "and so is the page");
+    assertStringIncludes(page, `src="./panel-ranking.png"`, "which shows the picture beside it");
+});
+
+Deno.test("a published page names a status in our words, and guides a visitor in three steps", () => {
+    const page = composeLandingPage();
+    for (const [key, word] of STATUS_WORD_BY_KEY) {
+        assertStringIncludes(page, `"${key}":"${word}"`, `${key} reads as ours where no client is`);
+    }
+    assertStringIncludes(page, `if (category !== "${STATUS_CATEGORY}")`, "and only as a status");
+    assertStringIncludes(page, "Kliknij wiersz.", "the first step");
+    assertStringIncludes(page, `"skip":"pomiń"`, "and the way out of all of them");
 });

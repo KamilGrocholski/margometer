@@ -19,7 +19,7 @@ export interface MargonemClientDictionaryPort {
  * `_t(name, parameters, category)` over `__translations`. ⚠️ **Ask only for an id the client
  * knows** — one it does not is queued with a timer armed to report it before `_t` answers nothing.
  */
-const TRANSLATE_FIELD = "_t";
+export const TRANSLATE_FIELD = "_t";
 /** The client's own template syntax: the signs it prefixes, and what opens and closes a hole. */
 const DIRECTION_SIGNS = "+-";
 const HOLE_MARK = "%";

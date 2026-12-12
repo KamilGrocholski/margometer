@@ -1,9 +1,10 @@
 /**
  * The panel as one page somebody without this repository can open: the preview GitHub Pages
- * publishes. It is `tools/preview-page.ts` over one recording, with the band offering the add-on
- * and the windows taken to the corner, in Polish because a player reads it (L2). It keeps nothing
- * in its address or the browser's store, opens on the finished fight and plays it once
- * (`develop ADR 0028`, `0099`). The output goes under `dist/preview/`, which git does not carry.
+ * publishes. It is `tools/preview-page.ts` over one recording, a column offering the add-on beside
+ * the live fight, in Polish because a player reads it (L2). It keeps nothing in its address or the
+ * browser's store, opens on the finished fight, plays it once, then guides a visitor through the
+ * panel; a phone gets a picture (`develop ADR 0028`, `0099`, ADR 0077). The output goes under
+ * `dist/preview/`, which git does not carry.
  *
  *     deno task preview:site [--release]
  */
@@ -13,7 +14,7 @@ import { parseArgs } from "@std/cli";
 import { CLASS, PLACE } from "#/src/ui/panel-look.ts";
 import { PANEL_WINDOW } from "#/src/ui/panel-choice.ts";
 import { DETAILS_TABS, type DetailsTab } from "#/src/ui/panel-details.ts";
-import { DETAILS_WORDS } from "#/src/ui/panel-words.ts";
+import { DETAILS_WORDS, STATUS_CATEGORY, STATUS_WORD_BY_KEY } from "#/src/ui/panel-words.ts";
 import { GRIP_ATTRIBUTE, HELPER_GAP_PIXELS } from "#/src/ui/panel-drag.ts";
 import {
     HOST_SELECTOR,
@@ -40,6 +41,7 @@ import {
     PREVIEW_TIPS_WIDTH_PIXELS,
     type PreviewDetails,
     type PreviewDetailsTab,
+    type PreviewGuide,
     type PreviewInstall,
     type PreviewWords,
     SEAM_GUTTER_PIXELS,
@@ -48,16 +50,22 @@ import {
 } from "./preview-page.ts";
 import { formatRecordingName } from "./recorded-material.ts";
 
-/** What a browser is handed, before anything writes it down. */
+/** What a browser is handed, before anything writes it down: a page or a script, or a picture. */
 export interface PreviewSiteFile {
     name: string;
-    text: string;
+    contents: string | Uint8Array;
 }
 
 /** The fight the published page opens on, so the page a visitor knows stays the page. */
 export const LANDING_RECORDING = "captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json";
 const OUTPUT_DIRECTORY = "dist/preview";
 const LANDING_PAGE = "index.html";
+/**
+ * The panel where a screen is too narrow for the live one: the picture the READMEs open with, so a
+ * new picture of the panel reaches the page at the release that takes it (`docs/releasing.md`).
+ */
+const PANEL_PICTURE = "panel-ranking.png";
+const PANEL_PICTURE_DIRECTORY = "screenshots";
 const HOMEPAGE = "https://github.com/KamilGrocholski/margometer";
 const SUPPORT_ADDRESS = "https://www.buymeacoffee.com/KamilGrocholski";
 /** The picture Buy Me a Coffee's button generator hands over, the one thing the page fetches. */
@@ -87,14 +95,22 @@ export const PREVIEW_SITE_WORDS: PreviewWords = {
     play: "odtwórz",
     pause: "pauza",
     entry: "wpis",
-    playing: "odtwarzanie",
+    playing: "walka gra sama, za chwilę twoja kolej",
     tooltips: "Dymki postaci",
 };
 
-/** That this is a recording, that the panel answers a pointer, and what the right half shows. */
-const PREVIEW_SITE_INTRODUCTION =
-    "Obok nagrana walka: zobaczysz panel oraz dymki postaci, zmienione przez dodatek." +
-    " Kliknij wiersz albo najedź na postać.";
+/** That this is the add-on itself over a recording, and that it answers a hand. */
+const PREVIEW_SITE_INTRODUCTION = "Obok prawdziwy dodatek nad nagraną walką. Klikaj.";
+
+/** A row, the chart's icon, the tabs: each sentence names what to press and what it shows. */
+const PREVIEW_SITE_GUIDE: PreviewGuide = {
+    steps: [
+        "<strong>Kliknij wiersz.</strong> Zobaczysz, od kogo dostał i czym.",
+        "<strong>Ikona wykresu</strong> otwiera okno szczegółów tej walki.",
+        "<strong>Osiem zakładek, ta sama walka.</strong> Kliknij linię tur, żeby przypiąć turę.",
+    ],
+    skip: "pomiń",
+};
 
 /**
  * The details window, which the recording beside it opens from the chart on the panel's bar. Each
@@ -142,14 +158,18 @@ export async function composePreviewSiteFiles(version: string): Promise<PreviewS
     const files = [
         {
             name: LANDING_PAGE,
-            text: composeSitePage(lookupRecordedFight(LANDING_RECORDING), version),
+            contents: composeSitePage(lookupRecordedFight(LANDING_RECORDING), version),
         },
-        { name: USERSCRIPT_NAME, text: bundle.script },
+        { name: USERSCRIPT_NAME, contents: bundle.script },
         // A real file where a server answers a miss: a host answering one with its own HTML turns
         // the tag into a syntax error in every visitor's console.
         {
             name: MARGONEM_CLIENT_SCRIPT_NAME,
-            text: "// Nothing reads this file; its name carries a build id.\n",
+            contents: "// Nothing reads this file; its name carries a build id.\n",
+        },
+        {
+            name: PANEL_PICTURE,
+            contents: await Deno.readFile(`${PANEL_PICTURE_DIRECTORY}/${PANEL_PICTURE}`),
         },
     ];
     const names = new Set<string>();
@@ -173,6 +193,9 @@ export function composeSitePage(fight: RecordedFight, version: string): string {
         doesAddressCarryState: false,
         doesStartFromEmpty: false,
         install: composeSiteInstall(version),
+        // `deep_wound` has no word of ours, and stays the key it is: the page invents none.
+        dictionary: { category: STATUS_CATEGORY, labels: STATUS_WORD_BY_KEY },
+        guide: PREVIEW_SITE_GUIDE,
         developmentInstall: null,
         appendedScript: [
             composeSiteWindows(),
@@ -194,24 +217,31 @@ function composeSiteInstall(version: string): PreviewInstall {
     return {
         name: "MargoMeter",
         sentence: "Licznik obrażeń do Margonem: kto ile zadał, kto ile oberwał i czym.",
-        needsLine: "Zanim zainstalujesz:",
+        picture: {
+            address: `./${PANEL_PICTURE}`,
+            description: "Ranking walczących po otrzymanych obrażeniach, a obok okno Pomocnika",
+            caption: "<strong>To zdjęcie.</strong> Żywą walkę, w którą da się klikać, obejrzysz" +
+                " na komputerze.",
+        },
         needs: [
             {
-                text:
-                    'Menedżer skryptów: <a href="https://www.tampermonkey.net/">Tampermonkey</a> ' +
-                    'albo <a href="https://violentmonkey.github.io/">Violentmonkey</a>.',
+                text: '<a href="https://www.tampermonkey.net/">Tampermonkey</a> albo ' +
+                    '<a href="https://violentmonkey.github.io/">Violentmonkey</a>, dodatek do' +
+                    " przeglądarki.",
                 isSilent: false,
             },
             {
-                text: "<strong>W Chrome i Edge włącz obsługę skryptów użytkownika</strong> " +
-                    "w chrome://extensions. Bez tego nic się nie uruchomi i nic o tym nie powie.",
+                text: "<strong>Tylko Chrome i Edge:</strong> włącz skrypty użytkownika" +
+                    " w chrome://extensions. Bez tego nic się nie uruchomi i nic o tym nie powie.",
                 isSilent: true,
             },
+            { text: "Zainstaluj i wejdź do walki. Panel pojawi się sam.", isSilent: false },
         ],
         offer: { label: "Zainstaluj MargoMeter", address: USERSCRIPT_DOWNLOAD_ADDRESS },
         versionLine: `wersja ${version}`,
-        // `obok`: the page takes both windows to the corner, so the panel stands right of this.
-        afterLine: "Potem zacznij walkę — panel pojawi się sam, jak ten obok.",
+        // Both claims are held elsewhere: the build refuses a bundle that calls out
+        // (`requireBundleInBrowser`), and the add-on runs where the game does.
+        afterLine: "nic nie wysyła · działa na komputerze",
         source: { label: "Kod źródłowy", address: HOMEPAGE },
         support: {
             label: "Buy Me a Coffee",
@@ -237,13 +267,14 @@ ${composeStripAtTop()}
 
 ${composeTipsPlaced()}
 
+// Below the split the sheet hides the windows, and a drag measured off a hidden box moves nothing.
 var setWindowsPlaced = function () {
+  if (window.innerWidth < ${SPLIT_FROM_PIXELS}) return;
   var taken = Element.prototype.setPointerCapture;
   var given = Element.prototype.releasePointerCapture;
   delete Element.prototype.setPointerCapture;
   delete Element.prototype.releasePointerCapture;
   try {
-    setPageBelowStrip();
     setPanelInCorner();
     setStandingBeside();
     setTipsPlaced();
@@ -310,23 +341,31 @@ var setWindowDragged = function (mark, acrossBy, downBy) {
 }
 
 /**
- * The panel against the edge the page gives it, and the window beside it on the side the panel
- * leaves, tops level. The edge is the window's right while the page is one column, and a line past
- * the seam once it is two: against the window's own edge the pair left most of a wide half empty,
- * and centred in the half it stood far from both the seam and the edge on a large screen.
+ * The pair, and the column of tooltips where the stage holds it too, centred in the stage beside the
+ * column of text, the window beside the panel on the side the panel leaves, tops level. Against the
+ * stage's right edge the group stood far from the steps on a wide screen, and the steps are what a
+ * reader goes between the fight and back to.
  */
 function composeWindowsCornered(): string {
     assert(PLACE.insetPixels > 0, "a corner stands off the edge by what the sheet leaves");
-    const across = `(window.innerWidth < ${SPLIT_FROM_PIXELS} ? window.innerWidth` +
-        ` : Math.min(window.innerWidth, window.innerWidth / 2 + ${
-            WINDOWS_ACROSS_PIXELS + SEAM_GUTTER_PIXELS
-        }))`;
-    return `var setPanelInCorner = function () {
+    const pair = WINDOWS_ACROSS_PIXELS;
+    const group = pair + SEAM_GUTTER_PIXELS + PREVIEW_TIPS_WIDTH_PIXELS;
+    return `var getStageEdges = function () {
+  var said = document.querySelector("${PREVIEW_SAID_SELECTOR}");
+  var split = document.querySelector("${PREVIEW_SPLIT_SELECTOR}");
+  var left = said === null ? 0 : said.getBoundingClientRect().right;
+  var right = split === null ? window.innerWidth : split.getBoundingClientRect().right;
+  return { left: left, right: right };
+};
+
+var setPanelInCorner = function () {
   var box = getPanelHost().getBoundingClientRect();
-  var across = ${across};
-  var down = getStripBelow();
+  var stage = getStageEdges();
+  var wide = stage.right - stage.left;
+  var group = wide >= ${group + 2 * SEAM_GUTTER_PIXELS} ? ${group} : ${pair};
+  var across = stage.left + Math.max(0, (wide - group) / 2) + ${pair};
   setWindowDragged(${JSON.stringify(PANEL_WINDOW.meter)},
-    across - ${PLACE.insetPixels} - box.width - box.left, down - box.top);
+    across - ${PLACE.insetPixels} - box.width - box.left, getStripBelow() - box.top);
 };
 
 var setStandingBeside = function () {
@@ -338,24 +377,15 @@ var setStandingBeside = function () {
 }
 
 /**
- * What the bar along the top comes to, and the page pushed down under it. ⚠️ Its height is measured
- * and never assumed: the bar wraps at a narrow window and again inside its half once the page
- * splits. Never docked off the panel's bottom edge, which grows when a row opens and covers it.
+ * What the bar along the top comes to. ⚠️ Its height is measured and never assumed: the bar wraps
+ * inside the stage it spans. Never docked off the panel's bottom edge, which grows when a row opens
+ * and covers it.
  */
 function composeStripAtTop(): string {
     return `var getStripBelow = function () {
   var strip = document.querySelector("${PREVIEW_STRIP_SELECTOR}");
   if (strip === null) return ${PLACE.insetPixels};
   return Math.round(strip.getBoundingClientRect().height) + ${PLACE.insetPixels};
-};
-
-var setPageBelowStrip = function () {
-  var split = document.querySelector("${PREVIEW_SPLIT_SELECTOR}");
-  if (split === null) return;
-  var said = document.querySelector("${PREVIEW_SAID_SELECTOR}");
-  var narrow = window.innerWidth < ${SPLIT_FROM_PIXELS};
-  split.style.paddingTop = narrow ? getStripBelow() + "px" : "";
-  if (said !== null) said.style.paddingTop = narrow ? "" : getStripBelow() + "px";
 };`;
 }
 
@@ -371,7 +401,7 @@ function composeTipsPlaced(): string {
   if (tips === null) return;
   var panel = getPanelHost().getBoundingClientRect();
   var beside = getStandingWindow().getBoundingClientRect();
-  var room = window.innerWidth - panel.right - ${SEAM_GUTTER_PIXELS};
+  var room = getStageEdges().right - panel.right - ${SEAM_GUTTER_PIXELS};
   var isBeside = room >= ${PREVIEW_TIPS_WIDTH_PIXELS};
   var top = isBeside ? panel.top : Math.max(panel.bottom, beside.bottom) + ${
         SEAM_GUTTER_PIXELS / 2
@@ -516,7 +546,9 @@ if (import.meta.main) {
     const files = await composePreviewSiteFiles(readSiteVersion(Deno.args));
     await Deno.mkdir(OUTPUT_DIRECTORY, { recursive: true });
     for (const file of files) {
-        await Deno.writeTextFile(`${OUTPUT_DIRECTORY}/${file.name}`, file.text);
+        const path = `${OUTPUT_DIRECTORY}/${file.name}`;
+        if (typeof file.contents === "string") await Deno.writeTextFile(path, file.contents);
+        else await Deno.writeFile(path, file.contents);
     }
     console.log(`${OUTPUT_DIRECTORY}: ${files.map((file) => file.name).join(", ")}`);
 }

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>MargoMeter — strona, propozycja</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#14171c}
+a{color:#6bb5ff}a:hover{color:#9fd0ff}
+.mm-get{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:6px;background:#00d083;color:#0d1319;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+.mm-get:hover{background:#2fe39c;color:#0d1319}
+.mm-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;border:1px solid #232b33;color:#e3e7ea;text-decoration:none;white-space:nowrap}
+.mm-ghost:hover{border-color:#979fa8;color:#fff}
+.mm-tab{font:inherit;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #232b33;background:#171e25;color:#979fa8;cursor:pointer}
+.mm-tab:hover{color:#e3e7ea}
+.mm-phone{display:none}
+@container (max-width: 700px){.mm-live{display:none!important}.mm-phone{display:block}}
+</style>
+</helmet>
+<div style="min-height: 100vh; container-type: inline-size; background: #14171c; color: #e3e7ea; font: 15px/1.55 ui-sans-serif, system-ui, sans-serif">
+
+<header style="position: sticky; top: 0; z-index: 3; background: #0f161d; border-bottom: 1px solid #232b33">
+<nav style="max-width: 1280px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px">
+<strong style="font-size: 17px; letter-spacing: .02em">MargoMeter</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; flex: 1 1 auto; font-size: 14px">
+<a href="#walka" style="color: #979fa8; text-decoration: none">Nagrana walka</a>
+<a href="#panel" style="color: #979fa8; text-decoration: none">Panel</a>
+<a href="#okno" style="color: #979fa8; text-decoration: none">Okno szczegółów</a>
+</div>
+<a href="#instalacja" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 6px; background: #00d083; color: #0d1319; font-weight: 600; font-size: 14px; text-decoration: none">Zainstaluj</a>
+</nav>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 44px">
+
+<div id="instalacja" style="flex: 1 1 340px; max-width: 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding-top: 8px">
+<h1 style="margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.05">MargoMeter</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.4">Licznik obrażeń do Margonem: kto ile zadał, kto ile oberwał i czym.</p>
+<p class="mm-live" style="margin: 0; color: #979fa8">Obok widzisz prawdziwy dodatek nad nagraną walką dziesięciu graczy z Amaimonem. Klikaj, to nie jest film.</p>
+<p class="mm-phone" style="margin: 0; color: #979fa8">Niżej panel nad nagraną walką dziesięciu graczy z Amaimonem. Dodatek działa w przeglądarce na komputerze.</p>
+<ol style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<li style="padding: 10px 12px; background: #171e25; border: 1px solid #232b33; border-radius: 6px"><span style="color: #979fa8">1.</span> <a href="https://www.tampermonkey.net/">Tampermonkey</a> albo <a href="https://violentmonkey.github.io/">Violentmonkey</a>, dodatek do przeglądarki.</li>
+<li style="padding: 10px 12px; background: #1b232a; border: 1px solid #ed9c00; border-radius: 6px"><span style="color: #ed9c00; font-weight: 600">2. Tylko Chrome i Edge:</span> włącz skrypty użytkownika w chrome://extensions. Bez tego nic się nie uruchomi i nic o tym nie powie.</li>
+<li style="padding: 10px 12px; background: #171e25; border: 1px solid #232b33; border-radius: 6px"><span style="color: #979fa8">3.</span> Zainstaluj i wejdź do walki. Panel pojawi się sam.</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a class="mm-get" href="https://github.com/KamilGrocholski/margometer/releases/latest/download/margometer.user.js">Zainstaluj MargoMeter</a>
+</div>
+<p style="margin: 0; font-size: 13px; color: #979fa8">wersja 0.26.0 · nic nie wysyła · działa na komputerze</p>
+</div>
+
+<div id="walka" style="flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="mm-live" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 10px; background: #0f161d; border: 1px solid #232b33; border-radius: 8px; font-size: 14px">
+<strong style="margin-right: 4px">Nagrana walka</strong>
+<button class="mm-tab" style="min-height: 34px">od początku</button><button class="mm-tab" style="min-height: 34px" aria-label="wstecz">◀</button><button class="mm-tab" style="min-height: 34px" aria-label="dalej">▶</button><button class="mm-tab" style="min-height: 34px">odtwórz</button><button class="mm-tab" style="min-height: 34px">do końca</button>
+<span style="margin-left: auto; color: #979fa8">wpis 99 / 99</span>
+</div>
+<p class="mm-phone" style="margin: 0; padding: 10px 12px; background: #0f161d; border: 1px solid #232b33; border-radius: 8px; font-size: 14px; color: #979fa8"><strong style="color: #e3e7ea">To zdjęcie.</strong> Żywą walkę, w którą da się klikać, obejrzysz na komputerze.</p>
+<figure style="position: relative; margin: 0; padding: 16px; background: #14171c; border: 1px solid #232b33; border-radius: 8px">
+<div style="position: relative">
+<img src="/_blob/23fb310fd5e046f14ba8b00d26901c70" alt="Pomocnik i panel MargoMeter: otwarty wiersz Amaimona, od kogo dostał i czym" style="width: 73.2%; height: auto; margin-left: auto; display: block">
+<img src="/_blob/e0441f5ed261a1cbbbcdfaa92fba5d98" class="mm-live" alt="Okno szczegółów, zakładka Ranking" style="position: absolute; left: 0; top: 29%; width: 60%; height: auto; display: block; border: 1px solid #f5e050; border-radius: 4px; box-shadow: 0 10px 28px rgba(0,0,0,.6)">
+<span aria-hidden="true" style="position: absolute; left: 81.9%; top: 3.6%; transform: translate(-50%, -50%); width: 28px; height: 28px; border: 2px solid #f5e050; border-radius: 50%"></span>
+<span aria-hidden="true" style="position: absolute; left: 81.9%; top: 3.6%; transform: translate(-50%, -150%); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #f5e050; color: #0d1319; font: 700 12px/1 ui-sans-serif, system-ui, sans-serif">2</span>
+<span aria-hidden="true" style="position: absolute; left: 93%; top: 22.6%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #00d083; color: #0d1319; font: 700 12px/1 ui-sans-serif, system-ui, sans-serif">1</span>
+<span class="mm-live" style="position: absolute; left: 0; top: 29%; transform: translateY(-130%); font-size: 13px; color: #f5e050">okno szczegółów</span>
+</div>
+</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px">
+<span style="display: inline-flex; gap: 8px; align-items: baseline"><b style="display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #00d083; color: #0d1319; font-size: 12px">1</b><span><strong>Kliknij wiersz</strong> <span style="color: #979fa8">— od kogo dostał i czym</span></span></span>
+<span style="display: inline-flex; gap: 8px; align-items: baseline"><b style="display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #f5e050; color: #0d1319; font-size: 12px">2</b><span><strong>Ikona wykresu</strong> <span style="color: #979fa8">— okno szczegółów, osiem zakładek</span></span></span>
+</div>
+</div>
+
+</section>
+
+<section id="panel" style="max-width: 1120px; margin: 0 auto; padding: 40px 24px">
+<h2 style="margin: 0 0 6px; font-size: 26px">Panel w trakcie walki</h2>
+<p style="margin: 0 0 24px; color: #979fa8">Każdy wiersz się otwiera. Trzy poziomy, ta sama walka.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<sc-for list="{{ panelShots }}" as="shot" hint-placeholder-count="4">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #0f161d; border: 1px solid #232b33; border-radius: 8px">
+<img src="{{ shot.src }}" alt="{{ shot.alt }}" style="width: 100%; height: 220px; object-fit: cover; object-position: top right; border-radius: 4px; display: block">
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<strong style="font-size: 15px">{{ shot.title }}</strong>
+<span style="font-size: 14px; color: #979fa8">{{ shot.text }}</span>
+</figcaption>
+</figure>
+</sc-for>
+</div>
+</section>
+
+<section id="okno" style="max-width: 1120px; margin: 0 auto; padding: 40px 24px">
+<h2 style="margin: 0 0 6px; font-size: 26px">Okno szczegółów</h2>
+<p style="margin: 0 0 18px; color: #979fa8; max-width: 46em">Ikona wykresu na pasku panelu otwiera okno szczegółów walki. Kliknięcie na linii tur u góry przypina turę, a każda zakładka pokazuje walkę po niej.</p>
+<div role="tablist" aria-label="Zakładki okna szczegółów" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="8">
+<sc-if value="{{ tab.isPicked }}" hint-placeholder-val="{{ false }}">
+<button class="mm-tab" role="tab" aria-selected="true" onClick="{{ tab.pick }}" style="background: #1b232a; border-color: #979fa8; color: #e3e7ea">{{ tab.name }}</button>
+</sc-if>
+<sc-if value="{{ tab.isOther }}" hint-placeholder-val="{{ true }}">
+<button class="mm-tab" role="tab" aria-selected="false" onClick="{{ tab.pick }}">{{ tab.name }}</button>
+</sc-if>
+</sc-for>
+</div>
+<p style="margin: 0 0 14px; font-size: 16px"><strong>{{ picked.name }}</strong> — {{ picked.text }}</p>
+<div style="border: 1px solid #232b33; border-radius: 8px; overflow: hidden; background: #0f161d">
+<img src="{{ picked.src }}" alt="{{ picked.alt }}" style="width: 100%; height: auto; display: block">
+</div>
+<p style="margin: 10px 0 0; font-size: 13px; color: #979fa8">Zdjęcia z tej samej nagranej walki, która gra na górze.</p>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 40px 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; padding: 22px; background: #171e25; border: 1px solid #232b33; border-radius: 8px">
+<span style="flex: 1 1 320px; font-size: 17px">Trzy kroki stoją na górze strony. Krok 2 dotyczy tylko Chrome i Edge.</span>
+<a class="mm-get" href="#instalacja">Do instalacji</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #232b33; margin-top: 40px">
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
+<a href="https://github.com/KamilGrocholski/margometer" aria-label="Kod źródłowy na GitHubie" style="color: #e3e7ea; display: inline-flex; min-height: 44px; align-items: center; gap: 8px; text-decoration: none"><svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true" style="fill: currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"></path></svg>Kod źródłowy</a>
+<a href="https://www.buymeacoffee.com/KamilGrocholski" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 6px; background: #ffdd00; color: #0d1319; font-weight: 600; text-decoration: none">Buy Me a Coffee</a>
+<span style="margin-left: auto; color: #979fa8; font-size: 13px">wersja 0.26.0</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","options":["ranking","course","overview","skills","effects","bonuses","turns","person"],"default":"ranking"},"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tabs = [
+      ['ranking', 'Ranking', 'kto ile zadał, otrzymał i wyleczył po wybranej turze.', '/_blob/e0441f5ed261a1cbbbcdfaa92fba5d98'],
+      ['course', 'Przebieg', 'obrażenia i leczenie obu stron, tura po turze.', '/_blob/7bbdecf79a7f668cea3571fa563be72a'],
+      ['overview', 'Przegląd', 'walka w liczbach i życie każdej postaci przez całą walkę.', '/_blob/1438a4259d0f5ed47e0c9a8ffc15a4de'],
+      ['skills', 'Umiejętności', 'każde użycie każdej umiejętności, z odnowieniem.', '/_blob/ec6a11fc6a98e9473f1d1f6b100bdf24'],
+      ['effects', 'Efekty', 'co na kim stało i przez ile jego tur.', '/_blob/9d7fe5adc24e82b76f25d2e3b0de7b26'],
+      ['bonuses', 'Bonusy i stany', 'bonusy legendarne, ogłuszenia, zamrożenia, rany i utracone tury: kto komu.', '/_blob/b3f211f1b200a6901f75f98abd86d25d'],
+      ['turns', 'Tury', 'dziennik walki, tura po turze.', '/_blob/b6819e37af56c4fce04800a19cc0c235'],
+      ['person', 'Postać', 'jedna postać przez jej tury: życie, umiejętności i statusy.', '/_blob/8db0ae1fb35b843e01935ce8be17628a'],
+    ];
+    const chosen = (this.state && this.state.tab) || this.props.tab || 'ranking';
+    const list = tabs.map(([id, name, text, src]) => ({
+      id, name, text, src,
+      alt: 'Okno szczegółów, zakładka ' + name,
+      isPicked: id === chosen,
+      isOther: id !== chosen,
+      pick: () => this.setState({ tab: id }),
+    }));
+    const picked = list.find((tab) => tab.isPicked) || list[0];
+    return {
+      tabs: list,
+      picked,
+      panelShots: [
+        { src: '/_blob/3a7bbcf862f1adce30be52d5e46a3280', title: 'Ranking', text: 'Kto ile zadał i oberwał: my, oni albo wszyscy.', alt: 'Ranking zadanych obrażeń' },
+        { src: '/_blob/23fb310fd5e046f14ba8b00d26901c70', title: 'Kliknij postać', text: 'Od kogo dostała i czym.', alt: 'Otwarty wiersz przeciwnika: od kogo i czym' },
+        { src: '/_blob/bf8d0caeaf876168a97a957e31fcb7b5', title: 'Jeszcze głębiej', text: 'Czym zadał i jakim typem obrażeń.', alt: 'Trzeci poziom: umiejętności i typy obrażeń' },
+        { src: '/_blob/05d19f2c1cea87a683f230075495bd03', title: 'Zapisane walki', text: 'Wróć do walki i otwórz jej szczegóły.', alt: 'Lista zapisanych walk z przyciskiem Szczegóły' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

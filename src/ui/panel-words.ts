@@ -1048,7 +1048,7 @@ const TOOLTIP_WORDS = {
  * The client files the statuses a mask carries under its own category, so an id asked without one
  * reaches the default dictionary and answers nothing. Read on development build `1781609507010`.
  */
-const STATUS_CATEGORY = "buff";
+export const STATUS_CATEGORY = "buff";
 /** What a reader meets outside the panel says whose it is — `SECURITY.md`'s guest rule. */
 const ADD_ON_NAME = PANEL_WORDS.title;
 const LEADING_STATUS_NAMES: readonly string[] = [SLOW_BIT_NAME, HASTE_BIT_NAME];

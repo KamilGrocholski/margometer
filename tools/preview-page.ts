@@ -11,10 +11,13 @@ import { assert, assertStrictEquals, assertStringIncludes } from "@std/assert";
 import { ENVELOPE_KEYS, WARRIOR_FIELDS } from "#/src/ports/payload-envelope.ts";
 import { TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
 import { HELPER_GAP_PIXELS } from "#/src/ui/panel-drag.ts";
-import { PLACE, SHAPE, SURFACE, TEXT, TYPE_TOKENS } from "#/src/ui/panel-look.ts";
+import { TRANSLATE_FIELD } from "#/src/ports/margonem-client-dictionary.ts";
+import { PANEL_MARK } from "#/src/ui/panel-intent.ts";
+import { CLASS, PLACE, SHAPE, SURFACE, TEXT, TYPE_TOKENS } from "#/src/ui/panel-look.ts";
 import { formatColour, SIGNAL } from "#/src/ui/panel-palette.ts";
 import {
     composePanelPage,
+    HOST_SELECTOR,
     MARGONEM_ENGINE_PRESENCE,
     PROBE_NAME,
 } from "#/tests/e2e/margonem-page.ts";
@@ -69,11 +72,19 @@ export interface PreviewPictureOffer extends PreviewOffer {
     pictureAddress: string;
 }
 
+/** The panel as a file, where a screen is too narrow for the live one, and what stands over it. */
+export interface PreviewPicture {
+    /** Relative, beside the page: a picture fetched from elsewhere is a request the page makes. */
+    address: string;
+    description: string;
+    caption: string;
+}
+
 /** The band a published page opens with, for a reader who arrived having installed nothing. */
 export interface PreviewInstall {
     name: string;
     sentence: string;
-    needsLine: string;
+    picture: PreviewPicture;
     /** Above the button: a reader who presses first installs, sees nothing, and reads why after. */
     needs: readonly PreviewInstallNeed[];
     offer: PreviewOffer;
@@ -94,6 +105,19 @@ export interface PreviewDetailsTab {
 export interface PreviewDetails {
     opening: string;
     tabs: readonly PreviewDetailsTab[];
+}
+
+/** The client's dictionary, standing where a page has no client to ask, in words of ours. */
+export interface PreviewDictionary {
+    /** The client's own filing of the labels answered; any other is asked of nobody. */
+    category: string;
+    labels: ReadonlyMap<string, string>;
+}
+
+/** What points at the panel once the fight has played, one step at a time, and how to stop it. */
+export interface PreviewGuide {
+    steps: readonly string[];
+    skip: string;
 }
 
 export interface PreviewPageOptions {
@@ -120,6 +144,8 @@ export interface PreviewPageOptions {
      */
     doesStartFromEmpty: boolean;
     install: PreviewInstall | null;
+    dictionary: PreviewDictionary | null;
+    guide: PreviewGuide | null;
     /** The bar's button installing the build a server runs, beside the release; null when published. */
     developmentInstall: PreviewOffer | null;
     /** Run after the driver, still synchronously: hot reloading, or the site's windows. */
@@ -137,24 +163,31 @@ export const PREVIEW_SAID_SELECTOR = ".preview-said";
 export const WINDOWS_ACROSS_PIXELS = PLACE.insetPixels +
     TYPE_TOKENS[TYPE_STEP_DEFAULT].meterWidthPixels + HELPER_GAP_PIXELS +
     TYPE_TOKENS[TYPE_STEP_DEFAULT].helperWidthPixels;
-/** What the pair stands off the seam by, level with the padding the half beside it carries. */
+/** What the pair stands off the seam by, level with the padding the column beside it carries. */
 export const SEAM_GUTTER_PIXELS = 32;
-/** Air past the windows, so the text never runs up against them. */
-const COLUMN_AIR_PIXELS = 58;
 /**
- * Where a column of text ends, so nothing runs under the windows the corner holds. Split, the text
- * keeps its half; one column, the windows' reserve binds; the lesser of both holds either layout.
+ * The column the band stands in once the page splits: a share of the window between two bounds, so
+ * the fight beside it keeps the rest. A column of 320px holds the button's label on one line.
  */
-export const COLUMN_WIDTH_MAXIMUM = `min(46em, calc(100vw - ${
-    WINDOWS_ACROSS_PIXELS + COLUMN_AIR_PIXELS
-}px), calc(50vw - ${2 * SEAM_GUTTER_PIXELS}px))`;
+export const COLUMN_PIXELS_MINIMUM = 320;
+const COLUMN_PIXELS_MAXIMUM = 420;
+const COLUMN_VIEWPORT_PERCENT = 28;
+const COLUMN_VARIABLE = "--preview-column";
+/** Past this the page stands as one block in the middle, rather than spread to the screen's edges. */
+export const PAGE_PIXELS_MAXIMUM = 1680;
 /**
- * Below this the page is one column: from here up, the half right of the seam holds the pair with
- * the gutter off the seam, and the window's right edge is where the pair ends.
+ * Where a line of text ends. Split, the column's own width binds first; one column, the live panel
+ * is not drawn, so nothing stands beside the text and the bound is only how far an eye reads.
  */
-export const SPLIT_FROM_PIXELS = 2 * (WINDOWS_ACROSS_PIXELS + SEAM_GUTTER_PIXELS);
-/** Below this height the left half tightens. */
-const SPLIT_SHORT_PIXELS = 780;
+export const COLUMN_WIDTH_MAXIMUM = "620px";
+/**
+ * Below this the page is one column and shows the panel as a picture: from here up, the narrowest
+ * column leaves the pair a stage with the gutter on both sides of it.
+ */
+export const SPLIT_FROM_PIXELS = COLUMN_PIXELS_MINIMUM + WINDOWS_ACROSS_PIXELS +
+    2 * SEAM_GUTTER_PIXELS;
+/** Below this height the column tightens, so the button stands on screen at 1366 by 768. */
+const SPLIT_SHORT_PIXELS = 860;
 /** Past which nobody reads as far as the button (S11). */
 const INSTALL_NEEDS_MAXIMUM = 4;
 /**
@@ -173,6 +206,21 @@ export const MARGONEM_PAGE_COLOUR = "#14171c";
 /** Counted down from the panel's own layer, so the harness never covers the thing under test. */
 const PREVIEW_STRIP_LAYER = Number(PLACE.layer) - 1;
 const PREVIEW_TIPS_LAYER = PREVIEW_STRIP_LAYER - 1;
+/**
+ * The one thing of the harness over the panel, and over the details window, which lifts the host
+ * to a layer of its own: a pointer at a part of the panel has to stand where that part is. It takes
+ * no pointer through its ring.
+ */
+const PREVIEW_GUIDE_LAYER = Math.max(Number(PLACE.layer), Number(PLACE.detailsLayer)) + 1;
+/** The ids the guide's script finds its pieces by, spelled once for the page and the site. */
+export const PREVIEW_GUIDE_RING_ID = "preview-ring";
+export const PREVIEW_GUIDE_BUBBLE_ID = "preview-bubble";
+/** Wide enough for a step's sentence on three lines at the page's size of type. */
+const PREVIEW_GUIDE_WIDTH_PIXELS = 250;
+/** A row pressed, the chart's icon pressed, a tab or a turn pressed: what the guide walks. */
+const GUIDE_STEPS = 3;
+/** Often enough that the ring is on its target before a hand reaches it. */
+const GUIDE_TICK_MILLISECONDS = 200;
 /**
  * The mark on the need whose failure is silent, drawn rather than spelled: a glyph takes a face.
  */
@@ -193,7 +241,11 @@ export function composePreviewPage(options: PreviewPageOptions): string {
         entryCount: options.calls.length,
         fights: options.fights,
         words: options.words,
+        guide: options.guide,
     });
+    const dictionary = options.dictionary === null
+        ? ""
+        : `<script>${composePreviewDictionary(options.dictionary)}</script>\n`;
     const state = options.doesAddressCarryState
         ? composePreviewStateReading()
         : composePreviewStateBare();
@@ -201,6 +253,7 @@ export function composePreviewPage(options: PreviewPageOptions): string {
         composePreviewDriver(),
         options.doesAddressCarryState ? composePreviewStateWriting() : "",
         composePreviewPicks(options.doesStartFromEmpty),
+        options.guide === null ? "" : composePreviewGuideDriver(options.guide),
         options.appendedScript ?? "",
     ].join("\n");
     return composePanelPage({
@@ -213,7 +266,8 @@ export function composePreviewPage(options: PreviewPageOptions): string {
         scriptDirectory: options.scriptDirectory,
         title: `${options.words.title} — ${options.fightName}`,
         language: options.words.language,
-        beforeBundle: `<script>${state}</script>\n<script>${composePreviewStore()}</script>\n`,
+        beforeBundle: `<script>${state}</script>\n<script>${composePreviewStore()}</script>\n` +
+            dictionary,
         afterDriver: `${composePreviewBody(options)}
 <script id="preview-settings" type="application/json">${settings}</script>
 <script>
@@ -250,25 +304,65 @@ function composePreviewBody(options: PreviewPageOptions): string {
         ? ""
         : `<p class="preview-intro">${options.introduction}</p>`;
     const details = options.details === null ? "" : composePreviewDetails(options.details);
-    const band = options.install === null ? "" : composePreviewInstall(options.install);
     const tips = composePreviewTooltips(options.words);
-    const tipsStyle = options.install === null
+    const guide = options.guide === null ? "" : composePreviewGuide();
+    const sheet = options.install === null
         ? composePreviewTooltipsStyle()
-        : composePreviewTooltipsPlacedStyle();
+        : `${composeSplitStyle()}\n${composePreviewTooltipsPlacedStyle()}`;
     const said = options.install === null
         ? `${tips}${introduction}${details}`
-        : `<main class="preview-split"><div class="preview-said">${band}
-${introduction}
-${details}
-${composePreviewLinks(options.install)}</div><div class="preview-stage"></div></main>
+        : `<main class="preview-split"><div class="preview-said">${
+            composePreviewInstall(options.install, introduction)
+        }
+${composePreviewLinks(options.install)}
+${details}</div><div class="preview-stage"></div></main>
 ${tips}`;
     return `<style>
 ${composePreviewStyle()}
-${composeSplitStyle()}
-${tipsStyle}
+${sheet}
+${options.guide === null ? "" : composeGuideStyle()}
 </style>
 ${said}
+${guide}
 ${composePreviewStrip(options.words, options.fights.length > 0, options.developmentInstall)}`;
+}
+
+/** The ring around the part pointed at, and the bubble saying what it does; both start hidden. */
+function composePreviewGuide(): string {
+    return `<div class="preview-ring" id="${PREVIEW_GUIDE_RING_ID}"></div>
+<div class="preview-bubble" id="${PREVIEW_GUIDE_BUBBLE_ID}" role="status" aria-live="polite">` +
+        `<span class="preview-bubble-count" id="preview-bubble-count"></span>` +
+        `<p id="preview-bubble-said"></p>` +
+        `<button type="button" id="preview-bubble-skip"></button></div>`;
+}
+
+/**
+ * The ring follows its target's box, so it moves only when the target does: once the fight has
+ * played, the rows stand still. The bubble's arrow is a turned square sharing its border.
+ */
+function composeGuideStyle(): string {
+    assert(PREVIEW_GUIDE_LAYER > Number(PLACE.layer), "the guide points over the panel, not under");
+    assert(PREVIEW_GUIDE_LAYER > Number(PLACE.detailsLayer), "and over its details window");
+    const signal = formatColour(SIGNAL.details);
+    const panel = formatColour(SURFACE.panel);
+    return `.preview-ring { position: fixed; z-index: ${PREVIEW_GUIDE_LAYER}; display: none;
+  pointer-events: none; box-sizing: border-box; border: 2px solid ${signal};
+  border-radius: ${SHAPE.radiusPixels}px; }
+.preview-bubble { position: fixed; z-index: ${PREVIEW_GUIDE_LAYER}; display: none;
+  width: ${PREVIEW_GUIDE_WIDTH_PIXELS}px; box-sizing: border-box; padding: 12px 14px 10px;
+  border: 1px solid ${signal}; border-radius: ${SHAPE.radiusPixels}px; background: ${panel};
+  font-size: 14px; line-height: 1.45; }
+.preview-bubble p { margin: 0 0 6px; color: ${formatColour(TEXT.quiet)}; }
+.preview-bubble strong { color: ${formatColour(TEXT.plain)}; font-weight: 600; }
+.preview-bubble-count { display: block; margin-bottom: 2px; font-size: 12px; color: ${signal}; }
+.preview-bubble button { font: inherit; font-size: 12px; padding: 0; border: 0; background: none;
+  color: ${formatColour(TEXT.quiet)}; text-decoration: underline; cursor: pointer; }
+.preview-bubble::after { content: ""; position: absolute; width: 12px; height: 12px;
+  background: ${panel}; border: 0 solid ${signal}; }
+.preview-bubble[data-side="left"]::after { right: -7px; top: var(--preview-arrow, 18px);
+  border-width: 1px 1px 0 0; transform: rotate(45deg); }
+.preview-bubble[data-side="below"]::after { left: 24px; top: -7px;
+  border-width: 1px 0 0 1px; transform: rotate(45deg); }`;
 }
 
 function composePreviewDetails(details: Readonly<PreviewDetails>): string {
@@ -285,22 +379,28 @@ ${items}
 </section>`;
 }
 
-function composePreviewInstall(install: PreviewInstall): string {
+/** The sentence over the live fight follows the lede, and the picture stands where that is not. */
+function composePreviewInstall(install: PreviewInstall, introduction: string): string {
     assert(install.name.length > 0, "the band says what is on offer");
     assert(install.sentence.length > 0, "and what it does, to somebody who has not seen it");
     assert(install.versionLine.length > 0, "and which build the button hands over");
     // Absolute where every other address is relative: a reader saving or sending this one must
     // land on the same file, and `./` beside a page is whatever that host last deployed.
     assert(install.offer.address.startsWith("https://"), "and it hands over a file, not a path");
+    assert(install.picture.address.startsWith("./"), "the picture is a file of the page's own");
+    assert(install.picture.description.length > 0, "and says what it shows to who cannot see it");
     const button = `<a class="preview-get" href="${install.offer.address}">` +
         `${install.offer.label}</a>`;
     return `${PREVIEW_INSTALL_OPENING}
   <h1>${install.name}</h1>
   <p class="preview-lede">${install.sentence}</p>
+  ${introduction}
+  <figure class="preview-picture"><figcaption>${install.picture.caption}</figcaption>` +
+        `<img src="${install.picture.address}" alt="${install.picture.description}"` +
+        ` loading="lazy"></figure>
 ${composePreviewInstallNeeds(install)}
-  <p class="preview-take">${button}
-    <span class="preview-version">${install.versionLine}</span></p>
-  <p class="preview-after">${install.afterLine}</p>
+  <p class="preview-take">${button}</p>
+  <p class="preview-after"><span class="preview-version">${install.versionLine}</span> · ${install.afterLine}</p>
 </header>`;
 }
 
@@ -314,8 +414,7 @@ function composePreviewLinks(install: PreviewInstall): string {
     const source = install.source;
     const support = install.support;
     return `<p class="preview-links">` +
-        `<a class="preview-source" href="${source.address}" title="${source.label}"` +
-        ` aria-label="${source.label}">${GITHUB_MARK}</a>` +
+        `<a class="preview-source" href="${source.address}">${GITHUB_MARK}<span>${source.label}</span></a>` +
         `<a class="preview-coffee" href="${support.address}">` +
         `<img src="${support.pictureAddress}" alt="${support.label}"` +
         ` width="${SUPPORT_WIDTH_PIXELS}" height="${SUPPORT_HEIGHT_PIXELS}"></a></p>`;
@@ -330,8 +429,7 @@ function composePreviewInstallNeeds(install: PreviewInstall): string {
         if (!need.isSilent) return `    <li>${need.text}</li>`;
         return `    <li class="preview-warn">${SILENT_MARK}${need.text}</li>`;
     }).join("\n");
-    return `  <p class="preview-needs-line">${install.needsLine}</p>
-  <ol class="preview-needs">
+    return `  <ol class="preview-needs">
 ${items}
   </ol>`;
 }
@@ -345,27 +443,36 @@ function composePreviewStyle(): string {
   color: ${formatColour(TEXT.plain)}; font: 13px/1.5 ui-sans-serif, system-ui, sans-serif; }
 .preview-intro { margin: 0; padding: 18px 20px; max-width: ${COLUMN_WIDTH_MAXIMUM};
   color: ${formatColour(TEXT.quiet)}; }
-.preview-details { margin: 0; padding: 0 20px 18px; max-width: ${COLUMN_WIDTH_MAXIMUM};
+.preview-install .preview-intro { margin: 0 0 14px; padding: 0; font-size: 15px; }
+.preview-details { margin: 0 auto; padding: 28px 20px 18px; max-width: ${COLUMN_WIDTH_MAXIMUM};
   color: ${formatColour(TEXT.quiet)}; }
 .preview-details p { margin: 0 0 8px; }
 .preview-details ul { margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column;
   gap: 4px; }
 .preview-details strong { font-weight: 600; color: ${formatColour(TEXT.plain)}; }
 .preview-intro a, .preview-install a { color: ${formatColour(SIGNAL.caveat)}; }
-.preview-install { padding: 20px 20px 0; max-width: ${COLUMN_WIDTH_MAXIMUM}; }
-.preview-install h1 { margin: 0; font-size: 21px; color: ${formatColour(TEXT.plain)}; }
-.preview-lede { margin: 4px 0 14px; }
+.preview-install { margin: 0 auto; padding: 28px 20px 0; max-width: ${COLUMN_WIDTH_MAXIMUM}; }
+.preview-install h1 { margin: 0; font-size: 34px; letter-spacing: -0.015em;
+  color: ${formatColour(TEXT.plain)}; }
+.preview-lede { margin: 8px 0; font-size: 17px; line-height: 1.4; color: ${
+        formatColour(TEXT.plain)
+    }; }
+.preview-picture { display: none; margin: 4px 0 20px; }
+.preview-picture figcaption { margin: 0 0 10px; padding: 10px 12px; font-size: 14px;
+  border: 1px solid ${formatColour(SURFACE.border)}; border-radius: ${SHAPE.radiusPixels}px;
+  background: ${formatColour(SURFACE.panel)}; color: ${formatColour(TEXT.quiet)}; }
+.preview-picture strong { color: ${formatColour(TEXT.plain)}; }
+.preview-picture img { display: block; width: 100%; height: auto; }
 .preview-take { margin: 0; }
 /* Specificity, not order: \`.preview-install a\` would take the button's own ink with it. */
-.preview-install a.preview-get { display: inline-block; padding: 13px 28px;
+.preview-install a.preview-get { display: block; padding: 14px 20px; text-align: center;
   border-radius: ${SHAPE.radiusPixels}px; background: ${formatColour(SIGNAL.ours)};
   border: 1px solid ${formatColour(SIGNAL.ours)}; color: ${formatColour(TEXT.inkDark)};
-  font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.preview-version { margin-left: 10px; color: ${formatColour(TEXT.quiet)}; }
-.preview-needs-line { margin: 16px 0 8px; color: ${formatColour(TEXT.quiet)}; }
-.preview-needs { margin: 0 0 16px; padding: 0 0 0 26px; display: flex; flex-direction: column;
-  gap: 8px; }
-.preview-needs li { padding: 9px 12px; border: 1px solid ${formatColour(SURFACE.border)};
+  font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.preview-version { white-space: nowrap; }
+.preview-needs { margin: 0 0 16px; padding: 0; list-style-position: inside; display: flex;
+  flex-direction: column; gap: 8px; font-size: 14px; }
+.preview-needs li { padding: 10px 12px; border: 1px solid ${formatColour(SURFACE.border)};
   border-radius: ${SHAPE.radiusPixels}px; background: ${formatColour(SURFACE.raised)}; }
 .preview-warn { border-color: ${formatColour(SIGNAL.suspect)};
   background: ${formatColour(SURFACE.track)}; }
@@ -373,12 +480,12 @@ function composePreviewStyle(): string {
 .preview-mark { width: 18px; height: 18px; margin: 0 6px -4px 0; fill: none;
   stroke: ${formatColour(SIGNAL.suspect)}; stroke-width: 1.4; stroke-linecap: round;
   stroke-linejoin: round; }
-.preview-after { margin: 8px 0 0; color: ${formatColour(TEXT.quiet)}; }
-.preview-install + .preview-intro { padding-top: 14px; }
-.preview-links { margin: 0; padding: 0 20px 18px; display: flex; flex-wrap: wrap;
-  align-items: center; gap: 18px; }
-.preview-links a { display: inline-flex; }
-.preview-source { color: ${formatColour(TEXT.plain)}; }
+.preview-after { margin: 10px 0 20px; text-align: center; font-size: 12px;
+  color: ${formatColour(TEXT.quiet)}; }
+.preview-links { margin: 0 auto; padding: 0 20px 28px; max-width: ${COLUMN_WIDTH_MAXIMUM};
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.preview-links a { display: inline-flex; align-items: center; gap: 8px; }
+.preview-source { color: ${formatColour(TEXT.plain)}; font-size: 14px; text-decoration: none; }
 .preview-icon { width: ${SOURCE_MARK_PIXELS}px; height: ${SOURCE_MARK_PIXELS}px;
   fill: currentColor; }
 .preview-said > :first-child { padding-top: 0; }
@@ -425,40 +532,202 @@ function composeStripStyle(): string {
 }
 
 /**
- * The page in two halves from `SPLIT_FROM_PIXELS` up: what is said on the left, on the panel's own
- * surface, and the thing said about on the right, on the game's ground. The bar goes over the half
- * it drives, since it changes the panel and nothing on the left.
+ * The client's lookup, answering only the category handed and only from our own words; anything
+ * else gets nothing, which the panel reads as the lookup a page without a game does not have.
+ */
+function composePreviewDictionary(dictionary: PreviewDictionary): string {
+    assert(dictionary.category.length > 0, "the lookup answers labels the client files somewhere");
+    assert(dictionary.labels.size > 0, "and has words to answer with");
+    const labels = composeEscapedJson(Object.fromEntries(dictionary.labels));
+    const category = JSON.stringify(dictionary.category);
+    return `window[${JSON.stringify(TRANSLATE_FIELD)}] = (function () {
+  var labels = ${labels};
+  return function (labelId, parameters, category) {
+    if (category !== ${category}) return undefined;
+    if (!Object.prototype.hasOwnProperty.call(labels, labelId)) return undefined;
+    return labels[labelId];
+  };
+})();`;
+}
+
+/**
+ * From `SPLIT_FROM_PIXELS` up, a column of what is said on the panel's own surface, and the fight
+ * beside it on the game's ground, the bar over the fight it drives; past `PAGE_PIXELS_MAXIMUM` the
+ * two stand as one block in the middle. Below it the live panel is not drawn: its windows are sized
+ * for a game on a computer, and on a phone they covered the steps. The picture stands instead.
  */
 function composeSplitStyle(): string {
     const border = formatColour(SURFACE.border);
-    return `.preview-split { display: block; }
+    const column = `var(${COLUMN_VARIABLE})`;
+    const margin = `max(0px, (100vw - ${PAGE_PIXELS_MAXIMUM}px) / 2)`;
+    return `:root { ${COLUMN_VARIABLE}: clamp(${COLUMN_PIXELS_MINIMUM}px, ${COLUMN_VIEWPORT_PERCENT}vw,
+  ${COLUMN_PIXELS_MAXIMUM}px); }
+.preview-split { display: block; }
 .preview-stage { display: none; }
+@media (max-width: ${SPLIT_FROM_PIXELS - 1}px) {
+  ${HOST_SELECTOR}, .preview-tips, .preview-strip { display: none !important; }
+  .preview-split { padding-top: 20px; }
+  .preview-picture { display: block; }
+  .preview-install .preview-intro { display: none; }
+  .preview-install h1 { font-size: clamp(32px, 9vw, 44px); }
+}
 @media (min-width: ${SPLIT_FROM_PIXELS}px) {
-  .preview-split { display: flex; align-items: stretch; min-height: 100vh; box-sizing: border-box; }
-  .preview-said { width: 50vw; flex-shrink: 0; box-sizing: border-box;
-    padding: ${SEAM_GUTTER_PIXELS}px; background: ${formatColour(SURFACE.panel)};
-    border-right: 1px solid ${border};
-    display: flex; flex-direction: column; align-items: center; overflow-y: auto; }
+  .preview-split { display: flex; align-items: stretch; min-height: 100vh; box-sizing: border-box;
+    max-width: ${PAGE_PIXELS_MAXIMUM}px; margin: 0 auto; border-left: 1px solid ${border};
+    border-right: 1px solid ${border}; }
+  .preview-said { width: ${column}; flex-shrink: 0; box-sizing: border-box; padding: 40px 32px;
+    background: ${formatColour(SURFACE.panel)}; border-right: 1px solid ${border};
+    overflow-y: auto; }
   .preview-stage { display: block; flex-grow: 1; background: ${MARGONEM_PAGE_COLOUR}; }
-  .preview-install { padding: 0; }
-  .preview-install h1 { font-size: 38px; letter-spacing: -0.015em; }
-  .preview-take { margin-top: 24px; text-align: center; }
-  .preview-version { display: block; margin: 10px 0 0; }
-  .preview-lede { margin: 10px 0 22px; font-size: 15px; color: ${formatColour(TEXT.plain)}; }
-  .preview-intro, .preview-details, .preview-links { padding-left: 0; padding-right: 0; }
-  .preview-links { justify-content: center; }
-  .preview-install h1, .preview-lede, .preview-needs-line, .preview-after,
-  .preview-intro, .preview-details p { text-align: center; }
-  .preview-strip { left: 50vw; right: 0; border-left: 1px solid ${border}; }
+  .preview-install, .preview-details, .preview-links { padding-left: 0; padding-right: 0; }
+  .preview-install { padding-top: 0; }
+  .preview-strip { left: calc(${margin} + ${column}); right: ${margin};
+    border-right: 1px solid ${border}; }
   .preview-strip select { width: auto; flex: 1 1 14em; min-width: 0; }
   .preview-title { display: none; }
 }
 @media (min-width: ${SPLIT_FROM_PIXELS}px) and (max-height: ${SPLIT_SHORT_PIXELS}px) {
-  .preview-install h1 { font-size: 30px; }
-  .preview-lede { margin: 8px 0 16px; }
-  .preview-needs { margin-bottom: 12px; }
-  .preview-take { margin-top: 16px; }
+  .preview-said { padding: 28px 28px 20px; }
+  .preview-install h1 { font-size: 28px; }
+  .preview-lede { margin: 6px 0; font-size: 15px; }
+  .preview-install .preview-intro { margin-bottom: 10px; font-size: 14px; }
+  .preview-needs { gap: 6px; font-size: 13px; }
+  .preview-needs li { padding: 8px 10px; }
+  .preview-install a.preview-get { padding: 12px 20px; }
 }`;
+}
+
+/**
+ * One step at a time, and only once the fight has played: a ring that followed a row while the
+ * replay moved it read as a page broken (the maintainer, 2026-12-12). A row pressed moves it on, the
+ * details window opened moves it on, and a tab or a turn pressed there, the window closed or the
+ * skip ends it. The bubble follows its target over the panel, because Pomocnik beside it changes
+ * height as the fight runs, and a bubble standing under it blinked.
+ */
+function composePreviewGuideDriver(guide: PreviewGuide): string {
+    assert(guide.steps.length === GUIDE_STEPS, "a step to a row, to the icon and to the tabs");
+    assert(guide.skip.length > 0, "and a way out of all three");
+    const width = PREVIEW_GUIDE_WIDTH_PIXELS;
+    return `var guideStep = 0;
+var guideIsDone = false;
+var guideShown = -1;
+var guideRing = getPreviewElement("${PREVIEW_GUIDE_RING_ID}");
+var guideBubble = getPreviewElement("${PREVIEW_GUIDE_BUBBLE_ID}");
+getPreviewElement("preview-bubble-skip").textContent = PREVIEW.guide.skip;
+
+var hasGuideMark = function (event, mark) {
+  var path = event.composedPath();
+  for (var index = 0; index < path.length; index += 1) {
+    if (path[index].hasAttribute && path[index].hasAttribute(mark)) return true;
+  }
+  return false;
+};
+
+var handleGuideSkip = function () {
+  guideIsDone = true;
+  setGuideHidden();
+};
+
+var handleGuidePress = function (event) {
+  try {
+    if (guideStep === 1 && hasGuideMark(event, "${PANEL_MARK.row}")) guideStep = 2;
+    if (guideStep === 3 && hasGuideMark(event, "${PANEL_MARK.detailsTab}")) guideIsDone = true;
+    if (guideStep === 3 && hasGuideMark(event, "${PANEL_MARK.detailsTurn}")) guideIsDone = true;
+  } catch (reason) {
+    console.warn("MargoMeter/Preview", reason);
+  }
+};
+
+var setGuideHidden = function () {
+  guideRing.style.display = "none";
+  guideBubble.style.display = "none";
+  guideShown = -1;
+};
+
+var getGuideTarget = function (root) {
+  if (guideStep === 1) return root.querySelector("[${PANEL_MARK.row}]");
+  if (guideStep === 2) return root.querySelector("[${PANEL_MARK.detailsOpen}]");
+  var tab = root.querySelector("[${PANEL_MARK.detailsTab}]");
+  return tab === null ? null : tab.parentElement;
+};
+
+var isFightPlaying = function () {
+  if (probe.remaining() > 0) return true;
+  if (playTimer !== null) return true;
+  return getPreviewElement("preview-opening").textContent !== "";
+};
+
+var setGuideStepped = function () {
+  var host = document.querySelector("${HOST_SELECTOR}");
+  if (guideIsDone || host === null || host.shadowRoot === null) return null;
+  if (window.innerWidth < ${SPLIT_FROM_PIXELS}) return null;
+  var root = host.shadowRoot;
+  var details = root.querySelector(".${CLASS.details}");
+  var isOpen = details !== null && details.getBoundingClientRect().width > 0;
+  if (isOpen) guideStep = 3;
+  if (!isOpen && guideStep === 3) guideIsDone = true;
+  if (guideStep === 0 && !isFightPlaying()) guideStep = 1;
+  if (guideIsDone || guideStep === 0) return null;
+  return getGuideTarget(root);
+};
+
+var setGuideSaid = function () {
+  if (guideShown === guideStep) return;
+  getPreviewElement("preview-bubble-said").innerHTML = PREVIEW.guide.steps[guideStep - 1];
+  getPreviewElement("preview-bubble-count").textContent = guideStep + " / " +
+    PREVIEW.guide.steps.length;
+  guideShown = guideStep;
+};
+
+// Beside its target and centred on it, under the bar; below the tabs, which span the window.
+var setGuideBubblePlaced = function (aim) {
+  var bar = document.querySelector("${PREVIEW_STRIP_SELECTOR}");
+  var barBottom = bar === null ? 0 : bar.getBoundingClientRect().bottom;
+  guideBubble.style.display = "block";
+  if (guideStep === 3) {
+    guideBubble.dataset.side = "below";
+    guideBubble.style.left = aim.left + "px";
+    guideBubble.style.top = (aim.bottom + 14) + "px";
+    return;
+  }
+  var tall = guideBubble.offsetHeight;
+  var top = Math.max(barBottom + 8, aim.top + aim.height / 2 - tall / 2);
+  guideBubble.dataset.side = "left";
+  guideBubble.style.left = (aim.left - 22 - ${width}) + "px";
+  guideBubble.style.top = top + "px";
+  var arrow = Math.round(aim.top + aim.height / 2 - top - 7);
+  guideBubble.style.setProperty("--preview-arrow", arrow + "px");
+};
+
+var setGuideRingPlaced = function (aim) {
+  var around = guideStep === 2 ? 4 : 2;
+  guideRing.style.display = "block";
+  guideRing.style.borderRadius = guideStep === 2 ? "50%" : "";
+  guideRing.style.left = (aim.left - around) + "px";
+  guideRing.style.top = (aim.top - around) + "px";
+  guideRing.style.width = (aim.width + 2 * around) + "px";
+  guideRing.style.height = (aim.height + 2 * around) + "px";
+};
+
+var handleGuideTick = function () {
+  try {
+    var target = setGuideStepped();
+    if (target === null) {
+      setGuideHidden();
+      return;
+    }
+    setGuideSaid();
+    var aim = target.getBoundingClientRect();
+    setGuideBubblePlaced(aim);
+    setGuideRingPlaced(aim);
+  } catch (reason) {
+    console.warn("MargoMeter/Preview", reason);
+  }
+};
+
+getPreviewElement("preview-bubble-skip").addEventListener("click", handleGuideSkip);
+document.addEventListener("click", handleGuidePress, true);
+window.setInterval(handleGuideTick, ${GUIDE_TICK_MILLISECONDS});`;
 }
 
 /** The served page keeps the column down its left edge; the panel opens at the right. */
