@@ -51,6 +51,7 @@ async function openDetails(panel: PanelHandle): Promise<void> {
 test("every tab draws, and none gives way", async ({ panel }) => {
     await openDetails(panel);
     const tabs = panel.at(`${WINDOW} .details-bar ${TAB}`);
+    await expect(tabs, "the window stands with a tab for each view").toHaveCount(8);
     const count = await tabs.count();
     for (let index = 0; index < count; index += 1) {
         const tab = tabs.nth(index);
@@ -295,6 +296,80 @@ test("a tab's key stands over its chart, and stays in view as the column scrolls
     expect(scrolledCount, "a tab ran past the column, so the key was held through a scroll")
         .toBeGreaterThan(0);
     await panel.expectHonest("the keys of the tabs");
+});
+
+/**
+ * A key reads level: every word as far from its sign, every sign at the middle of a room of one
+ * height, every mark on that room's foot, a lost turn's stub included, and every line of the key starting at its
+ * edge, a run it wrapped to as well.
+ */
+test("every key reads level, a word as far from each sign and a wrapped run at its edge", async ({ panel }) => {
+    await openDetails(panel);
+    const tabs = panel.at(`${WINDOW} .details-bar ${TAB}`);
+    await expect(tabs, "the window stands with a tab for each view").toHaveCount(8);
+    const count = await tabs.count();
+    let wrappedCount = 0;
+    for (let index = 0; index < count; index += 1) {
+        const tab = tabs.nth(index);
+        const name = await tab.getAttribute("data-details-tab");
+        await tab.click();
+        const keys = panel.at(`${WINDOW} .details-legend`);
+        const measured = await keys.evaluateAll((elements) =>
+            elements.map((key) => {
+                const edge = key.getBoundingClientRect().left;
+                const gaps: number[] = [];
+                const heights: number[] = [];
+                const strays: number[] = [];
+                const offsets: number[] = [];
+                const indents: number[] = [];
+                let lineTop = Number.NEGATIVE_INFINITY;
+                let wrapped = 0;
+                for (const run of key.children) {
+                    const head = run.firstElementChild?.getBoundingClientRect();
+                    if (head === undefined) continue;
+                    if (head.top > lineTop + 1) {
+                        if (lineTop > Number.NEGATIVE_INFINITY) wrapped += 1;
+                        indents.push(head.left - edge);
+                    }
+                    lineTop = head.top;
+                    for (const said of run.querySelectorAll(":scope > * > .details-legend-slot")) {
+                        const room = said.getBoundingClientRect();
+                        const word = said.nextElementSibling?.getBoundingClientRect();
+                        const sign = said.firstElementChild?.getBoundingClientRect();
+                        if (sign !== undefined) {
+                            const calculateCentre = (box: DOMRect) => box.left + box.width / 2;
+                            offsets.push(Math.abs(calculateCentre(sign) - calculateCentre(room)));
+                        }
+                        const mark = said.querySelector(":scope > .details-mark");
+                        if (word !== undefined) gaps.push(word.left - room.right);
+                        heights.push(room.height);
+                        const foot = mark?.getBoundingClientRect().bottom;
+                        if (foot !== undefined) strays.push(Math.abs(foot - room.bottom));
+                    }
+                }
+                return { gaps, heights, strays, offsets, indents, wrapped };
+            })
+        );
+        expect(measured.length, `${name}: the tab draws a key`).toBeGreaterThan(0);
+        for (const key of measured) {
+            expect(key.gaps.length, `${name}: the key keys something`).toBeGreaterThan(0);
+            const spread = (figures: number[]) => Math.max(...figures) - Math.min(...figures);
+            expect(spread(key.gaps), `${name}: every word as far from its sign`)
+                .toBeLessThanOrEqual(0.5);
+            expect(spread(key.heights), `${name}: every sign in a room of one height`)
+                .toBeLessThanOrEqual(0.5);
+            expect(Math.max(0, ...key.offsets), `${name}: every sign at its room's middle`)
+                .toBeLessThanOrEqual(0.5);
+            expect(Math.max(0, ...key.strays), `${name}: every mark on its room's foot`)
+                .toBeLessThanOrEqual(0.5);
+            expect(key.indents.map(Math.round), `${name}: every line of the key from its edge`)
+                .toEqual(key.indents.map(() => 0));
+            wrappedCount += key.wrapped;
+        }
+    }
+    expect(wrappedCount, "a key ran onto a second line, so a wrapped run was measured")
+        .toBeGreaterThan(0);
+    await panel.expectHonest("the keys, level");
 });
 
 /**

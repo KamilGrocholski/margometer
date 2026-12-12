@@ -1826,7 +1826,9 @@ function renderDetailsBlock(
             }
             for (const legendEntry of group.entries) {
                 const said = renderElement(document, "span", "");
-                said.append(renderLegendSwatch(document, legendEntry));
+                const slot = renderElement(document, "span", CLASS.detailsLegendSlot);
+                slot.append(renderLegendSwatch(document, legendEntry));
+                said.append(slot);
                 said.append(renderText(document, "span", "", legendEntry.label));
                 run.append(said);
             }
@@ -2025,13 +2027,7 @@ function renderDetailsBlock(
 /** What an entry of the key shows before its word: the mark, the sign, the line or the pin. */
 function renderLegendSwatch(document: PanelDocument, legendEntry: LegendEntry): PanelElement {
     if (legendEntry.kind === LEGEND_KIND.glyph) {
-        const ink = GLYPH_INK_CLASSES[legendEntry.ink];
-        return renderText(
-            document,
-            "span",
-            `${CLASS.detailsLegendGlyph}${ink.length > 0 ? ` ${ink}` : ""}`,
-            legendEntry.glyph,
-        );
+        return renderText(document, "span", GLYPH_INK_CLASSES[legendEntry.ink], legendEntry.glyph);
     }
     if (legendEntry.kind === LEGEND_KIND.line) {
         const broken = legendEntry.isBroken ? ` ${CLASS.detailsLegendBroken}` : "";

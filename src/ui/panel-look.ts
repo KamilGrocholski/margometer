@@ -293,7 +293,8 @@ export const CLASS = {
     /** A run of the key under the word of the rows it keys, and that word. */
     detailsLegendGroup: "details-legend-group",
     detailsLegendHeading: "details-legend-heading",
-    detailsLegendGlyph: "details-legend-glyph",
+    /** The room an entry's sign stands in, so every word stands as far from its sign. */
+    detailsLegendSlot: "details-legend-slot",
     /** A person's line in the key, whole for the reader's side and broken for the other. */
     detailsLegendLine: "details-legend-line",
     detailsLegendBroken: "details-legend-broken",
@@ -1769,28 +1770,30 @@ function composeDetailsRules(tokens: TypeTokens): string {
         // the column's padding, which would leave a strip of chart over it: it rises by that much.
         `.${CLASS.detailsLegend}{position:sticky;` +
         `top:calc(-1 * var(${VARIABLE_PREFIX}region-down));z-index:4;` +
-        `display:flex;flex-wrap:wrap;gap:${half} ${wide};margin:${small} 0;padding:${half} 0;` +
-        `background:${surface};border-bottom:${rule};` +
+        `display:flex;flex-wrap:wrap;gap:${half} calc(2 * ${wide});margin:${small} 0;` +
+        `padding:${half} 0;background:${surface};border-bottom:${rule};` +
         `font-size:${tokens.fontSmallPixels}px;color:${quiet};}` +
         `.${CLASS.detailsLine} .${CLASS.detailsLegend}{position:relative;}` +
+        // A run is told from the next by its word and the wider gap: a rule between runs would
+        // stand at the head of a line a run wraps to, and indent it.
         `.${CLASS.detailsLegendGroup}{display:flex;flex-wrap:wrap;align-items:center;` +
         `gap:${half} ${wide};}` +
-        `.${CLASS.detailsLegendGroup}+.${CLASS.detailsLegendGroup}{padding-left:${wide};` +
-        `border-left:${rule};}` +
-        `.${CLASS.detailsLegendGroup}>*{display:inline-flex;align-items:center;}` +
+        `.${CLASS.detailsLegendGroup}>*{display:inline-flex;align-items:center;gap:${small};}` +
         `.${CLASS.detailsLegendHeading}{font-weight:600;color:${text};}` +
-        `.${CLASS.detailsLegendGlyph}{margin-right:${half};}` +
+        `.${CLASS.detailsLegendSlot}{display:inline-flex;align-items:center;` +
+        `justify-content:center;min-width:${tokens.fontPixels}px;` +
+        `height:${tokens.fontSmallPixels}px;}` +
         `.${CLASS.detailsLegend} ${mark}{position:relative;display:inline-flex;` +
-        `width:${tokens.fontPixels}px;height:${tokens.fontSmallPixels}px;margin-right:${half};}` +
-        // A tick in the key is its line alone, against its word, so it reads as no divider.
-        `.${CLASS.detailsLegend} ${tick}{width:${RULE_WIDTH_PIXELS}px;margin-left:${half};}` +
+        `width:${tokens.fontPixels}px;height:${tokens.fontSmallPixels}px;}` +
+        `.${CLASS.detailsLegend} ${tick}{width:${RULE_WIDTH_PIXELS}px;}` +
+        // A lost turn is a stub standing on the foot of its room, level with the full marks.
         `.${CLASS.detailsLegend} ${lost}{height:${
             Math.round(tokens.fontSmallPixels * LOST_HEIGHT_PERCENT / PERCENT_WHOLE)
         }px;align-self:flex-end;}` +
         `.${CLASS.detailsLegend} .${CLASS.detailsPin}{position:relative;display:inline-flex;` +
-        `height:${tokens.fontSmallPixels}px;margin:0 ${half} 0 0;}` +
+        `height:${tokens.fontSmallPixels}px;margin:0;}` +
         `.${CLASS.detailsLegendLine}{display:inline-flex;width:${tokens.fontPixels * 2}px;` +
-        `margin-right:${half};border-top:${PLOT_STROKE_PIXELS}px solid ${text};}` +
+        `border-top:${PLOT_STROKE_PIXELS}px solid ${text};}` +
         `.${CLASS.detailsLegendBroken}{border-top:${PLOT_STROKE_PIXELS}px dashed ${text};}` +
         `.${CLASS.detailsFacts}{display:flex;flex-direction:column;gap:${half};` +
         `margin:${small} 0;}` +
