@@ -34,7 +34,7 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 > wszystko może się zmienić w każdej chwili. Do czasu `1.0.0` czytaj wpisy oznaczone **Zmiana**
 > przed aktualizacją.
 
-## [Niewydane]
+## [0.26.0] — 2026-12-12
 
 - **Nowość** — Okno szczegółów otwiera się na rankingu, nad którym biegnie linia tur: kliknięta tura
   pokazuje walkę taką, jaka była po niej, a nowa zakładka „Przebieg” rysuje obrażenia, leczenie i
@@ -75,6 +75,9 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
   nie przy jego lewej krawędzi.
 - **Poprawka** — Każda zakładka okna szczegółów objaśnia wszystkie swoje znaki, a objaśnienie stoi
   nad wykresem i nie znika przy przewijaniu.
+- **Poprawka** — W oknie szczegółów obrażenia od trucizny i ran na początku tury postaci, a także
+  leczenie rzucone jej umiejętnością, liczą się do jej tury, a nie do tury postaci, która ruszała
+  się przed nią.
 
 ## [0.25.0] — 2026-12-08
 
