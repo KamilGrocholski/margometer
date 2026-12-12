@@ -21,6 +21,7 @@ import {
 import { lookupRecordedFight, type RecordedFight } from "#/tests/recorded-fights.ts";
 import {
     CONFIGURATION_FILE,
+    HOMEPAGE,
     parseDeclaredVersion,
     readDevelopmentVersion,
     readUserscriptFiles,
@@ -63,7 +64,6 @@ const LANDING_PAGE = "index.html";
  */
 const PANEL_PICTURE = "panel-ranking.png";
 const PANEL_PICTURE_DIRECTORY = "screenshots";
-const HOMEPAGE = "https://github.com/KamilGrocholski/margometer";
 const SUPPORT_ADDRESS = "https://www.buymeacoffee.com/KamilGrocholski";
 /** The picture Buy Me a Coffee's button generator hands over, the one thing the page fetches. */
 const SUPPORT_PICTURE_ADDRESS = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png";
@@ -253,7 +253,7 @@ function composeSiteInstall(version: string): PreviewInstall {
             { text: "Zainstaluj i wejdź do walki. Panel pojawi się sam.", isSilent: false },
         ],
         offer: { label: "Zainstaluj MargoMeter", address: USERSCRIPT_DOWNLOAD_ADDRESS },
-        versionLine: `wersja ${version}`,
+        versionLine: formatSiteVersionLine(version),
         // Both claims are held elsewhere: the build refuses a bundle that calls out
         // (`requireBundleInBrowser`), and the add-on runs where the game does.
         afterLine: "nic nie wysyła · działa na komputerze",
@@ -540,6 +540,12 @@ if (PREVIEW_STATE.entry === null) {
   setOpeningWatched();
   setOpeningHeld();
 }`;
+}
+
+/** The line naming the build behind the band's button, which a release reads back off the page. */
+export function formatSiteVersionLine(version: string): string {
+    assert(version.length > 0, "the band names a build");
+    return `wersja ${version}`;
 }
 
 /** The release number where the run stands on the release tree, marked `-dev` otherwise. */

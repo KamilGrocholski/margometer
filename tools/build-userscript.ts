@@ -53,7 +53,7 @@ const OUTPUT_DIRECTORY = "dist";
 /** The name the built file is served under anywhere, `dist/` included. */
 export const USERSCRIPT_NAME = "margometer.user.js";
 export const METADATA_NAME = "margometer.meta.js";
-const HOMEPAGE = "https://github.com/KamilGrocholski/margometer";
+export const HOMEPAGE = "https://github.com/KamilGrocholski/margometer";
 /** GitHub's redirect to the newest release's asset, so no release edits an address. */
 export const USERSCRIPT_DOWNLOAD_ADDRESS =
     `${HOMEPAGE}/releases/latest/download/${USERSCRIPT_NAME}`;

@@ -23,7 +23,7 @@ export class ChangelogError extends MargoMeterToolError {
     }
 }
 
-const CHANGELOG_FILE = "CHANGELOG.md";
+export const CHANGELOG_FILE = "CHANGELOG.md";
 const VERSION_HEADING_OPENER = "## [";
 const SECTION_OPENER = "## ";
 /** Far past any changelog a person keeps; a file longer than this is not one. */

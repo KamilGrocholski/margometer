@@ -1,50 +1,46 @@
 ---
 name: release
-description: Cut a MargoMeter release with docs/releasing.md as the script, plus what an agent session adds — the pushes handed to the maintainer one takt at a time and each one checked through GitHub's public API. Use when the user says "release", "wydanie", or names a version to ship.
+description: Cut a MargoMeter release through deno task release:cut, with docs/releasing.md as the script — check, prepare, the commit asked for, the one publish command handed to the maintainer, verify. Use when the user says "release", "wydanie", or names a version to ship.
 ---
 
 # Releasing MargoMeter
 
-`docs/releasing.md` is every step, in order, and **G7** is the order of the pushes. **This skill
-owns no step.** It adds what a session running the release has to know that a person at the keyboard
-would not.
+`docs/releasing.md` is every step, in order, and `deno task release:cut` (`tools/release-cut.ts`)
+runs each one a machine can. **This skill owns no step.** It adds what a session running the release
+has to know that a person at the keyboard would not.
 
 ## The process
 
-1. **Read `docs/releasing.md` whole**, and follow it section by section, ticking its checklists in
-   the conversation.
-2. **The audit against the last tag.** Every `[Niewydane]` entry and every "earlier" in it is held
-   against `git show v<last>:<path>`, not against the decision records: a record written in the
-   cycle describes the branch. The audit runs both ways — an entry for a change the release does not
-   make, and a change with no entry.
-3. **The pictures.** Before the release commit, compare `fight` and `entry` in
-   `screenshots/taken-at.json` with the set being replaced. The set follows `LANDING_RECORDING` in
-   `tools/preview-build-site.ts` and `UNDERWAY_ENTRY` in `tools/panel-screenshots.ts`, so a change
-   to either mid-cycle photographs another fight, and every `alt` in both READMEs becomes a claim
-   nobody has checked. Open every picture (`docs/releasing.md`, step 2).
-4. **The pushes are the maintainer's.** Each takt goes to the user as one command to run with `!`,
-   and the next is handed over only once the last one is seen through the API (**G1**, **G7**).
-   `git fetch . develop:main` is local, and runs before the second push (`docs/releasing.md`, step
-   4).
-5. **Every state is read, never taken on word**, through GitHub's public API, which needs no
-   credentials for a public repository:
-
-   ```bash
-   api=https://api.github.com/repos/KamilGrocholski/margometer
-   curl -s "$api/actions/runs?branch=develop&per_page=3"   # the check run of a push: status, conclusion
-   curl -s "$api/git/ref/heads/main"                       # where main stands on the remote
-   curl -s "$api/releases/tags/v<version>"                 # the release, its body and its assets
-   ```
-
-6. **After the tag**, `docs/releasing.md` step 5, item by item; the two attached files are read from
-   the release's `assets`, not assumed.
+1. **Read `docs/releasing.md` whole.** Then `deno task release:cut status`: where the release stands
+   and the step after it. Every state is read through the tool, never taken on anybody's word.
+2. **`deno task release:cut check <version>`.** A failed line exits 1 and stops the round until it
+   is fixed. The number is the maintainer's: derive it from the kinds of entry (`0.x`, a **Nowość**
+   moves the minor place), and ask where it is not plain.
+3. **The audit against the last tag**, which the tool prints and cannot make. Every `[Niewydane]`
+   entry and every "earlier" in it is held against `git show v<last>:<path>`, not against the
+   decision records: a record written in the cycle describes the branch. The audit runs both ways —
+   an entry for a change the release does not make, and a change with no entry. Both READMEs and the
+   page's band, sentence by sentence.
+4. **`deno task release:cut prepare <version>`.** Then **open every picture**, above all
+   `panel-half-named.png` and `panel-card.png`. Where it says the fight or the entries moved, read
+   every `alt` in both READMEs against the new set.
+5. **The commit, through the `commit` skill**, asked for as any commit is (**G1**):
+   `build(release): <version>, and what it is`. The body records the audit, the readings, the
+   decoding and the pictures, as `git show v0.26.0` does.
+6. **Hand the maintainer one line**, `! deno task release:cut publish`, and nothing else. It pushes
+   in G7's order, waits where G7 waits, and ends in `verify`.
+7. **After it**, `deno task release:cut status` and `verify`, and the lines `verify` leaves to a
+   person, item by item with the maintainer.
 
 ## Gotchas paid for
 
-- **`Everything up-to-date` after pushing `main` is a failure**, when `main` was not advanced
-  locally first (`docs/releasing.md`, step 4).
+- **Never run `publish` from the session.** This machine holds no key to push with, and pushing is
+  the maintainer's (**G1**). `.claude/settings.json` asks before it, as before a push.
+- **A red `check` is a fix on `develop`, not a second `publish`.** Fix, gate, commit, and hand the
+  same line over again: it goes on from the step it stopped at.
+- **`prepare` run again is safe.** It moves the changelog and the declaration once, and allows its
+  own changes to stand in the tree. A gate that went red there leaves them staged for the fix.
 - **A picture can photograph the wrong state and look right.** A press that finds no row draws the
   ranking a second time, under the old `alt`. Open the half-named and card pictures and check what
   each shows.
-- **The tag before a green `check` is the expensive order.** Branch protection refuses `main` while
-  the run goes; nothing refuses a tag (**G7**).
+- **`TODO.md` is never part of a release.** The tool ignores it; staging stays by path (**G4**).

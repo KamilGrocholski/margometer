@@ -153,6 +153,11 @@
             "description": "The version this tree declares, and the section CHANGELOG.md carries for a version, as the body of its release.",
             "command": "deno run -A tools/release-notes.ts"
         },
+        // `publish` pushes, and is the maintainer's to run (`.claude/settings.json` asks first).
+        "release:cut": {
+            "description": "A release cut step by step, in the order docs/releasing.md gives: where it stands, the checks, the release commit's changes, the pushes and what the tag turned into.",
+            "command": "deno run -A tools/release-cut.ts"
+        },
         // The names these tools had before ADR 0078, kept for the fingers that learned them; the
         // tree spells only the new ones.
         "build": {

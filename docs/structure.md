@@ -37,7 +37,7 @@ the map only when a file comes or goes (ADR 0010).
 | `.agents/skills/mutate/SKILL.md`          | the skill for proving a test can fail, and reporting one that cannot                      |
 | `.agents/skills/readings/SKILL.md`        | the skill for starting a round on current readings of the game, and keeping them so       |
 | `.agents/skills/record-decision/SKILL.md` | the skill for writing a decision record under `docs/adr/`                                 |
-| `.agents/skills/release/SKILL.md`         | the skill for a release run from a session: pushes handed over, states read back          |
+| `.agents/skills/release/SKILL.md`         | the skill for a release run from a session through `release:cut`, its push handed over    |
 | `.agents/skills/review/SKILL.md`          | the skill for reviewing a change: the checklist, the levels, the one format               |
 | `.agents/skills/verify/SKILL.md`          | the skill for running the built userscript over a recording in a real browser             |
 | `.agents/skills/write-document/SKILL.md`  | the skill for writing a Markdown document in this tree                                    |
@@ -148,6 +148,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0076-what-opens-a-fight-s-details-closes-them-again.md`                                         | a press on the chart or the row button that opened a fight's details closes them where the window stands on that fight                                               |
 | `docs/adr/0077-the-published-page-is-a-column-beside-the-live-fight-and-a-picture-on-a-phone.md`          | the published page is a column of steps beside the live fight, centred past 1680px, a picture of the panel below the split, and a guide once the fight has played    |
 | `docs/adr/0078-a-tool-answers-help-and-its-task-says-what-it-does.md`                                     | a tool declares its command line once and answers `--help`, a word it does not take gets the help and exit 64, a task is `area:what-it-does` and names its file      |
+| `docs/adr/0079-a-release-is-cut-by-one-tool-and-pushed-by-one-command-the-maintainer-runs.md`             | `release:cut` reads where a release stands and takes its steps; the maintainer runs its one push command, and the release commit stays a person's                    |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |
@@ -288,6 +289,7 @@ the map only when a file comes or goes (ADR 0010).
 | `tools/preview-serve.ts`               | serves the preview with a picker, rebuilt and reloaded on change, saying a failed build: `preview:serve`, `preview:serve-fabricated`  |
 | `tools/preview-state.ts`               | what `deno task preview:serve` carries in its address across a reload                                                                 |
 | `tools/recorded-material.ts`           | the recordings a tool reports on, each fight replayed through the runtime's chain, whole or call by call                              |
+| `tools/release-cut.ts`                 | a release cut step by step: where it stands, its checks, its changes, the pushes in G7's order, what the tag made: `release:cut`      |
 | `tools/release-notes.ts`               | a version's `CHANGELOG.md` section as release notes, and the declared version: `release:notes`                                        |
 
 | Path                | For                                                                                                                                                                           |
