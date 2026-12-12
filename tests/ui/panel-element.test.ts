@@ -2943,7 +2943,8 @@ Deno.test("nothing the panel draws opens the browser's own tooltip, on any scree
 /**
  * The live row is the live fight's, whatever moment it carries: kept, it has one and a pin acts on
  * it; with no moment from the clock it is a row nothing has kept, so there is nothing to pin, and
- * its card and its press stand on the live fight's word, which no kept fight's moment can be.
+ * its card and its press stand on the live fight's word, which no kept fight's moment can be. It
+ * opens its details by its moment, kept or still going on, and with none opens nothing (ADR 0075).
  */
 Deno.test("the live row is pressed and pointed at by its word, with a moment and without", () => {
     const moment = { day: 13, month: 9, hour: 21, minute: 5 };
@@ -2978,8 +2979,13 @@ Deno.test("the live row is pressed and pointed at by its word, with a moment and
         isPinnable: false,
         card: { ...card, at: null },
     };
-    for (const [shelfRow, pinnedAt] of [[timedRow, "17"], [untimedRow, undefined]] as const) {
-        const said = shelfRow.openedAt === null ? "with no moment" : "with a moment";
+    const goingRow = { ...timedRow, isPinnable: false };
+    const cases = [
+        [timedRow, "17", "with a moment"],
+        [goingRow, undefined, "going on, with a moment"],
+        [untimedRow, undefined, "with no moment"],
+    ] as const;
+    for (const [shelfRow, pinnedAt, said] of cases) {
         const document = composeFakeDocument();
         const pressed: PanelIntent[] = [];
         const panel = initTestView(document, { onIntent: (intent) => pressed.push(intent) });
@@ -2995,10 +3001,19 @@ Deno.test("the live row is pressed and pointed at by its word, with a moment and
             pinnedAt === undefined ? [] : [pinnedAt],
             `${said}: a pin stands on the moment it was kept by, and on nothing else`,
         );
+        const offers = drawn.filter((element) => {
+            if (!element.className.split(" ").includes(CLASS.detailsControl)) return false;
+            return element.attributes.has(PANEL_MARK.detailsOpen);
+        });
+        assertEquals(
+            offers.map((offer) => offer.attributes.get(PANEL_MARK.detailsOpen)),
+            shelfRow.openedAt === null ? [] : [`${shelfRow.openedAt}`],
+            `${said}: its details open by its moment, and with none they do not`,
+        );
         pointAtElement(host, "pointermove", row, 120);
         assertEquals(
             readCard(host).stated.map((line) => line.label),
-            pinnedAt === undefined ? [] : [FIGHT_CARD_WORDS.when],
+            shelfRow.at === null ? [] : [FIGHT_CARD_WORDS.when],
             `${said}: its card states a time only where there was one`,
         );
         clickElement(host, row);

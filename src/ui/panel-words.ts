@@ -723,7 +723,7 @@ export const DETAILS_WORDS = {
     open: "Szczegóły",
     openHint: "Szczegóły walki: tura po turze",
     barOpen: "Szczegóły tej walki: tura po turze, umiejętności, efekty i odnowienia",
-    barAhead: "Szczegóły walki otworzą się, gdy walka się skończy",
+    barAhead: "Szczegóły walki otworzą się, gdy walka się zacznie",
     barClosed: "Tej walki nie da się otworzyć w szczegółach",
     tabRanking: "Ranking",
     tabCourse: "Przebieg",
@@ -947,7 +947,6 @@ export const LOST_CAUSE_WORDS: Record<LostCause, string> = {
 /** What the window says in whole sentences: a note under a chart, or an empty state. */
 export const DETAILS_NOTES = {
     unread: "Tej walki nie da się już odczytać.",
-    notOver: "Ta walka jeszcze trwa: szczegóły pokażą się, gdy się skończy.",
     pickHint: "Kliknij turę, pas, romb albo wiersz, a tu pojawi się wszystko, co o nim wiadomo.",
     turnQuiet: "Ta tura nie ma ciosu, leczenia, bonusu ani stanu.",
     noFirings: "W tym wyborze nic nie zadziałało.",

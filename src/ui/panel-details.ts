@@ -475,7 +475,7 @@ export interface DetailsAbsence {
     note: string;
 }
 
-/** What the presenter reads: a finished fight, walked turn by turn. */
+/** What the presenter reads: a fight as far as it has gone, walked turn by turn. */
 export interface DetailsFight {
     view: FightView;
     statistics: FightStatistics;
@@ -3900,11 +3900,13 @@ export function parseDrillStep(text: string): DrillStep | null {
 }
 
 /**
- * Whether a fight opens its details: kept, read and over, the one just ended among them. One going
- * on has no turns finished to show, and one nobody kept has nothing to read.
+ * Whether a fight opens its details: the live one, followed as it goes (ADR 0075), or one kept,
+ * read and over. The window names a fight by its moment, so a live fight given none opens nothing.
  */
 export function isDetailsOffered(shelfRow: Readonly<ShelfRow>): boolean {
-    if (!shelfRow.isPinnable) return false;
     if (shelfRow.card.isUnread) return false;
+    if (shelfRow.openedAt === null) return false;
+    if (shelfRow.isLive) return true;
+    if (!shelfRow.isPinnable) return false;
     return shelfRow.outcome !== null;
 }

@@ -143,6 +143,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0072-every-sign-the-details-window-draws-is-keyed-once-above-what-it-keys.md`                   | every sign the details window draws is keyed once, above what it keys                                                                                                |
 | `docs/adr/0073-the-details-window-draws-at-a-size-of-type-of-its-own-chosen-in-its-own-bar.md`            | the details window draws at a size of type of its own, chosen in its own bar                                                                                         |
 | `docs/adr/0074-the-details-window-reads-large-until-its-reader-chooses-a-size-in-it.md`                   | the details window reads large until its reader chooses a size in it                                                                                                 |
+| `docs/adr/0075-the-live-fight-opens-in-the-details-window-and-follows-it-call-by-call.md`                 | the live fight opens in the details window, replayed from its capture in the frame at each call kept                                                                 |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |
@@ -244,7 +245,7 @@ the map only when a file comes or goes (ADR 0010).
 | `src/ui/panel-content.ts`  | one screen's worth of a fight: the rows, in the order they are drawn                 |
 | `src/ui/panel-screen.ts`   | which screen the panel is on, and the questions the strips ask to move it            |
 | `src/ui/panel-helper.ts`   | what the window beside the panel says: whose turn, what is charging, who holds whom  |
-| `src/ui/panel-details.ts`  | what the details window of a kept fight shows: its tabs, charts and inspector        |
+| `src/ui/panel-details.ts`  | what the details window of a fight shows: its tabs, charts and inspector             |
 | `src/ui/panel-words.ts`    | everything the reader reads: the only Polish in `src/`                               |
 | `src/ui/ranked-order.ts`   | the order of a ranking, with a tie-break that keeps it stable                        |
 | `src/ui/view-failure.ts`   | what the panel could not do, as records the runtime counts                           |

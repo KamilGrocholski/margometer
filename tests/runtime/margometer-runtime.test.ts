@@ -30,11 +30,13 @@ import { DETAILS_TYPE_STEP_DEFAULT, TYPE_STEP, TYPE_STEP_DEFAULT } from "#/src/u
 import { STANDING_TURN_STATE } from "#/src/ui/panel-helper.ts";
 import {
     DEFECT_MARK,
+    DETAILS_NOTES,
     EVERY_SLOT_PINNED_ANSWER,
     FIGHT_CARD_WORDS,
     formatDefect,
     formatKeptUnread,
     formatPlace,
+    formatShelfTime,
     getWordsForTurnState,
     HELPER_WORDS,
     MOVE_REFUSED_ANSWER,
@@ -79,6 +81,8 @@ const THIRD = "captures/2026-08-24-tempest-tropiciel-vs-centaur-1786514810315-no
 /** Two fights of one party: ten combatants are shared between them, read 2026-08-31. */
 const FIRST_OF_A_PAIR = "captures/2026-08-15-tempest-grupa-vs-hildur-1-1786514810315-none.json";
 const SECOND_OF_A_PAIR = "captures/2026-08-15-tempest-grupa-vs-hildur-2-1786514810315-none.json";
+/** Enough of a recording for its fight to be under way and nowhere near its end. */
+const LIVE_FED_THROUGH = 5;
 
 /** Stated skills that date a cast for no turns, which the walk refuses on the first team cast. */
 const TABLES_DATING_NOTHING: RuntimeTables = {
@@ -2665,3 +2669,59 @@ Deno.test("a page naming no world saves the file's word for none, and its card s
         "a world whose name is that word is still a world the page named",
     );
 });
+
+/**
+ * The live fight opens its details off the bar, and the window follows it call by call: each call
+ * kept draws the turns it brought, and the fight kept under the same moment reads on in the same
+ * window, as a window opened afresh over the kept fight reads it (ADR 0075).
+ */
+Deno.test("the live fight opens its details off the bar, and the window follows it to the shelf", () => {
+    const updates = readUpdates(HILDUR);
+    const world = initRuntimeWorld(composeBattlePage());
+    const host = world.getHost();
+    for (const payload of updates.slice(0, LIVE_FED_THROUGH)) world.update(payload);
+    const opener = findByMark(host, "data-details");
+    assertExists(opener, "the live fight opens its details off the bar");
+    world.press(opener);
+    assertStrictEquals(getTextsByClass(host, CLASS.detailsTitle).length, 1, "the window stands");
+    assertStringIncludes(
+        getTextsByClass(host, CLASS.detailsSubtitle).join(""),
+        formatShelfTime(null, true),
+        "over a fight that is going on now",
+    );
+    const turnsOpened = countDrawnTurns(host);
+    let turnsBefore = turnsOpened;
+    for (const payload of updates.slice(LIVE_FED_THROUGH)) {
+        world.update(payload);
+        const turnsDrawn = countDrawnTurns(host);
+        assert(turnsDrawn >= turnsBefore, "a call kept takes no turn back off the window");
+        turnsBefore = turnsDrawn;
+    }
+    assertEquals(getTextsByClass(host, CLASS.defect), [], "nothing of ours failed following it");
+    assert(turnsBefore > turnsOpened, "and the window drew the turns that came after it opened");
+    assertEquals(
+        getTextsByClass(host, CLASS.detailsNote).filter((said) => said === DETAILS_NOTES.unread),
+        [],
+        "the fight kept reads on in the window",
+    );
+    assertEquals(readKeptFights(world.getShelf("local")).length, 1, "off the shelf");
+    const closer = findByMark(host, "data-details-close");
+    assertExists(closer, "the window closes on its control");
+    world.press(closer);
+    const reopener = findByMark(host, "data-details");
+    assertExists(reopener, "the kept fight opens its details off the bar");
+    world.press(reopener);
+    assertStrictEquals(
+        countDrawnTurns(host),
+        turnsBefore,
+        "and a window opened over the kept fight draws the turns the live one had drawn",
+    );
+});
+
+/** The turns the details window's line of turns draws, one column each. */
+function countDrawnTurns(host: FakeElement): number {
+    return getElementsWithin(host).filter((fakeElement) => {
+        if (!fakeElement.className.split(" ").includes(CLASS.detailsColumn)) return false;
+        return fakeElement.attributes.has("data-details-turn");
+    }).length;
+}

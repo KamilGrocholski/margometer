@@ -36,7 +36,7 @@ Quotable, and each one settles a real argument.
   over the whole screen, and never on a cut of a figure that cannot carry it.
 - **The Quiet Panel Rule.** Nothing animates, flashes, pulses or moves, and **nothing interrupts** —
   no `alert`, `confirm`, `prompt`, modal, overlay, stolen focus or sound. Detail appears on demand
-  and disappears the same way. **One exception, by size and layer**: the details window a kept fight
+  and disappears the same way. **One exception, by size and layer**: the details window a fight
   opens from the shelf covers part of the game and stands over its windows, and still dims nothing,
   takes no focus and closes on its own control alone (ADR 0058, ADR 0059, ADR 0062).
 - **The Section Is Its Own Size Rule.** A failure replaces its own section in place. It never blanks
@@ -242,9 +242,9 @@ the hand-over comes and goes, and a control standing after it would walk along t
 options, the shelf and the hand-over have no state to say, so their marks read the same always.
 
 **The chart is the one control in a colour of its own**, `details`, and wears it only where a press
-opens a fight's details: the fight drawn has ended and is kept. While it goes on, the chart stands
-in the quiet ink of the rest, states no fight, and its card says the details come once the fight
-ends, so a reader learns the window is there before it can open. **ADR 0060.**
+opens a fight's details: the fight drawn is live, or has ended and is kept (ADR 0075). Before any
+fight, the chart stands in the quiet ink of the rest, states no fight, and its card says the details
+come once a fight begins, so a reader learns the window is there before it can open. **ADR 0060.**
 
 **Inside the details window the same colour marks the turn pinned**: the pin, the pinned column, and
 the `+` that says what that turn added beside a figure. It says the details there as it does on the

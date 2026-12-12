@@ -1,11 +1,10 @@
 /**
- * The details window a kept fight opens from its shelf row (ADR 0058): it opens over the game on
- * its ranking, every tab draws, a turn pressed is pinned and inspected, the line under it says the
- * turn the pointer is over, what the pointer is over is centred on without the inspector moving
- * (ADR 0061), the log holds every turn and tells each on a card (ADR 0065), the ranking is entered
- * row by row as the panel's is and split a side at a time on request (ADR 0066), a lost turn says
- * what it was lost to (ADR 0069), and the window closes on its control and not on a press of the
- * other button (ADR 0062).
+ * The details window a fight opens from its shelf row (ADR 0058), the live one followed to its end
+ * from the bar (ADR 0075): it opens over the game on its ranking, every tab draws, a turn pressed is
+ * pinned and inspected, the line under it says the turn pointed at, which is centred on without the
+ * inspector moving (ADR 0061), the log tells every turn on a card (ADR 0065), the ranking is entered
+ * as the panel's is and split a side at a time (ADR 0066), a lost turn says what took it (ADR 0069),
+ * and the window closes on its control and not on a press of the other button (ADR 0062).
  */
 
 import { expect, type PanelHandle, test } from "./panel-fixture.ts";
@@ -472,31 +471,33 @@ test.describe("the chart on the panel's bar", () => {
     const FED_THROUGH = 5;
     const CHART = ".MargoMeter-titlebar .titlebar-button-details";
     const CARD_OPEN = ".MargoMeter-card:not(.card-hidden)";
-    /** What the chart says on its card while the fight goes on, and once it can open it. */
-    const AHEAD = "Szczegóły walki otworzą się, gdy walka się skończy";
+    /** What the chart says on its card once it can open the fight drawn. */
     const OFFERED = "Szczegóły tej walki: tura po turze, umiejętności, efekty i odnowienia";
     test.use({ fedThrough: FED_THROUGH });
 
-    test("stands from the fight's start, and opens its details once it has ended", async ({ panel }) => {
+    test("opens the live fight's details, which follow the fight to its end", async ({ panel }) => {
         const chart = panel.at(CHART);
-        await expect(chart, "the chart stands while the fight goes on").toBeVisible();
-        await expect(chart, "stating no fight to open").not.toHaveAttribute("data-details");
-        await chart.hover();
-        await expect(panel.at(CARD_OPEN), "and says it waits for the end").toContainText(AHEAD);
-        await chart.click();
-        await expect(panel.at(WINDOW), "a press on it opens nothing").toBeHidden();
-
-        await panel.feed(await panel.remaining());
-        await expect(chart, "the fight over and kept, it states the fight").toHaveAttribute(
-            "data-details",
-        );
-        await panel.at(".MargoMeter-titlebar").hover({ position: { x: 4, y: 4 } });
+        await expect(chart, "the chart states the fight going on").toHaveAttribute("data-details");
         await chart.hover();
         await expect(panel.at(CARD_OPEN), "and says what it opens").toContainText(OFFERED);
         await chart.click();
         await expect(panel.at(WINDOW), "a press opens the details, no shelf needed").toBeVisible();
         await expect(panel.at(".list .row[data-fight]"), "and the shelf stays shut").toHaveCount(0);
-        await panel.expectHonest("the details opened from the bar");
+        await panel.expectHonest("the live fight's details opened from the bar");
+        const turnsOpened = await panel.at(TURN_COLUMN).count();
+
+        await panel.feed(await panel.remaining());
+        await expect(panel.at(WINDOW), "the window stands as the fight ends").toBeVisible();
+        await expect
+            .poll(() => panel.at(TURN_COLUMN).count(), { message: "drawing the turns that came" })
+            .toBeGreaterThan(turnsOpened);
+        await expect(panel.at(`${WINDOW} ${RANKING_ROW}`), "and the fight kept reads on in it")
+            .not.toHaveCount(0);
+        await expect(
+            panel.at(`${WINDOW} .details-note`).filter({ hasText: "nie da się" }),
+            "saying nowhere that it does not read",
+        ).toHaveCount(0);
+        await panel.expectHonest("the details followed from the bar to the fight's end");
     });
 });
 

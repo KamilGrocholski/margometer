@@ -594,7 +594,7 @@ by whoever holds a frozen reading; `core/` imports none.
 ### 6.7 Turns
 
 ```ts
-/** One a payload, taken while a kept fight is replayed: where it ended, and what stood after it. */
+/** One a payload, taken while a fight is replayed: where it ended, and what stood after it. */
 export function composePayloadMark(…): PayloadMark;
 export function replayFightTurns(
     view: FightView,
@@ -609,14 +609,15 @@ export function verifyFightTurns(
 ): void;
 ```
 
-A finished fight walked turn by turn, for the details window alone (ADR 0058): each turn and what
-opened it, health after it, each skill's uses on its caster's own turns, each status on each
-bearer's own turns, and a cooldown track where the table gives one value for every level. The
-reader's track takes the game's statement where it stated one. Beside it, the figures the window
-draws as they stood after each turn, tallied in one walk by the same step the whole fight's are, and
-asserted equal to them after the last (ADR 0061). The marks are taken while the keeper replays a
-kept fight (`replayFightPayloads`), so a live fight has none and nothing here runs on the game's
-stack. The bounds are asserted, as tallying's are.
+A fight walked turn by turn as far as it has gone, for the details window alone (ADR 0058, ADR
+0075): each turn and what opened it, health after it, each skill's uses on its caster's own turns,
+each status on each bearer's own turns, and a cooldown track where the table gives one value for
+every level. The reader's track takes the game's statement where it stated one. Beside it, the
+figures the window draws as they stood after each turn, tallied in one walk by the same step the
+whole fight's are, and asserted equal to them after the last (ADR 0061). The marks are taken only
+while payloads are replayed (`replayFightPayloads`): a kept fight's by the keeper, and the live
+fight's capture by the frame, at each call kept while the window stands open on it. Nothing here
+runs on the game's stack. The bounds are asserted, as tallying's are.
 
 ```ts
 export function replayTurnDetails(
@@ -948,7 +949,7 @@ export interface PanelView {
     render(shown: ShownScreen): RenderReport;
     renderWaiting(waiting: WaitingContent): RenderReport;
     renderHelper(helper: HelperContent | HelperAbsence, isCollapsed: boolean): RenderReport;
-    /** The details window of a kept fight, or none drawn (ADR 0058), at its step (ADR 0073). */
+    /** The details window of a fight, kept or live, or none drawn (ADR 0075), at its step (ADR 0073). */
     renderDetails(
         details: DetailsContent | DetailsAbsence | null,
         typeStep: TypeStep, // the window's own, apart from the panel's (ADR 0074)
@@ -1100,10 +1101,12 @@ listener ─ reads a PanelIntent off data-* (isOneOf; unknown → GestureDropped
 ```
 1. replayAuraStandings → presentTooltipRows → tooltip.writeRows → a failure → a "region" defect
 2. replayAuraStandings → presentHelper → renderHelper → undrawn → "region" defects
-3. a details window open → replayDetailsWalk (replayFightTurns → verifyFightTurns →
-   replayFigureCourse → verifyFigureCourse → replayTurnDetails → verifyTurnDetails), once for each kept fight (ADR 0061) → presentDetails →
-   renderDetails, again only where the choice or the kept fight changed; a broken invariant → a
-   "reading" defect and the window saying it could not be read
+3. a details window open → on the live fight, replayFightPayloads over its capture once each call
+   kept, unless a refusal or the ceiling cut it (ADR 0075) → replayDetailsWalk (replayFightTurns →
+   verifyFightTurns → replayFigureCourse → verifyFigureCourse → replayTurnDetails →
+   verifyTurnDetails), once for each fight read (ADR 0061) → presentDetails → renderDetails, again
+   only where the choice or the fight read changed; a broken invariant → a "reading" defect and the
+   window saying it could not be read
 4. the ledger as it stands → the panel's defects, drawn this frame
 5. tallyFightFigures → verifyFightFigures → presentScreen → render → undrawn → "region" defects
    nothing to stand on → renderWaiting; a broken invariant → a "reading" defect, unread

@@ -316,7 +316,14 @@ export function initRuntime(ports: RuntimePorts, options: RuntimeOptions): Runti
             hasFrameRefused: false,
             isMounted: false,
             isStoodDown: false,
-            detailsMemo: { choice: null, fightState: null, drawn: null, walk: null, tally: null },
+            detailsMemo: {
+                choice: null,
+                fightState: null,
+                drawn: null,
+                walk: null,
+                tally: null,
+                live: null,
+            },
         };
         builtState = state;
         state.search = initMargonemEngineSearch({
@@ -472,6 +479,8 @@ function onFrame(state: RuntimeState): void {
         world: state.ports.surroundings.readWorld(),
         detailsTables: state.options.tables.details,
         detailsMemo: state.detailsMemo,
+        decoderTables: state.options.tables.decoder,
+        sessionOptions: state.options.sessionOptions,
     });
     assert(!state.isStale, "a frame asks for no second frame of its own");
     if (state.isMounted) return;
@@ -535,12 +544,18 @@ function onRuntimeIntent(state: RuntimeState, intent: PanelIntent): void {
             shouldDraw = executeScreenIntent(state.screen, intent);
             break;
         }
-        // The same for the details window: a fight pushed off the shelf has nothing to open.
+        // The same for the details window: a fight pushed off the shelf has nothing to open, and
+        // the live fight opens it while it is the one going on (ADR 0075).
         case PANEL_INTENT.openDetails: {
             const openedAt = intent.openedAt;
-            if (!state.keeper.getFights().some((keptFight) => keptFight.openedAt === openedAt)) {
-                shouldDraw = false;
-                break;
+            const isKept = state.keeper.getFights().some((keptFight) =>
+                keptFight.openedAt === openedAt
+            );
+            if (!isKept) {
+                if (openedAt !== state.live.openedAt) {
+                    shouldDraw = false;
+                    break;
+                }
             }
             shouldDraw = executeScreenIntent(state.screen, intent);
             break;

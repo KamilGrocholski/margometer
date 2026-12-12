@@ -1,7 +1,7 @@
 /**
- * What each turn of a finished fight did, item by item: every blow and what it was made of, every
- * heal with its key and its giver, every legendary bonus fired from whom to whom, and every status a
- * blow left, with both its ends. Read off each turn's own events, from its `eventsStart` to the
+ * What each turn of a fight did, item by item: every blow and what it was made of, every heal with
+ * its key and its giver, every legendary bonus fired from whom to whom, and every status a blow
+ * left, with both its ends. Read off each turn's own events, from its `eventsStart` to the
  * next turn's, through the core's own tallies, so the items add up to the figures (ADR 0070).
  */
 

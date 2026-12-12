@@ -9,6 +9,7 @@ import { assert, assertEquals, assertStrictEquals, assertThrows } from "@std/ass
 import { FROZEN_SKILL_COOLDOWNS } from "#/frozen/skill-cooldowns.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import { BATTLE_EVENT, type BattleEvent } from "#/src/core/battle-event.ts";
+import { SESSION_OPTIONS } from "#/src/core/fight-session.ts";
 import { HASTE_BIT_NAME } from "#/src/core/carried-figure.ts";
 import { LOST_CAUSE } from "#/src/core/protocol-key.ts";
 import {
@@ -24,8 +25,12 @@ import {
     TURN_KIND,
     verifyFightTurns,
 } from "#/src/core/fight-turns.ts";
-import type { KeptFightState } from "#/src/runtime/fight-state.ts";
-import { readRecordingFile, replayRecordedMaterial } from "#/tools/recorded-material.ts";
+import { type KeptFightState, replayFightPayloads } from "#/src/runtime/fight-state.ts";
+import {
+    DECODER_TABLES,
+    readRecordingFile,
+    replayRecordedMaterial,
+} from "#/tools/recorded-material.ts";
 import { readRecordedFights } from "#/tests/recorded-fights.ts";
 
 const HILDUR = "captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json";
@@ -274,10 +279,35 @@ Deno.test("a glare struck into in the striker's own turn costs them their next",
     }
 });
 
-Deno.test("the walk refuses a fight that has not finished", () => {
-    const { reading } = replayRecordingTurns(DUEL);
-    const going = { ...reading.view, isOver: false };
-    assertThrows(() => replayFightTurns(going, reading.payloadMarks, TABLES), Error, "finished");
+/**
+ * A fight cut off at any call is walked as far as it went (ADR 0075): its walk holds every check
+ * the whole fight's does, and the turns it has opened are the whole fight's first ones.
+ */
+Deno.test("a fight cut off at any call is walked as far as it went, as the whole one begins", () => {
+    const recorded = readRecordingFile(HILDUR);
+    const { fightTurns: whole } = replayRecordingTurns(HILDUR);
+    let turnsBefore = 0;
+    for (let count = 1; count <= recorded.updates.length; count += 1) {
+        const reading = replayFightPayloads(
+            recorded.updates.slice(0, count),
+            DECODER_TABLES,
+            SESSION_OPTIONS,
+        );
+        assert(!(reading instanceof Error), `call ${count}: the recording's calls replay`);
+        assert(reading !== null, `call ${count}: into a fight`);
+        const fightTurns = replayFightTurns(reading.view, reading.payloadMarks, TABLES);
+        verifyFightTurns(fightTurns, reading.view, reading.figures.statistics);
+        assert(fightTurns.turns.length >= turnsBefore, `call ${count}: no turn taken back`);
+        turnsBefore = fightTurns.turns.length;
+        for (const [turnIndex, turn] of fightTurns.turns.entries()) {
+            const wholeTurn = whole.turns[turnIndex];
+            assertStrictEquals(turn.combatantId, wholeTurn?.combatantId, `call ${count}: who`);
+            assertStrictEquals(turn.ownTurn, wholeTurn?.ownTurn, `call ${count}: their turn`);
+            assertStrictEquals(turn.kind, wholeTurn?.kind, `call ${count}: and what opened it`);
+        }
+    }
+    assertStrictEquals(turnsBefore, whole.turns.length, "the last call walks the whole fight");
+    assert(whole.turns.length > 0, "which took turns");
 });
 
 Deno.test("a status is marked on each of its bearer's turns, and a gap only where it was wanted", () => {

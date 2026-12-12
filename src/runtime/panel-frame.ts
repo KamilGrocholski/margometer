@@ -13,7 +13,8 @@ import type { VocabularyWord } from "#/libs/vocabulary.ts";
 import { type CombatantRoster, COMBATANTS_MAXIMUM } from "#/src/core/combatant-roster.ts";
 import { replayAuraStandings } from "#/src/core/aura-standing.ts";
 import type { OutcomeResult } from "#/src/core/battle-event.ts";
-import { composeFightView, type FightView } from "#/src/core/fight-session.ts";
+import type { DecoderTables } from "#/src/core/fight-decoder.ts";
+import { composeFightView, type FightView, type SessionOptions } from "#/src/core/fight-session.ts";
 import {
     COURSE_FIGURES,
     type FightStatistics,
@@ -33,6 +34,7 @@ import { replayTurnDetails, type TurnDetail, verifyTurnDetails } from "#/src/cor
 import type { MargonemEngineTooltipPort } from "#/src/ports/margonem-engine-tooltip.ts";
 import type { FightPlace } from "#/src/ports/fight-place.ts";
 import type { BrowserClock } from "#/src/ports/browser-time.ts";
+import type { CapturedCall } from "#/src/ports/fight-capture.ts";
 import { type TooltipTables, writeCarriedTooltips } from "./carried-tooltip.ts";
 import { DEFECT_KIND, type DefectLedger } from "./defect-ledger.ts";
 import {
@@ -40,6 +42,8 @@ import {
     type KeptFightState,
     lookupShownFight,
     lookupShownKeptFight,
+    type ReplayFailure,
+    replayFightPayloads,
     type ShownFight,
     tallyFightState,
 } from "./fight-state.ts";
@@ -168,6 +172,9 @@ export interface FrameParts {
     /** What the details window is read with, and what it drew last (ADR 0058). */
     detailsTables: FightTurnTables;
     detailsMemo: DetailsMemo;
+    /** What the live fight's capture is replayed with, as the shelf replays a kept fight (ADR 0075). */
+    decoderTables: DecoderTables;
+    sessionOptions: SessionOptions;
 }
 
 /**
@@ -182,16 +189,25 @@ export interface DetailsMemo {
     walk: DetailsWalk | null;
     /** Its figures after the turn the ranking last stood on, which a drill does not tally again. */
     tally: DetailsTally | null;
+    /** The live fight's capture as last replayed, which a frame with no call kept since reuses. */
+    live: DetailsLiveReplay | null;
 }
 
-/** A kept fight's figures once one turn was over, or the whole fight's where none is pinned. */
+/** The live fight read off its capture as it stood: null where it would not read whole. */
+export interface DetailsLiveReplay {
+    calls: readonly CapturedCall[];
+    callsCount: number;
+    fightState: KeptFightState | null;
+}
+
+/** A fight's figures once one turn was over, or the whole fight's where none is pinned. */
 export interface DetailsTally {
     fightState: Readonly<KeptFightState>;
     turnIndex: number | null;
     statistics: FightStatistics;
 }
 
-/** A kept fight that is over, walked turn by turn and figure by figure. */
+/** A fight replayed from its payloads, walked turn by turn and figure by figure. */
 export interface DetailsWalk {
     fightState: Readonly<KeptFightState>;
     fightTurns: FightTurns;
@@ -264,24 +280,41 @@ export function renderFrame(parts: FrameParts): void {
             parts.view.renderHelper(helper, parts.screen.isHelperCollapsed),
         );
     }
-    // Draw the details window a kept fight opened, over both windows and before the panel.
+    // Draw the details window a fight opened, kept or live, over both windows and before the panel.
     {
         const memo = parts.detailsMemo;
         const choice = parts.screen.details;
-        const fightState = choice === null
-            ? null
-            : parts.keeper.getKeptFightStates().get(choice.openedAt) ?? null;
+        const isLive = isDetailsOnLiveFight(parts, choice);
+        if (isLive) {
+            const replayed = errors.attempt(() =>
+                setDetailsLiveReplay(memo, parts.live, parts.decoderTables, parts.sessionOptions)
+            );
+            if (replayed instanceof Error) {
+                parts.defects.add({ kind: DEFECT_KIND.reading, region: null, failure: replayed });
+            }
+        }
+        let fightState: KeptFightState | null;
+        if (choice === null) fightState = null;
+        else if (isLive) fightState = memo.live?.fightState ?? null;
+        else fightState = parts.keeper.getKeptFightStates().get(choice.openedAt) ?? null;
         const isSame = choice === memo.choice && fightState === memo.fightState;
         if (!isSame) {
             const detailsRead = errors.attempt(() => {
-                if (fightState?.view.isOver === true) {
+                if (fightState !== null) {
                     setDetailsWalk(memo, fightState, choice, parts.detailsTables);
                 }
                 const ranking = lookupDetailsRanking(memo, fightState, choice);
                 if (ranking !== null) {
                     addFiguresDisagreed(parts.defects, ranking.screen, ranking.levels);
                 }
-                return presentDetailsForFrame(parts, choice, fightState, memo.walk, ranking);
+                return presentDetailsForFrame(
+                    parts,
+                    choice,
+                    isLive,
+                    fightState,
+                    memo.walk,
+                    ranking,
+                );
             });
             if (detailsRead instanceof Error) {
                 parts.defects.add({
@@ -391,26 +424,76 @@ export function renderFrame(parts: FrameParts): void {
 }
 
 /**
- * A kept fight walked turn by turn, and its figures checked against the walk, or the absence that
- * says it does not read: a fight off the shelf or one that never read.
+ * True where the window stands open on the live fight: the moment it names is the live fight's,
+ * and no kept fight holds it. The fight closing keeps it under that moment, and the window reads
+ * it off the shelf from then on.
+ */
+function isDetailsOnLiveFight(parts: FrameParts, choice: Readonly<DetailsChoice> | null): boolean {
+    if (choice === null) return false;
+    if (choice.openedAt !== parts.live.openedAt) return false;
+    return !parts.keeper.getKeptFightStates().has(choice.openedAt);
+}
+
+/**
+ * Replay the live fight's capture where a call was kept since it was last replayed, through the
+ * chain the shelf replays a kept fight with (ADR 0075). A fight with a gap, or past the capture's
+ * ceiling, is not replayed: its live reading already marked why, and its walk would look whole.
+ */
+function setDetailsLiveReplay(
+    memo: DetailsMemo,
+    liveFight: Readonly<LiveFight>,
+    tables: DecoderTables,
+    options: SessionOptions,
+): ReplayFailure | null {
+    const calls = liveFight.capture.calls;
+    const replay = memo.live;
+    if (replay !== null) {
+        if (replay.calls === calls) {
+            if (replay.callsCount === calls.length) return null;
+        }
+    }
+    // Held before the replay, so a replay that breaks is not run again until another call comes.
+    memo.live = { calls, callsCount: calls.length, fightState: null };
+    if (liveFight.payloadRefusal !== null) return null;
+    if (liveFight.capture.isTruncated) return null;
+    const replayed = replayFightPayloads(calls.map((call) => call.payload), tables, options);
+    if (replayed instanceof Error) return replayed;
+    if (replayed !== null) {
+        assert(replayed.messagesByPayload.length === calls.length, "replayed call by call");
+    } else assert(calls.length === 0, "only a capture holding nothing replays to no fight");
+    memo.live = { calls, callsCount: calls.length, fightState: replayed };
+    return null;
+}
+
+/**
+ * A fight walked turn by turn, and its figures checked against the walk, or the absence that says
+ * it does not read: a fight off the shelf, one that never read, or a live one with a gap.
  */
 function presentDetailsForFrame(
     parts: FrameParts,
     choice: DetailsChoice | null,
+    isLive: boolean,
     fightState: KeptFightState | null,
     walk: Readonly<DetailsWalk> | null,
     ranking: DetailsRanking | null,
 ): DetailsContent | DetailsAbsence | null {
     if (choice === null) return null;
-    const keptFight = parts.keeper.getFights().find((kept) => kept.openedAt === choice.openedAt);
-    if (keptFight === undefined) return { title: DETAILS_WORDS.title, note: DETAILS_NOTES.unread };
+    let place: FightPlace | null;
+    if (isLive) place = parts.live.place;
+    else {
+        const keptFight = parts.keeper.getFights().find((kept) =>
+            kept.openedAt === choice.openedAt
+        );
+        if (keptFight === undefined) {
+            return { title: DETAILS_WORDS.title, note: DETAILS_NOTES.unread };
+        }
+        place = keptFight.place;
+    }
     if (fightState === null) return { title: DETAILS_WORDS.title, note: DETAILS_NOTES.unread };
-    // A kept fight still going on is walked once it is over, which a later frame draws.
-    if (!fightState.view.isOver) return { title: DETAILS_WORDS.title, note: DETAILS_NOTES.notOver };
-    assert(walk !== null, "a fight that is over was walked before it is presented");
+    assert(walk !== null, "a fight that reads was walked before it is presented");
     assert(walk.fightState === fightState, "and the walk is the fight's own");
-    const moment = parts.clock.readMoment(keptFight.openedAt);
-    const heading = [formatFightPlace(keptFight.place), formatShelfTime(moment, false)]
+    const moment = parts.clock.readMoment(choice.openedAt);
+    const heading = [formatFightPlace(place), formatShelfTime(moment, isLive)]
         .filter((said) => said !== null && said.length > 0)
         .join(" · ");
     return presentDetails({
@@ -426,8 +509,8 @@ function presentDetailsForFrame(
 }
 
 /**
- * Walk a fight that is over once, for every choice made on it, and tally its figures after the
- * pinned turn once a turn, while the ranking tab stands open.
+ * Walk a fight once a reading, for every choice made on it, and tally its figures after the pinned
+ * turn once a turn, while the ranking tab stands open.
  */
 function setDetailsWalk(
     memo: DetailsMemo,
@@ -584,7 +667,8 @@ function presentFrameScreen(
         windowSizes: screen.windowSizes,
         hasFightToSave: true,
         detailsOpenedAt,
-        areDetailsAhead: !view.isOver,
+        // A fight drawn opens its details or never will: only a panel before any fight waits.
+        areDetailsAhead: false,
         shelfAnswers: presentShelfAnswers(keeper.getAnswers()),
         defects,
         isOnShelf: screen.isOnShelf,
@@ -843,7 +927,7 @@ function getPanelDefects(defects: DefectLedger): PanelDefect[] {
     return defects.getCounts().map(({ kind, region, count }) => ({ kind, region, count }));
 }
 
-/** A kept fight that is over, walked turn by turn and figure by figure, each walk checked. */
+/** A fight replayed from its payloads, walked turn by turn and figure by figure, each walk checked. */
 export function replayDetailsWalk(
     fightState: Readonly<KeptFightState>,
     tables: Readonly<FightTurnTables>,

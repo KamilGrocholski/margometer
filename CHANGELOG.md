@@ -45,6 +45,9 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 - **Nowość** — Okno szczegółów ma własne opcje pod zębatką na swoim pasku, a w nich własny rozmiar
   czcionki, więc panel może zostać mały, a okno być duże; dopóki go nie wybierzesz, okno ma dużą
   czcionkę.
+- **Nowość** — Szczegóły otwierają się już w trakcie walki, żółtą ikoną wykresu albo przyciskiem
+  „Szczegóły” przy trwającej walce na półce, a okno dopisuje każdą kolejną turę i zostaje otwarte,
+  gdy walka się skończy.
 - **Zmiana** — W oknie szczegółów wybrana zakładka jest podkreślona, statusy i utracone tury mają
   kolor postaci zamiast niebieskiego i fioletowego, a za długie nazwy umiejętności kończą się
   wielokropkiem.

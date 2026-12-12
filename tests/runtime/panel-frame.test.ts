@@ -17,7 +17,13 @@ import type { StatedSkills } from "#/src/core/aura-standing.ts";
 import { BATTLE_EVENT } from "#/src/core/battle-event.ts";
 import { CHARGED_SKILL_STATE } from "#/src/core/charged-skill.ts";
 import { createFightSession, SESSION_OPTIONS } from "#/src/core/fight-session.ts";
-import { createFightCapture } from "#/src/ports/fight-capture.ts";
+import {
+    commitCapture,
+    createFightCapture,
+    type FightCapture,
+    prepareCapture,
+} from "#/src/ports/fight-capture.ts";
+import { PayloadNotRecord, readPayloadEnvelope } from "#/src/ports/payload-envelope.ts";
 import { type Defect, DEFECT_KIND, initDefectLedger } from "#/src/runtime/defect-ledger.ts";
 import { type KeptFightState, replayKeptFight } from "#/src/runtime/fight-state.ts";
 import {
@@ -25,6 +31,7 @@ import {
     FiguresDisagreed,
     type FrameParts,
     renderFrame,
+    replayDetailsWalk,
 } from "#/src/runtime/panel-frame.ts";
 import type { KeptFight } from "#/src/runtime/shelf.ts";
 import { COURSE_FIGURE } from "#/src/core/fight-statistics.ts";
@@ -50,6 +57,8 @@ import {
 } from "#/src/ui/panel-screen.ts";
 import { HELPER_ABSENCE, type HelperAbsence, type HelperContent } from "#/src/ui/panel-helper.ts";
 import {
+    DETAILS_NOTES,
+    DETAILS_WORDS,
     EVERY_SLOT_PINNED_ANSWER,
     formatJoinedInProgressSuspicion,
     MOVE_REFUSED_ANSWER,
@@ -57,10 +66,18 @@ import {
     STORE_REFUSED_ANSWER,
 } from "#/src/ui/panel-words.ts";
 import { composeFakeDocument } from "#/tests/fake-document.ts";
-import { lookupRecordedFight, replayRecordedFight } from "#/tests/recorded-fights.ts";
+import {
+    lookupRecordedFight,
+    readRecordedFights,
+    replayRecordedFight,
+} from "#/tests/recorded-fights.ts";
 import { RUNTIME_TABLES } from "#/tests/runtime-world.ts";
 
 const HILDUR = "captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json";
+/** The moment the live fight a test opens the details of was given: no kept fight's. */
+const LIVE_OPENED_AT = 2;
+/** Enough of a recording for its fight to be under way and nowhere near its end. */
+const CALLS_UNDER_WAY = 5;
 
 Deno.test("a ranking whose two counts disagree is drawn, and said as the screen's", () => {
     const fight: KeptFight = {
@@ -182,7 +199,16 @@ function composeFrameWorld(fight: KeptFight, reading: KeptFightState | null) {
         translate: () => null,
         world: null,
         detailsTables: RUNTIME_TABLES.details,
-        detailsMemo: { choice: null, fightState: null, drawn: null, walk: null, tally: null },
+        detailsMemo: {
+            choice: null,
+            fightState: null,
+            drawn: null,
+            walk: null,
+            tally: null,
+            live: null,
+        },
+        decoderTables: RUNTIME_TABLES.decoder,
+        sessionOptions: SESSION_OPTIONS,
     };
     /** The cut each disagreement was said as, or the class of anything else said under figures. */
     const readFiguresSaid = () =>
@@ -484,6 +510,173 @@ Deno.test("a kept fight is walked once, and a turn pinned on it is only presente
 });
 
 /**
+ * The live fight's details follow its capture (ADR 0075): over every recording, the window reads at
+ * every call its capture keeps, each such call replays and walks the fight once, and a frame with
+ * no call kept since reuses both. A frame a call adds turns to takes none back.
+ */
+Deno.test("every recorded fight is followed in its details call by call, as its capture grows", () => {
+    const recordings = readRecordedFights();
+    let followed = 0;
+    for (const recorded of recordings) {
+        const world = composeLiveDetailsWorld();
+        const memo = world.parts.detailsMemo;
+        let turnsBefore = 0;
+        for (const [callIndex, payload] of recorded.updates.entries()) {
+            const said = `${recorded.path}, call ${callIndex + 1}`;
+            addCapturedCall(world.parts.live.capture, payload);
+            const replayBefore = memo.live;
+            renderFrame(world.parts);
+            assertExists(memo.drawn, `${said}: the window is drawn`);
+            assert(!("note" in memo.drawn), `${said}: and reads`);
+            const walk = memo.walk;
+            assertExists(walk, `${said}: over a walk`);
+            assertStrictEquals(walk.fightState, memo.live?.fightState, `${said}: of the replay`);
+            assert(walk.fightTurns.turns.length >= turnsBefore, `${said}: taking no turn back`);
+            turnsBefore = walk.fightTurns.turns.length;
+            if (memo.live?.callsCount === replayBefore?.callsCount) {
+                assertStrictEquals(
+                    memo.live,
+                    replayBefore,
+                    `${said}: a call thinned out replays nothing`,
+                );
+            }
+        }
+        const { live, walk } = memo;
+        renderFrame(world.parts);
+        assertStrictEquals(
+            memo.live,
+            live,
+            `${recorded.path}: a frame with no call replays nothing`,
+        );
+        assertStrictEquals(memo.walk, walk, `${recorded.path}: and walks nothing`);
+        assertEquals(world.defects.getCounts(), [], `${recorded.path}: nothing of ours failed`);
+        assert(turnsBefore > 0, `${recorded.path}: over a fight that took turns`);
+        followed += 1;
+    }
+    assertStrictEquals(followed, recordings.length, "every recording is followed to its last call");
+});
+
+/** A frame over no fight on the panel, the details window open on the live fight's moment. */
+function composeLiveDetailsWorld() {
+    const unread: KeptFight = {
+        openedAt: 1,
+        payloads: [{}],
+        place: null,
+        readerId: null,
+        margonemClientBuild: null,
+        isPinned: false,
+    };
+    const world = composeFrameWorld(unread, null);
+    assert(world.parts.live.openedAt !== unread.openedAt, "the live fight is not the kept one");
+    world.parts.live.openedAt = LIVE_OPENED_AT;
+    world.parts.screen.details = composeDetailsChoice(LIVE_OPENED_AT);
+    return world;
+}
+
+/** One call into the live fight's capture, as the live fight takes it, snapshots aside. */
+function addCapturedCall(capture: FightCapture, payload: unknown): void {
+    const record = readPayloadEnvelope(payload);
+    assert(!(record instanceof Error), "a recorded call is read by the envelope");
+    const call = {
+        payload,
+        messages: record.messages,
+        wasRefused: false,
+        combatantsBefore: null,
+        combatantsAfter: null,
+    };
+    commitCapture(capture, prepareCapture(capture, call, record.isInit));
+}
+
+function composeDetailsChoice(openedAt: number): DetailsChoice {
+    return {
+        openedAt,
+        tab: DETAILS_TAB.ranking,
+        side: SIDE_CHOICE.everyone,
+        turnIndex: null,
+        inspected: null,
+        combatantId: null,
+        skillName: null,
+        figure: COURSE_FIGURE.damageDealt,
+        courseShape: COURSE_SHAPE.turns,
+        isSplit: false,
+        giverScope: SIDE_CHOICE.everyone,
+        receiverScope: SIDE_CHOICE.everyone,
+        isOnOptions: false,
+        drill: DRILL_NONE,
+    };
+}
+
+/**
+ * The fight closing is kept under the moment the window names, and from then on the window reads
+ * the keeper's reading of it rather than replaying the capture the keeper was handed (ADR 0075).
+ */
+Deno.test("a live fight kept under the window's moment is read off the shelf from then on", () => {
+    const updates = lookupRecordedFight(HILDUR).updates;
+    const world = composeLiveDetailsWorld();
+    for (const payload of updates) addCapturedCall(world.parts.live.capture, payload);
+    renderFrame(world.parts);
+    const memo = world.parts.detailsMemo;
+    const replayed = memo.live?.fightState;
+    assertExists(replayed, "the live fight is replayed off its capture");
+    const keptFight: KeptFight = {
+        openedAt: LIVE_OPENED_AT,
+        payloads: world.parts.live.capture.calls.map((call) => call.payload),
+        place: null,
+        readerId: null,
+        margonemClientBuild: null,
+        isPinned: false,
+    };
+    const kept = replayKeptFight(keptFight, RUNTIME_TABLES.decoder, SESSION_OPTIONS);
+    assert(!(kept instanceof Error), "the capture kept replays");
+    world.parts.keeper.getFights = () => [keptFight];
+    world.parts.keeper.getKeptFightStates = () => new Map([[LIVE_OPENED_AT, kept]]);
+    renderFrame(world.parts);
+    assertStrictEquals(memo.fightState, kept, "the window reads the keeper's reading");
+    assertStrictEquals(memo.walk?.fightState, kept, "and walks it");
+    assertStrictEquals(
+        memo.walk?.fightTurns.turns.length,
+        replayFightTurnsCount(replayed),
+        "to the turns the live replay walked",
+    );
+});
+
+/** The turns a reading walks to, as the window's walk walks it. */
+function replayFightTurnsCount(reading: KeptFightState): number {
+    return replayDetailsWalk(reading, RUNTIME_TABLES.details).fightTurns.turns.length;
+}
+
+/**
+ * A live fight read past a refused call, or past its capture's ceiling, is never replayed: its
+ * window says the fight does not read, and the live reading has already marked why (ADR 0075).
+ */
+Deno.test("a live fight with a gap, or cut at its ceiling, says in its window that it does not read", () => {
+    const updates = lookupRecordedFight(HILDUR).updates;
+    const gapped = composeLiveDetailsWorld();
+    const truncated = composeLiveDetailsWorld();
+    for (const world of [gapped, truncated]) {
+        for (const payload of updates) addCapturedCall(world.parts.live.capture, payload);
+    }
+    gapped.parts.live.payloadRefusal = new PayloadNotRecord();
+    truncated.parts.live.capture.isTruncated = true;
+    for (const [world, said] of [[gapped, "a gap"], [truncated, "a ceiling"]] as const) {
+        renderFrame(world.parts);
+        const memo = world.parts.detailsMemo;
+        assertEquals(
+            memo.drawn,
+            { title: DETAILS_WORDS.title, note: DETAILS_NOTES.unread },
+            `${said}: the window says the fight does not read`,
+        );
+        assertStrictEquals(memo.live?.fightState, null, `${said}: and nothing was replayed`);
+        assertStrictEquals(memo.walk, null, `${said}: or walked`);
+        assertEquals(world.defects.getCounts(), [], `${said}: and the frame marks nothing again`);
+    }
+    const whole = composeLiveDetailsWorld();
+    for (const payload of updates) addCapturedCall(whole.parts.live.capture, payload);
+    renderFrame(whole.parts);
+    assert(whole.parts.detailsMemo.walk !== null, "the same fight read whole is walked");
+});
+
+/**
  * A kept fight the reader chose is drawn whatever the live fight does: the live one is tallied for
  * its shelf row alone, under a guard of its own, so one that breaks an invariant costs that row.
  */
@@ -569,6 +762,38 @@ Deno.test("the live row carries the moment it was given, and none where the cloc
             { openedAt: fight.openedAt, isLive: false, isPinnable: true },
         ],
         "and one with no moment states none, has nothing to pin, and stands beside the kept one",
+    );
+});
+
+/**
+ * The chart on the bar opens the live fight it draws while the fight goes on, by its moment, and
+ * where the clock gave none it says it does not open rather than that it waits (ADR 0075).
+ */
+Deno.test("the chart opens the live fight drawn, and never waits where the clock gave no moment", () => {
+    const recorded = lookupRecordedFight(HILDUR);
+    const readChart = (openedAt: number | null) => {
+        const world = composeLiveDetailsWorld();
+        world.parts.screen.details = null;
+        world.parts.live.session = replayRecordedFight({
+            ...recorded,
+            updates: recorded.updates.slice(0, CALLS_UNDER_WAY),
+        });
+        world.parts.live.openedAt = openedAt;
+        renderFrame(world.parts);
+        const shown = world.shown[0];
+        assertExists(shown, "the live fight is drawn");
+        assert(shown.turnHolderId !== null, "while it goes on");
+        return { detailsOpenedAt: shown.detailsOpenedAt, areDetailsAhead: shown.areDetailsAhead };
+    };
+    assertEquals(
+        readChart(LIVE_OPENED_AT),
+        { detailsOpenedAt: LIVE_OPENED_AT, areDetailsAhead: false },
+        "a live fight with a moment opens by it",
+    );
+    assertEquals(
+        readChart(null),
+        { detailsOpenedAt: null, areDetailsAhead: false },
+        "and one with none opens nothing, and waits for nothing",
     );
 });
 

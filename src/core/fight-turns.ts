@@ -1,8 +1,8 @@
 /**
- * A finished fight turn by turn: who opened each turn and with what, what a lost one was lost to,
- * where each status stood on its bearer's own turns, and when each skill was waiting on its
- * cooldown. Walked once, over the events of a replayed fight and a mark the replay left after each
- * payload (ADR 0058).
+ * A fight turn by turn, as far as it has gone: who opened each turn and with what, what a lost one
+ * was lost to, where each status stood on its bearer's own turns, and when each skill was waiting
+ * on its cooldown. Walked once a reading, over the events of a replayed fight and a mark the replay
+ * left after each payload (ADR 0058, ADR 0075).
  *
  * Every length here is counted on one combatant's own turns, never on the fight's: `CONTEXT.md`,
  * _Turn_. A cooldown is drawn only where it is known: from the game's own statement, or from the
@@ -216,14 +216,14 @@ export function indexCooldownsBySkillId(
     return cooldownsBySkillId;
 }
 
-/** The whole fight, turn by turn, off its events and the marks its replay left. */
+/** The fight so far, turn by turn, off its events and the marks its replay left. */
 export function replayFightTurns(
     view: FightView,
     marks: readonly PayloadMark[],
     tables: FightTurnTables,
 ): FightTurns {
     assert(marks.length <= PAYLOAD_MARKS_MAXIMUM, "one mark a payload, inside the calls kept");
-    assert(view.isOver, "only a finished fight is walked turn by turn");
+    assert(marks.length <= view.payloadsApplied, "a mark is left by a payload the view applied");
     const walked = replayTurnList(view.events, marks);
     const skillUses = indexSkillUses(walked.turns);
     const statusLanes = replayStatusLanes(view, marks, tables.statusNames);
