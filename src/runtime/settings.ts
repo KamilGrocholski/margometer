@@ -21,6 +21,7 @@ import {
     type StoreKey,
 } from "#/src/ports/browser-store.ts";
 import {
+    DETAILS_TYPE_STEP_DEFAULT,
     PANEL_WINDOW,
     type PanelPosition,
     type PanelWindow,
@@ -136,11 +137,11 @@ export function writeTypeStep(store: KeyValueStore, step: TypeStep): undefined |
     return store.write(STORE_KEY_BY_SETTING[SETTING_KEY.typeStep], step);
 }
 
-/** The details window's own size of type, or null where it follows the panel's (ADR 0073). */
-export function readDetailsTypeStep(store: KeyValueStore): TypeStep | null | SettingFailure {
+/** The details window's own size of type, apart from the panel's (ADR 0073, ADR 0074). */
+export function readDetailsTypeStep(store: KeyValueStore): TypeStep | SettingFailure {
     const storedText = store.read(STORE_KEY_BY_SETTING[SETTING_KEY.detailsTypeStep]);
     if (storedText instanceof Error) return storedText;
-    if (storedText === null) return null;
+    if (storedText === null) return DETAILS_TYPE_STEP_DEFAULT;
     if (!isOneOf(TYPE_STEPS, storedText)) {
         return new SettingUnreadable(SETTING_KEY.detailsTypeStep);
     }

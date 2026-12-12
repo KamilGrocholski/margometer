@@ -63,7 +63,6 @@ import {
     type DetailsChart,
     type DetailsContent,
     type DetailsControl,
-    type DetailsTypeStep,
     INSPECTED,
     type InspectorRow,
     isDetailsOffered,
@@ -173,7 +172,6 @@ import {
     CAVEAT_MARK,
     CAVEATS,
     DEFECT_MARK,
-    DETAILS_NOTES,
     DETAILS_WORDS,
     FIGHT_CARD_WORDS,
     formatCardSubtitle,
@@ -554,7 +552,7 @@ export interface PanelView {
      */
     renderDetails(
         details: DetailsContent | DetailsAbsence | null,
-        typeStep: Readonly<DetailsTypeStep>,
+        typeStep: TypeStep,
     ): RenderReport;
 }
 
@@ -563,7 +561,7 @@ export interface PanelViewOptions {
     addOnVersion: string;
     /** The size the first draw is made at, so a window opens where that size centres it. */
     typeStep: TypeStep;
-    /** The details window's, which follows `typeStep` where the reader chose none. */
+    /** The details window's, apart from `typeStep` (ADR 0073). */
     detailsTypeStep: TypeStep;
     onIntent: (intent: PanelIntent) => void;
     /** What failed while no render was running: a gesture, a card, a window's opening place. */
@@ -1553,15 +1551,15 @@ export function initPanelView(document: PanelDocument, options: PanelViewOptions
         });
     const renderDetails = (
         details: DetailsContent | DetailsAbsence | null,
-        typeStepChosen: Readonly<DetailsTypeStep>,
+        typeStepChosen: TypeStep,
     ): RenderReport =>
         report.collect(() => {
             // Write the sheet where the window's size of type moved, which every row is laid out in.
-            const isTypeStepMoved = typeStepChosen.step !== detailsTypeStep;
+            const isTypeStepMoved = typeStepChosen !== detailsTypeStep;
             if (isTypeStepMoved) {
                 executeRegionStep(report, PANEL_REGION.details, () => {
-                    sheet.textContent = composeStyleSheet(typeStep, typeStepChosen.step);
-                    detailsTypeStep = typeStepChosen.step;
+                    sheet.textContent = composeStyleSheet(typeStep, typeStepChosen);
+                    detailsTypeStep = typeStepChosen;
                 });
             }
             // The same reading handed again is the window as it stands: a payload of the live
@@ -1683,7 +1681,7 @@ function readCardKey(target: PanelTarget | null): string | null {
 function renderDetailsBody(
     document: PanelDocument,
     details: DetailsContent | DetailsAbsence | null,
-    typeStep: Readonly<DetailsTypeStep>,
+    typeStep: TypeStep,
     register: DetailsFocusRegister,
 ): PanelElement {
     // Closed, the body is rendered empty rather than rendered and hidden, as the helper's fold is.
@@ -1732,18 +1730,13 @@ function renderDetailsBody(
         const question = renderOptionsQuestion(document, PANEL_WORDS.typeSize);
         const steps = renderElement(document, "div", CLASS.optionsSteps);
         for (const step of TYPE_STEPS) {
-            const marked = step === typeStep.step ? ` ${CLASS.stripCurrent}` : "";
+            const marked = step === typeStep ? ` ${CLASS.stripCurrent}` : "";
             const className = `${CLASS.optionsStep} ${composeOptionsStepClass(step)}${marked}`;
             const answer = renderText(document, "div", className, getWordsForTypeStep(step));
             answer.setAttribute(DETAILS_MARK.typeStep, step);
             steps.append(answer);
         }
         question.append(steps);
-        if (!typeStep.isOwn) {
-            question.append(
-                renderText(document, "div", CLASS.detailsNote, DETAILS_NOTES.typeStepFollowed),
-            );
-        }
         region.append(question);
         body.append(region);
         return body;

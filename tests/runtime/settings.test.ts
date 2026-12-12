@@ -122,11 +122,11 @@ Deno.test("the size of type a reader chose reads back, and nothing chosen is the
     expectStoreRefused(writeTypeStep(composeRefusingStore(), TYPE_STEP.large), "on writing too");
 });
 
-Deno.test("the details window's size of type is its own, and nothing chosen follows the panel", () => {
+Deno.test("the details window's size of type is its own, and nothing chosen reads large", () => {
     const store = initMemoryStore();
-    assertStrictEquals(readDetailsTypeStep(store), null, "nothing stored follows the panel");
-    writeTypeStep(store, TYPE_STEP.large);
-    assertStrictEquals(readDetailsTypeStep(store), null, "whatever the panel's is");
+    assertStrictEquals(readDetailsTypeStep(store), TYPE_STEP.large, "nothing stored reads large");
+    writeTypeStep(store, TYPE_STEP.small);
+    assertStrictEquals(readDetailsTypeStep(store), TYPE_STEP.large, "whatever the panel's is");
     for (const step of TYPE_STEPS) {
         writeDetailsTypeStep(store, step);
         assertStrictEquals(readDetailsTypeStep(store), step, `${step} reads back as itself`);
@@ -135,7 +135,7 @@ Deno.test("the details window's size of type is its own, and nothing chosen foll
             step,
             "and is stored as its own word",
         );
-        assertStrictEquals(readTypeStep(store), TYPE_STEP.large, "beside the panel's, untouched");
+        assertStrictEquals(readTypeStep(store), TYPE_STEP.small, "beside the panel's, untouched");
     }
     const key = SETTING_KEY.detailsTypeStep;
     store.write(STORE_KEY.detailsTypeStep, "14");

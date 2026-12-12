@@ -40,3 +40,5 @@ export const NO_WINDOW_SIZES: WindowSizes = { meter: null, helper: null };
 export const TYPE_STEPS = Object.values(TYPE_STEP);
 /** What a reader who chose no size reads (ADR 0017). */
 export const TYPE_STEP_DEFAULT: TypeStep = TYPE_STEP.medium;
+/** What the details window reads where its reader chose no size in it (ADR 0074). */
+export const DETAILS_TYPE_STEP_DEFAULT: TypeStep = TYPE_STEP.large;

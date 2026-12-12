@@ -10,7 +10,11 @@ import {
     type WaitingContent,
 } from "#/src/ui/panel-element.ts";
 import type { PanelDocument } from "#/src/ui/panel-document.ts";
-import { NO_WINDOW_SIZES, TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
+import {
+    DETAILS_TYPE_STEP_DEFAULT,
+    NO_WINDOW_SIZES,
+    TYPE_STEP_DEFAULT,
+} from "#/src/ui/panel-choice.ts";
 
 /** The build a test's panel says drew it. */
 export const TEST_VERSION = "0.0.0-test";
@@ -36,7 +40,7 @@ export function initTestView(
     return initPanelView(document, {
         addOnVersion: TEST_VERSION,
         typeStep: TYPE_STEP_DEFAULT,
-        detailsTypeStep: TYPE_STEP_DEFAULT,
+        detailsTypeStep: DETAILS_TYPE_STEP_DEFAULT,
         onIntent: () => {},
         onFailure: () => {},
         meterPlacement: null,

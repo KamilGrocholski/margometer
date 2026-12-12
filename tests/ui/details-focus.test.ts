@@ -23,13 +23,12 @@ import {
     DETAILS_TAB,
     type DetailsChoice,
     type DetailsFight,
-    type DetailsTypeStep,
     DRILL_NONE,
     encodeInspected,
     INSPECTED,
     presentDetails,
 } from "#/src/ui/panel-details.ts";
-import { TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
+import { DETAILS_TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
 import type { PanelDocument } from "#/src/ui/panel-document.ts";
 import {
     calculatePartsShown,
@@ -69,8 +68,6 @@ const RANKING: DetailsChoice = {
     isOnOptions: false,
     drill: DRILL_NONE,
 };
-/** The window at the panel's step, which is what a reader who chose none of its own reads. */
-const FOLLOWED_STEP: DetailsTypeStep = { step: TYPE_STEP_DEFAULT, isOwn: false };
 const MOVE = "pointermove";
 const LEAVE = "pointerout";
 const SOMEWHERE = 100;
@@ -134,7 +131,7 @@ function readDetailsFight(path: string): DetailsFight {
 
 function renderDetailsWindow(fight: DetailsFight, choice: DetailsChoice) {
     const panel = initTestView(composeFakeDocument());
-    panel.renderDetails(presentDetails(fight, choice), FOLLOWED_STEP);
+    panel.renderDetails(presentDetails(fight, choice), DETAILS_TYPE_STEP_DEFAULT);
     const host = panel.element as FakeElement;
     return { host, elements: getElementsWithin(host) };
 }
@@ -270,7 +267,7 @@ Deno.test("a pin that moves brings its row into view, and a redraw on the same p
     const host = panel.element as FakeElement;
     const lastIndex = fight.fightTurns.turns.length - 1;
     const pinned = { ...RANKING, tab: DETAILS_TAB.turns, turnIndex: lastIndex };
-    panel.renderDetails(presentDetails(fight, pinned), FOLLOWED_STEP);
+    panel.renderDetails(presentDetails(fight, pinned), DETAILS_TYPE_STEP_DEFAULT);
     const opened = lookupLaidOut(host);
     assert(opened.row.offsetTop > VIEW_HEIGHT_PIXELS, "the last turn's row is laid out below");
     assertStrictEquals(
@@ -282,7 +279,7 @@ Deno.test("a pin that moves brings its row into view, and a redraw on the same p
     opened.main.scrollTop = 0;
     panel.renderDetails(
         presentDetails(fight, { ...pinned, side: SIDE_CHOICE.reader }),
-        FOLLOWED_STEP,
+        DETAILS_TYPE_STEP_DEFAULT,
     );
     assertStrictEquals(
         lookupLaidOut(host).main.scrollTop,
@@ -292,7 +289,7 @@ Deno.test("a pin that moves brings its row into view, and a redraw on the same p
 
     panel.renderDetails(
         presentDetails(fight, { ...pinned, turnIndex: lastIndex - 1 }),
-        FOLLOWED_STEP,
+        DETAILS_TYPE_STEP_DEFAULT,
     );
     const moved = lookupLaidOut(host);
     assertStrictEquals(
@@ -303,7 +300,10 @@ Deno.test("a pin that moves brings its row into view, and a redraw on the same p
 
     // The laid-out document draws every redraw further down, so the column is scrolled past it.
     moved.main.scrollTop = SCROLLED_PAST_PIXELS;
-    panel.renderDetails(presentDetails(fight, { ...pinned, turnIndex: 0 }), FOLLOWED_STEP);
+    panel.renderDetails(
+        presentDetails(fight, { ...pinned, turnIndex: 0 }),
+        DETAILS_TYPE_STEP_DEFAULT,
+    );
     const above = lookupLaidOut(host);
     assert(above.row.offsetTop < SCROLLED_PAST_PIXELS, "the first turn's row stands above");
     assertStrictEquals(
@@ -369,7 +369,7 @@ Deno.test("a row of the log keeps the parts it holds whole, and counts the rest 
     const panel = initTestView(composeNarrowDocument());
     const host = panel.element as FakeElement;
     const choice = { ...RANKING, tab: DETAILS_TAB.turns };
-    panel.renderDetails(presentDetails(fight, choice), FOLLOWED_STEP);
+    panel.renderDetails(presentDetails(fight, choice), DETAILS_TYPE_STEP_DEFAULT);
     const log = presentDetails(fight, choice).blocks[0]?.turnLog ?? [];
     const elements = getElementsWithin(host);
     const rows = elements.filter((element) => element.className.startsWith(CLASS.detailsLogRow));

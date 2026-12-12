@@ -142,6 +142,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0071-an-eighth-tab-counts-what-a-key-states-with-both-its-ends.md`                              | an eighth tab counts what a key states, with both its ends                                                                                                           |
 | `docs/adr/0072-every-sign-the-details-window-draws-is-keyed-once-above-what-it-keys.md`                   | every sign the details window draws is keyed once, above what it keys                                                                                                |
 | `docs/adr/0073-the-details-window-draws-at-a-size-of-type-of-its-own-chosen-in-its-own-bar.md`            | the details window draws at a size of type of its own, chosen in its own bar                                                                                         |
+| `docs/adr/0074-the-details-window-reads-large-until-its-reader-chooses-a-size-in-it.md`                   | the details window reads large until its reader chooses a size in it                                                                                                 |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |

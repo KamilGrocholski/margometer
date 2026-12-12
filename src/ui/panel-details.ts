@@ -53,7 +53,6 @@ import {
     type ShelfRow,
     UNNAMED_ENDS,
 } from "./panel-content.ts";
-import type { TypeStep } from "./panel-choice.ts";
 import { type Colour, lookupColourForProfession, SIGNAL } from "./panel-palette.ts";
 import {
     getNounForMetric,
@@ -189,12 +188,6 @@ export interface DetailsChoice {
     receiverScope: FiringScope;
     /** Whether the window's options cover its tabs, as the panel's cover its screens. */
     isOnOptions: boolean;
-}
-
-/** The size the window's type is drawn at: its own, or the panel's while it has none (ADR 0073). */
-export interface DetailsTypeStep {
-    step: TypeStep;
-    isOwn: boolean;
 }
 
 /** How a mark on a chart is drawn: its shape, and the fill that says what it is. */

@@ -154,7 +154,7 @@ The panel inherits nothing and asks for nothing: no web font, no download, no la
 the reader's system UI stack, with weight and colour carrying the hierarchy instead of scale, at one
 of three sizes the reader chooses in the options: 12px, 13px, which a reader who chose none reads
 (ADR 0017), or 14px (ADR 0054). Both windows and the card are drawn at the one size chosen; the
-details window at a size of its own once one is chosen in it, and at that one until then (ADR 0073).
+details window at a size of its own, chosen in it (ADR 0073), and at 14px until then (ADR 0074).
 Each size is a row of its own measurements (ADR 0013), and a figure this page quotes in pixels is
 the small size's unless it says which, or is dated with what it was measured on.
 
@@ -434,8 +434,7 @@ the questions.
 
 **The details window asks its own size of type under its own options**, a control with the options
 icon before its close (ADR 0073). Pressed, they cover the window's tabs as the panel's cover its
-screens, with the three steps shaped as the panel's are, no wider than the panel, and a line saying
-the window follows the panel's size while none is chosen.
+screens, with the three steps shaped as the panel's are, no wider than the panel.
 
 **Three levels, and the third has two shapes.** The ranking lists people; pressing one opens their
 own figure cut by the other end of each movement, by what it was announced with, and by what it was

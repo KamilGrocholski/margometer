@@ -34,7 +34,12 @@ import {
     type DetailsChoice,
     DRILL_NONE,
 } from "#/src/ui/panel-details.ts";
-import { NO_WINDOW_SIZES, STORAGE_CHOICE, TYPE_STEP_DEFAULT } from "#/src/ui/panel-choice.ts";
+import {
+    DETAILS_TYPE_STEP_DEFAULT,
+    NO_WINDOW_SIZES,
+    STORAGE_CHOICE,
+    TYPE_STEP_DEFAULT,
+} from "#/src/ui/panel-choice.ts";
 import type { ShownScreen, WaitingContent } from "#/src/ui/panel-element.ts";
 import {
     createScreenState,
@@ -110,7 +115,13 @@ function composeFrameWorld(fight: KeptFight, reading: KeptFightState | null) {
     // The ledger keeps the first failure of a kind, so every one added is kept here as well.
     const added: Defect[] = [];
     const parts: FrameParts = {
-        screen: createScreenState(false, false, TYPE_STEP_DEFAULT, null, NO_WINDOW_SIZES),
+        screen: createScreenState(
+            false,
+            false,
+            TYPE_STEP_DEFAULT,
+            DETAILS_TYPE_STEP_DEFAULT,
+            NO_WINDOW_SIZES,
+        ),
         keeper: {
             getFights: () => [fight],
             getChoice: () => STORAGE_CHOICE.local,

@@ -17,6 +17,7 @@ import {
 import { KIND_ELEMENTS_SEPARATOR, tallyFightStatistics } from "#/src/core/fight-statistics.ts";
 import { isOneOf } from "#/libs/vocabulary.ts";
 import {
+    DETAILS_TYPE_STEP_DEFAULT,
     PANEL_WINDOW,
     STORAGE_CHOICE,
     TYPE_STEP,
@@ -1385,7 +1386,7 @@ Deno.test("a page that throws as a size of type is read costs the helper, and on
     const sheet = getElementsWithin(host).find((drawn) => drawn.tag === "style");
     assertStrictEquals(
         sheet?.textContent,
-        composeStyleSheet(TYPE_STEP.large, TYPE_STEP_DEFAULT),
+        composeStyleSheet(TYPE_STEP.large, DETAILS_TYPE_STEP_DEFAULT),
         "in the type the reader asked for",
     );
 });
@@ -2229,21 +2230,21 @@ Deno.test("a details window that does not read offers no options, and takes its 
     const panel = initTestView(composeFakeDocument());
     const host = panel.element as FakeElement;
     const absence = { title: DETAILS_WORDS.title, note: DETAILS_NOTES.unread };
-    panel.renderDetails(absence, { step: TYPE_STEP_DEFAULT, isOwn: false });
+    panel.renderDetails(absence, DETAILS_TYPE_STEP_DEFAULT);
     const marks = () => getElementsWithin(host).flatMap((drawn) => [...drawn.attributes.keys()]);
     assert(marks().includes(PANEL_MARK.detailsClose), "the window closes on its control");
     assert(!marks().includes(PANEL_MARK.detailsOptions), "and offers no options");
     const sheet = () => getElementsWithin(host).find((drawn) => drawn.tag === "style");
     const note = () => getElementsWithin(host).find((drawn) => drawn.className === CLASS.empty);
     const drawnNote = note();
-    panel.renderDetails(absence, { step: TYPE_STEP.large, isOwn: true });
+    panel.renderDetails(absence, TYPE_STEP.small);
     assertStrictEquals(
         sheet()?.textContent,
-        composeStyleSheet(TYPE_STEP_DEFAULT, TYPE_STEP.large),
+        composeStyleSheet(TYPE_STEP_DEFAULT, TYPE_STEP.small),
         "the same window at another step is written in it",
     );
     assertNotStrictEquals(note(), drawnNote, "and drawn again in it");
-    panel.renderDetails(absence, { step: TYPE_STEP.large, isOwn: true });
+    panel.renderDetails(absence, TYPE_STEP.small);
     assertStrictEquals(note()?.replacedBy ?? null, null, "and the same step again draws nothing");
 });
 

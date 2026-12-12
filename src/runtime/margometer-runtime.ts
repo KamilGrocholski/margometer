@@ -64,6 +64,7 @@ import {
 import { initShelfKeeper, type ShelfKeeper } from "./shelf-keeper.ts";
 import { KEPT_MAXIMUM, type KeptFight } from "./shelf.ts";
 import {
+    DETAILS_TYPE_STEP_DEFAULT,
     PANEL_WINDOW,
     type PanelWindow,
     type StorageChoice,
@@ -226,7 +227,7 @@ export function initRuntime(ports: RuntimePorts, options: RuntimeOptions): Runti
         readFoldSetting(ports, defects, PANEL_WINDOW.meter),
         readFoldSetting(ports, defects, PANEL_WINDOW.helper),
         recoverSetting(defects, readTypeStep(ports.settings), TYPE_STEP_DEFAULT),
-        recoverSetting(defects, readDetailsTypeStep(ports.settings), null),
+        recoverSetting(defects, readDetailsTypeStep(ports.settings), DETAILS_TYPE_STEP_DEFAULT),
         {
             meter: readSizeSetting(ports, defects, PANEL_WINDOW.meter),
             helper: readSizeSetting(ports, defects, PANEL_WINDOW.helper),
@@ -271,7 +272,7 @@ export function initRuntime(ports: RuntimePorts, options: RuntimeOptions): Runti
         const view = initPanelView(ports.document, {
             addOnVersion: options.addOnVersion,
             typeStep: screen.typeStep,
-            detailsTypeStep: screen.detailsTypeStep ?? screen.typeStep,
+            detailsTypeStep: screen.detailsTypeStep,
             onIntent: (intent) => onRuntimeIntent(state, intent),
             // Count the failure the view met. One met outside a frame — a gesture dropped, a card
             // that would not draw under a pointer — asks for the frame that says it, or a reader
@@ -582,10 +583,8 @@ function onRuntimeIntent(state: RuntimeState, intent: PanelIntent): void {
         }
         case PANEL_INTENT.detailsTypeStep: {
             const hasMoved = executeScreenIntent(state.screen, intent);
-            const step = state.screen.detailsTypeStep;
             if (hasMoved) {
-                assert(step !== null, "a step chosen in the window is the window's own");
-                void writeDetailsTypeStep(state.ports.settings, step);
+                void writeDetailsTypeStep(state.ports.settings, state.screen.detailsTypeStep);
             }
             shouldDraw = hasMoved;
             break;

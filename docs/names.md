@@ -3554,7 +3554,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `DetailsTableRow` — `src/ui/panel-details.ts`
 - `DetailsTile` — `src/ui/panel-details.ts`
 - `DetailsTip` — `src/ui/panel-element.ts`
-- `DetailsTypeStep` — `src/ui/panel-details.ts`
 - `DrillStep` — `src/ui/panel-details.ts`
 - `ElementCut` — `src/ui/panel-content.ts`
 - `ElementRow` — `src/ui/panel-content.ts`
@@ -4446,6 +4445,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `DETAILS_TAB` — `src/ui/panel-details.ts`
 - `DETAILS_TABS` — `src/ui/panel-details.ts`
 - `DETAILS_TONE_PREFIX` — `src/ui/panel-look.ts`
+- `DETAILS_TYPE_STEP_DEFAULT` — `src/ui/panel-choice.ts`
 - `DETAILS_WORDS` — `src/ui/panel-words.ts`
 - `DIRECTION_WORDS` — `src/ui/panel-words.ts`
 - `DOES_RANKING_ROW_OPEN` — `src/ui/panel-element.ts`
@@ -5389,7 +5389,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `FLOOR_HEADING` — `tests/repository/browser-support.test.ts`
 - `FOCUSED` — `tests/e2e/panel-details.spec.ts`
 - `FOLD_MARK` — `tests/e2e/panel-fold.spec.ts`, `tests/e2e/panel-helper.spec.ts`
-- `FOLLOWED_STEP` — `tests/ui/details-focus.test.ts`
 - `FOUR_KINDS` — `tests/ui/panel-content.test.ts`, `tests/ui/panel-element.test.ts`
 - `FRAMES_FLUSHED_MAXIMUM` — `tests/e2e/margonem-page.ts`
 - `FRAMES_MAXIMUM` — `tests/fake-window.ts`
@@ -6790,7 +6789,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `turn` — `src/runtime/panel-frame.ts`
 - `turnDetails` — `src/runtime/panel-frame.ts`
 - `turns` — `src/runtime/panel-frame.ts`
-- `typeStep` — `src/runtime/panel-frame.ts`
 - `unnamed` — `src/runtime/panel-frame.ts`
 - `unnamedCut` — `src/runtime/panel-frame.ts`
 - `unnamedPair` — `src/runtime/panel-frame.ts`
@@ -8812,7 +8810,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fold` — in 4 files: `tests/`
 - `folded` — in 4 files: `tests/`
 - `folding` — `tests/runtime/margometer-runtime.test.ts`, `tests/ui/panel-gesture.test.ts`
-- `followed` — `tests/runtime/margometer-runtime.test.ts`, `tests/runtime/screen-intent.test.ts`
 - `following` — `tests/core/granted-blow-rule.test.ts`, `tests/repository/browser-support.test.ts`
 - `followingLine` — `tests/repository/protocol-keys.test.ts`
 - `followingText` — `tests/repository/changelog.test.ts`
@@ -9094,8 +9091,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `landed` — `tests/core/carried-figure.test.ts`, `tests/e2e/panel-drag.spec.ts`,
   `tests/e2e/panel-tooltip.spec.ts`
 - `lane` — `tests/core/fight-turns.test.ts`
-- `large` — `tests/runtime/margometer-runtime.test.ts`, `tests/runtime/screen-intent.test.ts`,
-  `tests/ui/panel-element.test.ts`
+- `large` — `tests/ui/panel-element.test.ts`
 - `largest` — in 4 files: `tests/`
 - `lastIndex` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`
 - `lastLine` — `tests/e2e/panel-options.spec.ts`
@@ -9293,7 +9289,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `notANumber` — `tests/runtime/settings.test.ts`
 - `notListed` — `tests/runtime/shelf.test.ts`
 - `notMethod` — `tests/ports/margonem-engine-battle.test.ts`
-- `note` — in 4 files: `tests/`
+- `note` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-element.test.ts`,
+  `tests/ui/panel-words.test.ts`
 - `noteBox` — `tests/e2e/panel-details.spec.ts`
 - `noted` — `tests/ui/card-window.test.ts`
 - `notes` — in 5 files: `tests/`
@@ -12631,7 +12628,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isOpening` — `src/runtime/live-fight.ts`
 - `isOver` — `src/runtime/fight-file.ts`, `src/runtime/fight-handover.ts`,
   `src/runtime/panel-frame.ts`
-- `isOwn` — `src/runtime/panel-frame.ts`
 - `isPinnable` — `src/runtime/panel-frame.ts`
 - `isPinned` — in 4 files: `src/runtime/`
 - `isSplit` — `src/runtime/margometer-runtime.ts`
@@ -12743,7 +12739,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `statusBits` — `src/runtime/carried-tooltip.ts`
 - `statusNames` — `src/runtime/panel-frame.ts`
 - `statuses` — `src/runtime/carried-tooltip.ts`
-- `step` — `src/runtime/panel-frame.ts`
 - `storage` — `src/runtime/panel-frame.ts`, `src/runtime/settings.ts`
 - `store` — `src/runtime/shelf-keeper.ts`
 - `subject` — `src/runtime/fight-handover.ts`
@@ -13321,7 +13316,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isOnOptions` — `src/ui/panel-details.ts`, `src/ui/panel-screen.ts`
 - `isOnShelf` — `src/ui/panel-element.ts`, `src/ui/panel-screen.ts`
 - `isOver` — `src/ui/panel-helper.ts`
-- `isOwn` — `src/ui/panel-details.ts`
 - `isPinnable` — `src/ui/panel-content.ts`
 - `isPinned` — `src/ui/panel-content.ts`
 - `isRowNarrower` — `src/ui/panel-element.ts`
@@ -13830,7 +13824,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `turnsWithLost` — `src/ui/panel-words.ts`
 - `typeSize` — `src/ui/panel-words.ts`
 - `typeStep` — in 4 files: `src/ui/`
-- `typeStepFollowed` — `src/ui/panel-words.ts`
 - `unannounced` — `src/ui/panel-words.ts`
 - `undivided` — `src/ui/panel-words.ts`
 - `undrawn` — `src/ui/panel-element.ts`, `src/ui/panel-look.ts`, `src/ui/view-failure.ts`
@@ -15077,7 +15070,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/ui/shelf-bound.test.ts`
 - `isOpening` — `tests/ports/fight-capture.test.ts`
 - `isOver` — in 6 files: `tests/`
-- `isOwn` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-element.test.ts`
 - `isPastCeiling` — `tests/ports/fight-capture.test.ts`
 - `isPinnable` — `tests/runtime/panel-frame.test.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/shelf-bound.test.ts`
@@ -15545,7 +15537,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `stdin` — `tests/repository/name-register.test.ts`
 - `stdio` — `tests/e2e/build-once.ts`
 - `stdout` — in 5 files: `tests/`
-- `step` — in 6 files: `tests/`
+- `step` — in 4 files: `tests/`
 - `steps` — in 8 files: `tests/`
 - `storage` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-words.test.ts`
 - `store` — `tests/tools/preview-page.test.ts`, `tests/tools/preview-state.test.ts`
@@ -15860,9 +15852,9 @@ Each `as const` object of a module, by its keys.
 - `DETAILS_MARK` — `src/ui/panel-details.ts`: `open`, `close`, `tab`, `side`, `turn`, `person`,
   `inspect`, `figure`, `shape`, `follow`, `tip`, `drill`, `back`, `split`, `scope`, `options`,
   `typeStep`
-- `DETAILS_NOTES` — `src/ui/panel-words.ts`: `unread`, `notOver`, `typeStepFollowed`, `pickHint`,
-  `turnQuiet`, `noFirings`, `auras`, `computedTrack`, `statedTrack`, `byLevel`, `earlyUse`,
-  `noGaps`, `noCooldowns`, `perOwnTurn`
+- `DETAILS_NOTES` — `src/ui/panel-words.ts`: `unread`, `notOver`, `pickHint`, `turnQuiet`,
+  `noFirings`, `auras`, `computedTrack`, `statedTrack`, `byLevel`, `earlyUse`, `noGaps`,
+  `noCooldowns`, `perOwnTurn`
 - `DETAILS_TAB` — `src/ui/panel-details.ts`: `ranking`, `course`, `overview`, `skills`, `effects`,
   `bonuses`, `turns`, `person`
 - `DETAILS_WORDS` — `src/ui/panel-words.ts`: `title`, `open`, `openHint`, `barOpen`, `barAhead`,
@@ -18258,6 +18250,7 @@ suite's material.
 - `docs/adr/0071-an-eighth-tab-counts-what-a-key-states-with-both-its-ends.md`
 - `docs/adr/0072-every-sign-the-details-window-draws-is-keyed-once-above-what-it-keys.md`
 - `docs/adr/0073-the-details-window-draws-at-a-size-of-type-of-its-own-chosen-in-its-own-bar.md`
+- `docs/adr/0074-the-details-window-reads-large-until-its-reader-chooses-a-size-in-it.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`

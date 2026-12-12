@@ -766,9 +766,7 @@ export interface DefectCount {
  */
 export function readStorageChoice(store: KeyValueStore): StorageChoice | SettingFailure;
 export function readTypeStep(store: KeyValueStore): TypeStep | SettingFailure;
-export function readDetailsTypeStep(
-    store: KeyValueStore,
-): TypeStep | null | SettingFailure; // null: it follows the panel's step (ADR 0073)
+export function readDetailsTypeStep(store: KeyValueStore): TypeStep | SettingFailure; // ADR 0074
 export function readWindowCollapsed(
     store: KeyValueStore,
     window: PanelWindow,
@@ -953,7 +951,7 @@ export interface PanelView {
     /** The details window of a kept fight, or none drawn (ADR 0058), at its step (ADR 0073). */
     renderDetails(
         details: DetailsContent | DetailsAbsence | null,
-        typeStep: DetailsTypeStep, // { step, isOwn }: its own, or the panel's while it has none
+        typeStep: TypeStep, // the window's own, apart from the panel's (ADR 0074)
     ): RenderReport;
 }
 /** A region that could not draw stands undrawn in place. */

@@ -43,8 +43,8 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
   ogłuszenia, zamrożenia, rany i utracone tury — kto komu, ze strony na stronę i na sobie — a
   kliknięty wiersz pokazuje każde z nich z turą, w której się stało.
 - **Nowość** — Okno szczegółów ma własne opcje pod zębatką na swoim pasku, a w nich własny rozmiar
-  czcionki, więc panel może zostać mały, a okno być duże; dopóki go nie wybierzesz, okno ma rozmiar
-  panelu.
+  czcionki, więc panel może zostać mały, a okno być duże; dopóki go nie wybierzesz, okno ma dużą
+  czcionkę.
 - **Zmiana** — W oknie szczegółów wybrana zakładka jest podkreślona, statusy i utracone tury mają
   kolor postaci zamiast niebieskiego i fioletowego, a za długie nazwy umiejętności kończą się
   wielokropkiem.
