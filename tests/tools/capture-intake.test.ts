@@ -13,6 +13,7 @@ import {
 } from "@std/assert";
 import { CALLS_MAXIMUM } from "#/src/ports/fight-capture.ts";
 import {
+    CaptureIntakeError,
     composeIntake,
     composeIntakeName,
     composePseudonymisedRecording,
@@ -28,7 +29,6 @@ import {
     TEXT_CHARACTERS_MAXIMUM,
     VALUES_MAXIMUM,
 } from "#/tools/capture-intake.ts";
-import { CaptureIntakeError } from "#/tools/margometer-tool-error.ts";
 import { lookupRecordedFight } from "#/tests/recorded-fights.ts";
 import { RECORDINGS_MAXIMUM } from "#/tools/recorded-material.ts";
 

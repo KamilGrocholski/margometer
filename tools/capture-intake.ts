@@ -6,8 +6,6 @@
  * ⚠️ **Neither redaction is complete.** Names are known only where a combatant id carries them,
  * so a nickname belonging to nobody in the roster walks through untouched: the run ends by
  * naming the reading that is a person's.
- *
- *     deno task capture:intake <recording.json> --name <slug>
  */
 
 import { assert, assertStrictEquals } from "@std/assert";
@@ -25,9 +23,24 @@ import {
     type RecordedFight,
 } from "#/tests/recorded-fights.ts";
 import { RECORDINGS_DIRECTORY } from "#/tests/recording-sources.ts";
-import { isFabricatedEnvelope } from "./fabricated-fight.ts";
-import { CaptureIntakeError } from "./margometer-tool-error.ts";
+import { isFabricatedEnvelope } from "./fight-fabricate.ts";
+import { MargoMeterToolError } from "./margometer-tool-error.ts";
 import { INTAKE_KEYS, RECORDING_SUFFIX, RECORDINGS_MAXIMUM } from "./recorded-material.ts";
+import {
+    type CommandLine,
+    CommandLineError,
+    FLAG_VALUE,
+    getCommandFlagValue,
+    readCommandLine,
+    refuseCommandLine,
+} from "./command-line.ts";
+
+/** A recording intake will not admit, or cannot redact with certainty. */
+export class CaptureIntakeError extends MargoMeterToolError {
+    constructor(reason: string, options?: ErrorOptions) {
+        super("CaptureIntake", reason, options);
+    }
+}
 
 export interface Pseudonymisation {
     recording: unknown;
@@ -133,6 +146,32 @@ const REMOVED_DESCRIPTIONS: readonly string[] = [
 const FIELDS_PER_SKILL = 10;
 const DESCRIPTION_FIELD = 5;
 
+const INTAKE_FLAG = { name: "name" } as const;
+export const COMMAND_LINE = {
+    task: "capture:intake",
+    summary:
+        "A recording the add-on wrote, redacted and written into captures/ for a person to read and commit.",
+    commands: [],
+    flags: [
+        {
+            name: INTAKE_FLAG.name,
+            value: FLAG_VALUE.one,
+            valueName: "slug",
+            choices: null,
+            summary: "what the fight is filed as, in kebab-case: who against whom",
+        },
+    ],
+    operands: {
+        name: "recording.json",
+        summary: "the file the add-on saved",
+        minimum: 1,
+        maximum: 1,
+        choices: null,
+        isPath: true,
+    },
+    examples: ["deno task capture:intake ~/Downloads/<recording>.json --name hunter-vs-boar"],
+} as const satisfies CommandLine;
+
 /** Read, checked, redacted and written; what was substituted goes to the screen and nowhere else. */
 function writeIntake(source: string, slug: string): void {
     assert(source.length > 0, "a recording is read from somewhere");
@@ -177,7 +216,7 @@ function writeIntake(source: string, slug: string): void {
     console.log("");
     console.log("Still yours, and no test closes it: read `txt=`, `shout=` and `loser=` in the");
     console.log("messages with your eyes. A nickname tied to no combatant id walks through.");
-    console.log("Then run `deno task fight:decoding` over it, and commit it.");
+    console.log("Then run `deno task fight:decoding-status` over it, and commit it.");
 }
 
 /**
@@ -758,11 +797,15 @@ export function isSlugText(text: string): boolean {
 }
 
 if (import.meta.main) {
-    const [source, flag, slug] = Deno.args;
-    const usage = "usage: deno task capture:intake <recording.json> --name <slug>";
-    if (source === undefined) throw new CaptureIntakeError(usage);
-    if (flag !== "--name") throw new CaptureIntakeError(usage);
-    if (slug === undefined) throw new CaptureIntakeError(usage);
-    if (source.length === 0) throw new CaptureIntakeError("a recording is named by its path");
+    const asked = readCommandLine(COMMAND_LINE);
+    const slug = getCommandFlagValue(asked, INTAKE_FLAG.name);
+    if (slug === null) {
+        refuseCommandLine(
+            COMMAND_LINE,
+            new CommandLineError("--name is what the fight is filed as"),
+        );
+    }
+    const source = asked.operands[0];
+    assert(source !== undefined, "an intake is asked of one recording");
     writeIntake(source, slug);
 }

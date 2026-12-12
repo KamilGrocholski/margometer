@@ -9,18 +9,18 @@ by the server where the player lets the clock run out (article 372 §2.1 and §2
 So a count of what each combatant did on their turn is a count of their turns, and **develop ADR
 0048** carries why it is stated so.
 
-**Read off the recordings, not written from memory.** `tests/tools/turn-count.test.ts` composes
-every verdict below through `tools/turn-count.ts` and refuses a row naming a recording that is not
-there, a recording no row names, or a verdict the tree does not produce. A line here that stops
-being true fails the gate.
+**Read off the recordings, not written from memory.** `tests/tools/fight-turns-taken.test.ts`
+composes every verdict below through `tools/fight-turns-taken.ts` and refuses a row naming a
+recording that is not there, a recording no row names, or a verdict the tree does not produce. A
+line here that stops being true fails the gate.
 
 **No counts.** How many turns a recording holds changes with the next one, so it is measured rather
 than written down (**V5**):
 
 ```bash
-deno task fight:turns                        # the register below
-deno task fight:turns --cases                # the counts behind each verdict
-deno task fight:turns captures/<file>.json   # one recording, boundary by boundary
+deno task fight:turns-taken                        # the register below
+deno task fight:turns-taken --cases                # the counts behind each verdict
+deno task fight:turns-taken captures/<file>.json   # one recording, boundary by boundary
 ```
 
 ## What opens a turn
@@ -100,7 +100,7 @@ graded against silence. The register counts those boundaries and refuses to grad
 
 A verdict outside that list is refused rather than read as silence. A count comes to one of three —
 `exact`, `over`, `under` — and a placing to one of two — `exact`, `elsewhere`.
-`deno task fight:turns --cases` states both, beside the boundaries it refused to grade at all.
+`deno task fight:turns-taken --cases` states both, beside the boundaries it refused to grade at all.
 
 ## The register
 
@@ -160,8 +160,8 @@ turn is the minority case.
 
 **Where the game numbers several, the count agrees on all but three boundaries in the corpus.** 1332
 of the 1335 graded agree, 2026-10-04. The three that do not are a short list rather than a tendency:
-each is short by a single turn, and `deno task fight:turns captures/<file>.json` names each by its
-two ordinals. A recording carrying one is `sometimes`, which is what the verdict is for.
+each is short by a single turn, and `deno task fight:turns-taken captures/<file>.json` names each by
+its two ordinals. A recording carrying one is `sometimes`, which is what the verdict is for.
 
 ⚠️ **A suppression failing open counts one turn over the game's numbering.** A preparation stated
 after the damage its own combatant's blow reported by name is part of that turn, and counting that
@@ -179,14 +179,15 @@ against.
 fight delivers its log in one payload and states its numbering once, so there is no second statement
 for a count to stand against. Every `auto` recording sits there, and so does every recording with
 one player on the reader's side but `2026-09-19-luvia-tropiciel-vs-mag`, which the game numbers
-`always` (`deno task fight:turns`, 2026-10-09); no grading change reaches them. The count is still
-drawn on those fights, because it comes from what the combatants did and not from the numbering, and
-nothing divides by it (`CONTEXT.md`, **Turn**).
+`always` (`deno task fight:turns-taken`, 2026-10-09); no grading change reaches them. The count is
+still drawn on those fights, because it comes from what the combatants did and not from the
+numbering, and nothing divides by it (`CONTEXT.md`, **Turn**).
 
 **No combatant enters a fight by stepping or preparing alone**, 2026-09-02: counting the two
-declarations adds turns to rows that exist and creates none, so the fights `tools/fight-figures.ts`
-prints hold exactly the rows they held before. Taking away the turns **develop ADR 0057** stopped
-opening deleted none either, 2026-09-07 — the same tool prints the same rows on both sides of it.
+declarations adds turns to rows that exist and creates none, so the fights
+`tools/fight-figures-per-combatant.ts` prints hold exactly the rows they held before. Taking away
+the turns **develop ADR 0057** stopped opening deleted none either, 2026-09-07 — the same tool
+prints the same rows on both sides of it.
 
 ## Taken, and lost
 
@@ -216,7 +217,7 @@ what they still answer is the other direction: over `captures/` on 2026-09-25, *
 recordings state a stun and every one of them reads a lost turn as well, the closest being four lost
 against five stuns. A recording stating a stun and reading nothing would be this reading having
 stopped working — the one failure the shape fails **silently** at — so
-`tests/tools/turn-count.test.ts` refuses that pair and a red there is a question about the
+`tests/tools/fight-turns-taken.test.ts` refuses that pair and a red there is a question about the
 recording, never a licence to bend either figure. It licenses no figure either way: that reading
 counted 140 stuns against 410 lost turns, and six recordings read lost turns with no stun at all.
 

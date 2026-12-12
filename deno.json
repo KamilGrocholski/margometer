@@ -11,88 +11,254 @@
         // construct past the browser floor type-checks here and ships; `project/browser-lib.json`
         // is the reading without it. It keeps a lock of its own and runs `--frozen`: sharing
         // this one, it rewrote it down to the one package it imports (seen 2026-09-25).
-        "check": "deno fmt --check && deno lint && deno check && deno check --frozen --config project/browser-lib.json src/userscript-boot.ts && deno test -A && deno task build",
-        // A release passes its version; a build without one takes what this file declares, marked
-        // `-dev`. `dist/` is what a release attaches, and git does not carry it.
-        "build": "deno run -A tools/build-userscript.ts",
-        // What a recording adds up to, per combatant, in the text `develop`'s task of this name
-        // prints: with no path, every recording under `captures/`, and with one, that file on disk.
-        "fight:figures": "deno run -A tools/fight-figures.ts",
-        // What the decoder could not read, in `develop`'s text: the question that decides
-        // whether an intake is worth starting, so a path is a file on disk.
-        "fight:decoding": "deno run -A tools/decoding-status.ts",
-        // What one payload costs in the game's stack and a frame's tally at a fight's end (S3).
-        "fight:cost": "deno run -A tools/payload-cost.ts",
-        // `docs/design.md` §12's proof: both texts against `develop`'s own, run from its own tree
-        // under `.cache/`. Outside the gate because it runs another branch's program; a
-        // difference exits 1 and is a finding in one of the two, never an expectation to move.
-        "fight:develop": "deno run -A tools/develop-reports.ts",
-        // What stands on a side and whom a shout holds, how long a status stands on the mask, and
-        // whom the held strike: the three registers of `docs/auras-standing.md`, re-earned.
-        "fight:auras": "deno run -A tools/aura-standing.ts",
-        "fight:life": "deno run -A tools/aura-lifetime.ts",
-        "fight:shout": "deno run -A tools/shout-holding.ts",
-        // How many turns each combatant took, graded against the game's own numbering of them,
-        // and which message a disagreement stands on: `docs/turns-taken.md` and
-        // `docs/reading-a-turn.md` carry what each reports.
-        "fight:turns": "deno run -A tools/turn-count.ts",
-        "fight:openers": "deno run -A tools/turn-reading.ts",
-        // A fight nobody fought, written where git does not look. No recording holds ten on
-        // both sides (`docs/captured-fights.md`), so this is the only ten-a-side the panel can be
-        // looked at on. Never material, and `tools/fabricated-fight.ts` says why.
-        "fight:fabricate": "deno run -A tools/fabricated-fight.ts",
-        // The panel in a browser over any recording, stepped by hand, rebuilt and reloaded when a
-        // file the bundle reads changes. The page is the one the browser suite drives.
-        "preview": "deno run -A tools/preview-server.ts",
-        // The same server, plus every fight under `fabricated/`: the shapes no recording carries.
-        // That directory is git's to ignore, so this refuses loudly where there is none.
-        "preview:fabricated": "deno run -A tools/preview-server.ts --fabricated",
-        // One picture per state the READMEs show, into `screenshots/`, in the Chrome the browser
-        // suite drives. It refuses a tree where what the bundle is built from is not in a commit
-        // (`DESIGN.md`); a release takes the set with `--release` (`docs/releasing.md`).
-        "panel:shots": "deno run -A tools/panel-shots.ts",
-        // `docs/drill-levels.md` carries the verdicts; `--cases` states the counts behind them.
-        "panel:drill": "deno run -A tools/drill-report.ts",
-        // How tall the card a ranking row opens stands, in lines, over the recordings.
-        "panel:cards": "deno run -A tools/card-height.ts",
-        // The panel with a region that will not draw, built from a copy of the tree: served beside
-        // the preview, or photographed one picture per region under `dist/giving-way/`, never
-        // into `screenshots/`.
-        "preview:giveway": "deno run -A tools/panel-giving-way.ts",
-        "panel:giveway": "deno run -A tools/panel-giving-way.ts --shots",
-        // The same page as one file somebody without this repository can open, under
-        // `dist/preview/`, which `.github/workflows/pages.yml` publishes with `--release`.
-        "preview:site": "deno run -A tools/preview-site.ts",
-        // Every reading of the game this repository stands on, asked whether it is still the
-        // game's, and made current again. What a work round starts with (W10), because the gate
-        // reaches no network and so cannot tell that one went behind: `frozen/AGENTS.md`.
-        "margonem:readings": "deno run -A tools/margonem-readings.ts",
-        // The client fetched and dated, so a claim about it names the build it was read on.
-        "margonem:client": "deno run -A tools/margonem-client-source.ts",
-        // Every key the client branches on, and the bits a status mask is read by.
-        "margonem:keys": "deno run -A tools/protocol-key-table.ts",
-        "margonem:statuses": "deno run -A tools/status-bit-table.ts",
-        // Every skill the game publishes, and the turns each effect runs for.
-        "margonem:skills": "deno run -A tools/skill-table.ts",
-        // The published help, cached and searched, and the counts `docs/protocol-keys.md`'s claims
-        // and the panel's words are held to. A freeze counts what the register cites.
-        "margonem:help": "deno run -A tools/help-article.ts",
-        // What every key states about itself over `captures/`, beside the `_Shape:_` line
-        // `docs/protocol-keys.md` writes for it: where a count in the register comes from.
-        "margonem:shape": "deno run -A tools/protocol-key-shape.ts",
-        // How a recording the add-on wrote becomes material: redacted, and written into
-        // `captures/` for a person to read and commit.
-        "capture:intake": "deno run -A tools/capture-intake.ts",
-        // The version this tree declares, and the section `CHANGELOG.md` carries for it, as the
-        // body of its release. A workflow runs it, and so can a hand before a tag.
-        "release:notes": "deno run -A tools/changelog.ts",
-        // `docs/names.md` written again off the tree. Its guard composes the register, and the
-        // parser it reads with answers only under `deno test`, so the writer is that guard run
-        // with `--write` (Deno 2.9.7, 2026-10-02).
-        "names": "deno test -A tests/repository/name-register.test.ts -- --write",
-        // The built file in the Chrome this machine has, on Node: outside the gate on purpose
-        // (`develop ADR 0047`), and what W9 asks of a change under `src/` before it is done.
-        "e2e": "npx playwright test"
+        "check": {
+            "description": "The gate: formatting, lint, types, the browser floor, every test and the build.",
+            "command": "deno fmt --check && deno lint && deno check && deno check --frozen --config project/browser-lib.json src/userscript-boot.ts && deno test -A && deno task build:userscript"
+        },
+        // `dist/` is what a release attaches, and git does not carry it.
+        "build:userscript": {
+            "description": "The file a reader installs, built into dist/ at a version, with its metadata block.",
+            "command": "deno run -A tools/build-userscript.ts"
+        },
+        // Outside the gate on purpose (`develop ADR 0047`), and what W9 asks of a change under
+        // `src/` before it is done.
+        "test:end-to-end": {
+            "description": "The built userscript in the Chrome this machine has, driven by Playwright on Node.",
+            "command": "npx playwright test"
+        },
+        // Its guard composes the register, and the parser it reads with answers only under
+        // `deno test`, so the writer is that guard run with `--write` (Deno 2.9.7, 2026-10-02).
+        "docs:write-name-register": {
+            "description": "docs/names.md written again off the tree.",
+            "command": "deno test -A tests/repository/name-register.test.ts -- --write"
+        },
+        "fight:figures-per-combatant": {
+            "description": "What each combatant's figures add up to over a recording, as a table in the text develop prints.",
+            "command": "deno run -A tools/fight-figures-per-combatant.ts"
+        },
+        "fight:decoding-status": {
+            "description": "How much of the protocol the decoder reads over the recordings, and what it could not read.",
+            "command": "deno run -A tools/fight-decoding-status.ts"
+        },
+        "fight:payload-cost": {
+            "description": "What one payload costs in the game's stack, and a frame's tally at a fight's end, timed over the recordings.",
+            "command": "deno run -A tools/fight-payload-cost.ts"
+        },
+        // Outside the gate because it runs another branch's program; a difference is a finding
+        // in one of the two, never an expectation to move (`docs/design.md` §12).
+        "fight:compare-with-develop": {
+            "description": "Both reports, figures and decoding, against the ones develop prints from its own tree; a difference exits 1.",
+            "command": "deno run -A tools/fight-compare-with-develop.ts"
+        },
+        "fight:auras-standing": {
+            "description": "What one skill put on a whole side, whom it stood on and for how long, against the published table.",
+            "command": "deno run -A tools/fight-auras-standing.ts"
+        },
+        "fight:status-lifetime": {
+            "description": "How long a status really stands on a combatant, and whether those lit at one moment go out together.",
+            "command": "deno run -A tools/fight-status-lifetime.ts"
+        },
+        "fight:shout-holding": {
+            "description": "Whom a provoked character actually strikes, turn by turn, once a shout has named them.",
+            "command": "deno run -A tools/fight-shout-holding.ts"
+        },
+        "fight:turns-taken": {
+            "description": "How many turns each combatant took, graded against the game's own numbering of them.",
+            "command": "deno run -A tools/fight-turns-taken.ts"
+        },
+        "fight:turn-reading": {
+            "description": "How a message becomes a turn, message by message, and which message a disagreement with the game stands on.",
+            "command": "deno run -A tools/fight-turn-reading.ts"
+        },
+        "fight:protocol-key-shapes": {
+            "description": "What every protocol key states about itself over the recordings, beside the Shape line docs/protocol-keys.md writes for it.",
+            "command": "deno run -A tools/fight-protocol-key-shapes.ts"
+        },
+        // No recording holds ten on both sides (`docs/captured-fights.md`), so this is the only
+        // ten-a-side the panel can be looked at on.
+        "fight:fabricate": {
+            "description": "A fight nobody fought, written under fabricated/ for the preview: never material.",
+            "command": "deno run -A tools/fight-fabricate.ts"
+        },
+        // The page is the one the browser suite drives.
+        "preview:serve": {
+            "description": "The panel in a browser over any recording, stepped by hand, rebuilt and reloaded when a file the bundle reads changes.",
+            "command": "deno run -A tools/preview-serve.ts"
+        },
+        // `fabricated/` is git's to ignore, so this refuses loudly where there is none.
+        "preview:serve-fabricated": {
+            "description": "The same server, plus every fight under fabricated/: the shapes no recording carries.",
+            "command": "deno run -A tools/preview-serve.ts --fabricated"
+        },
+        // `.github/workflows/pages.yml` publishes what this writes, with `--release`.
+        "preview:build-site": {
+            "description": "The preview as one page somebody without this repository can open, written under dist/preview/ for GitHub Pages.",
+            "command": "deno run -A tools/preview-build-site.ts"
+        },
+        // It refuses a tree where what the bundle is built from is not in a commit (`DESIGN.md`);
+        // a release takes the set with `--release` (`docs/releasing.md`).
+        "panel:screenshots": {
+            "description": "One picture per state the READMEs show, taken in Chrome into screenshots/, from a tree whose bundle sources are committed.",
+            "command": "deno run -A tools/panel-screenshots.ts"
+        },
+        "panel:drill-levels": {
+            "description": "Which rows of the panel open onto another level, screen by screen, over the recordings.",
+            "command": "deno run -A tools/panel-drill-levels.ts"
+        },
+        "panel:card-height": {
+            "description": "How tall, in lines, the card a ranking row opens stands over the recordings.",
+            "command": "deno run -A tools/panel-card-height.ts"
+        },
+        // Pictures go under `dist/giving-way/`, never into `screenshots/`.
+        "panel:giving-way-preview": {
+            "description": "The panel with a region that will not draw, built from a copy of the tree: served beside the preview, or photographed.",
+            "command": "deno run -A tools/panel-giving-way.ts"
+        },
+        "panel:giving-way-screenshots": {
+            "description": "The same panel, photographed one picture per region under dist/giving-way/.",
+            "command": "deno run -A tools/panel-giving-way.ts --shots"
+        },
+        // What a work round starts with (W10), because the gate reaches no network and so cannot
+        // tell that one went behind: `frozen/AGENTS.md`.
+        "margonem:readings": {
+            "description": "Whether every reading of the game this repository stands on is still the game's, and the routine that makes them current.",
+            "command": "deno run -A tools/margonem-readings.ts"
+        },
+        "margonem:client-source": {
+            "description": "The game client's own JavaScript, fetched into .cache/ and dated, so a claim about it names the build it was read on.",
+            "command": "deno run -A tools/margonem-client-source.ts"
+        },
+        "margonem:protocol-keys": {
+            "description": "Every protocol key the game client branches on, lifted from the cached production bundle, and frozen into frozen/.",
+            "command": "deno run -A tools/margonem-protocol-keys.ts"
+        },
+        "margonem:status-bits": {
+            "description": "The statuses a combatant's mask is read by, bit by bit, lifted from the cached production bundle, and frozen into frozen/.",
+            "command": "deno run -A tools/margonem-status-bits.ts"
+        },
+        "margonem:skill-table": {
+            "description": "Every skill the game publishes and the turns each effect runs for, cached and frozen into frozen/.",
+            "command": "deno run -A tools/margonem-skill-table.ts"
+        },
+        "margonem:published-help": {
+            "description": "The game's published help, cached and searched, and the phrase counts the register's claims are held to.",
+            "command": "deno run -A tools/margonem-published-help.ts"
+        },
+        "capture:intake": {
+            "description": "A recording the add-on wrote, redacted and written into captures/ for a person to read and commit.",
+            "command": "deno run -A tools/capture-intake.ts"
+        },
+        // A workflow runs it, and so can a hand before a tag.
+        "release:notes": {
+            "description": "The version this tree declares, and the section CHANGELOG.md carries for a version, as the body of its release.",
+            "command": "deno run -A tools/release-notes.ts"
+        },
+        // The names these tools had before ADR 0078, kept for the fingers that learned them; the
+        // tree spells only the new ones.
+        "build": {
+            "description": "Old name of build:userscript.",
+            "command": "deno task build:userscript"
+        },
+        "e2e": {
+            "description": "Old name of test:end-to-end.",
+            "command": "deno task test:end-to-end"
+        },
+        "names": {
+            "description": "Old name of docs:write-name-register.",
+            "command": "deno task docs:write-name-register"
+        },
+        "fight:figures": {
+            "description": "Old name of fight:figures-per-combatant.",
+            "command": "deno task fight:figures-per-combatant"
+        },
+        "fight:decoding": {
+            "description": "Old name of fight:decoding-status.",
+            "command": "deno task fight:decoding-status"
+        },
+        "fight:cost": {
+            "description": "Old name of fight:payload-cost.",
+            "command": "deno task fight:payload-cost"
+        },
+        "fight:develop": {
+            "description": "Old name of fight:compare-with-develop.",
+            "command": "deno task fight:compare-with-develop"
+        },
+        "fight:auras": {
+            "description": "Old name of fight:auras-standing.",
+            "command": "deno task fight:auras-standing"
+        },
+        "fight:life": {
+            "description": "Old name of fight:status-lifetime.",
+            "command": "deno task fight:status-lifetime"
+        },
+        "fight:shout": {
+            "description": "Old name of fight:shout-holding.",
+            "command": "deno task fight:shout-holding"
+        },
+        "fight:turns": {
+            "description": "Old name of fight:turns-taken.",
+            "command": "deno task fight:turns-taken"
+        },
+        "fight:openers": {
+            "description": "Old name of fight:turn-reading.",
+            "command": "deno task fight:turn-reading"
+        },
+        "margonem:shape": {
+            "description": "Old name of fight:protocol-key-shapes.",
+            "command": "deno task fight:protocol-key-shapes"
+        },
+        "preview": {
+            "description": "Old name of preview:serve.",
+            "command": "deno task preview:serve"
+        },
+        "preview:fabricated": {
+            "description": "Old name of preview:serve-fabricated.",
+            "command": "deno task preview:serve-fabricated"
+        },
+        "preview:site": {
+            "description": "Old name of preview:build-site.",
+            "command": "deno task preview:build-site"
+        },
+        "panel:shots": {
+            "description": "Old name of panel:screenshots.",
+            "command": "deno task panel:screenshots"
+        },
+        "panel:drill": {
+            "description": "Old name of panel:drill-levels.",
+            "command": "deno task panel:drill-levels"
+        },
+        "panel:cards": {
+            "description": "Old name of panel:card-height.",
+            "command": "deno task panel:card-height"
+        },
+        "preview:giveway": {
+            "description": "Old name of panel:giving-way-preview.",
+            "command": "deno task panel:giving-way-preview"
+        },
+        "panel:giveway": {
+            "description": "Old name of panel:giving-way-screenshots.",
+            "command": "deno task panel:giving-way-screenshots"
+        },
+        "margonem:client": {
+            "description": "Old name of margonem:client-source.",
+            "command": "deno task margonem:client-source"
+        },
+        "margonem:keys": {
+            "description": "Old name of margonem:protocol-keys.",
+            "command": "deno task margonem:protocol-keys"
+        },
+        "margonem:statuses": {
+            "description": "Old name of margonem:status-bits.",
+            "command": "deno task margonem:status-bits"
+        },
+        "margonem:skills": {
+            "description": "Old name of margonem:skill-table.",
+            "command": "deno task margonem:skill-table"
+        },
+        "margonem:help": {
+            "description": "Old name of margonem:published-help.",
+            "command": "deno task margonem:published-help"
+        }
     },
     "fmt": {
         // 100 columns, so nothing is hidden by a scrollbar.

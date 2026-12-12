@@ -48,7 +48,7 @@ const SOMEWHERE_DOWN = 100;
  * pointer: an event inside a shadow root is **retargeted** to the host for anybody listening
  * outside it. This fake once offered a listener on the host as well, handed it the pressed
  * element, and so let a panel that could never work on a page pass every test — found by
- * `deno task preview`.
+ * `deno task preview:serve`.
  *
  * A listener is handed the element itself, as a browser hands a node: the back listener asks
  * the window beside the panel whether it holds what was pressed, and a stand-in carrying

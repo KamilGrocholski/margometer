@@ -1331,7 +1331,7 @@ Deno.test("a turn the protocol named nobody for is charged to no row", () => {
 
 /**
  * Counting the two declarations adds turns to rows and creates none, measured 2026-09-02. It is
- * what says `tools/fight-figures.ts` prints the fights it printed before.
+ * what says `tools/fight-figures-per-combatant.ts` prints the fights it printed before.
  */
 Deno.test("every recording charges a turn to somebody who was already in the fight", () => {
     let turns = 0;

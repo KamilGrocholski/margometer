@@ -19,7 +19,7 @@ reads: how a sheet works, where its figures come from, what is open, and what th
   placing them on seven pages with their notes.
 - `measure.ts` and `measured.json` — the figures every sheet draws, read through the shipped chain
   (`tools/recorded-material.ts`, `src/core/turn-clock.ts`, `src/runtime/fight-state.ts`) and the
-  published skill table `tools/skill-table.ts` caches. The canvas loads the same file as an asset.
+  published skill table `tools/margonem-skill-table.ts` caches. The canvas loads the same file as an asset.
 - `links.ts` — whether a skill gives the status the table's effect keys tie it to, over every
   recording under `captures/`. It prints, and the figures below are its output of 2026-12-08.
 

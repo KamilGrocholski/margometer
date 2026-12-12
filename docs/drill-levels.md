@@ -2,25 +2,25 @@
 
 Every kind of row the panel draws, and whether pressing it opens anything.
 
-**Read off the panel, not written from memory.** `tests/tools/drill-report.test.ts` composes every
-level of every recording through `tools/drill-report.ts` and refuses a row of the table below that
-the tree does not produce, or a case the tree produces that the table does not name. A line here
-that stops being true fails the gate.
+**Read off the panel, not written from memory.** `tests/tools/panel-drill-levels.test.ts` composes
+every level of every recording through `tools/panel-drill-levels.ts` and refuses a row of the table
+below that the tree does not produce, or a case the tree produces that the table does not name. A
+line here that stops being true fails the gate.
 
 **No counts.** How many rows of each kind a recording holds changes with the next one, so it is
 measured rather than written down (**V5**):
 
 ```bash
-deno task panel:drill --cases               # the table, with the counts behind each verdict
-deno task panel:drill captures/<file>.json  # one recording, level by level
-deno task panel:drill --screen healthGiven  # one screen of it
+deno task panel:drill-levels --cases               # the table, with the counts behind each verdict
+deno task panel:drill-levels captures/<file>.json  # one recording, level by level
+deno task panel:drill-levels --screen healthGiven  # one screen of it
 ```
 
 ## The levels, three deep
 
 `DESIGN.md` owns the shape — three levels, a branch under the ranking and one under a pinned row,
 and a row that opens wherever a level stands under it (`develop ADR 0034`). This table names the
-levels that shape draws, as `tools/drill-report.ts` names them.
+levels that shape draws, as `tools/panel-drill-levels.ts` names them.
 
 | level          | depth | what it lists                                             | how a reader gets there                                      |
 | -------------- | ----- | --------------------------------------------------------- | ------------------------------------------------------------ |
@@ -122,7 +122,7 @@ A verdict outside that list is refused rather than read as silence.
 
 One heading per cell, and the heading names the screen and the kind of row, because that pair is
 what the register keys a verdict by. **How many of each open is not written here** — the counts
-change with the next recording and `deno task panel:drill --cases` states them (**V5**).
+change with the next recording and `deno task panel:drill-levels --cases` states them (**V5**).
 
 ### `damageTaken` · `kind`
 
@@ -150,14 +150,14 @@ it is that case exactly: nought, with seven blows behind it.
 
 ## What stays shut, and why
 
-How many rows of each kind a recording holds is `deno task panel:drill --cases`'s to state. What
-this section carries is the half that does not move with the next recording: **which** kinds are the
-shut ones.
+How many rows of each kind a recording holds is `deno task panel:drill-levels --cases`'s to state.
+What this section carries is the half that does not move with the next recording: **which** kinds
+are the shut ones.
 
 Inside an opened row they are `source`, `kind` and `closing` — the key and kind rows on the screens
 whose statistics keep no second cut of them, and the closing row drawn at nought, which is the case
 the section above names. Never a row the panel decided against, and
-`tests/tools/drill-report.test.ts` holds that list to what the tool reports, both ways round.
+`tests/tools/panel-drill-levels.test.ts` holds that list to what the tool reports, both ways round.
 
 The half-named row inside an opened figure opens only where the keys kept for it total it, because
 `src/core/` asserts that balance over the fight and not per person. Over `captures/` on 2026-09-29
@@ -195,9 +195,9 @@ reader's own row would be their own swings under somebody else's heading.
 ⚠️ **The protocol announces on both sides, and _nothing announces a blow you take_ is a trap**
 (`develop ADR 0078`): a claim about the protocol standing on a fact about our own aggregation. 34 of
 the 41 combatants on side 2 across the 37 recordings of `captures/` announce something, Amaimon,
-Hildur, Draugr, Centaur and Mamlambo among them (`deno task fight:figures`, 2026-10-06), and 80.9%
-of all damage dealt in the corpus stands under an announcement — 11,200,306 of 13,851,581, read
-2026-10-04, what a pool took counted in as ADR 0012 counts it.
+Hildur, Draugr, Centaur and Mamlambo among them (`deno task fight:figures-per-combatant`,
+2026-10-06), and 80.9% of all damage dealt in the corpus stands under an announcement — 11,200,306
+of 13,851,581, read 2026-10-04, what a pool took counted in as ADR 0012 counts it.
 
 What is true is narrower. `SkillFigures` hangs off the record of whoever **made** the announcement,
 so a figure somebody received carries no announcement of its own. `damageTaken` therefore reads its
@@ -251,8 +251,8 @@ Shapes the code would draw, absent from `captures/`, so no verdict is claimed. E
   impossible, which is the bullet above rather than this one;
 - a `half-named` row on the third level, under a part;
 - a `neither end` row under a pinned one. `damageByNeitherEnd` is zero on each of the 37 recordings
-  of `captures/` (`deno task fight:figures`, "named neither end", 2026-10-06), so the row the code
-  draws for it is drawn from no material.
+  of `captures/` (`deno task fight:figures-per-combatant`, "named neither end", 2026-10-06), so the
+  row the code draws for it is drawn from no material.
 
 `tests/ui/panel-element.test.ts` and `tests/ui/panel-content.test.ts` draw several of these from
 fights built by hand, which is where their shape is held.

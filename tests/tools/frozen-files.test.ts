@@ -20,23 +20,23 @@ import { FROZEN_SKILL_DURATIONS } from "#/frozen/skill-durations.ts";
 import {
     encodeFrozenStatusModule,
     FROZEN_DATE_FIELD as STATUS_DATE_FIELD,
-} from "#/tools/status-bit-table.ts";
+} from "#/tools/margonem-status-bits.ts";
 import {
     composeFrozenFiles,
+    FrozenFilesError,
     lookupHeldDate,
     readFrozenFiles,
     writeFrozenFiles,
 } from "#/tools/frozen-files.ts";
 import { LITERAL_CHARACTERS_MAXIMUM } from "#/libs/text-walk.ts";
-import { FrozenFilesError } from "#/tools/margometer-tool-error.ts";
 import {
     encodeFrozenHelpModule,
     FROZEN_DATE_FIELD as HELP_DATE_FIELD,
-} from "#/tools/help-article.ts";
+} from "#/tools/margonem-published-help.ts";
 import {
     encodeFrozenKeyModule,
     FROZEN_DATE_FIELD as KEY_DATE_FIELD,
-} from "#/tools/protocol-key-table.ts";
+} from "#/tools/margonem-protocol-keys.ts";
 import {
     encodeFrozenSkillTexts,
     FROZEN_AURA_PATH,
@@ -44,7 +44,7 @@ import {
     FROZEN_COOLDOWNS_PATH,
     FROZEN_DATE_FIELD as SKILL_DATE_FIELD,
     FROZEN_PATH as SKILL_PATH,
-} from "#/tools/skill-table.ts";
+} from "#/tools/margonem-skill-table.ts";
 
 const PATHS = ["frozen/a.ts", "frozen/b.ts"];
 const HELD_DATE = "held";

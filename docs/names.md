@@ -1,11 +1,11 @@
 # Names
 
 Every name this tree spells, composed off it by `tests/repository/name-register.test.ts`, which
-fails while this file and the tree disagree; `deno task names` writes it again. A name is listed by
-what declares it and where it stands, and whether it is the right name is `AGENTS.md`'s to say. A
-name standing in more than 3 files is given as a count and the layers it stands in. The files under
-`captures/` are evidence rather than names of ours: only the paths the code spells to them are
-listed.
+fails while this file and the tree disagree; `deno task docs:write-name-register` writes it again. A
+name is listed by what declares it and where it stands, and whether it is the right name is
+`AGENTS.md`'s to say. A name standing in more than 3 files is given as a count and the layers it
+stands in. The files under `captures/` are evidence rather than names of ours: only the paths the
+code spells to them are listed.
 
 ## Functions
 
@@ -37,7 +37,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `initPanelDrag` — `src/ui/panel-drag.ts`
 - `initPanelDragIfPlaced` — `src/ui/panel-element.ts`
 - `initPanelView` — `src/ui/panel-element.ts`
-- `initPreviewServer` — `tools/preview-server.ts`
+- `initPreviewServer` — `tools/preview-serve.ts`
 - `initRefusingStore` — `tests/runtime-world.ts`
 - `initRuntime` — `src/runtime/margometer-runtime.ts`
 - `initRuntimeWorld` — `tests/runtime-world.ts`
@@ -45,7 +45,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `initShelfKeeper` — `src/runtime/shelf-keeper.ts`
 - `initShelfStore` — in 5 files: `src/`, `tests/`
 - `initStoreRefusingOnce` — `tests/runtime/margometer-runtime.test.ts`
-- `initTestServer` — `tests/tools/preview-server.test.ts`
+- `initTestServer` — `tests/tools/preview-serve.test.ts`
 - `initTestView` — `tests/panel-view.ts`
 - `initUndrawnReport` — `src/ui/panel-element.ts`
 
@@ -78,7 +78,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `onFrame` — `src/runtime/margometer-runtime.ts`
 - `onHover` — `src/ui/panel-element.ts`
 - `onIntent` — in 7 files: `src/runtime/`, `tests/`
-- `onListen` — `tools/preview-server.ts`
+- `onListen` — `tools/preview-serve.ts`
 - `onLookFailed` — `src/runtime/margometer-runtime.ts`,
   `tests/runtime/margonem-engine-search.test.ts`
 - `onLookFailure` — `src/runtime/margometer-runtime.ts`
@@ -105,7 +105,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `preparePayloadStanding` — `src/core/fight-session.ts`
 - `preparePayloadUnread` — `src/core/fight-session.ts`
 - `prepareSkillNames` — `src/core/fight-session.ts`
-- `prepareTurn` — `tools/fabricated-fight.ts`
+- `prepareTurn` — `tools/fight-fabricate.ts`
 
 ### `commit` — weak
 
@@ -133,7 +133,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `verifyFightTurns` — `src/core/fight-turns.ts`
 - `verifyFigureCourse` — `src/core/fight-statistics.ts`
 - `verifyOpenedRungs` — `src/runtime/margometer-runtime.ts`
-- `verifyQueueHolders` — `tools/turn-count.ts`
+- `verifyQueueHolders` — `tools/fight-turns-taken.ts`
 - `verifyScreenState` — `src/runtime/margometer-runtime.ts`
 - `verifyTurnDetails` — `src/core/turn-detail.ts`
 
@@ -145,7 +145,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `getAnswers` — `src/runtime/shelf-keeper.ts`, `tests/runtime/panel-frame.test.ts`
 - `getAttribute` — `src/ui/panel-document.ts`, `tests/fake-document.ts`,
   `tests/ui/panel-intent.test.ts`
-- `getAuraSkill` — `tools/fabricated-fight.ts`
+- `getAuraSkill` — `tools/fight-fabricate.ts`
 - `getBar` — `tests/runtime/margometer-runtime.test.ts`
 - `getBlocks` — `tests/runtime/carried-tooltip.test.ts`
 - `getBlowKeysFromRecordings` — `tests/ui/blow-vocabulary.test.ts`
@@ -159,20 +159,22 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `getClassesByPrefix` — `tests/ui/card-window.test.ts`
 - `getColourForCharge` — `src/ui/panel-helper.ts`
 - `getColouredProfessions` — `tests/ui/panel-palette.test.ts`
+- `getCommandFlagValue` — `tools/command-line.ts`
+- `getCommandFlagValues` — `tools/command-line.ts`
 - `getCords` — `tests/ports/margonem-engine-place.test.ts`
 - `getCorpusTally` — `tests/core/fight-decoder.test.ts`
 - `getCounts` — `src/runtime/defect-ledger.ts`, `tests/runtime/panel-frame.test.ts`
 - `getCrumbWordsForUnnamedCut` — `src/ui/panel-element.ts`
 - `getCutsForMetric` — `src/ui/panel-content.ts`
 - `getDate` — `src/ports/browser-time.ts`, `tests/ui/panel-words.test.ts`
-- `getDealt` — `tools/fight-figures.ts`
+- `getDealt` — `tools/fight-figures-per-combatant.ts`
 - `getDeclaration` — `tests/style-sheet.ts`
 - `getDefenceMechanism` — `src/core/protocol-key.ts`
 - `getDetailsTypeStep` — `src/ui/panel-element.ts`
 - `getDirectionForMetric` — `src/ui/panel-screen.ts`
 - `getDirectionWordsForMetric` — `src/ui/panel-words.ts`
 - `getEdgesDown` — `tests/ui/panel-look.test.ts`
-- `getElement` — `tools/fabricated-fight.ts`
+- `getElement` — `tools/fight-fabricate.ts`
 - `getElementsAbsorbed` — `src/core/protocol-key.ts`
 - `getElementsWithin` — `tests/fake-document.ts`
 - `getEndForPinned` — `src/ui/panel-content.ts`
@@ -189,7 +191,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `getFiguresUnreadable` — `tests/ui/level-drawn.test.ts`
 - `getFirstFailure` — `src/ports/margonem-engine-battle.ts`
 - `getGrabbedElement` — `src/ui/panel-drag.ts`
-- `getGrades` — `tests/tools/turn-count.test.ts`
+- `getGrades` — `tests/tools/fight-turns-taken.test.ts`
 - `getHalfNamedByKind` — `src/ui/panel-content.ts`
 - `getHeadingCells` — `tests/ui/panel-element.test.ts`
 - `getHealthPercentsFromEvent` — `src/core/combatant-health.ts`
@@ -209,7 +211,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `getListField` — `libs/unknown-value.ts`
 - `getMargonemClientWordsForKey` — `src/ui/panel-words.ts`
 - `getMarkForNamedPart` — `src/ui/panel-element.ts`
-- `getMedian` — `tools/card-height.ts`
+- `getMedian` — `tools/panel-card-height.ts`
 - `getMetricForPinned` — `src/ui/panel-content.ts`
 - `getMinutes` — `src/ports/browser-time.ts`, `tests/ui/panel-words.test.ts`
 - `getMonth` — `src/ports/browser-time.ts`, `tests/ui/panel-words.test.ts`
@@ -245,7 +247,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `getPlacesMismarked` — `tests/ui/level-drawn.test.ts`
 - `getPlacesOutOfOrder` — `tests/ui/level-drawn.test.ts`
 - `getPlacesWrongfullyHeld` — `tests/ui/level-drawn.test.ts`
-- `getPlainSkill` — `tools/fabricated-fight.ts`
+- `getPlainSkill` — `tools/fight-fabricate.ts`
 - `getPointsFromShares` — `tests/ui/panel-words.test.ts`
 - `getPosition` — `src/ui/panel-drag.ts`
 - `getPurity` — `tests/repository/purity.test.ts`
@@ -298,7 +300,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `getUnnamedEndForMetric` — `src/ui/panel-content.ts`
 - `getUnpairedProfessions` — `tests/ui/panel-palette.test.ts`
 - `getVocabularyFaults` — `tests/ui/panel-words.test.ts`
-- `getWalks` — `tests/tools/turn-reading.test.ts`
+- `getWalks` — `tests/tools/fight-turn-reading.test.ts`
 - `getWholeTextsByClass` — `tests/fake-document.ts`
 - `getWindow` — `tests/ui/helper-window.test.ts`
 - `getWindowWidthPixels` — `src/ui/panel-drag.ts`
@@ -359,7 +361,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `setSecondFightKept` — `tests/e2e/panel-shelf.spec.ts`
 - `setShelfCardOpen` — `tests/e2e/panel-card.spec.ts`
 - `setShelfWritten` — `src/runtime/shelf-keeper.ts`
-- `setStatusBit` — `tools/fabricated-fight.ts`
+- `setStatusBit` — `tools/fight-fabricate.ts`
 - `setTimeout` — in 4 files: `src/`, `src/ports/`, `tests/`
 - `setTop` — `src/ui/panel-element.ts`
 - `setTypeStep` — `src/ui/panel-element.ts`
@@ -367,7 +369,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 ### `lookup` — strong
 
 - `lookup` — `src/ui/panel-element.ts`
-- `lookupAlly` — `tools/fabricated-fight.ts`
+- `lookupAlly` — `tools/fight-fabricate.ts`
 - `lookupAmbientWaysOut` — `tools/build-userscript.ts`
 - `lookupAnnouncedForMessage` — `src/core/fight-decoder.ts`
 - `lookupAnnouncedWound` — `src/core/fight-statistics.ts`
@@ -380,6 +382,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupBarrelAsserts` — `tests/repository/assert-imports.test.ts`
 - `lookupBlockingKey` — `src/core/protocol-key.ts`
 - `lookupBodiesOnOneLine` — `tests/repository/control-flow.test.ts`
+- `lookupBrokenAliases` — `tests/repository/tool-commands.test.ts`
 - `lookupBrowserGlobals` — `tests/repository/browser-globals.test.ts`
 - `lookupCallBreach` — `tests/repository/purity.test.ts`
 - `lookupCalledOnce` — `tests/repository/called-once.test.ts`
@@ -388,7 +391,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupCallerName` — `tests/repository/event-entries.test.ts`
 - `lookupCastsOverBearer` — `src/core/carried-figure.ts`
 - `lookupCatchPlaces` — `tests/repository/broad-catches.test.ts`
-- `lookupChangelogSection` — `tools/changelog.ts`
+- `lookupChangelogSection` — `tools/release-notes.ts`
 - `lookupChosenCombatantId` — `src/ui/panel-details.ts`
 - `lookupChosenTab` — `src/ui/panel-element.ts`
 - `lookupColourForProfession` — `src/ui/panel-palette.ts`
@@ -414,18 +417,18 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupFiringKinds` — `src/ui/panel-details.ts`
 - `lookupFirings` — `src/ui/panel-details.ts`
 - `lookupFirstDifference` — `tests/repository/name-register.test.ts`
-- `lookupFragments` — `tools/help-article.ts`
+- `lookupFragments` — `tools/margonem-published-help.ts`
 - `lookupGivenStatus` — `src/core/protocol-key.ts`
 - `lookupGiverId` — `src/core/fight-statistics.ts`
 - `lookupGroupIndex` — `src/ui/panel-details.ts`
 - `lookupGuardingNames` — `tests/repository/handed-callbacks.test.ts`
 - `lookupHandedChanges` — `tests/repository/purity.test.ts`
-- `lookupHeadingName` — `tools/develop-reports.ts`
+- `lookupHeadingName` — `tools/fight-compare-with-develop.ts`
 - `lookupHealthPercents` — `src/core/fight-turns.ts`
 - `lookupHeldDate` — `tools/frozen-files.ts`
-- `lookupHelpLine` — `tests/tools/aura-lifetime.test.ts`
+- `lookupHelpLine` — `tests/tools/fight-status-lifetime.test.ts`
 - `lookupHelpersOutOfPlace` — `tests/repository/declaration-order.test.ts`
-- `lookupHurtAlly` — `tools/fabricated-fight.ts`
+- `lookupHurtAlly` — `tools/fight-fabricate.ts`
 - `lookupImportedPath` — `tests/source-tree.ts`
 - `lookupImportsUpward` — `tests/repository/layers.test.ts`
 - `lookupInspectedPerson` — `src/ui/panel-element.ts`
@@ -439,9 +442,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupLegendaryBonus` — `src/core/protocol-key.ts`
 - `lookupMargonemEngineBattle` — `src/ports/margonem-engine-battle.ts`
 - `lookupMargonemValue` — `src/runtime/live-fight.ts`
-- `lookupMessageIndexAfter` — `tools/turn-count.ts`
+- `lookupMessageIndexAfter` — `tools/fight-turns-taken.ts`
 - `lookupMisnamedExports` — `tests/repository/names.test.ts`
 - `lookupMisnamedFile` — `tests/repository/names.test.ts`
+- `lookupMisnamedTasks` — `tests/repository/tool-commands.test.ts`
+- `lookupMisplacedFailures` — `tests/repository/tool-commands.test.ts`
 - `lookupMisspeltImports` — `tests/repository/import-paths.test.ts`
 - `lookupModuleStates` — `tests/repository/purity.test.ts`
 - `lookupMoved` — `tests/ui/panel-details.test.ts`
@@ -451,7 +456,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupNonNullAssertions` — `tests/repository/non-null-assertions.test.ts`
 - `lookupNumericReference` — `libs/html-text.ts`
 - `lookupOpeners` — `tests/core/turn-clock.test.ts`
-- `lookupOpponent` — `tools/fabricated-fight.ts`
+- `lookupOperandDeclaration` — `tools/command-line.ts`
+- `lookupOpponent` — `tools/fight-fabricate.ts`
 - `lookupOutboundCalls` — `tools/build-userscript.ts`
 - `lookupOwnAsserts` — `tests/repository/assert-imports.test.ts`
 - `lookupPersonElements` — `src/ui/panel-element.ts`
@@ -469,10 +475,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupReachOfEffects` — `src/core/aura-standing.ts`
 - `lookupReaderAsserts` — `tests/repository/reader-layer.test.ts`
 - `lookupRecordedFight` — `tests/recorded-fights.ts`
-- `lookupRecordingPaths` — `tools/recorded-material.ts`
 - `lookupRecursiveNames` — `tests/repository/control-flow.test.ts`
 - `lookupRefused` — `src/ui/panel-element.ts`
-- `lookupRegisteredStatusName` — `tools/status-bit-table.ts`
+- `lookupRegisteredStatusName` — `tools/margonem-status-bits.ts`
 - `lookupRegularExpressions` — `tests/repository/regular-expressions.test.ts`
 - `lookupReportKey` — `tests/runtime/fight-file.test.ts`
 - `lookupRetiredWords` — `tests/repository/names.test.ts`
@@ -482,11 +487,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupSectionsOutOfOrder` — `tests/repository/declaration-order.test.ts`
 - `lookupSentenceEnds` — `tests/repository/changelog.test.ts`
 - `lookupSentenceFaults` — `tests/repository/changelog.test.ts`
-- `lookupServedFight` — `tools/preview-server.ts`
-- `lookupSetDisagreements` — `tests/tools/panel-shots.test.ts`
+- `lookupServedFight` — `tools/preview-serve.ts`
+- `lookupSetDisagreements` — `tests/tools/panel-screenshots.test.ts`
 - `lookupShapeChanges` — `tests/repository/record-shapes.test.ts`
-- `lookupShapeFields` — `tools/protocol-key-table.ts`
-- `lookupShotEntry` — `tools/panel-shots.ts`
+- `lookupShapeFields` — `tools/margonem-protocol-keys.ts`
+- `lookupShotEntry` — `tools/panel-screenshots.ts`
 - `lookupShownFight` — `src/runtime/fight-state.ts`
 - `lookupShownKeptFight` — `src/runtime/fight-state.ts`
 - `lookupSideColour` — `src/ui/panel-details.ts`
@@ -495,25 +500,28 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lookupSkillNonUsers` — `src/ui/panel-details.ts`
 - `lookupSkillTurnIndexes` — `src/ui/panel-details.ts`
 - `lookupSkillUsers` — `src/ui/panel-details.ts`
-- `lookupStandingOnSide` — `tools/fabricated-fight.ts`
-- `lookupStatedCombatants` — `tools/fabricated-fight.ts`
+- `lookupSpelledAliases` — `tests/repository/tool-commands.test.ts`
+- `lookupStandingOnSide` — `tools/fight-fabricate.ts`
+- `lookupStatedCombatants` — `tools/fight-fabricate.ts`
 - `lookupStatedCooldowns` — `src/core/fight-turns.ts`
 - `lookupStatusGaps` — `src/core/fight-turns.ts`
 - `lookupStatusMark` — `src/core/fight-turns.ts`
 - `lookupStoreValueTooLong` — `src/ports/browser-store.ts`
 - `lookupStyleFetches` — `tools/build-userscript.ts`
-- `lookupSwitchSubjectStart` — `tools/protocol-key-table.ts`
+- `lookupSwitchSubjectStart` — `tools/margonem-protocol-keys.ts`
 - `lookupTagClose` — `libs/html-text.ts`
 - `lookupTagEnd` — `libs/html-text.ts`
 - `lookupTagsCreated` — `tools/build-userscript.ts`
 - `lookupThrows` — `tests/repository/throws.test.ts`
 - `lookupTip` — `tests/ui/details-focus.test.ts`
+- `lookupToolPath` — `tests/repository/tool-commands.test.ts`
 - `lookupTopDeclaration` — `tests/repository/nesting-depth.test.ts`
 - `lookupTurnLostBy` — `src/core/fight-decoder.ts`
 - `lookupTurnOpener` — `src/core/turn-clock.ts`
 - `lookupTypeAssertions` — `tests/repository/type-assertions.test.ts`
 - `lookupUnderFloor` — `tests/repository/assertion-density.test.ts`
-- `lookupUnderwayObjections` — `tests/tools/panel-shots.test.ts`
+- `lookupUnderwayObjections` — `tests/tools/panel-screenshots.test.ts`
+- `lookupUndescribedLines` — `tests/repository/tool-commands.test.ts`
 - `lookupUnguardedCallbacks` — `tests/repository/handed-callbacks.test.ts`
 - `lookupUnguardedCallbacksBody` — `tests/repository/handed-callbacks.test.ts`
 - `lookupUnnamedCutLevel` — `src/runtime/panel-frame.ts`
@@ -551,16 +559,16 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/runtime/live-fight.test.ts`
 - `readBuiltUserscript` — `tests/e2e/build-once.ts`
 - `readBuiltVersion` — `tests/e2e/build-once.ts`
-- `readBundle` — `tests/tools/preview-server.test.ts`, `tools/panel-giving-way.ts`,
-  `tools/preview-server.ts`
+- `readBundle` — `tests/tools/preview-serve.test.ts`, `tools/panel-giving-way.ts`,
+  `tools/preview-serve.ts`
 - `readBundleFiles` — `tests/source-tree.ts`
-- `readCachedArticleText` — `tools/help-article.ts`
+- `readCachedArticleText` — `tools/margonem-published-help.ts`
 - `readCachedBuild` — `tools/margonem-client-source.ts`
 - `readCachedBundle` — `tools/margonem-client-source.ts`
-- `readCachedHelpArticle` — `tools/help-article.ts`
+- `readCachedHelpArticle` — `tools/margonem-published-help.ts`
 - `readCachedMargonemClientSource` — `tools/margonem-client-source.ts`
-- `readCachedSkillTable` — `tools/skill-table.ts`
-- `readCachedSkills` — `tools/skill-table.ts`
+- `readCachedSkillTable` — `tools/margonem-skill-table.ts`
+- `readCachedSkills` — `tools/margonem-skill-table.ts`
 - `readCalleeName` — `tests/repository/handed-callbacks.test.ts`
 - `readCapturedCombatant` — `src/ports/margonem-engine-warriors.ts`
 - `readCard` — `tests/drawn-card.ts`
@@ -589,12 +597,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readCitationsSpanHistory` — `tests/repository/cited-paths.test.ts`
 - `readClass` — `tests/repository/name-register.test.ts`
 - `readColumns` — `tests/ui/panel-details.test.ts`
+- `readCommandLine` — `tools/command-line.ts`
 - `readCommentLineText` — `tests/repository/comment-share.test.ts`
 - `readCommentShare` — `tests/repository/comment-share.test.ts`
 - `readCommentTexts` — `tests/source-tree.ts`
 - `readCompounds` — `tests/ui/panel-look.test.ts`
 - `readCoordinate` — `src/ui/panel-drag.ts`
-- `readCorpus` — `tests/tools/drill-report.test.ts`
+- `readCorpus` — `tests/tools/panel-drill-levels.test.ts`
 - `readCount` — `tests/ui/panel-details.test.ts`
 - `readCutSentences` — `tests/e2e/panel-helper.spec.ts`
 - `readCutsAdded` — `tests/runtime/panel-frame.test.ts`
@@ -605,21 +614,23 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readDeclaredFunction` — `tests/repository/purity.test.ts`
 - `readDeclaredFunctionName` — `tests/source-tree.ts`
 - `readDeclaredNames` — `tests/repository/protocol-keys.test.ts`
+- `readDeclaredTasks` — `tests/repository/tool-commands.test.ts`
 - `readDetailsFight` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`
 - `readDetailsMaterial` — `tests/ui/panel-details.test.ts`
 - `readDetailsTypeStep` — `src/runtime/settings.ts`
-- `readDevelopReport` — `tools/develop-reports.ts`
+- `readDevelopReport` — `tools/fight-compare-with-develop.ts`
 - `readDevelopStyleSheet` — `tests/ui/panel-look.test.ts`
 - `readDevelopmentVersion` — `tools/build-userscript.ts`
+- `readDocuments` — `tests/repository/tool-commands.test.ts`
 - `readEdgesOf` — `tests/e2e/panel-probe.ts`
-- `readEndingFlag` — `tools/fabricated-fight.ts`
+- `readEndingFlag` — `tools/fight-fabricate.ts`
 - `readEnvelopeText` — `tests/repository/captured-fight-register.test.ts`
 - `readEnvelopeVersion` — `tools/capture-intake.ts`
 - `readErrorClasses` — `tests/repository/throws.test.ts`
 - `readEventEntries` — `tests/repository/event-entries.test.ts`
 - `readEveryCitation` — `tests/repository/cited-paths.test.ts`
-- `readFabricatedFight` — `tests/tools/fabricated-fight.test.ts`
-- `readFabricatedPaths` — `tools/preview-server.ts`
+- `readFabricatedFight` — `tests/tools/fight-fabricate.test.ts`
+- `readFabricatedPaths` — `tools/preview-serve.ts`
 - `readFight` — `tests/ui/panel-element.test.ts`, `tests/ui/view-failure.test.ts`
 - `readFightCard` — `tests/runtime/margometer-runtime.test.ts`
 - `readFightLine` — `tests/e2e/panel-card.spec.ts`
@@ -628,22 +639,21 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readFiguresDrawn` — `tests/ui/level-drawn.test.ts`
 - `readFiguresSaid` — `tests/runtime/panel-frame.test.ts`
 - `readFile` — `tests/runtime/fight-file.test.ts`
-- `readFileEvents` — `tools/preview-server.ts`
+- `readFileEvents` — `tools/preview-serve.ts`
 - `readFileNames` — `tests/repository/name-register.test.ts`
 - `readFileSurroundings` — `src/runtime/fight-handover.ts`
 - `readFirstCodeSpan` — `tests/repository/event-entries.test.ts`
 - `readFoldSetting` — `src/runtime/margometer-runtime.ts`
 - `readFrozenFiles` — `tools/frozen-files.ts`
-- `readFrozenHelpCounts` — `tools/help-article.ts`
-- `readFrozenKeyTable` — `tools/protocol-key-table.ts`
-- `readFrozenSkillTable` — `tools/skill-table.ts`
-- `readFrozenStatusBits` — `tools/status-bit-table.ts`
+- `readFrozenHelpCounts` — `tools/margonem-published-help.ts`
+- `readFrozenKeyTable` — `tools/margonem-protocol-keys.ts`
+- `readFrozenSkillTable` — `tools/margonem-skill-table.ts`
+- `readFrozenStatusBits` — `tools/margonem-status-bits.ts`
 - `readFunctionNode` — `tests/repository/called-once.test.ts`
 - `readGapTo` — `tests/e2e/panel-card.spec.ts`
 - `readGitLines` — `tests/repository/cited-paths.test.ts`
-- `readGitText` — `tools/panel-shots.ts`
+- `readGitText` — `tools/panel-screenshots.ts`
 - `readGivingWayBundle` — `tools/panel-giving-way.ts`
-- `readGivingWayFlags` — `tools/panel-giving-way.ts`
 - `readGripPressOffset` — `src/ui/panel-drag.ts`
 - `readGroup` — `tests/ui/panel-card.test.ts`
 - `readHandedOver` — `tests/e2e/panel-save.spec.ts`
@@ -658,12 +668,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readHeroCoordinate` — `src/ports/margonem-engine-place.ts`
 - `readHeroId` — `src/ports/margonem-engine-hero.ts`, `tests/runtime/live-fight.test.ts`
 - `readHeroIdOf` — `tests/ports/margonem-engine-hero.test.ts`
-- `readHildur` — `tests/tools/drill-report.test.ts`
+- `readHildur` — `tests/tools/panel-drill-levels.test.ts`
 - `readHostStyle` — `tests/e2e/panel-probe.ts`
 - `readIdentity` — `tools/capture-intake.ts`
-- `readIdsLookedUp` — `tests/tools/preview-site.test.ts`
+- `readIdsLookedUp` — `tests/tools/preview-build-site.test.ts`
 - `readImportSources` — `tests/source-tree.ts`
-- `readInstallBand` — `tests/tools/preview-site.test.ts`
+- `readInstallBand` — `tests/tools/preview-build-site.test.ts`
 - `readKeptFights` — `tests/runtime-world.ts`
 - `readKeyName` — `tests/repository/name-register.test.ts`
 - `readKeysReadByName` — `tests/repository/protocol-keys.test.ts`
@@ -678,7 +688,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readListedDocuments` — `tests/repository/documents.test.ts`
 - `readLiveFileSurroundings` — `src/runtime/fight-handover.ts`
 - `readLiveMargonemEngineWarriors` — `src/runtime/live-fight.ts`
-- `readLoadedMarks` — `tests/tools/preview-site.test.ts`
+- `readLoadedMarks` — `tests/tools/preview-build-site.test.ts`
 - `readMargonemAnswerText` — `tools/margonem-client-source.ts`
 - `readMargonemEngineAnswer` — `src/ports/margonem-engine-battle.ts`
 - `readMargonemEngineBattle` — `src/ports/margonem-engine-battle.ts`
@@ -690,7 +700,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readMargonemWorldPage` — `tools/margonem-client-source.ts`
 - `readMark` — `tests/ui/panel-intent.test.ts`
 - `readMasks` — `tests/ports/payload-envelope.test.ts`, `tests/ports/warrior-entries.test.ts`
-- `readMessageIndices` — `tools/turn-count.ts`
+- `readMessageIndices` — `tools/fight-turns-taken.ts`
 - `readMethodName` — `tests/repository/event-entries.test.ts`
 - `readMoment` — in 5 files: `src/ports/`, `tests/`
 - `readMomentPart` — `src/ports/browser-time.ts`
@@ -717,7 +727,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readPanelShape` — `tests/e2e/panel-probe.ts`
 - `readParameterNames` — `tests/repository/purity.test.ts`
 - `readPatternNames` — `tests/repository/purity.test.ts`
-- `readPayloadCosts` — `tools/payload-cost.ts`
+- `readPayloadCosts` — `tools/fight-payload-cost.ts`
 - `readPayloadEnvelope` — `src/ports/payload-envelope.ts`
 - `readPayloadEnvelopeInteger` — `src/ports/payload-envelope.ts`
 - `readPayloadWarriorEntries` — `src/ports/payload-envelope.ts`
@@ -733,10 +743,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readPlacementSetting` — `src/runtime/margometer-runtime.ts`
 - `readPointerFromEvent` — `src/ui/panel-drag.ts`
 - `readPointsAlongBar` — `tests/e2e/panel-probe.ts`
-- `readPreviewBundle` — `tools/preview-server.ts`
-- `readPreviewFlags` — `tools/preview-server.ts`
+- `readPreviewBundle` — `tools/preview-serve.ts`
 - `readPropertyName` — `tests/repository/name-register.test.ts`
-- `readProvokedAtClose` — `tests/tools/fabricated-fight.test.ts`
+- `readProvokedAtClose` — `tests/tools/fight-fabricate.test.ts`
 - `readQuoted` — `tests/verb-purities.ts`
 - `readQuotedSpans` — `tests/repository/design-tokens.test.ts`
 - `readRankings` — `tests/ui/details-focus.test.ts`
@@ -754,7 +763,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readRecordedText` — `tests/ports/margonem-engine-warriors.test.ts`
 - `readRecordingCalls` — `tools/capture-intake.ts`
 - `readRecordingFile` — `tools/recorded-material.ts`
-- `readRecordingNames` — `tests/tools/preview-server.test.ts`
+- `readRecordingNames` — `tests/tools/preview-serve.test.ts`
 - `readRecordingPaths` — `tests/e2e/panel-crawl.spec.ts`
 - `readRecordingRows` — `tests/repository/captured-fight-register.test.ts`
 - `readRecordingTableRows` — `tests/repository/captured-fight-register.test.ts`
@@ -762,7 +771,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readReduction` — `tests/core/fight-decoder.test.ts`
 - `readRegionDrawn` — `tests/ui/level-drawn.test.ts`
 - `readRegisterGuards` — `tests/repository/documents.test.ts`
-- `readReleaseFile` — `tools/changelog.ts`
+- `readReleaseFile` — `tools/release-notes.ts`
 - `readRootName` — `tests/repository/purity.test.ts`
 - `readRow` — `tests/ui/panel-content.test.ts`
 - `readRowCells` — `tests/repository/captured-fight-register.test.ts`
@@ -783,18 +792,18 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readScrollers` — `tests/e2e/panel-scroll.spec.ts`
 - `readSelectedClasses` — `tests/ui/panel-look.test.ts`
 - `readServedBuild` — `tools/margonem-client-source.ts`
-- `readServedFiles` — `tools/preview-server.ts`
-- `readShapeFlag` — `tools/fabricated-fight.ts`
+- `readServedFiles` — `tools/preview-serve.ts`
+- `readShapeFlag` — `tools/fight-fabricate.ts`
 - `readSheetVariable` — `tests/ui/panel-look.test.ts`
 - `readSheetVariables` — `tests/ui/panel-look.test.ts`
 - `readShelf` — `tests/runtime/panel-frame.test.ts`
 - `readShelfAnswers` — `tests/runtime/margometer-runtime.test.ts`
 - `readShelfHeight` — `tests/ui/panel-element.test.ts`
 - `readShotPaths` — `tests/repository/readmes.test.ts`
-- `readSidecar` — `tests/tools/panel-shots.test.ts`
+- `readSidecar` — `tests/tools/panel-screenshots.test.ts`
 - `readSimulationKinds` — `tests/simulation.ts`
 - `readSimulationRanking` — `tests/simulation.ts`
-- `readSiteVersion` — `tools/preview-site.ts`
+- `readSiteVersion` — `tools/preview-build-site.ts`
 - `readSizeSetting` — `src/runtime/margometer-runtime.ts`
 - `readSkillHeader` — `tests/repository/documents.test.ts`
 - `readSkillHeaderField` — `tests/repository/documents.test.ts`
@@ -811,7 +820,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readSuiteKeys` — `tests/repository/browser-suite-keys.test.ts`
 - `readSuspicions` — `tests/ui/panel-content.test.ts`
 - `readTestBattle` — `tests/runtime-world.ts`
-- `readTextInClassName` — `tests/tools/preview-site.test.ts`
+- `readTestFlags` — `tests/tools/panel-giving-way.test.ts`, `tests/tools/preview-serve.test.ts`
+- `readTextInClassName` — `tests/tools/preview-build-site.test.ts`
 - `readTextWithin` — `tests/fake-document.ts`
 - `readTimestampText` — in 4 files: `src/ports/`, `tests/`
 - `readTipsHeadingRule` — `tests/tools/preview-page.test.ts`
@@ -824,7 +834,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readTopOfList` — `src/ui/panel-element.ts`
 - `readTrackedPaths` — `tests/repository/cited-paths.test.ts`, `tests/repository/documents.test.ts`,
   `tests/repository/name-register.test.ts`
-- `readTreeComplete` — `tools/develop-reports.ts`
+- `readTreeComplete` — `tools/fight-compare-with-develop.ts`
 - `readTurnLines` — `tests/ui/panel-card.test.ts`
 - `readTurnsAtCast` — `tests/core/aura-standing.test.ts`
 - `readTypeStep` — `src/runtime/settings.ts`
@@ -854,16 +864,16 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `writeCarriedTooltips` — `src/runtime/carried-tooltip.ts`
 - `writeDetailsTypeStep` — `src/runtime/settings.ts`
 - `writeDevelopmentPreview` — `tools/margonem-readings.ts`
-- `writeFabricatedFight` — `tools/fabricated-fight.ts`
+- `writeFabricatedFight` — `tools/fight-fabricate.ts`
 - `writeFile` — in 4 files: `src/ports/`, `tests/`
 - `writeFrozenFiles` — `tools/frozen-files.ts`
-- `writeFrozenHelpCounts` — `tools/help-article.ts`
-- `writeFrozenKeyTable` — `tools/protocol-key-table.ts`
-- `writeFrozenSkillTable` — `tools/skill-table.ts`
-- `writeFrozenStatusBits` — `tools/status-bit-table.ts`
+- `writeFrozenHelpCounts` — `tools/margonem-published-help.ts`
+- `writeFrozenKeyTable` — `tools/margonem-protocol-keys.ts`
+- `writeFrozenSkillTable` — `tools/margonem-skill-table.ts`
+- `writeFrozenStatusBits` — `tools/margonem-status-bits.ts`
 - `writeGivingWayShots` — `tools/panel-giving-way.ts`
-- `writeHelpArticleCache` — `tools/help-article.ts`
-- `writeHelpSearchReport` — `tools/help-article.ts`
+- `writeHelpArticleCache` — `tools/margonem-published-help.ts`
+- `writeHelpSearchReport` — `tools/margonem-published-help.ts`
 - `writeHostStyle` — `src/ui/panel-drag.ts`
 - `writeIntake` — `tools/capture-intake.ts`
 - `writeKeptFight` — `src/runtime/shelf.ts`
@@ -874,7 +884,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `writeMargonemClientStatusReport` — `tools/margonem-client-source.ts`
 - `writeMargonemEngineWarriorBlock` — `src/ports/margonem-engine-tooltip.ts`
 - `writePanelPicture` — `tests/e2e/panel-camera.ts`
-- `writePanelShots` — `tools/panel-shots.ts`
+- `writePanelShots` — `tools/panel-screenshots.ts`
 - `writePointerCapture` — `src/ui/panel-drag.ts`
 - `writeReadingsStatus` — `tools/margonem-readings.ts`
 - `writeRefreshedReadings` — `tools/margonem-readings.ts`
@@ -882,9 +892,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/runtime/panel-frame.test.ts`
 - `writeShelf` — `src/runtime/shelf.ts`
 - `writeShelfContents` — `src/runtime/shelf.ts`
-- `writeShot` — `tools/panel-shots.ts`
+- `writeShot` — `tools/panel-screenshots.ts`
 - `writeShownFightFile` — `src/runtime/fight-handover.ts`
-- `writeSkillTableCache` — `tools/skill-table.ts`
+- `writeSkillTableCache` — `tools/margonem-skill-table.ts`
 - `writeStoodDownLine` — `src/userscript-entry.ts`
 - `writeStorageChoice` — `src/runtime/settings.ts`
 - `writeTopOfList` — `src/ui/panel-element.ts`
@@ -897,80 +907,79 @@ By the verb a name opens with, and the purity N2 states for that verb.
 ### `parse` — strong
 
 - `parseAbsentKeys` — `tests/repository/protocol-keys.test.ts`
-- `parseBackticked` — `tests/tools/drill-report.test.ts`
+- `parseBackticked` — `tests/tools/panel-drill-levels.test.ts`
 - `parseBacktickedPhrases` — `tools/help-claim-register.ts`
-- `parseBareCell` — `tests/tools/drill-report.test.ts`
-- `parseBitRows` — `tests/tools/aura-lifetime.test.ts`
-- `parseCardArguments` — `tools/card-height.ts`
-- `parseCaseLabels` — `tools/protocol-key-table.ts`
-- `parseCellEffects` — `tools/skill-table.ts`
+- `parseBareCell` — `tests/tools/panel-drill-levels.test.ts`
+- `parseBitRows` — `tests/tools/fight-status-lifetime.test.ts`
+- `parseCaseLabels` — `tools/margonem-protocol-keys.ts`
+- `parseCellEffects` — `tools/margonem-skill-table.ts`
 - `parseChangelogEntries` — `tests/repository/changelog.test.ts`
 - `parseCitedHelpPhrases` — `tools/help-claim-register.ts`
-- `parseClauseRows` — `tests/tools/aura-lifetime.test.ts`
+- `parseClauseRows` — `tests/tools/fight-status-lifetime.test.ts`
+- `parseCommandLine` — `tools/command-line.ts`
 - `parseDecimal` — `libs/number-text.ts`
 - `parseDeclarations` — `tests/repository/browser-support.test.ts`
 - `parseDeclaredVersion` — `tools/build-userscript.ts`
-- `parseDrillArguments` — `tools/drill-report.ts`
 - `parseDrillStep` — `src/ui/panel-details.ts`
-- `parseEffect` — `tools/skill-table.ts`
-- `parseExplainedCells` — `tests/tools/drill-report.test.ts`
+- `parseEffect` — `tools/margonem-skill-table.ts`
+- `parseExplainedCells` — `tests/tools/panel-drill-levels.test.ts`
 - `parseFiringFilter` — `src/ui/panel-details.ts`
 - `parseFloorRows` — `tests/repository/browser-support.test.ts`
 - `parseFunctionNames` — `tests/repository/browser-support.test.ts`
 - `parseHealthPercent` — `src/core/protocol-number.ts`
 - `parseHelpClaim` — `tools/help-claim-register.ts`
 - `parseHelpClaims` — `tools/help-claim-register.ts`
-- `parseHoldingRows` — `tests/tools/shout-holding.test.ts`
+- `parseHoldingRows` — `tests/tools/fight-shout-holding.test.ts`
 - `parseInspected` — `src/ui/panel-details.ts`
 - `parseInteger` — `libs/number-text.ts`
 - `parseJson` — `libs/json-text.ts`
 - `parseKeyToken` — `src/core/fight-decoder.ts`
-- `parseKindsSaidShut` — `tests/tools/drill-report.test.ts`
+- `parseKindsSaidShut` — `tests/tools/panel-drill-levels.test.ts`
 - `parseLabel` — `src/ports/margonem-client-dictionary.ts`
 - `parseLabelClaims` — `tests/repository/protocol-keys.test.ts`
 - `parseMargonemClientBuildId` — `src/ports/margonem-client-build.ts`
 - `parseMargonemClientBundleName` — `src/ports/margonem-client-build.ts`
-- `parseMessageKeys` — `tests/tools/fabricated-fight.test.ts`
+- `parseMessageKeys` — `tests/tools/fight-fabricate.test.ts`
 - `parseMomentDay` — `tools/capture-intake.ts`
 - `parseNamedTarget` — `src/core/fight-decoder.ts`
 - `parseOrFail` — in 4 files: `tests/`
 - `parsePaletteStated` — `tests/repository/design-tokens.test.ts`
-- `parseProseCountClaims` — `tools/protocol-key-shape.ts`
+- `parseProseCountClaims` — `tools/fight-protocol-key-shapes.ts`
 - `parseProtocolMessage` — `src/core/fight-decoder.ts`
 - `parseProtocolMessageEnd` — `src/core/fight-decoder.ts`
 - `parseProtocolMessageSegments` — `src/core/fight-decoder.ts`
 - `parseQuotedNames` — `tests/repository/browser-support.test.ts`
-- `parseReach` — `tests/tools/aura-standing.test.ts`
-- `parseReadingArguments` — `tools/turn-reading.ts`
-- `parseRecordingsNamed` — `tools/protocol-key-shape.ts`
+- `parseReach` — `tests/tools/fight-auras-standing.test.ts`
+- `parseRecordingsNamed` — `tools/fight-protocol-key-shapes.ts`
 - `parseReferencedCodePoint` — `libs/html-text.ts`
-- `parseRegisterHeading` — `tools/protocol-key-shape.ts`
+- `parseRegisterHeading` — `tools/fight-protocol-key-shapes.ts`
 - `parseRegisterRows` — in 4 files: `tests/`
-- `parseRegisteredKeys` — `tools/protocol-key-shape.ts`
-- `parseReportLines` — `tools/develop-reports.ts`
-- `parseRowCells` — `tests/tools/drill-report.test.ts`, `tools/skill-table.ts`
-- `parseRowsUnder` — `tests/tools/turn-reading.test.ts`
+- `parseRegisteredKeys` — `tools/fight-protocol-key-shapes.ts`
+- `parseReportLines` — `tools/fight-compare-with-develop.ts`
+- `parseRowCells` — `tests/tools/panel-drill-levels.test.ts`, `tools/margonem-skill-table.ts`
+- `parseRowsUnder` — `tests/tools/fight-turn-reading.test.ts`
 - `parseScriptFloorRows` — `tests/repository/browser-support.test.ts`
 - `parseSection` — `tests/markdown-document.ts`
-- `parseSectionLines` — `tests/tools/drill-report.test.ts`, `tests/tools/turn-reading.test.ts`
+- `parseSectionLines` — `tests/tools/fight-turn-reading.test.ts`,
+  `tests/tools/panel-drill-levels.test.ts`
 - `parseSelectorNames` — `tests/repository/browser-support.test.ts`
 - `parseSettledConstructs` — `tests/repository/browser-support.test.ts`
-- `parseShapeFields` — `tools/protocol-key-table.ts`
-- `parseShapeLine` — `tools/protocol-key-shape.ts`
-- `parseShapeLineOccurrences` — `tools/protocol-key-shape.ts`
-- `parseShapeLinePlacement` — `tools/protocol-key-shape.ts`
-- `parseShapeLineValue` — `tools/protocol-key-shape.ts`
-- `parseShareCells` — `tests/tools/shout-holding.test.ts`
+- `parseShapeFields` — `tools/margonem-protocol-keys.ts`
+- `parseShapeLine` — `tools/fight-protocol-key-shapes.ts`
+- `parseShapeLineOccurrences` — `tools/fight-protocol-key-shapes.ts`
+- `parseShapeLinePlacement` — `tools/fight-protocol-key-shapes.ts`
+- `parseShapeLineValue` — `tools/fight-protocol-key-shapes.ts`
+- `parseShareCells` — `tests/tools/fight-shout-holding.test.ts`
 - `parseSharePoints` — `tests/share-text.ts`
-- `parseSharedCells` — `tests/tools/aura-lifetime.test.ts`
+- `parseSharedCells` — `tests/tools/fight-status-lifetime.test.ts`
 - `parseSheetColour` — `tests/ui/panel-look.test.ts`
 - `parseSheetColourRgb` — `tests/ui/panel-look.test.ts`
 - `parseShoutNames` — `src/core/aura-standing.ts`
-- `parseShoutRows` — `tests/tools/aura-standing.test.ts`
-- `parseSourceRows` — `tests/tools/aura-standing.test.ts`
-- `parseStatedCountRule` — `tools/protocol-key-shape.ts`
+- `parseShoutRows` — `tests/tools/fight-auras-standing.test.ts`
+- `parseSourceRows` — `tests/tools/fight-auras-standing.test.ts`
+- `parseStatedCountRule` — `tools/fight-protocol-key-shapes.ts`
 - `parseStatedFloor` — `tests/repository/browser-support.test.ts`
-- `parseStatedVerdicts` — `tools/protocol-key-shape.ts`
+- `parseStatedVerdicts` — `tools/fight-protocol-key-shapes.ts`
 - `parseStunReductionPercent` — `src/core/fight-decoder.ts`
 - `parseStyleConstructs` — `tests/repository/browser-support.test.ts`
 - `parseStyleTableConstructs` — `tests/repository/browser-support.test.ts`
@@ -979,8 +988,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `parseTableInteger` — `tests/register-table.ts`
 - `parseTableRows` — `tests/register-table.ts`
 - `parseTokenRows` — `tests/repository/design-tokens.test.ts`
-- `parseTurnArguments` — `tools/turn-count.ts`
-- `parseUnwrapped` — `tests/tools/drill-report.test.ts`
+- `parseUnwrapped` — `tests/tools/panel-drill-levels.test.ts`
 - `parseUnwrappedText` — `tests/markdown-document.ts`
 - `parseValueWords` — `tests/repository/browser-support.test.ts`
 - `parseWholePair` — `src/runtime/settings.ts`
@@ -998,10 +1006,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `decodeFightMessages` — `tests/ui/panel-content.test.ts`
 - `decodeFightOutcome` — `src/core/fight-decoder.ts`
 - `decodeFledOutcome` — `src/core/fight-decoder.ts`
+- `decodeGivingWayFlags` — `tools/panel-giving-way.ts`
 - `decodeHealthChange` — `src/core/fight-decoder.ts`
 - `decodeHtmlText` — `libs/html-text.ts`
-- `decodeKeyPlacements` — `tools/protocol-key-shape.ts`
-- `decodeKeyValue` — `tools/protocol-key-shape.ts`
+- `decodeKeyPlacements` — `tools/fight-protocol-key-shapes.ts`
+- `decodeKeyValue` — `tools/fight-protocol-key-shapes.ts`
 - `decodeLostTurnCause` — `src/core/fight-turns.ts`
 - `decodeMessage` — `src/core/fight-decoder.ts`
 - `decodeMessageEvents` — `src/core/fight-decoder.ts`
@@ -1009,14 +1018,15 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `decodeNamedDamage` — `src/core/fight-decoder.ts`
 - `decodeNamedHealing` — `src/core/fight-decoder.ts`
 - `decodePayloadMessages` — `src/core/fight-decoder.ts`
+- `decodePreviewFlags` — `tools/preview-serve.ts`
 - `decodeRecordedFight` — `tests/recorded-fights.ts`
-- `decodeShapePlacement` — `tools/protocol-key-shape.ts`
-- `decodeShapeValue` — `tools/protocol-key-shape.ts`
+- `decodeShapePlacement` — `tools/fight-protocol-key-shapes.ts`
+- `decodeShapeValue` — `tools/fight-protocol-key-shapes.ts`
 - `decodeSkillUsedEvent` — `src/core/fight-decoder.ts`
-- `decodeTallyVerdict` — `tools/drill-report.ts`
+- `decodeTallyVerdict` — `tools/panel-drill-levels.ts`
 - `decodeTurnDetail` — `src/core/turn-detail.ts`
-- `decodeTurnOutcome` — `tools/turn-count.ts`
-- `decodeTurnPlacing` — `tools/turn-count.ts`
+- `decodeTurnOutcome` — `tools/fight-turns-taken.ts`
+- `decodeTurnPlacing` — `tools/fight-turns-taken.ts`
 - `decodeTwoAppliers` — `tests/core/anguish-rule.test.ts`
 - `decodeUnaccountedShare` — `src/core/fight-decoder.ts`
 - `decodeUnknownMessageEvent` — `src/core/fight-decoder.ts`
@@ -1024,35 +1034,35 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `encode` — strong
 
-- `encodeAnnouncement` — `tools/fabricated-fight.ts`
-- `encodeArmour` — `tools/fabricated-fight.ts`
-- `encodeCombatantsById` — `tools/fabricated-fight.ts`
+- `encodeAnnouncement` — `tools/fight-fabricate.ts`
+- `encodeArmour` — `tools/fight-fabricate.ts`
+- `encodeCombatantsById` — `tools/fight-fabricate.ts`
 - `encodeDrillStep` — `src/ui/panel-details.ts`
-- `encodeFabricatedFight` — `tools/fabricated-fight.ts`
-- `encodeFamilyText` — `tools/protocol-key-table.ts`
+- `encodeFabricatedFight` — `tools/fight-fabricate.ts`
+- `encodeFamilyText` — `tools/margonem-protocol-keys.ts`
 - `encodeFightFile` — `src/runtime/fight-file.ts`
 - `encodeFightFileName` — `src/runtime/fight-file.ts`
 - `encodeFightReport` — `src/runtime/fight-file.ts`
-- `encodeFigure` — `tools/fabricated-fight.ts`
-- `encodeFigureRecord` — `tools/fabricated-fight.ts`
+- `encodeFigure` — `tools/fight-fabricate.ts`
+- `encodeFigureRecord` — `tools/fight-fabricate.ts`
 - `encodeFiringFilter` — `src/ui/panel-details.ts`
-- `encodeFledClosing` — `tools/fabricated-fight.ts`
-- `encodeFrozenHelpModule` — `tools/help-article.ts`
-- `encodeFrozenKeyModule` — `tools/protocol-key-table.ts`
-- `encodeFrozenSkillTexts` — `tools/skill-table.ts`
-- `encodeFrozenSkills` — `tools/skill-table.ts`
-- `encodeFrozenStatusModule` — `tools/status-bit-table.ts`
-- `encodeHealthChange` — `tools/fabricated-fight.ts`
+- `encodeFledClosing` — `tools/fight-fabricate.ts`
+- `encodeFrozenHelpModule` — `tools/margonem-published-help.ts`
+- `encodeFrozenKeyModule` — `tools/margonem-protocol-keys.ts`
+- `encodeFrozenSkillTexts` — `tools/margonem-skill-table.ts`
+- `encodeFrozenSkills` — `tools/margonem-skill-table.ts`
+- `encodeFrozenStatusModule` — `tools/margonem-status-bits.ts`
+- `encodeHealthChange` — `tools/fight-fabricate.ts`
 - `encodeHealthPercent` — `src/core/protocol-number.ts`
-- `encodeHealthRecord` — `tools/fabricated-fight.ts`
+- `encodeHealthRecord` — `tools/fight-fabricate.ts`
 - `encodeInspected` — `src/ui/panel-details.ts`
 - `encodeJson` — `libs/json-text.ts`
 - `encodeKeptFight` — `src/runtime/shelf.ts`
-- `encodeMessage` — `tools/fabricated-fight.ts`
-- `encodeMovedHealth` — `tools/fabricated-fight.ts`
-- `encodeNamedText` — `tools/fabricated-fight.ts`
-- `encodeOpeningCombatant` — `tools/fabricated-fight.ts`
-- `encodeOpeningDeclarations` — `tools/fabricated-fight.ts`
+- `encodeMessage` — `tools/fight-fabricate.ts`
+- `encodeMovedHealth` — `tools/fight-fabricate.ts`
+- `encodeNamedText` — `tools/fight-fabricate.ts`
+- `encodeOpeningCombatant` — `tools/fight-fabricate.ts`
+- `encodeOpeningDeclarations` — `tools/fight-fabricate.ts`
 - `encodeProtocolMessage` — `src/core/fight-decoder.ts`
 - `encodeProtocolMessageEnd` — `src/core/fight-decoder.ts`
 - `encodeReportCombatants` — `src/runtime/fight-file.ts`
@@ -1062,29 +1072,29 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `encodeReportSkills` — `src/runtime/fight-file.ts`
 - `encodeReportTotals` — `src/runtime/fight-file.ts`
 - `encodeRequiredJson` — `tools/capture-intake.ts`
-- `encodeRequiredText` — `tools/help-article.ts`, `tools/protocol-key-table.ts`,
-  `tools/status-bit-table.ts`
+- `encodeRequiredText` — `tools/margonem-protocol-keys.ts`, `tools/margonem-published-help.ts`,
+  `tools/margonem-status-bits.ts`
 - `encodeSample` — `tests/tools/frozen-files.test.ts`
-- `encodeSettledClosing` — `tools/fabricated-fight.ts`
-- `encodeSide` — `tools/fabricated-fight.ts`
-- `encodeSideNames` — `tools/fabricated-fight.ts`
-- `encodeSnapshot` — `tools/fabricated-fight.ts`
-- `encodeStandingCombatant` — `tools/fabricated-fight.ts`
+- `encodeSettledClosing` — `tools/fight-fabricate.ts`
+- `encodeSide` — `tools/fight-fabricate.ts`
+- `encodeSideNames` — `tools/fight-fabricate.ts`
+- `encodeSnapshot` — `tools/fight-fabricate.ts`
+- `encodeStandingCombatant` — `tools/fight-fabricate.ts`
 - `encodeTooltipBlock` — `src/ports/margonem-engine-tooltip.ts`
-- `encodeTurnQueue` — `tools/fabricated-fight.ts`
+- `encodeTurnQueue` — `tools/fight-fabricate.ts`
 - `encodeUserscriptBanner` — `tools/build-userscript.ts`
 - `encodeUserscriptBannerDirectives` — `tools/build-userscript.ts`
-- `encodeValued` — `tools/fabricated-fight.ts`
-- `encodeValueless` — `tools/fabricated-fight.ts`
+- `encodeValued` — `tools/fight-fabricate.ts`
+- `encodeValueless` — `tools/fight-fabricate.ts`
 - `encodeWholePair` — `src/runtime/settings.ts`
 - `encodeWrittenShelf` — `tests/runtime/shelf.test.ts`
 
 ### `tally` — strong
 
 - `tally` — `tests/core/fight-statistics.test.ts`
-- `tallyAuraRows` — `tools/aura-standing.ts`
-- `tallyBitRows` — `tools/aura-lifetime.ts`
-- `tallyBitRowsCommonTurns` — `tools/aura-lifetime.ts`
+- `tallyAuraRows` — `tools/fight-auras-standing.ts`
+- `tallyBitRows` — `tools/fight-status-lifetime.ts`
+- `tallyBitRowsCommonTurns` — `tools/fight-status-lifetime.ts`
 - `tallyBlowFigures` — `src/core/fight-statistics.ts`
 - `tallyCardLayoutSize` — `src/ui/panel-element.ts`
 - `tallyCardSize` — `src/ui/panel-element.ts`
@@ -1094,9 +1104,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tallyDamageAmounts` — `src/core/fight-statistics.ts`
 - `tallyDamagePartsImbalance` — `src/core/fight-statistics.ts`
 - `tallyDealtTakenImbalance` — `src/core/fight-statistics.ts`
-- `tallyDecodingStatus` — `tools/decoding-status.ts`
+- `tallyDecodingStatus` — `tools/fight-decoding-status.ts`
 - `tallyDefenceCutsImbalance` — `src/core/fight-statistics.ts`
-- `tallyDrillCases` — `tools/drill-report.ts`
+- `tallyDrillCases` — `tools/panel-drill-levels.ts`
 - `tallyEveryRecording` — `tests/ui/panel-content.test.ts`
 - `tallyExpectedTicks` — `tests/core/injure-rule.test.ts`
 - `tallyFightFigures` — `src/core/fight-figures.ts`
@@ -1106,24 +1116,24 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tallyGivenSourceCut` — `src/ui/panel-content.ts`
 - `tallyHalfNamedCutsImbalance` — `src/core/fight-statistics.ts`
 - `tallyHalfNamedRowsImbalance` — `src/core/fight-statistics.ts`
-- `tallyHoldingReading` — `tools/shout-holding.ts`
-- `tallyKeyShapes` — `tools/protocol-key-shape.ts`
+- `tallyHoldingReading` — `tools/fight-shout-holding.ts`
+- `tallyKeyShapes` — `tools/fight-protocol-key-shapes.ts`
 - `tallyListedTotal` — `src/ui/panel-content.ts`
 - `tallyPairTotal` — `src/ui/panel-content.ts`
 - `tallyPartTotal` — `src/ui/panel-content.ts`
 - `tallyPercentForBearer` — `src/core/carried-figure.ts`
 - `tallyPinnedFigure` — `src/ui/panel-content.ts`
-- `tallyProvocationRows` — `tools/aura-standing.ts`
+- `tallyProvocationRows` — `tools/fight-auras-standing.ts`
 - `tallyRecordedFight` — `tests/recorded-fights.ts`
 - `tallyRestoredGivenImbalance` — `src/core/fight-statistics.ts`
-- `tallyRowShare` — `tests/tools/shout-holding.test.ts`
+- `tallyRowShare` — `tests/tools/fight-shout-holding.test.ts`
 - `tallySideFigure` — `src/ui/panel-details.ts`
 - `tallySkillUses` — `src/ui/panel-content.ts`
-- `tallySourceRows` — `tools/aura-standing.ts`
-- `tallyStruck` — `tests/tools/shout-holding.test.ts`
+- `tallySourceRows` — `tools/fight-auras-standing.ts`
+- `tallyStruck` — `tests/tools/fight-shout-holding.test.ts`
 - `tallyTakenByKind` — `tests/core/fight-statistics.test.ts`
 - `tallyTotals` — `src/core/fight-statistics.ts`
-- `tallyTurnDelta` — `tools/turn-count.ts`
+- `tallyTurnDelta` — `tools/fight-turns-taken.ts`
 - `tallyUnreadMessages` — `src/core/fight-statistics.ts`
 - `tallyUnsharedPairParts` — `src/ui/panel-content.ts`
 
@@ -1144,10 +1154,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `countLegendaryBonuses` — `src/core/legendary-standing.ts`
 - `countListRows` — `tests/runtime/margometer-runtime.test.ts`
 - `countMoved` — `tests/ui/panel-details.test.ts`
-- `countOccurrences` — `tools/help-article.ts`
+- `countOccurrences` — `tools/margonem-published-help.ts`
 - `countPairingsClearing` — `tests/ui/panel-look.test.ts`
 - `countParametersRead` — `src/core/fight-decoder.ts`
-- `countPhrases` — `tools/help-article.ts`
+- `countPhrases` — `tools/margonem-published-help.ts`
 - `countPropertyDeclarations` — `tests/repository/browser-support.test.ts`
 - `countProtocolMessageSegments` — `src/core/fight-decoder.ts`
 - `countRows` — `tests/runtime/margometer-runtime.test.ts`
@@ -1170,55 +1180,56 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `calculateBlowLargest` — `src/core/fight-statistics.ts`
 - `calculateBlowsForAnnouncement` — `src/core/fight-decoder.ts`
 - `calculateCardColumnSplit` — `src/ui/panel-element.ts`
-- `calculateCardHeight` — `src/ui/panel-look.ts`, `tools/card-height.ts`
+- `calculateCardHeight` — `src/ui/panel-look.ts`, `tools/panel-card-height.ts`
 - `calculateCardHeightAvailable` — `src/ui/panel-look.ts`
-- `calculateCardHeights` — `tools/card-height.ts`
+- `calculateCardHeights` — `tools/panel-card-height.ts`
 - `calculateCardLineCost` — `src/ui/panel-element.ts`
 - `calculateCardLinesForCharacters` — `src/ui/panel-element.ts`
 - `calculateCardWidthAvailable` — `src/ui/panel-look.ts`
 - `calculateCardWidthForColumns` — `src/ui/panel-look.ts`
-- `calculateCaseOrder` — `tools/drill-report.ts`
+- `calculateCaseOrder` — `tools/panel-drill-levels.ts`
 - `calculateCentre` — `tests/e2e/panel-details.spec.ts`
 - `calculateCombatantOrder` — `src/ui/panel-details.ts`
 - `calculateContrastRatio` — `src/ui/panel-look.ts`
 - `calculateControlHeightPixels` — `src/ui/panel-look.ts`
 - `calculateCountedTotal` — `src/ui/panel-content.ts`
-- `calculateDumpAgeDays` — `tools/help-article.ts`
-- `calculateFightCardHeights` — `tools/card-height.ts`
-- `calculateFigure` — `tools/fabricated-fight.ts`
+- `calculateDumpAgeDays` — `tools/margonem-published-help.ts`
+- `calculateFightCardHeights` — `tools/panel-card-height.ts`
+- `calculateFigure` — `tools/fight-fabricate.ts`
 - `calculateFigureAdded` — `src/ui/panel-details.ts`
 - `calculateFigureOrder` — `src/ui/panel-details.ts`
-- `calculateHealthCeiling` — `tools/fabricated-fight.ts`
+- `calculateHealthCeiling` — `tools/fight-fabricate.ts`
 - `calculateHealthFromPercent` — `src/core/combatant-health.ts`
-- `calculateHealthPercent` — `tools/fabricated-fight.ts`
+- `calculateHealthPercent` — `tools/fight-fabricate.ts`
 - `calculateHealthTolerance` — `src/core/combatant-health.ts`
 - `calculateInkForBar` — `src/ui/panel-look.ts`
-- `calculateKeyTallyOrder` — `tools/turn-reading.ts`
+- `calculateKeyTallyOrder` — `tools/fight-turn-reading.ts`
 - `calculateLargestFigure` — `src/ui/panel-content.ts`
 - `calculateLuminance` — `src/ui/panel-look.ts`
 - `calculateMessagesLost` — `src/core/fight-session.ts`
 - `calculateMoved` — `src/ui/panel-details.ts`
+- `calculateOperandRefusal` — `tools/command-line.ts`
 - `calculatePartsShown` — `src/ui/panel-element.ts`
 - `calculatePercent` — `src/ui/panel-details.ts`
 - `calculatePlaceForClosing` — `src/ui/panel-content.ts`
 - `calculateRankedOrder` — `src/ui/ranked-order.ts`
 - `calculateReadyTurn` — `src/core/fight-turns.ts`
-- `calculateReduction` — `tools/fabricated-fight.ts`
+- `calculateReduction` — `tools/fight-fabricate.ts`
 - `calculateRowOrderByFigureThenId` — `src/ui/panel-content.ts`
-- `calculateScaled` — `tools/fabricated-fight.ts`
+- `calculateScaled` — `tools/fight-fabricate.ts`
 - `calculateSideOrder` — `src/ui/panel-details.ts`
 - `calculateSideSeries` — `src/ui/panel-details.ts`
 - `calculateSkillRowOrder` — `src/ui/panel-content.ts`
-- `calculateSmall` — `tools/fabricated-fight.ts`
-- `calculateSmallHealth` — `tools/fabricated-fight.ts`
+- `calculateSmall` — `tools/fight-fabricate.ts`
+- `calculateSmallHealth` — `tools/fight-fabricate.ts`
 - `calculateSpanLength` — `src/ui/panel-details.ts`
-- `calculateStruckShare` — `tools/shout-holding.ts`
+- `calculateStruckShare` — `tools/fight-shout-holding.ts`
 - `calculateTipPlace` — `src/ui/panel-element.ts`
 - `calculateTopShowingRow` — `src/ui/panel-element.ts`
 - `calculateTurnDamage` — `src/core/fight-turns.ts`
 - `calculateTurnEventsStart` — `src/core/fight-turns.ts`
 - `calculateTurnFigures` — `src/ui/panel-details.ts`
-- `calculateTurnVerdict` — `tools/turn-count.ts`
+- `calculateTurnVerdict` — `tools/fight-turns-taken.ts`
 - `calculateTurnsLeft` — `src/core/fight-turns.ts`
 - `calculateWindowRight` — `src/ui/panel-drag.ts`
 
@@ -1239,37 +1250,37 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `indexImportReach` — `tests/repository/name-shapes.test.ts`
 - `indexKeyByStatusBit` — `src/core/carried-figure.ts`
 - `indexKeyMeanings` — `src/core/protocol-key.ts`
-- `indexMembersBySide` — `tools/fight-figures.ts`
+- `indexMembersBySide` — `tools/fight-figures-per-combatant.ts`
 - `indexNameSubstitutions` — `tools/capture-intake.ts`
-- `indexNamedBySkillId` — `tools/aura-standing.ts`
+- `indexNamedBySkillId` — `tools/fight-auras-standing.ts`
 - `indexNamespaceImports` — `tests/repository/purity.test.ts`
 - `indexRecordedRoster` — `tests/core/fight-decoder.test.ts`
 - `indexRecordedWarriors` — `tests/repository/captured-fight-register.test.ts`
 - `indexReducedSides` — `src/core/combatant-health.ts`
-- `indexReportSections` — `tools/develop-reports.ts`
+- `indexReportSections` — `tools/fight-compare-with-develop.ts`
 - `indexShoutsBySkillId` — `src/core/aura-standing.ts`
 - `indexSideHeals` — `src/core/combatant-health.ts`
 - `indexSkillUses` — `src/core/fight-turns.ts`
-- `indexTurnsByCombatantId` — `tools/turn-count.ts`
+- `indexTurnsByCombatantId` — `tools/fight-turns-taken.ts`
 
 ### `replay` — strong
 
 - `replayAuraStandings` — `src/core/aura-standing.ts`
-- `replayClocks` — `tools/shout-holding.ts`
+- `replayClocks` — `tools/fight-shout-holding.ts`
 - `replayDetailsStatistics` — `src/runtime/panel-frame.ts`
 - `replayDetailsWalk` — `src/runtime/panel-frame.ts`
 - `replayEach` — `tests/ports/recorded-session.test.ts`
-- `replayEpisodes` — `tools/shout-holding.ts`
-- `replayFabricatedFight` — `tests/tools/fabricated-fight.test.ts`
+- `replayEpisodes` — `tools/fight-shout-holding.ts`
+- `replayFabricatedFight` — `tests/tools/fight-fabricate.test.ts`
 - `replayFightPayloads` — `src/runtime/fight-state.ts`
 - `replayFightTurns` — `src/core/fight-turns.ts`
 - `replayFightTurnsCount` — `tests/runtime/panel-frame.test.ts`
 - `replayFigureCourse` — `src/core/fight-statistics.ts`
 - `replayFrostFigure` — `tests/core/carried-figure.test.ts`
 - `replayKeptFight` — `src/runtime/fight-state.ts`
-- `replayLightingRows` — `tools/aura-lifetime.ts`
+- `replayLightingRows` — `tools/fight-status-lifetime.ts`
 - `replayMaterialSteps` — `tools/recorded-material.ts`
-- `replayMessageTurn` — `tools/turn-reading.ts`
+- `replayMessageTurn` — `tools/fight-turn-reading.ts`
 - `replayRecordedCalls` — `tools/recorded-material.ts`
 - `replayRecordedFight` — `tests/core/fight-figures.test.ts`, `tests/recorded-fights.ts`
 - `replayRecordedMaterial` — `tools/recorded-material.ts`
@@ -1277,10 +1288,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `replayRecordingCourse` — `tests/core/figure-course.test.ts`
 - `replayRecordingDetails` — `tests/core/turn-detail.test.ts`
 - `replayRecordingTurns` — `tests/core/fight-turns.test.ts`
-- `replayShort` — `tests/tools/decoding-status.test.ts`
+- `replayShort` — `tests/tools/fight-decoding-status.test.ts`
 - `replayStandings` — `tests/core/aura-standing.test.ts`
 - `replayStatusLanes` — `src/core/fight-turns.ts`
-- `replayStatusRuns` — `tools/aura-lifetime.ts`
+- `replayStatusRuns` — `tools/fight-status-lifetime.ts`
 - `replayTurnDetails` — `src/core/turn-detail.ts`
 - `replayTurnList` — `src/core/fight-turns.ts`
 
@@ -1328,7 +1339,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `presentFiringChooser` — `src/ui/panel-details.ts`
 - `presentFiringInspector` — `src/ui/panel-details.ts`
 - `presentFrameScreen` — `src/runtime/panel-frame.ts`
-- `presentHalfNamedForEveryone` — `tools/drill-report.ts`
+- `presentHalfNamedForEveryone` — `tools/panel-drill-levels.ts`
 - `presentHealthMarks` — `src/ui/panel-details.ts`
 - `presentHeldBonuses` — `src/ui/panel-details.ts`
 - `presentHelper` — `src/ui/panel-helper.ts`
@@ -1370,7 +1381,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `presentRowCard` — `src/ui/panel-element.ts`
 - `presentRowCardCutLines` — `src/ui/panel-element.ts`
 - `presentScreen` — `src/ui/panel-content.ts`
-- `presentScreenForEveryone` — `tools/drill-report.ts`
+- `presentScreenForEveryone` — `tools/panel-drill-levels.ts`
 - `presentSeriesMarks` — `src/ui/panel-details.ts`
 - `presentShelfAnswers` — `src/runtime/panel-frame.ts`
 - `presentShelfHeadcount` — `src/runtime/panel-frame.ts`
@@ -1401,7 +1412,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `presentTurnTip` — `src/ui/panel-details.ts`
 - `presentTurnWhat` — `src/ui/panel-details.ts`
 - `presentTurnsBlocks` — `src/ui/panel-details.ts`
-- `presentUnnamedCut` — `tools/drill-report.ts`
+- `presentUnnamedCut` — `tools/panel-drill-levels.ts`
 - `presentUnnamedCutLevel` — `src/ui/panel-content.ts`
 - `presentUnnamedLevel` — `src/ui/panel-content.ts`
 - `presentUnnamedPairLevel` — `src/ui/panel-content.ts`
@@ -1478,28 +1489,30 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `format` — strong
 
-- `formatAuraReport` — `tools/aura-standing.ts`
-- `formatAuraReportLine` — `tools/aura-standing.ts`
-- `formatAuraReportShouts` — `tools/aura-standing.ts`
-- `formatAuraReportSources` — `tools/aura-standing.ts`
-- `formatAuraReportStanding` — `tools/aura-standing.ts`
-- `formatBitReport` — `tools/aura-lifetime.ts`
+- `formatAuraReport` — `tools/fight-auras-standing.ts`
+- `formatAuraReportLine` — `tools/fight-auras-standing.ts`
+- `formatAuraReportShouts` — `tools/fight-auras-standing.ts`
+- `formatAuraReportSources` — `tools/fight-auras-standing.ts`
+- `formatAuraReportStanding` — `tools/fight-auras-standing.ts`
+- `formatBitReport` — `tools/fight-status-lifetime.ts`
 - `formatBitShift` — `tools/margonem-readings.ts`
-- `formatBlowLines` — `tools/fight-figures.ts`
+- `formatBlowLines` — `tools/fight-figures-per-combatant.ts`
 - `formatBuiltAt` — `tests/tools/build-userscript.test.ts`
 - `formatCardSubtitle` — `src/ui/panel-words.ts`
-- `formatCaseReport` — `tools/drill-report.ts`, `tools/turn-count.ts`
+- `formatCaseReport` — `tools/fight-turns-taken.ts`, `tools/panel-drill-levels.ts`
 - `formatCastText` — `tests/repository/captured-fight-register.test.ts`
 - `formatChargedSkillSubtitle` — `src/ui/panel-words.ts`
 - `formatChargedSkillTurnsLeft` — `src/ui/panel-element.ts`
 - `formatCitation` — `tests/repository/cited-paths.test.ts`
 - `formatCodeSpan` — `tests/repository/name-register.test.ts`
 - `formatColour` — `src/ui/panel-palette.ts`
-- `formatColumnsLine` — `tools/fight-figures.ts`
-- `formatComparison` — `tools/develop-reports.ts`
-- `formatCostReport` — `tools/payload-cost.ts`
+- `formatColumns` — `tools/command-line.ts`
+- `formatColumnsLine` — `tools/fight-figures-per-combatant.ts`
+- `formatCommandHelp` — `tools/command-line.ts`
+- `formatComparison` — `tools/fight-compare-with-develop.ts`
+- `formatCostReport` — `tools/fight-payload-cost.ts`
 - `formatCountedNoun` — `src/ui/panel-words.ts`
-- `formatCutText` — `tools/fight-figures.ts`
+- `formatCutText` — `tools/fight-figures-per-combatant.ts`
 - `formatDamageKind` — `src/ui/panel-words.ts`
 - `formatDatedDevelopmentVersion` — `tools/build-userscript.ts`
 - `formatDecimal` — `libs/number-text.ts`
@@ -1507,99 +1520,104 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `formatDecisionNumber` — `tests/repository/decisions.test.ts`
 - `formatDefect` — `src/ui/panel-words.ts`
 - `formatDestroyed` — `src/ui/panel-words.ts`
-- `formatDetailLines` — `tools/fight-figures.ts`
-- `formatDifferenceLines` — `tools/develop-reports.ts`
-- `formatDisputeReport` — `tools/turn-reading.ts`
-- `formatDrillReport` — `tools/drill-report.ts`
-- `formatDumpAge` — `tools/help-article.ts`
+- `formatDetailLines` — `tools/fight-figures-per-combatant.ts`
+- `formatDifferenceLines` — `tools/fight-compare-with-develop.ts`
+- `formatDisputeReport` — `tools/fight-turn-reading.ts`
+- `formatDrillReport` — `tools/panel-drill-levels.ts`
+- `formatDumpAge` — `tools/margonem-published-help.ts`
 - `formatEntry` — `tests/repository/name-register.test.ts`
-- `formatFabricationShape` — `tools/fabricated-fight.ts`
+- `formatFabricationShape` — `tools/fight-fabricate.ts`
 - `formatFightPlace` — `src/runtime/panel-frame.ts`
 - `formatFightPlaceWords` — `src/runtime/panel-frame.ts`
 - `formatFightSuspicions` — `src/ui/panel-content.ts`
 - `formatFigure` — `src/ui/panel-words.ts`
-- `formatFigureReport` — `tools/fight-figures.ts`
+- `formatFigureReport` — `tools/fight-figures-per-combatant.ts`
+- `formatFlagUsage` — `tools/command-line.ts`
+- `formatFlagWord` — `tools/command-line.ts`
 - `formatGenitiveNoun` — `src/ui/panel-words.ts`
-- `formatGradeRegister` — `tools/turn-count.ts`
-- `formatGradeRegisterBounded` — `tools/turn-count.ts`
-- `formatGradeRegisterStretch` — `tools/turn-count.ts`
+- `formatGradeRegister` — `tools/fight-turns-taken.ts`
+- `formatGradeRegisterBounded` — `tools/fight-turns-taken.ts`
+- `formatGradeRegisterStretch` — `tools/fight-turns-taken.ts`
 - `formatGrammarRefusedSuspicion` — `src/ui/panel-words.ts`
-- `formatGrouped` — `tests/tools/drill-report.test.ts`
-- `formatHeightReport` — `tools/card-height.ts`
-- `formatHoldingLine` — `tools/shout-holding.ts`
-- `formatHoldingReport` — `tools/shout-holding.ts`
+- `formatGrouped` — `tests/tools/panel-drill-levels.test.ts`
+- `formatHeightReport` — `tools/panel-card-height.ts`
+- `formatHoldingLine` — `tools/fight-shout-holding.ts`
+- `formatHoldingReport` — `tools/fight-shout-holding.ts`
 - `formatInteger` — `libs/number-text.ts`
 - `formatJoinedInProgressSuspicion` — `src/ui/panel-words.ts`
 - `formatKeptUnread` — `src/ui/panel-words.ts`
-- `formatKeyReport` — `tools/turn-reading.ts`
-- `formatLightingCases` — `tools/aura-lifetime.ts`
+- `formatKeyReport` — `tools/fight-turn-reading.ts`
+- `formatLightingCases` — `tools/fight-status-lifetime.ts`
 - `formatLostMessageSuspicion` — `src/ui/panel-words.ts`
 - `formatMarkdown` — `tests/repository/name-register.test.ts`
-- `formatMaterialFigures` — `tools/fight-figures.ts`
-- `formatMaterialStatus` — `tools/decoding-status.ts`
-- `formatMeasuredKey` — `tests/tools/turn-count.test.ts`, `tests/tools/turn-reading.test.ts`
-- `formatMicroseconds` — `tools/payload-cost.ts`
+- `formatMaterialFigures` — `tools/fight-figures-per-combatant.ts`
+- `formatMaterialStatus` — `tools/fight-decoding-status.ts`
+- `formatMeasuredKey` — `tests/tools/fight-turn-reading.test.ts`,
+  `tests/tools/fight-turns-taken.test.ts`
+- `formatMicroseconds` — `tools/fight-payload-cost.ts`
 - `formatNamesReachedByGap` — `src/ui/panel-words.ts`
 - `formatNoParameterRowSuspicion` — `src/ui/panel-words.ts`
 - `formatNoParameterSuspicion` — `src/ui/panel-words.ts`
 - `formatNodePlace` — `tests/source-tree.ts`
-- `formatOpenedLines` — `tools/drill-report.ts`
+- `formatOpenedLines` — `tools/panel-drill-levels.ts`
 - `formatOpenedUnnamedNotes` — `src/ui/panel-element.ts`
-- `formatOpenerKey` — `tests/tools/turn-reading.test.ts`
-- `formatOpenerReport` — `tools/turn-reading.ts`
+- `formatOpenerKey` — `tests/tools/fight-turn-reading.test.ts`
+- `formatOpenerReport` — `tools/fight-turn-reading.ts`
+- `formatOperandRows` — `tools/command-line.ts`
+- `formatOperandUsage` — `tools/command-line.ts`
 - `formatOutOf` — `src/ui/panel-words.ts`
-- `formatOutcomeLines` — `tools/fight-figures.ts`
+- `formatOutcomeLines` — `tools/fight-figures-per-combatant.ts`
 - `formatOwnSpan` — `src/ui/panel-details.ts`
 - `formatPinnedNotes` — `src/ui/panel-element.ts`
 - `formatPlace` — `src/ui/panel-words.ts`
 - `formatPlaceWords` — `src/ui/panel-words.ts`
 - `formatPreviewKeys` — `tools/margonem-readings.ts`
 - `formatReadingLine` — `tools/margonem-readings.ts`
-- `formatReadingLines` — `tools/fight-figures.ts`
-- `formatReadingWalk` — `tools/turn-reading.ts`
-- `formatReadingWalkLine` — `tools/turn-reading.ts`
+- `formatReadingLines` — `tools/fight-figures-per-combatant.ts`
+- `formatReadingWalk` — `tools/fight-turn-reading.ts`
+- `formatReadingWalkLine` — `tools/fight-turn-reading.ts`
 - `formatRecordingName` — `tools/recorded-material.ts`
 - `formatRefreshLine` — `tools/margonem-readings.ts`
-- `formatRegisterKey` — `tests/tools/drill-report.test.ts`, `tests/tools/turn-count.test.ts`,
-  `tests/tools/turn-reading.test.ts`
+- `formatRegisterKey` — `tests/tools/fight-turn-reading.test.ts`,
+  `tests/tools/fight-turns-taken.test.ts`, `tests/tools/panel-drill-levels.test.ts`
 - `formatRgbColour` — `src/ui/panel-look.ts`
-- `formatRowLines` — `tools/fight-figures.ts`
+- `formatRowLines` — `tools/fight-figures-per-combatant.ts`
 - `formatRowSuspicions` — `src/ui/panel-content.ts`
 - `formatRowsReachedByGap` — `src/ui/panel-content.ts`
 - `formatRuleName` — `tests/repository/documents.test.ts`
 - `formatScreenSuspicions` — `src/ui/panel-content.ts`
-- `formatShapeLine` — `tools/protocol-key-shape.ts`
-- `formatShapeReport` — `tools/protocol-key-shape.ts`
-- `formatShapeReportNote` — `tools/protocol-key-shape.ts`
+- `formatShapeLine` — `tools/fight-protocol-key-shapes.ts`
+- `formatShapeReport` — `tools/fight-protocol-key-shapes.ts`
+- `formatShapeReportNote` — `tools/fight-protocol-key-shapes.ts`
 - `formatSharePoints` — `src/ui/panel-words.ts`
 - `formatShareRounded` — `src/ui/panel-words.ts`
 - `formatSharesApportioned` — `src/ui/panel-words.ts`
 - `formatShelfSize` — `src/ui/panel-words.ts`
 - `formatShelfTime` — `src/ui/panel-words.ts`
 - `formatSideCounts` — `src/ui/panel-words.ts`
-- `formatSideLines` — `tools/fight-figures.ts`
+- `formatSideLines` — `tools/fight-figures-per-combatant.ts`
 - `formatSidesLabel` — `src/ui/panel-element.ts`
-- `formatSkillText` — `tools/fight-figures.ts`
-- `formatSourceLine` — `tools/aura-standing.ts`
-- `formatStatusCountLine` — `tools/decoding-status.ts`
-- `formatStatusReport` — `tools/decoding-status.ts`
-- `formatStatusTallyLines` — `tools/decoding-status.ts`
-- `formatStruckShare` — `tools/shout-holding.ts`
-- `formatTallestReport` — `tools/card-height.ts`
-- `formatTallyKey` — `tests/tools/turn-reading.test.ts`
+- `formatSkillText` — `tools/fight-figures-per-combatant.ts`
+- `formatSourceLine` — `tools/fight-auras-standing.ts`
+- `formatStatusCountLine` — `tools/fight-decoding-status.ts`
+- `formatStatusReport` — `tools/fight-decoding-status.ts`
+- `formatStatusTallyLines` — `tools/fight-decoding-status.ts`
+- `formatStruckShare` — `tools/fight-shout-holding.ts`
+- `formatTallestReport` — `tools/panel-card-height.ts`
+- `formatTallyKey` — `tests/tools/fight-turn-reading.test.ts`
 - `formatTickExpected` — `tests/core/injure-rule.test.ts`
 - `formatTooltipFraction` — `src/ui/panel-words.ts`
 - `formatTurnOrdinal` — `src/ui/panel-words.ts`
-- `formatTurnWalk` — `tools/turn-count.ts`
-- `formatTurnWalkLine` — `tools/turn-count.ts`
+- `formatTurnWalk` — `tools/fight-turns-taken.ts`
+- `formatTurnWalkLine` — `tools/fight-turns-taken.ts`
 - `formatTurns` — `src/ui/panel-words.ts`
 - `formatTurnsLeft` — `src/ui/panel-words.ts`
 - `formatTwoDigits` — `src/ui/panel-words.ts`
 - `formatUndrawn` — `src/ui/panel-words.ts`
 - `formatUnknownKeyRowSuspicion` — `src/ui/panel-words.ts`
 - `formatUnknownKeySuspicion` — `src/ui/panel-words.ts`
-- `formatUnnamedLines` — `tools/drill-report.ts`
-- `formatUnnamedPairLines` — `tools/drill-report.ts`
+- `formatUnnamedLines` — `tools/panel-drill-levels.ts`
+- `formatUnnamedPairLines` — `tools/panel-drill-levels.ts`
 - `formatUnplacedHealRowSuspicion` — `src/ui/panel-words.ts`
 - `formatUnplacedHealSuspicion` — `src/ui/panel-words.ts`
 - `formatUses` — `src/ui/panel-words.ts`
@@ -1608,37 +1626,37 @@ By the verb a name opens with, and the purity N2 states for that verb.
 ### `add` — weak
 
 - `add` — in 4 files: `src/runtime/`, `src/ui/`, `tests/`
-- `addAbsorbedBlow` — `tools/fabricated-fight.ts`
-- `addAlliesCast` — `tools/fabricated-fight.ts`
+- `addAbsorbedBlow` — `tools/fight-fabricate.ts`
+- `addAlliesCast` — `tools/fight-fabricate.ts`
 - `addAnnouncedName` — `src/core/charged-skill.ts`
-- `addArmourBreakingBlow` — `tools/fabricated-fight.ts`
-- `addAuraCast` — `tools/fabricated-fight.ts`
-- `addAuxiliaryWound` — `tools/fabricated-fight.ts`
-- `addBandage` — `tools/fabricated-fight.ts`
-- `addBardSong` — `tools/fabricated-fight.ts`
-- `addBlow` — `tools/fabricated-fight.ts`
-- `addBlowAtNobody` — `tools/fabricated-fight.ts`
-- `addBlowFromNobody` — `tools/fabricated-fight.ts`
+- `addArmourBreakingBlow` — `tools/fight-fabricate.ts`
+- `addAuraCast` — `tools/fight-fabricate.ts`
+- `addAuxiliaryWound` — `tools/fight-fabricate.ts`
+- `addBandage` — `tools/fight-fabricate.ts`
+- `addBardSong` — `tools/fight-fabricate.ts`
+- `addBlow` — `tools/fight-fabricate.ts`
+- `addBlowAtNobody` — `tools/fight-fabricate.ts`
+- `addBlowFromNobody` — `tools/fight-fabricate.ts`
 - `addBlowProcs` — `src/core/fight-statistics.ts`
 - `addBlowTaken` — `src/core/fight-statistics.ts`
 - `addBlowWithNoTarget` — `src/core/fight-statistics.ts`
-- `addCall` — `tools/fabricated-fight.ts`
+- `addCall` — `tools/fight-fabricate.ts`
 - `addCapturedCall` — `tests/runtime/panel-frame.test.ts`
-- `addCardHeight` — `tools/card-height.ts`
-- `addCaseToTally` — `tools/drill-report.ts`
+- `addCardHeight` — `tools/panel-card-height.ts`
+- `addCaseToTally` — `tools/panel-drill-levels.ts`
 - `addCombatantFigures` — `src/core/fight-statistics.ts`
 - `addComparison` — `tests/core/health-witness.test.ts`
 - `addCooldownStretch` — `src/core/fight-turns.ts`
-- `addCriticalBlow` — `tools/fabricated-fight.ts`
-- `addCriticalPierce` — `tools/fabricated-fight.ts`
-- `addCursedBlow` — `tools/fabricated-fight.ts`
+- `addCriticalBlow` — `tools/fight-fabricate.ts`
+- `addCriticalPierce` — `tools/fight-fabricate.ts`
+- `addCursedBlow` — `tools/fight-fabricate.ts`
 - `addCutForOtherEnd` — `src/core/fight-statistics.ts`
 - `addDamageDealtApplied` — `src/core/fight-statistics.ts`
 - `addDamageFiguresToCut` — `src/core/fight-statistics.ts`
 - `addDamageFiguresToOtherEndCut` — `src/core/fight-statistics.ts`
 - `addDamageTakenApplied` — `src/core/fight-statistics.ts`
-- `addEnemiesCast` — `tools/fabricated-fight.ts`
-- `addEvadedBlow` — `tools/fabricated-fight.ts`
+- `addEnemiesCast` — `tools/fight-fabricate.ts`
+- `addEvadedBlow` — `tools/fight-fabricate.ts`
 - `addEventListener` — `src/ui/panel-document.ts`, `tests/fake-document.ts`,
   `tests/tools/preview-state.test.ts`
 - `addEventStatistics` — `src/core/fight-statistics.ts`
@@ -1649,79 +1667,79 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `addFocusElement` — `src/ui/panel-element.ts`
 - `addFoldedCut` — `src/ui/panel-content.ts`
 - `addGuardedListener` — `src/ui/panel-listener.ts`
-- `addHealAlly` — `tools/fabricated-fight.ts`
-- `addHealSelf` — `tools/fabricated-fight.ts`
-- `addHealToNobody` — `tools/fabricated-fight.ts`
-- `addHealth` — `tools/fabricated-fight.ts`
-- `addHealthGiven` — `src/core/fight-statistics.ts`, `tools/fabricated-fight.ts`
+- `addHealAlly` — `tools/fight-fabricate.ts`
+- `addHealSelf` — `tools/fight-fabricate.ts`
+- `addHealToNobody` — `tools/fight-fabricate.ts`
+- `addHealth` — `tools/fight-fabricate.ts`
+- `addHealthGiven` — `src/core/fight-statistics.ts`, `tools/fight-fabricate.ts`
 - `addHealthRestoredBySource` — `src/core/fight-statistics.ts`
-- `addHealthTaken` — `tools/fabricated-fight.ts`
-- `addHolyTouch` — `tools/fabricated-fight.ts`
+- `addHealthTaken` — `tools/fight-fabricate.ts`
+- `addHolyTouch` — `tools/fight-fabricate.ts`
 - `addKeyMeaning` — `src/core/protocol-key.ts`
-- `addLastHeal` — `tools/fabricated-fight.ts`
-- `addLegendaryBonuses` — `tools/fabricated-fight.ts`
+- `addLastHeal` — `tools/fight-fabricate.ts`
+- `addLegendaryBonuses` — `tools/fight-fabricate.ts`
 - `addLevel` — `tests/ui/level-drawn.test.ts`
-- `addLightTick` — `tools/fabricated-fight.ts`
-- `addLoot` — `tools/fabricated-fight.ts`
-- `addLossToNobody` — `tools/fabricated-fight.ts`
-- `addMessageIndexes` — `tools/fabricated-fight.ts`
+- `addLightTick` — `tools/fight-fabricate.ts`
+- `addLoot` — `tools/fight-fabricate.ts`
+- `addLossToNobody` — `tools/fight-fabricate.ts`
+- `addMessageIndexes` — `tools/fight-fabricate.ts`
 - `addName` — `tests/repository/name-register.test.ts`
-- `addNamedDamage` — `tools/fabricated-fight.ts`
+- `addNamedDamage` — `tools/fight-fabricate.ts`
 - `addNamedDamageTaken` — `src/core/fight-statistics.ts`
-- `addOffhandBlow` — `tools/fabricated-fight.ts`
-- `addOpenedLevelToTally` — `tools/drill-report.ts`
+- `addOffhandBlow` — `tools/fight-fabricate.ts`
+- `addOpenedLevelToTally` — `tools/panel-drill-levels.ts`
 - `addOpenedRow` — `src/runtime/margometer-runtime.ts`
 - `addOpenedRungs` — `tests/ui/level-drawn.test.ts`
 - `addOpenedUnnamed` — `src/runtime/margometer-runtime.ts`
 - `addParameterRead` — `src/core/fight-decoder.ts`
-- `addPartRungToTally` — `tools/drill-report.ts`
-- `addPiercingBlow` — `tools/fabricated-fight.ts`
-- `addPinnedLevelToTally` — `tools/drill-report.ts`
+- `addPartRungToTally` — `tools/panel-drill-levels.ts`
+- `addPiercingBlow` — `tools/fight-fabricate.ts`
+- `addPinnedLevelToTally` — `tools/panel-drill-levels.ts`
 - `addPinnedRungs` — `tests/ui/level-drawn.test.ts`
-- `addPlainBlow` — `tools/fabricated-fight.ts`
-- `addPoisonTick` — `tools/fabricated-fight.ts`
-- `addPrepare` — `tools/fabricated-fight.ts`
-- `addProseCountClaims` — `tools/protocol-key-shape.ts`
+- `addPlainBlow` — `tools/fight-fabricate.ts`
+- `addPoisonTick` — `tools/fight-fabricate.ts`
+- `addPrepare` — `tools/fight-fabricate.ts`
+- `addProseCountClaims` — `tools/fight-protocol-key-shapes.ts`
 - `addRegionDefect` — `src/runtime/panel-frame.ts`
-- `addResources` — `tools/fabricated-fight.ts`
+- `addResources` — `tools/fight-fabricate.ts`
 - `addRestoredToNobody` — `src/core/fight-statistics.ts`
 - `addRollName` — `tools/capture-intake.ts`
 - `addRootListener` — `src/ui/panel-drag.ts`
-- `addShout` — `tools/fabricated-fight.ts`
-- `addSideHeal` — `tools/fabricated-fight.ts`
+- `addShout` — `tools/fight-fabricate.ts`
+- `addSideHeal` — `tools/fight-fabricate.ts`
 - `addSkillDealt` — `src/core/fight-statistics.ts`
 - `addSkillFigures` — `src/core/fight-statistics.ts`
 - `addSkillRestored` — `src/core/fight-statistics.ts`
-- `addStance` — `tools/fabricated-fight.ts`
-- `addStandingStatuses` — `tools/fabricated-fight.ts`
+- `addStance` — `tools/fight-fabricate.ts`
+- `addStandingStatuses` — `tools/fight-fabricate.ts`
 - `addStatedPercent` — `src/core/combatant-health.ts`
 - `addStatusRows` — `src/ui/panel-words.ts`
-- `addStep` — `tools/fabricated-fight.ts`
-- `addStruck` — `tools/shout-holding.ts`
-- `addStunningBlow` — `tools/fabricated-fight.ts`
-- `addThirdAttack` — `tools/fabricated-fight.ts`
+- `addStep` — `tools/fight-fabricate.ts`
+- `addStruck` — `tools/fight-shout-holding.ts`
+- `addStunningBlow` — `tools/fight-fabricate.ts`
+- `addThirdAttack` — `tools/fight-fabricate.ts`
 - `addToCut` — `src/core/fight-statistics.ts`
 - `addTurn` — `src/core/turn-clock.ts`
-- `addTurnCall` — `tools/fabricated-fight.ts`
-- `addTurnLost` — `tools/fabricated-fight.ts`
-- `addTurnStatement` — `tools/fabricated-fight.ts`
+- `addTurnCall` — `tools/fight-fabricate.ts`
+- `addTurnLost` — `tools/fight-fabricate.ts`
+- `addTurnStatement` — `tools/fight-fabricate.ts`
 - `addUndrawnDefects` — `src/runtime/panel-frame.ts`
 - `addUnplacedCast` — `src/core/fight-statistics.ts`
 - `addValuedKey` — `src/core/fight-decoder.ts`
 - `addViewFailureGuarded` — `src/ui/view-failure.ts`
-- `addWeakenedWound` — `tools/fabricated-fight.ts`
-- `addWoundTick` — `tools/fabricated-fight.ts`
-- `addWoundingBlow` — `tools/fabricated-fight.ts`
+- `addWeakenedWound` — `tools/fight-fabricate.ts`
+- `addWoundTick` — `tools/fight-fabricate.ts`
+- `addWoundingBlow` — `tools/fight-fabricate.ts`
 
 ### `remove` — weak
 
 - `remove` — `src/ports/browser-file.ts`, `tests/fake-window.ts`, `tests/ports/browser-file.test.ts`
-- `removeHealth` — `tools/fabricated-fight.ts`
+- `removeHealth` — `tools/fight-fabricate.ts`
 - `removeItem` — in 8 files: `src/ports/`, `tests/`
 - `removeOpenedRung` — `src/runtime/margometer-runtime.ts`
 - `removeOpenedUnderPerson` — `src/runtime/margometer-runtime.ts`
 - `removeSkillDescriptions` — `tools/capture-intake.ts`
-- `removeTrailingBlankLines` — `tools/develop-reports.ts`
+- `removeTrailingBlankLines` — `tools/fight-compare-with-develop.ts`
 
 ### `create` — strong
 
@@ -1737,9 +1755,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `createDetailsFocusRegister` — `src/ui/panel-element.ts`
 - `createElement` — in 5 files: `src/`, `src/ui/`, `tests/`
 - `createEnvelopeFailure` — `src/ports/payload-envelope.ts`
-- `createFabricatedCombatant` — `tools/fabricated-fight.ts`
-- `createFabricatedCombatants` — `tools/fabricated-fight.ts`
-- `createFabricatedFight` — `tools/fabricated-fight.ts`
+- `createFabricatedCombatant` — `tools/fight-fabricate.ts`
+- `createFabricatedCombatants` — `tools/fight-fabricate.ts`
+- `createFabricatedFight` — `tools/fight-fabricate.ts`
 - `createFightCapture` — `src/ports/fight-capture.ts`
 - `createFightSession` — `src/core/fight-session.ts`
 - `createFightTurn` — `src/core/fight-turns.ts`
@@ -1764,31 +1782,31 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `require` — strong
 
-- `requireBlockBody` — `tools/protocol-key-table.ts`
+- `requireBlockBody` — `tools/margonem-protocol-keys.ts`
 - `requireBundleInBrowser` — `tools/build-userscript.ts`
-- `requireCachedHelpArticle` — `tools/help-article.ts`
+- `requireCachedHelpArticle` — `tools/margonem-published-help.ts`
 - `requireCachedMargonemClientSource` — `tools/margonem-client-source.ts`
-- `requireCachedSkillTable` — `tools/skill-table.ts`
+- `requireCachedSkillTable` — `tools/margonem-skill-table.ts`
 - `requireCallsCarried` — `tools/capture-intake.ts`
-- `requireComputedKeyFamily` — `tools/protocol-key-table.ts`
-- `requireEndOfRun` — `tools/protocol-key-table.ts`
-- `requireEndOfWhitespace` — `tools/status-bit-table.ts`
+- `requireComputedKeyFamily` — `tools/margonem-protocol-keys.ts`
+- `requireEndOfRun` — `tools/margonem-protocol-keys.ts`
+- `requireEndOfWhitespace` — `tools/margonem-status-bits.ts`
 - `requireEveryCombatantDecided` — `tools/capture-intake.ts`
-- `requireFabricationShape` — `tools/fabricated-fight.ts`
-- `requireHelpArticleText` — `tools/help-article.ts`
+- `requireFabricationShape` — `tools/fight-fabricate.ts`
+- `requireHelpArticleText` — `tools/margonem-published-help.ts`
 - `requireMargonemChannel` — `tools/margonem-client-source.ts`
 - `requireMargonemWorldPageBuild` — `tools/margonem-client-source.ts`
 - `requireMargonemWorldPageBundleAddress` — `tools/margonem-client-source.ts`
 - `requireNoNameInsideAnother` — `tools/capture-intake.ts`
-- `requirePageInsideBound` — `tools/skill-table.ts`
-- `requireProtocolKeys` — `tools/protocol-key-table.ts`
-- `requireQuotedLiteral` — `tools/protocol-key-table.ts`, `tools/status-bit-table.ts`
+- `requirePageInsideBound` — `tools/margonem-skill-table.ts`
+- `requireProtocolKeys` — `tools/margonem-protocol-keys.ts`
+- `requireQuotedLiteral` — `tools/margonem-protocol-keys.ts`, `tools/margonem-status-bits.ts`
 - `requireRecordingFought` — `tools/capture-intake.ts`
 - `requireRecordingIsNew` — `tools/capture-intake.ts`
-- `requireScreens` — `tools/drill-report.ts`
-- `requireSkillsOfMargonemApi` — `tools/skill-table.ts`
+- `requireScreens` — `tools/panel-drill-levels.ts`
+- `requireSkillsOfMargonemApi` — `tools/margonem-skill-table.ts`
 - `requireSnapshotsCarried` — `tools/capture-intake.ts`
-- `requireStatusBits` — `tools/status-bit-table.ts`
+- `requireStatusBits` — `tools/margonem-status-bits.ts`
 
 ### `expect` — strong
 
@@ -1800,7 +1818,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `expectFightKeyed` — `tests/ui/panel-details.test.ts`
 - `expectHonest` — `tests/e2e/panel-fixture.ts`
 - `expectMalformed` — `tests/ports/payload-envelope.test.ts`
-- `expectRefused` — `tests/ports/browser-store.test.ts`, `tests/tools/recorded-material.test.ts`
+- `expectRefused` — in 5 files: `tests/`
 - `expectSettingUnreadable` — `tests/runtime/settings.test.ts`
 - `expectShareTellsNothingFromSomething` — `tests/ui/share-column.test.ts`
 - `expectSideUnreadable` — `tests/core/message-grammar.test.ts`
@@ -1808,6 +1826,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `expectTargetsSized` — `tests/e2e/panel-targets.spec.ts`
 - `expectTooLong` — `tests/libs/unknown-value.test.ts`, `tests/ports/browser-store.test.ts`,
   `tests/ports/payload-envelope.test.ts`
+- `expectUnderstood` — `tests/tools/panel-giving-way.test.ts`, `tests/tools/preview-serve.test.ts`
 - `expectWrongType` — `tests/libs/unknown-value.test.ts`
 
 ### `attempt` — either
@@ -1821,7 +1840,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeAnnouncementStanding` — `src/core/fight-decoder.ts`
 - `composeAnsweringStorage` — `tests/ports/browser-store.test.ts`
 - `composeAsciiLowerCase` — `tools/build-userscript.ts`
-- `composeAuraSkills` — `tools/skill-table.ts`
+- `composeAuraSkills` — `tools/margonem-skill-table.ts`
 - `composeAxisSpan` — `src/ui/panel-details.ts`
 - `composeBarColour` — `src/ui/panel-look.ts`
 - `composeBarIconClass` — `src/ui/panel-look.ts`
@@ -1888,8 +1907,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeDetailsReading` — `src/ui/panel-details.ts`
 - `composeDetailsRules` — `src/ui/panel-look.ts`
 - `composeDetailsToneClass` — `src/ui/panel-look.ts`
-- `composeDisputeRegister` — `tools/turn-reading.ts`
-- `composeDisputedReadings` — `tools/turn-reading.ts`
+- `composeDisputeRegister` — `tools/fight-turn-reading.ts`
+- `composeDisputedReadings` — `tools/fight-turn-reading.ts`
 - `composeDownloads` — `tests/ports/browser-file.test.ts`
 - `composeDraggedPosition` — `src/ui/panel-drag.ts`
 - `composeDraggedSize` — `src/ui/panel-drag.ts`
@@ -1909,8 +1928,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeFakeWindowStorage` — `tests/fake-window.ts`
 - `composeFight` — `tests/runtime/shelf-keeper.test.ts`, `tests/runtime/shelf.test.ts`,
   `tests/tools/capture-intake.test.ts`
-- `composeFightLinks` — `tools/preview-server.ts`
-- `composeFightMessages` — `tools/turn-reading.ts`
+- `composeFightLinks` — `tools/preview-serve.ts`
+- `composeFightMessages` — `tools/fight-turn-reading.ts`
 - `composeFightView` — `src/core/fight-session.ts`
 - `composeFileSubject` — `src/runtime/fight-handover.ts`
 - `composeFloorVersions` — `tests/repository/browser-support.test.ts`
@@ -1938,7 +1957,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeGlobalChart` — `src/ui/panel-details.ts`
 - `composeGlobalMark` — `src/ui/panel-details.ts`
 - `composeGlyphEntry` — `src/ui/panel-details.ts`
-- `composeGrantedBlows` — `tools/skill-table.ts`
+- `composeGrantedBlows` — `tools/margonem-skill-table.ts`
 - `composeGroupsWithout` — `src/ui/panel-element.ts`
 - `composeGuideStyle` — `tools/preview-page.ts`
 - `composeHalfNamedForKind` — `src/ui/panel-content.ts`
@@ -1951,7 +1970,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeHashOfShown` — `tests/tools/preview-state.test.ts`
 - `composeHeadcount` — `src/ui/panel-content.ts`
 - `composeHeal` — `tests/core/legendary-standing.test.ts`
-- `composeHeight` — `tests/tools/card-height.test.ts`
+- `composeHeight` — `tests/tools/panel-card-height.test.ts`
 - `composeHeld` — `tests/ports/margonem-engine-battle.test.ts`
 - `composeHelperOpeningPosition` — `src/ui/panel-drag.ts`
 - `composeHelperPositionAfterTypeStep` — `src/ui/panel-drag.ts`
@@ -1964,13 +1983,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeIntakeName` — `tools/capture-intake.ts`
 - `composeKeptShelfRow` — `tests/ui/panel-element.test.ts`
 - `composeKeyDifference` — `tools/margonem-readings.ts`
-- `composeKeyTally` — `tools/turn-reading.ts`
+- `composeKeyTally` — `tools/fight-turn-reading.ts`
 - `composeKeyedPayload` — `tests/ports/fight-capture.test.ts`
-- `composeKeysAddingTurn` — `tools/turn-reading.ts`
+- `composeKeysAddingTurn` — `tools/fight-turn-reading.ts`
 - `composeKindAbsorbed` — `src/core/fight-statistics.ts`
 - `composeKindsAbsorbed` — `src/core/fight-statistics.ts`
 - `composeLaidOutDocument` — `tests/ui/details-focus.test.ts`
-- `composeLandingPage` — `tests/tools/preview-site.test.ts`
+- `composeLandingPage` — `tests/tools/preview-build-site.test.ts`
 - `composeLastheal` — `tests/core/legendary-standing.test.ts`
 - `composeLayeredLines` — `tests/repository/name-register.test.ts`
 - `composeLedger` — `tests/runtime/defect-ledger.test.ts`
@@ -1980,14 +1999,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeLevelRow` — `src/ui/panel-details.ts`
 - `composeLevelScreen` — `tests/ui/level-drawn.test.ts`
 - `composeLevelSection` — `src/ui/panel-details.ts`
-- `composeLightingRow` — `tools/aura-lifetime.ts`
-- `composeLightingRows` — `tools/aura-lifetime.ts`
-- `composeLineChanges` — `tools/develop-reports.ts`
+- `composeLightingRow` — `tools/fight-status-lifetime.ts`
+- `composeLightingRows` — `tools/fight-status-lifetime.ts`
+- `composeLineChanges` — `tools/fight-compare-with-develop.ts`
 - `composeListName` — `src/ui/panel-screen.ts`
 - `composeListRules` — `src/ui/panel-look.ts`
 - `composeListener` — `tests/ports/margonem-engine-battle.test.ts`
 - `composeLiveDetailsWorld` — `tests/runtime/panel-frame.test.ts`
-- `composeManifestPath` — `tools/help-article.ts`, `tools/margonem-client-source.ts`
+- `composeManifestPath` — `tools/margonem-client-source.ts`, `tools/margonem-published-help.ts`
 - `composeMappedValue` — `tools/capture-intake.ts`
 - `composeMargonem` — `tests/e2e/margonem-page.ts`, `tests/runtime/live-fight.test.ts`
 - `composeMargonemClientState` — `tools/margonem-readings.ts`
@@ -1997,8 +2016,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeMarkEntry` — `src/ui/panel-details.ts`
 - `composeMask` — `tests/core/carried-status.test.ts`
 - `composeMaskImage` — `src/ui/panel-look.ts`
-- `composeMessageReadings` — `tools/turn-reading.ts`
-- `composeMessageReadingsOfStep` — `tools/turn-reading.ts`
+- `composeMessageReadings` — `tools/fight-turn-reading.ts`
+- `composeMessageReadingsOfStep` — `tools/fight-turn-reading.ts`
 - `composeNameForIntent` — `src/ui/panel-intent.ts`
 - `composeNameForPart` — `src/ui/panel-screen.ts`
 - `composeNameRegister` — `tests/repository/name-register.test.ts`
@@ -2009,11 +2028,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeOneCombatantRoster` — `tests/core/fight-statistics.test.ts`
 - `composeOpened` — `tests/runtime/shelf.test.ts`
 - `composeOpenedParts` — `tests/ui/level-drawn.test.ts`
-- `composeOpenedPaths` — `tools/preview-server.ts`
-- `composeOpenerTally` — `tools/turn-reading.ts`
+- `composeOpenedPaths` — `tools/preview-serve.ts`
+- `composeOpenerTally` — `tools/fight-turn-reading.ts`
 - `composeOpeningPosition` — `src/ui/panel-drag.ts`
-- `composeOpeningReplay` — `tools/preview-site.ts`
-- `composeOpeningWatched` — `tools/preview-site.ts`
+- `composeOpeningReplay` — `tools/preview-build-site.ts`
+- `composeOpeningWatched` — `tools/preview-build-site.ts`
 - `composeOpponentCut` — `src/ui/panel-content.ts`
 - `composeOptions` — `tests/runtime/live-fight.test.ts`, `tests/tools/preview-page.test.ts`
 - `composeOptionsRules` — `src/ui/panel-look.ts`
@@ -2025,10 +2044,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composePairPartFigures` — `src/ui/panel-content.ts`
 - `composePairParts` — `src/ui/panel-content.ts`
 - `composePanelDragGrab` — `src/ui/panel-drag.ts`
-- `composePanelFight` — `tools/drill-report.ts`
+- `composePanelFight` — `tools/panel-drill-levels.ts`
 - `composePanelHandle` — `tests/e2e/panel-fixture.ts`
 - `composePanelPage` — `tests/e2e/margonem-page.ts`
-- `composePanelShots` — `tools/panel-shots.ts`
+- `composePanelShots` — `tools/panel-screenshots.ts`
 - `composePanelSides` — `src/ui/panel-content.ts`
 - `composePayloadMark` — `src/core/fight-turns.ts`
 - `composePeopleForKey` — `src/ui/panel-content.ts`
@@ -2056,7 +2075,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composePreviewPicksBindings` — `tools/preview-page.ts`
 - `composePreviewPicksHandlers` — `tools/preview-page.ts`
 - `composePreviewPicksShown` — `tools/preview-page.ts`
-- `composePreviewSiteFiles` — `tools/preview-site.ts`
+- `composePreviewSiteFiles` — `tools/preview-build-site.ts`
 - `composePreviewStateBare` — `tools/preview-state.ts`
 - `composePreviewStateHash` — `tools/preview-state.ts`
 - `composePreviewStatePanel` — `tools/preview-state.ts`
@@ -2076,7 +2095,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeProvocation` — `tests/ui/helper-window.test.ts`, `tests/ui/panel-helper.test.ts`
 - `composeProvocationStandings` — `src/core/aura-standing.ts`
 - `composePseudonymisedRecording` — `tools/capture-intake.ts`
-- `composeRankedTally` — `tools/decoding-status.ts`
+- `composeRankedTally` — `tools/fight-decoding-status.ts`
 - `composeRankingCardPlace` — `src/ui/panel-element.ts`
 - `composeRankingRow` — `src/ui/panel-details.ts`
 - `composeRebuildingBattle` — `tests/rebuilding-battle.ts`
@@ -2086,13 +2105,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeRefusingStore` — `tests/runtime/settings.test.ts`
 - `composeRegionRules` — `src/ui/panel-look.ts`
 - `composeRegistry` — `tests/ports/margonem-engine-tooltip.test.ts`
-- `composeReleaseNotes` — `tools/changelog.ts`
+- `composeReleaseNotes` — `tools/release-notes.ts`
 - `composeRenamedRecord` — `tools/capture-intake.ts`
 - `composeReport` — `tests/runtime/margonem-engine-search.test.ts`
 - `composeRestRow` — `src/ui/panel-content.ts`
 - `composeRoster` — `tests/core/aura-standing.test.ts`
 - `composeRosterRecording` — `tests/tools/capture-intake.test.ts`
-- `composeRow` — `tests/tools/skill-table.test.ts`
+- `composeRow` — `tests/tools/margonem-skill-table.test.ts`
 - `composeRowDetail` — `src/ui/panel-content.ts`
 - `composeRowDetailFor` — `src/ui/panel-content.ts`
 - `composeRowRules` — `src/ui/panel-look.ts`
@@ -2105,30 +2124,30 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeSection` — `tests/ui/share-column.test.ts`
 - `composeSectionsForScreen` — `tests/ui/share-column.test.ts`
 - `composeSectionsForScreenRow` — `tests/ui/share-column.test.ts`
-- `composeServedFight` — `tools/preview-server.ts`
-- `composeServedFights` — `tools/preview-server.ts`
-- `composeSettledReach` — `tools/aura-standing.ts`
+- `composeServedFight` — `tools/preview-serve.ts`
+- `composeServedFights` — `tools/preview-serve.ts`
+- `composeSettledReach` — `tools/fight-auras-standing.ts`
 - `composeShareGroups` — `src/ui/panel-words.ts`
 - `composeSharesInPoints` — `src/ui/panel-words.ts`
 - `composeSheetColour` — `tests/ui/panel-look.test.ts`
 - `composeSheetConstructs` — `tests/repository/browser-support.test.ts`
 - `composeShelfRow` — `tests/ui/shelf-bound.test.ts`
-- `composeShotClip` — `tools/panel-shots.ts`
-- `composeShotPage` — `tools/panel-shots.ts`
-- `composeShoutSkills` — `tools/skill-table.ts`
-- `composeShoutedFight` — `tests/tools/shout-holding.test.ts`
+- `composeShotClip` — `tools/panel-screenshots.ts`
+- `composeShotPage` — `tools/panel-screenshots.ts`
+- `composeShoutSkills` — `tools/margonem-skill-table.ts`
+- `composeShoutedFight` — `tests/tools/fight-shout-holding.test.ts`
 - `composeShownScreen` — `tests/shown-screen.ts`
 - `composeSideHeal` — `src/core/combatant-health.ts`
 - `composeSideRoster` — `tests/core/combatant-health.test.ts`
 - `composeSightings` — `tests/repository/name-register.test.ts`
 - `composeSimulationDictionary` — `tests/simulation.ts`
-- `composeSiteInstall` — `tools/preview-site.ts`
-- `composeSitePage` — `tools/preview-site.ts`
-- `composeSiteWindows` — `tools/preview-site.ts`
+- `composeSiteInstall` — `tools/preview-build-site.ts`
+- `composeSitePage` — `tools/preview-build-site.ts`
+- `composeSiteWindows` — `tools/preview-build-site.ts`
 - `composeSizeBounds` — `src/ui/panel-drag.ts`
 - `composeSizeGripRules` — `src/ui/panel-look.ts`
 - `composeSizedPanelStyle` — `src/ui/panel-look.ts`
-- `composeSkillCooldowns` — `tools/skill-table.ts`
+- `composeSkillCooldowns` — `tools/margonem-skill-table.ts`
 - `composeSkillCut` — `src/ui/panel-content.ts`
 - `composeSkillRows` — `src/ui/panel-content.ts`
 - `composeSkillRowsReceived` — `src/ui/panel-content.ts`
@@ -2145,7 +2164,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeStoreHolding` — `tests/runtime/shelf.test.ts`
 - `composeStoreWithCeiling` — `tests/runtime/shelf.test.ts`
 - `composeStringLines` — `tests/repository/name-register.test.ts`
-- `composeStripAtTop` — `tools/preview-site.ts`
+- `composeStripAtTop` — `tools/preview-build-site.ts`
 - `composeStripStyle` — `tools/preview-page.ts`
 - `composeStructureEntry` — `tests/repository/documents.test.ts`
 - `composeStyleSheet` — `src/ui/panel-look.ts`
@@ -2156,30 +2175,31 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeSwap` — `tests/ui/card-window.test.ts`
 - `composeTall` — `tests/ui/card-window.test.ts`
 - `composeTarget` — `tests/ui/panel-intent.test.ts`
+- `composeTask` — `tests/repository/tool-commands.test.ts`
 - `composeTestCast` — `tests/core/combatant-roster.test.ts`
 - `composeTestCombatant` — `tests/core/combatant-roster.test.ts`
 - `composeThrowingPage` — `tests/runtime/margonem-engine-search.test.ts`
 - `composeTicks` — `src/ui/panel-details.ts`
 - `composeTimers` — `tests/ports/browser-interval.test.ts`
 - `composeTipHolder` — `tests/rebuilding-battle.ts`
-- `composeTipsPlaced` — `tools/preview-site.ts`
+- `composeTipsPlaced` — `tools/preview-build-site.ts`
 - `composeTreeLines` — `tests/repository/name-register.test.ts`
 - `composeTurn` — `tests/ui/helper-window.test.ts`, `tests/ui/panel-helper.test.ts`
-- `composeTurnBoundaries` — `tools/turn-count.ts`
-- `composeTurnBoundary` — `tools/turn-count.ts`
+- `composeTurnBoundaries` — `tools/fight-turns-taken.ts`
+- `composeTurnBoundary` — `tools/fight-turns-taken.ts`
 - `composeTurnControl` — `src/ui/panel-details.ts`
-- `composeTurnDelta` — `tools/turn-count.ts`
-- `composeTurnGrade` — `tools/turn-count.ts`
-- `composeTurnGrades` — `tools/turn-count.ts`
+- `composeTurnDelta` — `tools/fight-turns-taken.ts`
+- `composeTurnGrade` — `tools/fight-turns-taken.ts`
+- `composeTurnGrades` — `tools/fight-turns-taken.ts`
 - `composeTurnStanding` — `src/core/turn-clock.ts`
-- `composeTurnStretch` — `tools/turn-count.ts`
+- `composeTurnStretch` — `tools/fight-turns-taken.ts`
 - `composeTurns` — `tests/core/aura-standing.test.ts`
 - `composeTurnsAtCast` — `src/core/aura-standing.ts`
 - `composeTwoSided` — `tests/core/fight-statistics.test.ts`
 - `composeUnaskedMargonemClientState` — `tools/margonem-readings.ts`
 - `composeUnbalanced` — `tests/core/fight-statistics.test.ts`
 - `composeUnderListRules` — `src/ui/panel-look.ts`
-- `composeUnfoughtFight` — `tests/tools/turn-reading.test.ts`
+- `composeUnfoughtFight` — `tests/tools/fight-turn-reading.test.ts`
 - `composeUnlistedPayload` — `tests/runtime/live-fight.test.ts`
 - `composeUnusedRows` — `src/ui/panel-details.ts`
 - `composeValues` — `tests/tools/capture-intake.test.ts`
@@ -2189,12 +2209,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeVocabularyLines` — `tests/repository/name-register.test.ts`
 - `composeWaitRows` — `src/ui/panel-details.ts`
 - `composeWarrior` — `tests/ports/margonem-engine-tooltip.test.ts`,
-  `tests/ports/margonem-engine-warriors.test.ts`, `tests/tools/shout-holding.test.ts`
+  `tests/ports/margonem-engine-warriors.test.ts`, `tests/tools/fight-shout-holding.test.ts`
 - `composeWidestFight` — `tests/ui/full-cast-bound.test.ts`
-- `composeWidthsBySelector` — `tests/tools/preview-site.test.ts`
-- `composeWindowDragging` — `tools/preview-site.ts`
-- `composeWindowsCornered` — `tools/preview-site.ts`
-- `composeWindowsSeeded` — `tools/panel-shots.ts`
+- `composeWidthsBySelector` — `tests/tools/preview-build-site.test.ts`
+- `composeWindowDragging` — `tools/preview-build-site.ts`
+- `composeWindowsCornered` — `tools/preview-build-site.ts`
+- `composeWindowsSeeded` — `tools/panel-screenshots.ts`
 
 ### `is` — strong
 
@@ -2214,33 +2234,35 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isCarryingKey` — `tests/core/npc-heal-rule.test.ts`
 - `isCasterHalved` — `src/core/carried-figure.ts`
 - `isCaughtRangeError` — `tests/ui/view-failure.test.ts`
-- `isCharacterWithin` — `tools/protocol-key-table.ts`
+- `isCharacterWithin` — `tools/margonem-protocol-keys.ts`
 - `isChargedSkillUndrawable` — `src/ui/panel-helper.ts`
 - `isClearOf` — `tests/e2e/panel-helper.spec.ts`
 - `isCollectionMade` — `tests/repository/purity.test.ts`
+- `isCommandName` — `tools/command-line.ts`
 - `isCommentLine` — `tests/ui/panel-words.test.ts`
 - `isComparedLiteral` — `tools/build-userscript.ts`
 - `isConstAssertion` — `tests/repository/type-assertions.test.ts`
 - `isCountText` — `tests/repository/captured-fight-register.test.ts`
-- `isCountWord` — `tools/protocol-key-shape.ts`
-- `isCountingSentence` — `tools/protocol-key-shape.ts`
+- `isCountWord` — `tools/fight-protocol-key-shapes.ts`
+- `isCountingSentence` — `tools/fight-protocol-key-shapes.ts`
 - `isCutFromText` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `isDefence` — `src/core/protocol-key.ts`
 - `isDetailsOffered` — `src/ui/panel-details.ts`
 - `isDetailsOnLiveFight` — `src/runtime/panel-frame.ts`
 - `isDigitAt` — `libs/text-walk.ts`
 - `isDigitRun` — `libs/text-walk.ts`
-- `isDocumentedByFamily` — `tools/protocol-key-shape.ts`
+- `isDocumentedByFamily` — `tools/fight-protocol-key-shapes.ts`
 - `isDone` — `src/runtime/margometer-runtime.ts`
-- `isDumpStale` — `tools/help-article.ts`
+- `isDumpStale` — `tools/margonem-published-help.ts`
 - `isEdgedBy` — `tests/repository/name-register.test.ts`
 - `isEndAtTheClose` — `tests/repository/changelog.test.ts`
 - `isEntryAnswerableByClient` — `tests/repository/protocol-keys.test.ts`
 - `isEveryCharacter` — `tests/repository/names.test.ts`
 - `isExpressionArrow` — `tests/source-tree.ts`
-- `isFabricatedEnvelope` — `tools/fabricated-fight.ts`
-- `isFabricatedPath` — `tools/fabricated-fight.ts`
-- `isFightOver` — `tools/fabricated-fight.ts`
+- `isFabricatedEnvelope` — `tools/fight-fabricate.ts`
+- `isFabricatedPath` — `tools/fight-fabricate.ts`
+- `isFightOver` — `tools/fight-fabricate.ts`
+- `isFlagDeclared` — `tools/command-line.ts`
 - `isGuardedBody` — `tests/repository/handed-callbacks.test.ts`
 - `isHealInk` — `tests/ui/panel-details.test.ts`
 - `isHealingAnnouncerOnly` — `src/core/fight-decoder.ts`
@@ -2255,14 +2277,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isLetter` — `tests/repository/browser-support.test.ts`
 - `isLevelOpen` — `src/ui/panel-element.ts`
 - `isLevelStated` — `src/ui/panel-words.ts`
-- `isLightingAgreeing` — `tools/aura-lifetime.ts`
+- `isLightingAgreeing` — `tools/fight-status-lifetime.ts`
 - `isLineWhole` — `tests/ui/panel-element.test.ts`
 - `isLowerAt` — `tests/repository/names.test.ts`
 - `isLowerOrDigitAt` — `tests/repository/names.test.ts`
 - `isMargonemEngineWarriorNamed` — `src/ports/margonem-engine-warriors.ts`
 - `isMarked` — `tests/e2e/panel-targets.spec.ts`, `tests/ports/margonem-engine-battle.test.ts`
 - `isNameCharacter` — `tests/repository/declaration-order.test.ts`
-- `isNameCharacterAt` — `tools/protocol-key-table.ts`
+- `isNameCharacterAt` — `tools/margonem-protocol-keys.ts`
 - `isNameEdgeAt` — `tools/capture-intake.ts`
 - `isNameLike` — `tests/repository/name-register.test.ts`
 - `isNoteGroup` — `src/ui/panel-element.ts`
@@ -2279,7 +2301,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isPascalCase` — `tests/repository/names.test.ts`
 - `isPastBoundInCaller` — `tests/repository/called-once.test.ts`
 - `isPastItsTurn` — `src/core/charged-skill.ts`
-- `isPayloadNarrated` — `tools/turn-count.ts`
+- `isPayloadNarrated` — `tools/fight-turns-taken.ts`
 - `isPayloadOpening` — `src/ports/payload-envelope.ts`
 - `isPersonInspectedAgain` — `src/runtime/margometer-runtime.ts`
 - `isPickingOrAsserting` — `tests/repository/get-verb.test.ts`
@@ -2287,7 +2309,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isPointerStill` — `src/ui/panel-element.ts`
 - `isPoolRaiseAmong` — `tests/core/health-witness.test.ts`
 - `isPoolRaiseDeclared` — `tests/core/health-witness.test.ts`
-- `isPortInRange` — `tools/preview-server.ts`
+- `isPortInRange` — `tools/preview-serve.ts`
 - `isRankingLevelOpen` — `src/ui/panel-details.ts`
 - `isReachingItself` — `tests/repository/control-flow.test.ts`
 - `isReadOffItsModule` — `tests/repository/name-shapes.test.ts`
@@ -2303,27 +2325,28 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isRowSuspect` — `src/ui/panel-content.ts`
 - `isSame` — `tests/core/last-heal-rule.test.ts`
 - `isSameAsciiTextAt` — `libs/html-text.ts`
-- `isSameBesideVersion` — `tools/panel-shots.ts`
+- `isSameBesideVersion` — `tools/panel-screenshots.ts`
 - `isSameNode` — `tests/repository/get-verb.test.ts`
 - `isSameRange` — `tests/repository/browser-globals.test.ts`,
   `tests/repository/name-register.test.ts`, `tests/source-tree.ts`
 - `isSectionDrawn` — `tests/ui/panel-element.test.ts`
-- `isShapeFigureWithin` — `tools/fabricated-fight.ts`
+- `isShapeFigureWithin` — `tools/fight-fabricate.ts`
 - `isShelfSuperseded` — `src/runtime/shelf.ts`
-- `isShoutAnnouncement` — `tools/shout-holding.ts`
+- `isShoutAnnouncement` — `tools/fight-shout-holding.ts`
 - `isShoutedName` — `tests/repository/protocol-keys.test.ts`
 - `isShown` — `tests/ui/details-focus.test.ts`
 - `isSideListed` — `src/ui/panel-content.ts`
 - `isSideShown` — `src/ui/panel-details.ts`
 - `isSideWideKey` — `src/core/protocol-key.ts`
 - `isSlugText` — `tools/capture-intake.ts`
-- `isStanding` — `tools/fabricated-fight.ts`
+- `isStanding` — `tools/fight-fabricate.ts`
 - `isStartedAsync` — `tests/repository/called-once.test.ts`
 - `isStruckAgain` — `tests/core/last-heal-rule.test.ts`
-- `isStunKey` — `tests/tools/turn-count.test.ts`
+- `isStunKey` — `tests/tools/fight-turns-taken.test.ts`
 - `isTagNameEndAt` — `libs/html-text.ts`
 - `isTagOpeningAt` — `libs/html-text.ts`
 - `isTakersLeadIn` — `tests/core/fight-turns.test.ts`
+- `isTaskNameCharacter` — `tests/repository/tool-commands.test.ts`
 - `isTightCharacter` — `tests/repository/browser-support.test.ts`
 - `isTooltipTargets` — `src/ports/margonem-engine-tooltip.ts`
 - `isTopLevel` — `tests/repository/name-register.test.ts`, `tests/repository/purity.test.ts`
@@ -2339,7 +2362,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isWordStartAt` — `tests/repository/names.test.ts`
 - `isWords` — `tests/repository/get-verb.test.ts`
 - `isWritableCollection` — `tests/repository/purity.test.ts`
-- `isWrittenInPolish` — `tests/tools/preview-site.test.ts`
+- `isWrittenInPolish` — `tests/tools/preview-build-site.test.ts`
 - `isZeroAt` — `libs/html-text.ts`
 
 ### `was` — strong
@@ -2350,6 +2373,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 - `hasAmbientName` — `tools/build-userscript.ts`
 - `hasAttackFigure` — `src/core/fight-decoder.ts`
+- `hasCommandFlag` — `tools/command-line.ts`
 - `hasDamageFigure` — `tests/core/granted-blow-rule.test.ts`
 - `hasDeclaredEffect` — `src/core/turn-clock.ts`
 - `hasHelperFiguresDisagreed` — `src/ui/panel-helper.ts`
@@ -2373,7 +2397,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 ### `_t` — not in N2's table
 
 - `_t` — `tests/ports/margonem-client-dictionary.test.ts`, `tests/runtime/carried-tooltip.test.ts`,
-  `tools/payload-cost.ts`
+  `tools/fight-payload-cost.ts`
 
 ### `allow` — not in N2's table
 
@@ -2385,8 +2409,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `answer` — not in N2's table
 
-- `answerPreviewEvents` — `tools/preview-server.ts`
-- `answerPreviewRequest` — `tools/preview-server.ts`
+- `answerPreviewEvents` — `tools/preview-serve.ts`
+- `answerPreviewRequest` — `tools/preview-serve.ts`
 
 ### `append` — not in N2's table
 
@@ -2479,7 +2503,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `claiming` — not in N2's table
 
-- `claiming` — `tests/tools/help-claim-register.test.ts`, `tests/tools/protocol-key-shape.test.ts`
+- `claiming` — `tests/tools/fight-protocol-key-shapes.test.ts`,
+  `tests/tools/help-claim-register.test.ts`
 
 ### `clear` — not in N2's table
 
@@ -2492,7 +2517,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `close` — not in N2's table
 
-- `close` — `tools/preview-server.ts`
+- `close` — `tools/preview-serve.ts`
 - `closePanelPage` — `tests/e2e/panel-camera.ts`
 
 ### `collect` — not in N2's table
@@ -2501,10 +2526,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `compare` — not in N2's table
 
-- `compareReportSections` — `tools/develop-reports.ts`
-- `compareSectionMaps` — `tools/develop-reports.ts`
+- `compareReportSections` — `tools/fight-compare-with-develop.ts`
+- `compareSectionMaps` — `tools/fight-compare-with-develop.ts`
 - `compareText` — `tests/repository/name-register.test.ts`
-- `compareWholeReports` — `tools/develop-reports.ts`
+- `compareWholeReports` — `tools/fight-compare-with-develop.ts`
 
 ### `concat` — not in N2's table
 
@@ -2521,11 +2546,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `cooling` — not in N2's table
 
-- `cooling` — `tests/tools/skill-table.test.ts`
+- `cooling` — `tests/tools/margonem-skill-table.test.ts`
 
 ### `copies` — not in N2's table
 
-- `copies` — `tests/tools/card-height.test.ts`
+- `copies` — `tests/tools/panel-card-height.test.ts`
 
 ### `copy` — not in N2's table
 
@@ -2615,7 +2640,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `fill` — not in N2's table
 
-- `fill` — `tests/tools/preview-server.test.ts`, `tests/ui/view-failure.test.ts`
+- `fill` — `tests/tools/preview-serve.test.ts`, `tests/ui/view-failure.test.ts`
 
 ### `find` — not in N2's table
 
@@ -2644,7 +2669,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `granting` — not in N2's table
 
-- `granting` — `tests/tools/skill-table.test.ts`
+- `granting` — `tests/tools/margonem-skill-table.test.ts`
 
 ### `headings` — not in N2's table
 
@@ -2652,7 +2677,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `heads` — not in N2's table
 
-- `heads` — `tests/tools/protocol-key-table.test.ts`, `tests/ui/panel-element.test.ts`
+- `heads` — `tests/tools/margonem-protocol-keys.test.ts`, `tests/ui/panel-element.test.ts`
 
 ### `healed` — not in N2's table
 
@@ -2695,16 +2720,16 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `labelled` — not in N2's table
 
-- `labelled` — `tests/tools/protocol-key-table.test.ts`
+- `labelled` — `tests/tools/margonem-protocol-keys.test.ts`
 
 ### `labelling` — not in N2's table
 
-- `labelling` — `tests/tools/protocol-key-table.test.ts`
+- `labelling` — `tests/tools/margonem-protocol-keys.test.ts`
 
 ### `launch` — not in N2's table
 
 - `launchPanelBrowser` — `tests/e2e/panel-camera.ts`
-- `launchShotBrowser` — `tools/panel-shots.ts`
+- `launchShotBrowser` — `tools/panel-screenshots.ts`
 
 ### `layer` — not in N2's table
 
@@ -2824,7 +2849,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `opening` — not in N2's table
 
-- `opening` — `tests/tools/protocol-key-shape.test.ts`
+- `opening` — `tests/tools/fight-protocol-key-shapes.test.ts`
 
 ### `original` — not in N2's table
 
@@ -2836,7 +2861,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `padded` — not in N2's table
 
-- `padded` — `tests/runtime/settings.test.ts`, `tests/tools/skill-table.test.ts`
+- `padded` — `tests/runtime/settings.test.ts`, `tests/tools/margonem-skill-table.test.ts`
 
 ### `panel` — not in N2's table
 
@@ -2844,7 +2869,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `paths` — not in N2's table
 
-- `paths` — `tests/tools/preview-server.test.ts`
+- `paths` — `tests/tools/preview-serve.test.ts`
 
 ### `people` — not in N2's table
 
@@ -2907,7 +2932,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `reaching` — not in N2's table
 
-- `reaching` — `tests/tools/skill-table.test.ts`
+- `reaching` — `tests/tools/margonem-skill-table.test.ts`
 
 ### `record` — not in N2's table
 
@@ -2920,18 +2945,19 @@ By the verb a name opens with, and the purity N2 states for that verb.
 ### `refuse` — not in N2's table
 
 - `refuse` — `tests/ports/browser-store.test.ts`, `tests/runtime/settings.test.ts`
+- `refuseCommandLine` — `tools/command-line.ts`
 
 ### `refused` — not in N2's table
 
-- `refused` — `tests/tools/protocol-key-shape.test.ts`
+- `refused` — `tests/tools/fight-protocol-key-shapes.test.ts`
 
 ### `refusing` — not in N2's table
 
-- `refusing` — `tests/tools/fabricated-fight.test.ts`
+- `refusing` — `tests/tools/fight-fabricate.test.ts`
 
 ### `registering` — not in N2's table
 
-- `registering` — `tests/tools/status-bit-table.test.ts`
+- `registering` — `tests/tools/margonem-status-bits.test.ts`
 
 ### `release` — not in N2's table
 
@@ -2955,7 +2981,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `reporting` — not in N2's table
 
-- `reporting` — `tests/tools/develop-reports.test.ts`
+- `reporting` — `tests/tools/fight-compare-with-develop.test.ts`
 
 ### `request` — not in N2's table
 
@@ -2969,7 +2995,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `restating` — not in N2's table
 
-- `restating` — `tests/tools/turn-count.test.ts`
+- `restating` — `tests/tools/fight-turns-taken.test.ts`
 
 ### `revoke` — not in N2's table
 
@@ -3000,7 +3026,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `run` — not in N2's table
 
-- `runDevelopCommand` — `tools/develop-reports.ts`
+- `runDevelopCommand` — `tools/fight-compare-with-develop.ts`
 - `runGuardedStep` — `src/ports/browser-time.ts`
 - `runPlugin` — `tests/source-tree.ts`
 - `runSimulation` — `tests/simulation.ts`
@@ -3024,23 +3050,23 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `saying` — not in N2's table
 
-- `saying` — `tests/tools/protocol-key-shape.test.ts`
+- `saying` — `tests/tools/fight-protocol-key-shapes.test.ts`
 
 ### `seat` — not in N2's table
 
-- `seat` — `tests/tools/fabricated-fight.test.ts`
+- `seat` — `tests/tools/fight-fabricate.test.ts`
 
 ### `select` — not in N2's table
 
-- `selectDevelopMaterial` — `tools/develop-reports.ts`
+- `selectDevelopMaterial` — `tools/fight-compare-with-develop.ts`
 
 ### `send` — not in N2's table
 
-- `send` — `tools/preview-server.ts`
+- `send` — `tools/preview-serve.ts`
 
 ### `serving` — not in N2's table
 
-- `serving` — `tests/tools/skill-table.test.ts`
+- `serving` — `tests/tools/margonem-skill-table.test.ts`
 
 ### `settle` — not in N2's table
 
@@ -3056,7 +3082,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `shouting` — not in N2's table
 
-- `shouting` — `tests/tools/skill-table.test.ts`, `tests/ui/panel-words.test.ts`
+- `shouting` — `tests/tools/margonem-skill-table.test.ts`, `tests/ui/panel-words.test.ts`
 
 ### `sides` — not in N2's table
 
@@ -3072,11 +3098,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `spaced` — not in N2's table
 
-- `spaced` — `tests/tools/protocol-key-table.test.ts`, `tests/tools/status-bit-table.test.ts`
+- `spaced` — `tests/tools/margonem-protocol-keys.test.ts`,
+  `tests/tools/margonem-status-bits.test.ts`
 
 ### `split` — not in N2's table
 
-- `splitReportLines` — `tools/develop-reports.ts`
+- `splitReportLines` — `tools/fight-compare-with-develop.ts`
 
 ### `spread` — not in N2's table
 
@@ -3096,7 +3123,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `start` — not in N2's table
 
-- `start` — `tests/runtime/margonem-engine-search.test.ts`, `tools/preview-server.ts`
+- `start` — `tests/runtime/margonem-engine-search.test.ts`, `tools/preview-serve.ts`
 - `startMargoMeter` — `src/userscript-entry.ts`
 
 ### `starts` — not in N2's table
@@ -3114,11 +3141,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `stating` — not in N2's table
 
-- `stating` — `tests/tools/protocol-key-shape.test.ts`, `tests/tools/skill-table.test.ts`
+- `stating` — `tests/tools/fight-protocol-key-shapes.test.ts`,
+  `tests/tools/margonem-skill-table.test.ts`
 
 ### `stop` — not in N2's table
 
-- `stop` — `src/runtime/margometer-runtime.ts`, `tools/preview-server.ts`
+- `stop` — `src/runtime/margometer-runtime.ts`, `tools/preview-serve.ts`
 
 ### `stored` — not in N2's table
 
@@ -3147,15 +3175,15 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `tails` — not in N2's table
 
-- `tails` — `tests/tools/protocol-key-table.test.ts`
+- `tails` — `tests/tools/margonem-protocol-keys.test.ts`
 
 ### `tell` — not in N2's table
 
-- `tellPreviewListeners` — `tools/preview-server.ts`
+- `tellPreviewListeners` — `tools/preview-serve.ts`
 
 ### `text` — not in N2's table
 
-- `text` — `tests/tools/develop-reports.test.ts`
+- `text` — `tests/tools/fight-compare-with-develop.test.ts`
 
 ### `tick` — not in N2's table
 
@@ -3163,7 +3191,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `time` — not in N2's table
 
-- `timeMargonemEngineUpdate` — `tools/payload-cost.ts`
+- `timeMargonemEngineUpdate` — `tools/fight-payload-cost.ts`
 
 ### `tip` — not in N2's table
 
@@ -3186,17 +3214,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `trigger` — `src/ports/margonem-engine-tooltip.ts`, `tests/ports/margonem-engine-tooltip.test.ts`,
   `tests/rebuilding-battle.ts`
 
-### `unknown` — not in N2's table
-
-- `unknown` — in 8 files: `tools/`
-
 ### `unnamed` — not in N2's table
 
 - `unnamedBefore` — `tests/ui/panel-element.test.ts`
 
 ### `unread` — not in N2's table
 
-- `unread` — `tests/tools/decoding-status.test.ts`
+- `unread` — `tests/tools/fight-decoding-status.test.ts`
 
 ### `update` — not in N2's table
 
@@ -3210,7 +3234,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 ### `view` — not in N2's table
 
 - `view` — `tests/core/fight-session.test.ts`, `tests/ports/recorded-session.test.ts`
-- `viewAt` — `tests/tools/panel-shots.test.ts`
+- `viewAt` — `tests/tools/panel-screenshots.test.ts`
 
 ### `viewport` — not in N2's table
 
@@ -3727,74 +3751,81 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `tools/`
 
-- `AuraRow` — `tools/aura-standing.ts`
-- `AuraSkill` — `tools/skill-table.ts`
-- `BitRow` — `tools/aura-lifetime.ts`
+- `AuraRow` — `tools/fight-auras-standing.ts`
+- `AuraSkill` — `tools/margonem-skill-table.ts`
+- `BitRow` — `tools/fight-status-lifetime.ts`
 - `BitShift` — `tools/margonem-readings.ts`
-- `CachedHelpArticle` — `tools/help-article.ts`
+- `CachedHelpArticle` — `tools/margonem-published-help.ts`
 - `CachedMargonemClientSource` — `tools/margonem-client-source.ts`
-- `CachedSkillTable` — `tools/skill-table.ts`
-- `CardArguments` — `tools/card-height.ts`
-- `CardHeight` — `tools/card-height.ts`
-- `CasePlace` — `tools/drill-report.ts`
-- `CaseTally` — `tools/drill-report.ts`
+- `CachedSkillTable` — `tools/margonem-skill-table.ts`
+- `CardHeight` — `tools/panel-card-height.ts`
+- `CasePlace` — `tools/panel-drill-levels.ts`
+- `CaseTally` — `tools/panel-drill-levels.ts`
 - `CombatantRoll` — `tools/capture-intake.ts`
-- `ComputedKeyFamily` — `tools/protocol-key-table.ts`
-- `DecodingStatus` — `tools/decoding-status.ts`
-- `DefaultBranchField` — `tools/protocol-key-table.ts`
+- `CommandDeclaration` — `tools/command-line.ts`
+- `CommandLine` — `tools/command-line.ts`
+- `CommandLineReading` — `tools/command-line.ts`
+- `CommandName` — `tools/command-line.ts`
+- `ComputedKeyFamily` — `tools/margonem-protocol-keys.ts`
+- `DecodingStatus` — `tools/fight-decoding-status.ts`
+- `DefaultBranchField` — `tools/margonem-protocol-keys.ts`
 - `DescriptionRemoval` — `tools/capture-intake.ts`
-- `DisputedReading` — `tools/turn-reading.ts`
-- `DrillArguments` — `tools/drill-report.ts`
-- `DrillCase` — `tools/drill-report.ts`
-- `DrillRow` — `tools/drill-report.ts`
-- `DrillRung` — `tools/drill-report.ts`
-- `DrillTally` — `tools/drill-report.ts`
-- `DrillVerdict` — `tools/drill-report.ts`
-- `Episode` — `tools/shout-holding.ts`
-- `EventKind` — `tools/turn-reading.ts`
-- `FabricatedAct` — `tools/fabricated-fight.ts`
-- `FabricatedCall` — `tools/fabricated-fight.ts`
-- `FabricatedCombatant` — `tools/fabricated-fight.ts`
-- `FabricatedElement` — `tools/fabricated-fight.ts`
-- `FabricatedFight` — `tools/fabricated-fight.ts`
-- `FabricatedSkill` — `tools/fabricated-fight.ts`
-- `FabricatedTurn` — `tools/fabricated-fight.ts`
-- `FabricationEnding` — `tools/fabricated-fight.ts`
-- `FabricationShape` — `tools/fabricated-fight.ts`
-- `FabricationState` — `tools/fabricated-fight.ts`
-- `FightCost` — `tools/payload-cost.ts`
-- `FightMessages` — `tools/turn-reading.ts`
+- `DisputedReading` — `tools/fight-turn-reading.ts`
+- `DrillCase` — `tools/panel-drill-levels.ts`
+- `DrillRow` — `tools/panel-drill-levels.ts`
+- `DrillRung` — `tools/panel-drill-levels.ts`
+- `DrillTally` — `tools/panel-drill-levels.ts`
+- `DrillVerdict` — `tools/panel-drill-levels.ts`
+- `Episode` — `tools/fight-shout-holding.ts`
+- `EventKind` — `tools/fight-turn-reading.ts`
+- `FabricatedAct` — `tools/fight-fabricate.ts`
+- `FabricatedCall` — `tools/fight-fabricate.ts`
+- `FabricatedCombatant` — `tools/fight-fabricate.ts`
+- `FabricatedElement` — `tools/fight-fabricate.ts`
+- `FabricatedFight` — `tools/fight-fabricate.ts`
+- `FabricatedSkill` — `tools/fight-fabricate.ts`
+- `FabricatedTurn` — `tools/fight-fabricate.ts`
+- `FabricationEnding` — `tools/fight-fabricate.ts`
+- `FabricationShape` — `tools/fight-fabricate.ts`
+- `FabricationState` — `tools/fight-fabricate.ts`
+- `FightCost` — `tools/fight-payload-cost.ts`
+- `FightMessages` — `tools/fight-turn-reading.ts`
+- `FlagDeclaration` — `tools/command-line.ts`
+- `FlagName` — `tools/command-line.ts`
+- `FlagValue` — `tools/command-line.ts`
 - `FrozenFiles` — `tools/frozen-files.ts`
-- `FrozenHelpCounts` — `tools/help-article.ts`
-- `FrozenSkillTable` — `tools/skill-table.ts`
-- `FrozenStatus` — `tools/fabricated-fight.ts`
+- `FrozenHelpCounts` — `tools/margonem-published-help.ts`
+- `FrozenSkillTable` — `tools/margonem-skill-table.ts`
+- `FrozenStatus` — `tools/fight-fabricate.ts`
 - `GivingWayFlags` — `tools/panel-giving-way.ts`
-- `GrantedBlows` — `tools/skill-table.ts`
+- `GrantedBlows` — `tools/margonem-skill-table.ts`
 - `HelpClaim` — `tools/help-claim-register.ts`
-- `HoldingBaseline` — `tools/shout-holding.ts`
-- `HoldingReading` — `tools/shout-holding.ts`
-- `HoldingRow` — `tools/shout-holding.ts`
+- `HoldingBaseline` — `tools/fight-shout-holding.ts`
+- `HoldingReading` — `tools/fight-shout-holding.ts`
+- `HoldingRow` — `tools/fight-shout-holding.ts`
 - `Intake` — `tools/capture-intake.ts`
 - `KeyDifference` — `tools/margonem-readings.ts`
-- `KeyPlacement` — `tools/protocol-key-shape.ts`
-- `KeyShape` — `tools/protocol-key-shape.ts`
-- `KeyTally` — `tools/turn-reading.ts`
-- `KeyValue` — `tools/protocol-key-shape.ts`
-- `LightingRow` — `tools/aura-lifetime.ts`
-- `LineChange` — `tools/develop-reports.ts`
-- `LineChangeKind` — `tools/develop-reports.ts`
+- `KeyPlacement` — `tools/fight-protocol-key-shapes.ts`
+- `KeyShape` — `tools/fight-protocol-key-shapes.ts`
+- `KeyTally` — `tools/fight-turn-reading.ts`
+- `KeyValue` — `tools/fight-protocol-key-shapes.ts`
+- `LightingRow` — `tools/fight-status-lifetime.ts`
+- `LineChange` — `tools/fight-compare-with-develop.ts`
+- `LineChangeKind` — `tools/fight-compare-with-develop.ts`
 - `MappingTask` — `tools/capture-intake.ts`
 - `MargonemChannel` — `tools/margonem-client-source.ts`
-- `MessageReading` — `tools/turn-reading.ts`
-- `MessageTurn` — `tools/turn-reading.ts`
-- `OpenerTally` — `tools/turn-reading.ts`
-- `PanelFight` — `tools/drill-report.ts`
-- `PanelShot` — `tools/panel-shots.ts`
-- `PanelShotRecord` — `tools/panel-shots.ts`
+- `MessageReading` — `tools/fight-turn-reading.ts`
+- `MessageTurn` — `tools/fight-turn-reading.ts`
+- `OpenerTally` — `tools/fight-turn-reading.ts`
+- `OperandDeclaration` — `tools/command-line.ts`
+- `PanelFight` — `tools/panel-drill-levels.ts`
+- `PanelShot` — `tools/panel-screenshots.ts`
+- `PanelShotRecord` — `tools/panel-screenshots.ts`
 - `PreviewDetails` — `tools/preview-page.ts`
 - `PreviewDetailsTab` — `tools/preview-page.ts`
 - `PreviewDictionary` — `tools/preview-page.ts`
 - `PreviewFightLink` — `tools/preview-page.ts`
+- `PreviewFlags` — `tools/preview-serve.ts`
 - `PreviewGuide` — `tools/preview-page.ts`
 - `PreviewInstall` — `tools/preview-page.ts`
 - `PreviewInstallNeed` — `tools/preview-page.ts`
@@ -3802,51 +3833,48 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `PreviewPageOptions` — `tools/preview-page.ts`
 - `PreviewPicture` — `tools/preview-page.ts`
 - `PreviewPictureOffer` — `tools/preview-page.ts`
-- `PreviewServer` — `tools/preview-server.ts`
-- `PreviewServerOptions` — `tools/preview-server.ts`
-- `PreviewSiteFile` — `tools/preview-site.ts`
-- `PreviewState` — `tools/preview-server.ts`
+- `PreviewServer` — `tools/preview-serve.ts`
+- `PreviewServerOptions` — `tools/preview-serve.ts`
+- `PreviewSiteFile` — `tools/preview-build-site.ts`
+- `PreviewState` — `tools/preview-serve.ts`
 - `PreviewWords` — `tools/preview-page.ts`
-- `ProseCountClaim` — `tools/protocol-key-shape.ts`
-- `ProvocationRow` — `tools/aura-standing.ts`
+- `ProseCountClaim` — `tools/fight-protocol-key-shapes.ts`
+- `ProvocationRow` — `tools/fight-auras-standing.ts`
 - `Pseudonymisation` — `tools/capture-intake.ts`
-- `ReadingArguments` — `tools/turn-reading.ts`
-- `ReadingPlace` — `tools/turn-reading.ts`
+- `ReadingPlace` — `tools/fight-turn-reading.ts`
 - `ReadingState` — `tools/margonem-readings.ts`
 - `ReadingVerdict` — `tools/margonem-readings.ts`
 - `RecordedMaterial` — `tools/recorded-material.ts`
-- `RegisteredKey` — `tools/protocol-key-shape.ts`
-- `ReloadListener` — `tools/preview-server.ts`
+- `RegisteredKey` — `tools/fight-protocol-key-shapes.ts`
+- `ReloadListener` — `tools/preview-serve.ts`
 - `ReplayedFight` — `tools/recorded-material.ts`
 - `ReplayedStep` — `tools/recorded-material.ts`
-- `ReportComparison` — `tools/develop-reports.ts`
-- `ReportDifference` — `tools/develop-reports.ts`
-- `ServedFight` — `tools/preview-server.ts`
-- `ShapeStep` — `tools/protocol-key-table.ts`
-- `ShapeTally` — `tools/protocol-key-shape.ts`
-- `ShotMoment` — `tools/panel-shots.ts`
-- `ShotStep` — `tools/panel-shots.ts`
-- `ShoutSkill` — `tools/skill-table.ts`
-- `SkillCooldowns` — `tools/skill-table.ts`
-- `SkillEffectReading` — `tools/skill-table.ts`
-- `SkillReading` — `tools/skill-table.ts`
-- `SkillTally` — `tools/aura-standing.ts`
-- `SourceRow` — `tools/aura-standing.ts`
-- `StandingRun` — `tools/aura-lifetime.ts`
-- `StatusRun` — `tools/aura-lifetime.ts`
+- `ReportComparison` — `tools/fight-compare-with-develop.ts`
+- `ReportDifference` — `tools/fight-compare-with-develop.ts`
+- `ServedFight` — `tools/preview-serve.ts`
+- `ShapeStep` — `tools/margonem-protocol-keys.ts`
+- `ShapeTally` — `tools/fight-protocol-key-shapes.ts`
+- `ShotMoment` — `tools/panel-screenshots.ts`
+- `ShotStep` — `tools/panel-screenshots.ts`
+- `ShoutSkill` — `tools/margonem-skill-table.ts`
+- `SkillCooldowns` — `tools/margonem-skill-table.ts`
+- `SkillEffectReading` — `tools/margonem-skill-table.ts`
+- `SkillReading` — `tools/margonem-skill-table.ts`
+- `SkillTally` — `tools/fight-auras-standing.ts`
+- `SourceRow` — `tools/fight-auras-standing.ts`
+- `StandingRun` — `tools/fight-status-lifetime.ts`
+- `StatusRun` — `tools/fight-status-lifetime.ts`
 - `SteppedFight` — `tools/recorded-material.ts`
-- `StruckTally` — `tools/shout-holding.ts`
-- `TakenShot` — `tools/panel-shots.ts`
-- `Tally` — `tools/decoding-status.ts`
-- `ToolErrorCode` — `tools/margometer-tool-error.ts`
-- `TurnArguments` — `tools/turn-count.ts`
-- `TurnBoundary` — `tools/turn-count.ts`
-- `TurnDelta` — `tools/turn-count.ts`
-- `TurnGrade` — `tools/turn-count.ts`
-- `TurnOutcome` — `tools/turn-count.ts`
-- `TurnPlacing` — `tools/turn-count.ts`
-- `TurnStretch` — `tools/turn-count.ts`
-- `TurnVerdict` — `tools/turn-count.ts`
+- `StruckTally` — `tools/fight-shout-holding.ts`
+- `TakenShot` — `tools/panel-screenshots.ts`
+- `Tally` — `tools/fight-decoding-status.ts`
+- `TurnBoundary` — `tools/fight-turns-taken.ts`
+- `TurnDelta` — `tools/fight-turns-taken.ts`
+- `TurnGrade` — `tools/fight-turns-taken.ts`
+- `TurnOutcome` — `tools/fight-turns-taken.ts`
+- `TurnPlacing` — `tools/fight-turns-taken.ts`
+- `TurnStretch` — `tools/fight-turns-taken.ts`
+- `TurnVerdict` — `tools/fight-turns-taken.ts`
 - `UserscriptEdition` — `tools/build-userscript.ts`
 - `UserscriptFiles` — `tools/build-userscript.ts`
 
@@ -3866,12 +3894,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ChangelogEntry` — `tests/repository/changelog.test.ts`
 - `Citation` — `tests/repository/cited-paths.test.ts`
 - `ClassSighting` — `tests/repository/name-register.test.ts`
-- `ClauseRow` — `tests/tools/aura-lifetime.test.ts`
+- `ClauseRow` — `tests/tools/fight-status-lifetime.test.ts`
 - `CommentShare` — `tests/repository/comment-share.test.ts`
 - `Comparison` — `tests/core/health-witness.test.ts`
 - `CorpusTally` — `tests/core/fight-decoder.test.ts`
 - `CrawlReport` — `tests/e2e/panel-crawler.ts`
 - `DecisionRecord` — `tests/repository/decisions.test.ts`
+- `DeclaredLine` — `tests/repository/tool-commands.test.ts`
+- `DeclaredTask` — `tests/repository/tool-commands.test.ts`
 - `DetailsMaterial` — `tests/ui/panel-details.test.ts`
 - `Ending` — `tests/ui/panel-words.test.ts`
 - `EventEntries` — `tests/repository/event-entries.test.ts`
@@ -3925,8 +3955,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `RecordedTally` — `tests/recorded-fights.ts`
 - `RecordedWarrior` — `tests/repository/captured-fight-register.test.ts`
 - `RegionDrawn` — `tests/ui/level-drawn.test.ts`
-- `RegisterRow` — `tests/tools/drill-report.test.ts`, `tests/tools/turn-count.test.ts`,
-  `tests/tools/turn-reading.test.ts`
+- `RegisterRow` — `tests/tools/fight-turn-reading.test.ts`, `tests/tools/fight-turns-taken.test.ts`,
+  `tests/tools/panel-drill-levels.test.ts`
 - `Registry` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `RowPlace` — `tests/ui/level-drawn.test.ts`
 - `RuleName` — `tests/repository/documents.test.ts`
@@ -3980,7 +4010,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `tools/`
 
-- `Row` — `tools/aura-standing.ts`
+- `Line` — `tools/command-line.ts`
+- `Row` — `tools/fight-auras-standing.ts`
+- `Value` — `tools/command-line.ts`
 
 ## Failure classes
 
@@ -4060,31 +4092,30 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `tools/`
 
-- `CaptureIntakeError` — `tools/margometer-tool-error.ts`
-- `CardHeightError` — `tools/margometer-tool-error.ts`
-- `ChangelogError` — `tools/margometer-tool-error.ts`
-- `DeclaredVersionError` — `tools/margometer-tool-error.ts`
-- `DevelopReportError` — `tools/margometer-tool-error.ts`
-- `DrillReportError` — `tools/margometer-tool-error.ts`
-- `FabricatedFightError` — `tools/margometer-tool-error.ts`
-- `FrozenFilesError` — `tools/margometer-tool-error.ts`
-- `GivingWayError` — `tools/margometer-tool-error.ts`
-- `HelpArticleError` — `tools/margometer-tool-error.ts`
+- `CaptureIntakeError` — `tools/capture-intake.ts`
+- `CardHeightError` — `tools/panel-card-height.ts`
+- `ChangelogError` — `tools/release-notes.ts`
+- `CommandLineError` — `tools/command-line.ts`
+- `DeclaredVersionError` — `tools/build-userscript.ts`
+- `DevelopReportError` — `tools/fight-compare-with-develop.ts`
+- `DrillReportError` — `tools/panel-drill-levels.ts`
+- `FabricatedFightError` — `tools/fight-fabricate.ts`
+- `FrozenFilesError` — `tools/frozen-files.ts`
+- `GivingWayError` — `tools/panel-giving-way.ts`
+- `HelpArticleError` — `tools/help-claim-register.ts`
 - `MargoMeterToolError` — `tools/margometer-tool-error.ts`
-- `MargonemClientSourceError` — `tools/margometer-tool-error.ts`
-- `MargonemReadingsError` — `tools/margometer-tool-error.ts`
-- `MargonemUnreachableError` — `tools/margometer-tool-error.ts`
-- `PanelShotError` — `tools/margometer-tool-error.ts`
-- `PayloadCostError` — `tools/margometer-tool-error.ts`
-- `PreviewServeError` — `tools/margometer-tool-error.ts`
-- `ProtocolKeyShapeError` — `tools/margometer-tool-error.ts`
-- `ProtocolKeyTableError` — `tools/margometer-tool-error.ts`
-- `RecordingReadError` — `tools/margometer-tool-error.ts`
-- `SkillTableError` — `tools/margometer-tool-error.ts`
-- `StatusBitTableError` — `tools/margometer-tool-error.ts`
-- `TurnCountError` — `tools/margometer-tool-error.ts`
-- `TurnReadingError` — `tools/margometer-tool-error.ts`
-- `UserscriptBuildError` — `tools/margometer-tool-error.ts`
+- `MargonemClientSourceError` — `tools/margonem-client-source.ts`
+- `MargonemUnreachableError` — `tools/margonem-client-source.ts`
+- `PanelShotError` — `tools/panel-screenshots.ts`
+- `PayloadCostError` — `tools/fight-payload-cost.ts`
+- `PreviewServeError` — `tools/preview-serve.ts`
+- `ProtocolKeyShapeError` — `tools/fight-protocol-key-shapes.ts`
+- `ProtocolKeyTableError` — `tools/margonem-protocol-keys.ts`
+- `RecordingReadError` — `tools/recorded-material.ts`
+- `SkillTableError` — `tools/margonem-skill-table.ts`
+- `StatusBitTableError` — `tools/margonem-status-bits.ts`
+- `TurnReadingError` — `tools/fight-turn-reading.ts`
+- `UserscriptBuildError` — `tools/build-userscript.ts`
 
 ## Other classes
 
@@ -4758,357 +4789,368 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `tools/`
 
-- `ACTS` — `tools/fabricated-fight.ts`
+- `ACTS` — `tools/fight-fabricate.ts`
 - `AMBIENT_CALLS` — `tools/build-userscript.ts`
 - `AMBIENT_WAYS_OUT` — `tools/build-userscript.ts`
-- `ANNOUNCEMENT_FAMILIES` — `tools/protocol-key-shape.ts`
-- `ARGUMENTS_MAXIMUM` — in 4 files: `tools/`
-- `ARGUMENT_SEPARATOR` — `tools/status-bit-table.ts`
-- `ARMOUR_BASE` — `tools/fabricated-fight.ts`
-- `ARMOUR_DAMAGE` — `tools/fabricated-fight.ts`
-- `ARMOUR_DAMAGE_PIERCED` — `tools/fabricated-fight.ts`
+- `ANNOUNCEMENT_FAMILIES` — `tools/fight-protocol-key-shapes.ts`
+- `ARGUMENTS_MAXIMUM` — `tools/command-line.ts`
+- `ARGUMENT_SEPARATOR` — `tools/margonem-status-bits.ts`
+- `ARMOUR_BASE` — `tools/fight-fabricate.ts`
+- `ARMOUR_DAMAGE` — `tools/fight-fabricate.ts`
+- `ARMOUR_DAMAGE_PIERCED` — `tools/fight-fabricate.ts`
 - `ASCII_LOWER` — `tools/build-userscript.ts`
 - `ASCII_UPPER` — `tools/build-userscript.ts`
-- `AURA_SKILLS` — `tools/fabricated-fight.ts`
+- `AURA_SKILLS` — `tools/fight-fabricate.ts`
 - `BACKTICK` — `tools/help-claim-register.ts`
-- `BARD_SONG` — `tools/fabricated-fight.ts`
-- `BASELINE_TURN` — `tools/shout-holding.ts`
-- `BATTLE_EVENTS` — `tools/decoding-status.ts`
-- `BLOCK_CLOSE` — `tools/protocol-key-table.ts`
+- `BARD_SONG` — `tools/fight-fabricate.ts`
+- `BASELINE_TURN` — `tools/fight-shout-holding.ts`
+- `BATTLE_EVENTS` — `tools/fight-decoding-status.ts`
+- `BITS_COMMAND` — `tools/margonem-status-bits.ts`
+- `BLOCK_CLOSE` — `tools/margonem-protocol-keys.ts`
 - `BLOCK_COMMENT_CLOSE` — `tools/build-userscript.ts`
 - `BLOCK_COMMENT_OPEN` — `tools/build-userscript.ts`
-- `BLOCK_OPEN` — `tools/protocol-key-table.ts`
-- `BLOWS_GRANTED_KEY` — `tools/skill-table.ts`
-- `BOLD` — `tools/protocol-key-shape.ts`
-- `BROWSER_VARIABLE` — `tools/panel-shots.ts`
+- `BLOCK_OPEN` — `tools/margonem-protocol-keys.ts`
+- `BLOWS_GRANTED_KEY` — `tools/margonem-skill-table.ts`
+- `BOLD` — `tools/fight-protocol-key-shapes.ts`
+- `BROWSER_VARIABLE` — `tools/panel-screenshots.ts`
 - `BUNDLE_ENTRY` — `tools/build-userscript.ts`
 - `BUNDLE_NAME` — `tools/margonem-client-source.ts`
-- `BUNDLE_SOURCE_PATHS` — `tools/preview-server.ts`
-- `CACHE_DIRECTORY` — `tools/develop-reports.ts`
-- `CACHE_ROOT` — `tools/help-article.ts`, `tools/margonem-client-source.ts`, `tools/skill-table.ts`
+- `BUNDLE_SOURCE_PATHS` — `tools/preview-serve.ts`
+- `CACHE_DIRECTORY` — `tools/fight-compare-with-develop.ts`
+- `CACHE_ROOT` — `tools/margonem-client-source.ts`, `tools/margonem-published-help.ts`,
+  `tools/margonem-skill-table.ts`
 - `CALL_BEFORE_ENGLISH` — `tools/capture-intake.ts`
-- `CALL_CLOSE` — `tools/status-bit-table.ts`
-- `CALL_OPEN` — `tools/build-userscript.ts`, `tools/status-bit-table.ts`
-- `CAPTION_WIDTH` — `tools/decoding-status.ts`, `tools/fight-figures.ts`
-- `CARDS_MAXIMUM` — `tools/card-height.ts`
+- `CALL_CLOSE` — `tools/margonem-status-bits.ts`
+- `CALL_OPEN` — `tools/build-userscript.ts`, `tools/margonem-status-bits.ts`
+- `CAPTION_WIDTH` — `tools/fight-decoding-status.ts`, `tools/fight-figures-per-combatant.ts`
+- `CARDS_MAXIMUM` — `tools/panel-card-height.ts`
 - `CARD_ANCHOR` — `tools/panel-giving-way.ts`
 - `CARD_INDENT` — `tools/panel-giving-way.ts`
-- `CASES_FLAG` — `tools/aura-lifetime.ts`
-- `CASE_KEYWORD` — `tools/protocol-key-table.ts`
-- `CASE_KEY_SEPARATOR` — `tools/drill-report.ts`
-- `CASE_LABELS_MAXIMUM` — `tools/protocol-key-table.ts`
-- `CELLS_MAXIMUM` — `tools/skill-table.ts`
-- `CELL_CLOSE` — `tools/skill-table.ts`
-- `CELL_OPEN` — `tools/skill-table.ts`
-- `CHANGELOG_FILE` — `tools/changelog.ts`
-- `CHANGELOG_LINES_MAXIMUM` — `tools/changelog.ts`
+- `CASE_KEYWORD` — `tools/margonem-protocol-keys.ts`
+- `CASE_KEY_SEPARATOR` — `tools/panel-drill-levels.ts`
+- `CASE_LABELS_MAXIMUM` — `tools/margonem-protocol-keys.ts`
+- `CELLS_MAXIMUM` — `tools/margonem-skill-table.ts`
+- `CELL_CLOSE` — `tools/margonem-skill-table.ts`
+- `CELL_OPEN` — `tools/margonem-skill-table.ts`
+- `CHANGELOG_FILE` — `tools/release-notes.ts`
+- `CHANGELOG_LINES_MAXIMUM` — `tools/release-notes.ts`
 - `CHANNEL` — `tools/margonem-readings.ts`
 - `CHANNEL_HOSTS` — `tools/margonem-client-source.ts`
-- `CHARGED_SKILL` — `tools/fabricated-fight.ts`
-- `CHOICE_PER_ROUND` — `tools/fabricated-fight.ts`
-- `CLAIMS_MAXIMUM` — `tools/protocol-key-shape.ts`
-- `CLAIMS_PER_LINE` — `tools/protocol-key-shape.ts`
-- `CLAIM_SEPARATOR` — `tools/protocol-key-shape.ts`
-- `CLIENT_FIELDS` — `tools/fabricated-fight.ts`
-- `CLOSING_SHOUTS` — `tools/fabricated-fight.ts`
-- `CLOSING_SHOUTS_FLAG` — `tools/fabricated-fight.ts`
-- `CLOSING_SHOUTS_SUFFIX` — `tools/fabricated-fight.ts`
-- `COLUMNS` — `tools/skill-table.ts`
+- `CHARGED_SKILL` — `tools/fight-fabricate.ts`
+- `CHOICE_PER_ROUND` — `tools/fight-fabricate.ts`
+- `CLAIMS_MAXIMUM` — `tools/fight-protocol-key-shapes.ts`
+- `CLAIMS_PER_LINE` — `tools/fight-protocol-key-shapes.ts`
+- `CLAIM_SEPARATOR` — `tools/fight-protocol-key-shapes.ts`
+- `CLIENT_COMMAND` — `tools/margonem-client-source.ts`
+- `CLIENT_FIELDS` — `tools/fight-fabricate.ts`
+- `CLOSING_SHOUTS` — `tools/fight-fabricate.ts`
+- `CLOSING_SHOUTS_SUFFIX` — `tools/fight-fabricate.ts`
+- `COLUMNS` — `tools/margonem-skill-table.ts`
 - `COLUMN_PIXELS_MAXIMUM` — `tools/preview-page.ts`
 - `COLUMN_PIXELS_MINIMUM` — `tools/preview-page.ts`
 - `COLUMN_VARIABLE` — `tools/preview-page.ts`
 - `COLUMN_VIEWPORT_PERCENT` — `tools/preview-page.ts`
-- `COLUMN_WIDTH` — `tools/turn-count.ts`
+- `COLUMN_WIDTH` — `tools/command-line.ts`, `tools/fight-turns-taken.ts`
 - `COLUMN_WIDTH_MAXIMUM` — `tools/preview-page.ts`
-- `COMPARED_CELLS_MAXIMUM` — `tools/develop-reports.ts`
+- `COMMAND_LINE` — in 26 files: `tools/`
+- `COMPARED_CELLS_MAXIMUM` — `tools/fight-compare-with-develop.ts`
 - `COMPARISONS` — `tools/build-userscript.ts`
 - `COMPARISON_LENGTH` — `tools/build-userscript.ts`
-- `COMPLETE_MARK` — `tools/develop-reports.ts`
+- `COMPLETE_MARK` — `tools/fight-compare-with-develop.ts`
 - `CONFIGURATION_FILE` — `tools/build-userscript.ts`
-- `CONTEXT_CHARACTERS` — `tools/help-article.ts`
-- `COOLDOWN_KEY` — `tools/skill-table.ts`
-- `COUNT_RULE_STATED` — `tools/protocol-key-shape.ts`
+- `CONTEXT_CHARACTERS` — `tools/margonem-published-help.ts`
+- `COOLDOWN_KEY` — `tools/margonem-skill-table.ts`
+- `COUNT_RULE_STATED` — `tools/fight-protocol-key-shapes.ts`
 - `COUNT_WIDTH` — in 5 files: `tools/`
-- `COUNT_WORDS` — `tools/protocol-key-shape.ts`
-- `DAMAGE_FAMILY_HEADING` — `tools/protocol-key-shape.ts`
+- `COUNT_WORDS` — `tools/fight-protocol-key-shapes.ts`
+- `DAMAGE_FAMILY_HEADING` — `tools/fight-protocol-key-shapes.ts`
 - `DATED_SECOND_LENGTH` — `tools/build-userscript.ts`
 - `DATE_INDENT` — `tools/frozen-files.ts`
-- `DATE_NOTE` — `tools/skill-table.ts`
+- `DATE_NOTE` — `tools/margonem-skill-table.ts`
 - `DATE_SEPARATOR` — `tools/frozen-files.ts`
 - `DAY_SHAPE` — `tools/capture-intake.ts`
 - `DECODER_TABLES` — `tools/recorded-material.ts`
-- `DECODING_TASK` — `tools/develop-reports.ts`
-- `DEFAULT_BRANCH_FIELD` — `tools/protocol-key-table.ts`
-- `DEFAULT_BRANCH_SHAPES` — `tools/protocol-key-table.ts`
+- `DECODING_TASK` — `tools/fight-compare-with-develop.ts`
+- `DEFAULT_BRANCH_FIELD` — `tools/margonem-protocol-keys.ts`
+- `DEFAULT_BRANCH_SHAPES` — `tools/margonem-protocol-keys.ts`
 - `DESCRIPTION_FIELD` — `tools/capture-intake.ts`
-- `DETAIL_INDENT` — `tools/fight-figures.ts`
-- `DEVELOPMENT_METADATA_NAME` — `tools/preview-server.ts`
+- `DETAIL_INDENT` — `tools/fight-figures-per-combatant.ts`
+- `DEVELOPMENT_METADATA_NAME` — `tools/preview-serve.ts`
 - `DEVELOPMENT_SUFFIX` — `tools/build-userscript.ts`
-- `DEVELOPMENT_USERSCRIPT_NAME` — `tools/preview-server.ts`
-- `DEVELOP_PATHS` — `tools/develop-reports.ts`
-- `DEVELOP_RECORDINGS` — `tools/develop-reports.ts`
+- `DEVELOPMENT_USERSCRIPT_NAME` — `tools/preview-serve.ts`
+- `DEVELOP_PATHS` — `tools/fight-compare-with-develop.ts`
+- `DEVELOP_RECORDINGS` — `tools/fight-compare-with-develop.ts`
 - `DIGITS` — `tools/build-userscript.ts`
 - `DIRECTIVE_KEY_WIDTH` — `tools/build-userscript.ts`
-- `DRILL_ROW` — `tools/drill-report.ts`
-- `DRILL_ROWS` — `tools/drill-report.ts`
-- `DRILL_RUNG` — `tools/drill-report.ts`
-- `DRILL_RUNGS` — `tools/drill-report.ts`
-- `DRILL_VERDICT` — `tools/drill-report.ts`
-- `DRILL_VERDICTS` — `tools/drill-report.ts`
-- `DURATION_MARKER` — `tools/skill-table.ts`
-- `EFFECTS_COLUMN` — `tools/skill-table.ts`
-- `EFFECTS_MAXIMUM` — `tools/skill-table.ts`
-- `EFFECT_ASSIGNMENT` — `tools/skill-table.ts`
-- `EFFECT_TERMINATOR` — `tools/skill-table.ts`
-- `ELEMENTS` — `tools/fabricated-fight.ts`
-- `ENDING_FLAG` — `tools/fabricated-fight.ts`
-- `ENERGY_STATED` — `tools/fabricated-fight.ts`
+- `DRILL_ROW` — `tools/panel-drill-levels.ts`
+- `DRILL_ROWS` — `tools/panel-drill-levels.ts`
+- `DRILL_RUNG` — `tools/panel-drill-levels.ts`
+- `DRILL_RUNGS` — `tools/panel-drill-levels.ts`
+- `DRILL_VERDICT` — `tools/panel-drill-levels.ts`
+- `DRILL_VERDICTS` — `tools/panel-drill-levels.ts`
+- `DURATION_MARKER` — `tools/margonem-skill-table.ts`
+- `EFFECTS_COLUMN` — `tools/margonem-skill-table.ts`
+- `EFFECTS_MAXIMUM` — `tools/margonem-skill-table.ts`
+- `EFFECT_ASSIGNMENT` — `tools/margonem-skill-table.ts`
+- `EFFECT_TERMINATOR` — `tools/margonem-skill-table.ts`
+- `ELEMENTS` — `tools/fight-fabricate.ts`
+- `ENERGY_STATED` — `tools/fight-fabricate.ts`
 - `ENVELOPE_BEFORE_ENGLISH` — `tools/capture-intake.ts`
-- `EPISODES_MAXIMUM` — `tools/shout-holding.ts`
-- `ESCAPE` — `tools/build-userscript.ts`, `tools/protocol-key-table.ts`
+- `EPISODES_MAXIMUM` — `tools/fight-shout-holding.ts`
+- `ESCAPE` — `tools/build-userscript.ts`, `tools/margonem-protocol-keys.ts`
 - `EXIT_AHEAD` — `tools/margonem-readings.ts`
+- `EXIT_REFUSED` — `tools/command-line.ts`
 - `EXIT_STALE` — `tools/margonem-readings.ts`
 - `EXIT_UNASKED` — `tools/margonem-readings.ts`
-- `FABRICATED_AT` — `tools/fabricated-fight.ts`
-- `FABRICATED_DIRECTORY` — `tools/fabricated-fight.ts`
-- `FABRICATED_WORLD` — `tools/fabricated-fight.ts`
-- `FABRICATION_ENDING` — `tools/fabricated-fight.ts`
-- `FABRICATION_ENDINGS` — `tools/fabricated-fight.ts`
-- `FABRICATION_FIELDS` — `tools/fabricated-fight.ts`
-- `FABRICATION_SCRIPT` — `tools/fabricated-fight.ts`
-- `FAILURE_LINE` — `tools/preview-server.ts`
+- `FABRICATED_AT` — `tools/fight-fabricate.ts`
+- `FABRICATED_DIRECTORY` — `tools/fight-fabricate.ts`
+- `FABRICATED_WORLD` — `tools/fight-fabricate.ts`
+- `FABRICATE_FLAG` — `tools/fight-fabricate.ts`
+- `FABRICATION_ENDING` — `tools/fight-fabricate.ts`
+- `FABRICATION_ENDINGS` — `tools/fight-fabricate.ts`
+- `FABRICATION_FIELDS` — `tools/fight-fabricate.ts`
+- `FABRICATION_SCRIPT` — `tools/fight-fabricate.ts`
+- `FAILURE_LINE` — `tools/preview-serve.ts`
 - `FETCHING_TAGS` — `tools/build-userscript.ts`
 - `FIELDS_PER_SKILL` — `tools/capture-intake.ts`
-- `FIGURES_TASK` — `tools/develop-reports.ts`
-- `FIGURE_PER_PLACE` — `tools/fabricated-fight.ts`
-- `FIGURE_PER_ROUND` — `tools/fabricated-fight.ts`
-- `FIGURE_PLACES` — `tools/fabricated-fight.ts`
-- `FIGURE_RAW_BASE` — `tools/fabricated-fight.ts`
-- `FILE_FORMAT_VERSION` — `tools/fabricated-fight.ts`
-- `FLAG_FABRICATED` — `tools/preview-server.ts`
-- `FLAG_FIGHT` — `tools/preview-server.ts`
-- `FLAG_FROM` — `tools/preview-server.ts`
-- `FLAG_PORT` — `tools/preview-server.ts`
-- `FLED_KEY` — `tools/fabricated-fight.ts`
-- `FRAGMENTS_SHOWN` — `tools/help-article.ts`
-- `FROM_PATHS_MAXIMUM` — `tools/preview-server.ts`
-- `FROZEN_AURA_BANNER` — `tools/skill-table.ts`
-- `FROZEN_AURA_PATH` — `tools/skill-table.ts`
-- `FROZEN_BLOWS_BANNER` — `tools/skill-table.ts`
-- `FROZEN_BLOWS_PATH` — `tools/skill-table.ts`
-- `FROZEN_COOLDOWNS_BANNER` — `tools/skill-table.ts`
-- `FROZEN_COOLDOWNS_PATH` — `tools/skill-table.ts`
+- `FIGURES_TASK` — `tools/fight-compare-with-develop.ts`
+- `FIGURE_PER_PLACE` — `tools/fight-fabricate.ts`
+- `FIGURE_PER_ROUND` — `tools/fight-fabricate.ts`
+- `FIGURE_PLACES` — `tools/fight-fabricate.ts`
+- `FIGURE_RAW_BASE` — `tools/fight-fabricate.ts`
+- `FILE_FORMAT_VERSION` — `tools/fight-fabricate.ts`
+- `FLAGS_END` — `tools/command-line.ts`
+- `FLAG_OPENER` — `tools/command-line.ts`
+- `FLAG_VALUE` — `tools/command-line.ts`
+- `FLED_KEY` — `tools/fight-fabricate.ts`
+- `FRAGMENTS_SHOWN` — `tools/margonem-published-help.ts`
+- `FROM_PATHS_MAXIMUM` — `tools/preview-serve.ts`
+- `FROZEN_AURA_BANNER` — `tools/margonem-skill-table.ts`
+- `FROZEN_AURA_PATH` — `tools/margonem-skill-table.ts`
+- `FROZEN_BLOWS_BANNER` — `tools/margonem-skill-table.ts`
+- `FROZEN_BLOWS_PATH` — `tools/margonem-skill-table.ts`
+- `FROZEN_COOLDOWNS_BANNER` — `tools/margonem-skill-table.ts`
+- `FROZEN_COOLDOWNS_PATH` — `tools/margonem-skill-table.ts`
 - `FROZEN_DATE_FIELD` — in 4 files: `tools/`
 - `FROZEN_DIRECTORY` — `tools/frozen-files.ts`
-- `FROZEN_HELP_BANNER` — `tools/help-article.ts`
-- `FROZEN_KEY_BANNER` — `tools/protocol-key-table.ts`
+- `FROZEN_HELP_BANNER` — `tools/margonem-published-help.ts`
+- `FROZEN_KEY_BANNER` — `tools/margonem-protocol-keys.ts`
 - `FROZEN_PATH` — in 4 files: `tools/`
-- `FROZEN_SKILL_BANNER` — `tools/skill-table.ts`
-- `FROZEN_STATUS_BANNER` — `tools/status-bit-table.ts`
+- `FROZEN_SKILL_BANNER` — `tools/margonem-skill-table.ts`
+- `FROZEN_STATUS_BANNER` — `tools/margonem-status-bits.ts`
 - `GITHUB_MARK` — `tools/preview-page.ts`
+- `GIVING_WAY_FLAG` — `tools/panel-giving-way.ts`
 - `GIVING_WAY_MARKER` — `tools/panel-giving-way.ts`
 - `GIVING_WAY_REGIONS` — `tools/panel-giving-way.ts`
 - `GLOBAL_OBJECT_NAMES` — `tools/build-userscript.ts`
-- `GRID_PLACES` — `tools/fabricated-fight.ts`
+- `GRID_PLACES` — `tools/fight-fabricate.ts`
 - `GUIDE_STEPS` — `tools/preview-page.ts`
 - `GUIDE_TICK_MILLISECONDS` — `tools/preview-page.ts`
-- `HEADINGS` — `tools/fight-figures.ts`
-- `HEADING_CLOSE` — `tools/develop-reports.ts`
-- `HEADING_OPEN` — `tools/develop-reports.ts`
-- `HEADING_OPENER` — `tools/protocol-key-shape.ts`
-- `HEALTH_BASE` — `tools/fabricated-fight.ts`
-- `HEALTH_PER_LEVEL` — `tools/fabricated-fight.ts`
-- `HEALTH_STEP` — `tools/fabricated-fight.ts`
+- `HEADINGS` — `tools/fight-figures-per-combatant.ts`
+- `HEADING_CLOSE` — `tools/fight-compare-with-develop.ts`
+- `HEADING_OPEN` — `tools/fight-compare-with-develop.ts`
+- `HEADING_OPENER` — `tools/fight-protocol-key-shapes.ts`
+- `HEALTH_BASE` — `tools/fight-fabricate.ts`
+- `HEALTH_PER_LEVEL` — `tools/fight-fabricate.ts`
+- `HEALTH_STEP` — `tools/fight-fabricate.ts`
 - `HELP_CLAIMS_MAXIMUM` — `tools/help-claim-register.ts`
-- `HELP_HOST` — `tools/help-article.ts`
+- `HELP_COMMAND` — `tools/margonem-published-help.ts`
+- `HELP_FLAG` — `tools/command-line.ts`
+- `HELP_FLAG_SHORT` — `tools/command-line.ts`
+- `HELP_HOST` — `tools/margonem-published-help.ts`
 - `HELP_MARKERS` — `tools/help-claim-register.ts`
-- `HOMEPAGE` — `tools/build-userscript.ts`, `tools/preview-site.ts`
-- `HTML_TYPE` — `tools/preview-server.ts`
-- `IDENTITY_COLUMN` — `tools/skill-table.ts`
+- `HOMEPAGE` — `tools/build-userscript.ts`, `tools/preview-build-site.ts`
+- `HTML_TYPE` — `tools/preview-serve.ts`
+- `IDENTITY_COLUMN` — `tools/margonem-skill-table.ts`
+- `INDENT` — `tools/command-line.ts`
 - `INDENT_SPACES` — in 5 files: `tools/`
 - `INDEX_OPEN` — `tools/build-userscript.ts`
 - `INLINE_SCHEME` — `tools/build-userscript.ts`
 - `INSTALL_NEEDS_MAXIMUM` — `tools/preview-page.ts`
+- `INTAKE_FLAG` — `tools/capture-intake.ts`
 - `INTAKE_KEYS` — `tools/recorded-material.ts`
 - `INTO_DEFAULT` — `tools/panel-giving-way.ts`
 - `ISO_SECOND_LENGTH` — `tools/build-userscript.ts`
-- `KEEP_ALIVE_EVERY_MILLISECONDS` — `tools/preview-server.ts`
+- `KEEP_ALIVE_EVERY_MILLISECONDS` — `tools/preview-serve.ts`
 - `KEPT_BREAK` — `tools/capture-intake.ts`
-- `KEYS_MAXIMUM` — `tools/protocol-key-shape.ts`
-- `KEYS_SHOWN_WIDTH` — `tools/turn-reading.ts`
-- `KEY_COLUMN` — `tools/protocol-key-shape.ts`
-- `KEY_PLACEMENT` — `tools/protocol-key-shape.ts`
-- `KEY_PLACEMENTS` — `tools/protocol-key-shape.ts`
-- `KEY_VALUE` — `tools/protocol-key-shape.ts`
-- `KEY_VALUES` — `tools/protocol-key-shape.ts`
-- `KEY_WIDTH` — `tools/aura-standing.ts`, `tools/turn-reading.ts`
-- `LABEL_TERMINATOR` — `tools/protocol-key-table.ts`
-- `LANDING_PAGE` — `tools/preview-site.ts`
-- `LANDING_RECORDING` — `tools/preview-site.ts`
-- `LEAF_WORD` — `tools/drill-report.ts`
-- `LEVEL_DEFAULT` — `tools/fabricated-fight.ts`
-- `LEVEL_FLAG` — `tools/fabricated-fight.ts`
-- `LEVEL_MAXIMUM` — `tools/fabricated-fight.ts`
-- `LEVEL_SEPARATOR` — `tools/skill-table.ts`
-- `LEVEL_STEP` — `tools/fabricated-fight.ts`
-- `LINES_MAXIMUM` — `tools/develop-reports.ts`
-- `LINE_CHANGE` — `tools/develop-reports.ts`
+- `KEYS_COMMAND` — `tools/margonem-protocol-keys.ts`
+- `KEYS_MAXIMUM` — `tools/fight-protocol-key-shapes.ts`
+- `KEYS_SHOWN_WIDTH` — `tools/fight-turn-reading.ts`
+- `KEY_COLUMN` — `tools/fight-protocol-key-shapes.ts`
+- `KEY_PLACEMENT` — `tools/fight-protocol-key-shapes.ts`
+- `KEY_PLACEMENTS` — `tools/fight-protocol-key-shapes.ts`
+- `KEY_VALUE` — `tools/fight-protocol-key-shapes.ts`
+- `KEY_VALUES` — `tools/fight-protocol-key-shapes.ts`
+- `KEY_WIDTH` — `tools/fight-auras-standing.ts`, `tools/fight-turn-reading.ts`
+- `LABEL_TERMINATOR` — `tools/margonem-protocol-keys.ts`
+- `LANDING_PAGE` — `tools/preview-build-site.ts`
+- `LANDING_RECORDING` — `tools/preview-build-site.ts`
+- `LEAF_WORD` — `tools/panel-drill-levels.ts`
+- `LEVEL_DEFAULT` — `tools/fight-fabricate.ts`
+- `LEVEL_MAXIMUM` — `tools/fight-fabricate.ts`
+- `LEVEL_SEPARATOR` — `tools/margonem-skill-table.ts`
+- `LEVEL_STEP` — `tools/fight-fabricate.ts`
+- `LINES_MAXIMUM` — `tools/fight-compare-with-develop.ts`
+- `LINE_CHANGE` — `tools/fight-compare-with-develop.ts`
 - `LINE_COMMENT` — `tools/build-userscript.ts`
-- `LISTENERS_MAXIMUM` — `tools/preview-server.ts`
-- `LOCALE` — `tools/help-article.ts`
-- `LOOKS_MAXIMUM` — `tools/protocol-key-table.ts`, `tools/status-bit-table.ts`
-- `LOOT_SENTENCE` — `tools/fabricated-fight.ts`
-- `MANA_STATED` — `tools/fabricated-fight.ts`
+- `LISTENERS_MAXIMUM` — `tools/preview-serve.ts`
+- `LOCALE` — `tools/margonem-published-help.ts`
+- `LOOKS_MAXIMUM` — `tools/margonem-protocol-keys.ts`, `tools/margonem-status-bits.ts`
+- `LOOT_SENTENCE` — `tools/fight-fabricate.ts`
+- `MANA_STATED` — `tools/fight-fabricate.ts`
 - `MANIFEST_FIELDS` — `tools/margonem-client-source.ts`
-- `MANIFEST_NAME` — `tools/help-article.ts`, `tools/margonem-client-source.ts`,
-  `tools/skill-table.ts`
+- `MANIFEST_NAME` — `tools/margonem-client-source.ts`, `tools/margonem-published-help.ts`,
+  `tools/margonem-skill-table.ts`
 - `MARGONEM_CHANNEL` — `tools/margonem-client-source.ts`
 - `MARGONEM_CHANNELS` — `tools/margonem-client-source.ts`
 - `MARGONEM_DOMAINS` — `tools/build-userscript.ts`
 - `MARGONEM_PAGE_COLOUR` — `tools/preview-page.ts`
-- `MECHANICS_ARTICLE` — `tools/help-article.ts`
+- `MECHANICS_ARTICLE` — `tools/margonem-published-help.ts`
 - `MEMBER_DOT` — `tools/build-userscript.ts`
 - `METADATA_DOWNLOAD_ADDRESS` — `tools/build-userscript.ts`
 - `METADATA_NAME` — `tools/build-userscript.ts`
-- `MICROSECONDS_PER_MILLISECOND` — `tools/payload-cost.ts`
-- `MILLISECONDS_PER_DAY` — `tools/help-article.ts`
+- `MICROSECONDS_PER_MILLISECOND` — `tools/fight-payload-cost.ts`
+- `MILLISECONDS_PER_DAY` — `tools/margonem-published-help.ts`
 - `NAMESPACED_TAG_CALL` — `tools/build-userscript.ts`
 - `NAMES_MAXIMUM` — `tools/capture-intake.ts`
-- `NAME_CHARACTERS` — `tools/protocol-key-table.ts`
+- `NAME_CHARACTERS` — `tools/margonem-protocol-keys.ts`
 - `NAME_COLUMN` — `tools/margonem-readings.ts`
 - `NAME_EDGES` — `tools/capture-intake.ts`
 - `NAME_WIDTH` — in 5 files: `tools/`
-- `NOBODY_NAMED` — `tools/drill-report.ts`
+- `NOBODY_NAMED` — `tools/panel-drill-levels.ts`
 - `NON_WORLD_HOSTS` — `tools/build-userscript.ts`
-- `NOTHING` — `tools/fight-figures.ts`
-- `NOTHING_ARGUMENT` — `tools/status-bit-table.ts`
+- `NOTES_COMMAND` — `tools/release-notes.ts`
+- `NOTHING` — `tools/fight-figures-per-combatant.ts`
+- `NOTHING_ARGUMENT` — `tools/margonem-status-bits.ts`
 - `NOTHING_CACHED` — `tools/margonem-readings.ts`
-- `NOTHING_SETTLES` — `tools/aura-standing.ts`
-- `NO_MEAN` — `tools/payload-cost.ts`
-- `NO_SHARE` — `tools/shout-holding.ts`
-- `NO_STRETCH` — `tools/turn-count.ts`
-- `NUMBER_WIDTH` — `tools/fight-figures.ts`
+- `NOTHING_SETTLES` — `tools/fight-auras-standing.ts`
+- `NO_MEAN` — `tools/fight-payload-cost.ts`
+- `NO_SHARE` — `tools/fight-shout-holding.ts`
+- `NO_STRETCH` — `tools/fight-turns-taken.ts`
+- `NUMBER_WIDTH` — `tools/fight-figures-per-combatant.ts`
 - `OCCURRENCE_CLAIM` — `tools/help-claim-register.ts`
-- `OCCURRENCE_STEM` — `tools/protocol-key-shape.ts`
-- `OCCURRENCE_WORD` — `tools/protocol-key-shape.ts`
+- `OCCURRENCE_STEM` — `tools/fight-protocol-key-shapes.ts`
+- `OCCURRENCE_WORD` — `tools/fight-protocol-key-shapes.ts`
 - `OFFERED_MAXIMUM` — `tools/capture-intake.ts`
-- `OPENER_WIDTH` — `tools/turn-reading.ts`
-- `OPENING_HOLD_MILLISECONDS` — `tools/preview-site.ts`
-- `OPENING_STEP_MILLISECONDS` — `tools/preview-site.ts`
-- `OPENS_WORD` — `tools/drill-report.ts`
-- `OPPOSING_SIDE` — `tools/fabricated-fight.ts`
-- `OPPOSING_SIDE_ID_FIRST` — `tools/fabricated-fight.ts`
+- `OPENER_WIDTH` — `tools/fight-turn-reading.ts`
+- `OPENING_HOLD_MILLISECONDS` — `tools/preview-build-site.ts`
+- `OPENING_STEP_MILLISECONDS` — `tools/preview-build-site.ts`
+- `OPENS_WORD` — `tools/panel-drill-levels.ts`
+- `OPPOSING_SIDE` — `tools/fight-fabricate.ts`
+- `OPPOSING_SIDE_ID_FIRST` — `tools/fight-fabricate.ts`
 - `OPTIONAL_CHAIN` — `tools/build-userscript.ts`
 - `OUTBOUND_CALLS` — `tools/build-userscript.ts`
-- `OUTCOME_LOSER_KEY` — `tools/fabricated-fight.ts`
-- `OUTCOME_WINNER_KEY` — `tools/fabricated-fight.ts`
-- `OUTPUT_DEFAULT` — `tools/fabricated-fight.ts`
-- `OUTPUT_DIRECTORY` — `tools/build-userscript.ts`, `tools/preview-site.ts`
-- `OUTPUT_FLAG` — `tools/fabricated-fight.ts`
-- `PAGE_FILE_PATHS` — `tools/preview-server.ts`
-- `PAGE_NAME` — `tools/skill-table.ts`
+- `OUTCOME_LOSER_KEY` — `tools/fight-fabricate.ts`
+- `OUTCOME_WINNER_KEY` — `tools/fight-fabricate.ts`
+- `OUTPUT_DEFAULT` — `tools/fight-fabricate.ts`
+- `OUTPUT_DIRECTORY` — `tools/build-userscript.ts`, `tools/preview-build-site.ts`
+- `PAGE_FILE_PATHS` — `tools/preview-serve.ts`
+- `PAGE_NAME` — `tools/margonem-skill-table.ts`
 - `PAGE_PIXELS_MAXIMUM` — `tools/preview-page.ts`
 - `PANEL_FILE` — `tools/panel-giving-way.ts`
-- `PANEL_PICTURE` — `tools/preview-site.ts`
-- `PANEL_PICTURE_DIRECTORY` — `tools/preview-site.ts`
+- `PANEL_PICTURE` — `tools/preview-build-site.ts`
+- `PANEL_PICTURE_DIRECTORY` — `tools/preview-build-site.ts`
 - `PARENT` — `tools/panel-giving-way.ts`
-- `PART_WIDTH` — `tools/drill-report.ts`
-- `PATH_SEPARATOR` — `tools/fabricated-fight.ts`
-- `PERCENTILE_TAIL` — `tools/payload-cost.ts`
-- `PER_SIDE_DEFAULT` — `tools/fabricated-fight.ts`
-- `PER_SIDE_FLAG` — `tools/fabricated-fight.ts`
-- `PER_SIDE_MAXIMUM` — `tools/fabricated-fight.ts`
+- `PART_WIDTH` — `tools/panel-drill-levels.ts`
+- `PATH_SEPARATOR` — `tools/fight-fabricate.ts`
+- `PERCENTILE_TAIL` — `tools/fight-payload-cost.ts`
+- `PER_SIDE_DEFAULT` — `tools/fight-fabricate.ts`
+- `PER_SIDE_MAXIMUM` — `tools/fight-fabricate.ts`
 - `PHRASES_MAXIMUM` — `tools/help-claim-register.ts`
-- `PLACEMENT_COLUMN` — `tools/protocol-key-shape.ts`
-- `PLAIN_SKILLS` — `tools/fabricated-fight.ts`
+- `PLACEMENT_COLUMN` — `tools/fight-protocol-key-shapes.ts`
+- `PLAIN_SKILLS` — `tools/fight-fabricate.ts`
 - `PLAY_SECONDS` — `tools/preview-page.ts`
 - `PLAY_STEP_MILLISECONDS_MAXIMUM` — `tools/preview-page.ts`
 - `PLAY_STEP_MILLISECONDS_MINIMUM` — `tools/preview-page.ts`
-- `PORT_DEFAULT` — `tools/panel-giving-way.ts`, `tools/preview-server.ts`
-- `PORT_MAXIMUM` — `tools/preview-server.ts`
+- `PORT_DEFAULT` — `tools/panel-giving-way.ts`, `tools/preview-serve.ts`
+- `PORT_MAXIMUM` — `tools/preview-serve.ts`
 - `PREVIEW_CHANNEL` — `tools/margonem-readings.ts`
+- `PREVIEW_FLAG` — `tools/preview-serve.ts`
 - `PREVIEW_GUIDE_BUBBLE_ID` — `tools/preview-page.ts`
 - `PREVIEW_GUIDE_LAYER` — `tools/preview-page.ts`
 - `PREVIEW_GUIDE_RING_ID` — `tools/preview-page.ts`
 - `PREVIEW_GUIDE_WIDTH_PIXELS` — `tools/preview-page.ts`
-- `PREVIEW_HOSTNAME` — `tools/preview-server.ts`
+- `PREVIEW_HOSTNAME` — `tools/preview-serve.ts`
 - `PREVIEW_INSTALL_OPENING` — `tools/preview-page.ts`
 - `PREVIEW_SAID_SELECTOR` — `tools/preview-page.ts`
-- `PREVIEW_SITE_DETAILS` — `tools/preview-site.ts`
-- `PREVIEW_SITE_DETAILS_TABS` — `tools/preview-site.ts`
-- `PREVIEW_SITE_GUIDE` — `tools/preview-site.ts`
-- `PREVIEW_SITE_INTRODUCTION` — `tools/preview-site.ts`
-- `PREVIEW_SITE_WORDS` — `tools/preview-site.ts`
+- `PREVIEW_SITE_DETAILS` — `tools/preview-build-site.ts`
+- `PREVIEW_SITE_DETAILS_TABS` — `tools/preview-build-site.ts`
+- `PREVIEW_SITE_GUIDE` — `tools/preview-build-site.ts`
+- `PREVIEW_SITE_INTRODUCTION` — `tools/preview-build-site.ts`
+- `PREVIEW_SITE_WORDS` — `tools/preview-build-site.ts`
 - `PREVIEW_SPLIT_SELECTOR` — `tools/preview-page.ts`
 - `PREVIEW_STRIP_LAYER` — `tools/preview-page.ts`
 - `PREVIEW_STRIP_SELECTOR` — `tools/preview-page.ts`
 - `PREVIEW_TIPS_ID` — `tools/preview-page.ts`
 - `PREVIEW_TIPS_LAYER` — `tools/preview-page.ts`
 - `PREVIEW_TIPS_WIDTH_PIXELS` — `tools/preview-page.ts`
-- `PREVIEW_WORDS` — `tools/preview-server.ts`
-- `PROFESSIONS` — `tools/fabricated-fight.ts`
+- `PREVIEW_WORDS` — `tools/preview-serve.ts`
+- `PROFESSIONS` — `tools/fight-fabricate.ts`
 - `QUOTES` — `tools/build-userscript.ts`
-- `REACH_WORDS` — `tools/aura-standing.ts`
-- `READER_SIDE` — `tools/fabricated-fight.ts`
-- `READER_SIDE_ID_FIRST` — `tools/fabricated-fight.ts`
+- `REACH_WORDS` — `tools/fight-auras-standing.ts`
+- `READER_SIDE` — `tools/fight-fabricate.ts`
+- `READER_SIDE_ID_FIRST` — `tools/fight-fabricate.ts`
+- `READINGS_COMMAND` — `tools/margonem-readings.ts`
 - `READINGS_REPORTED` — `tools/margonem-readings.ts`
 - `READING_VERDICT` — `tools/margonem-readings.ts`
-- `REBUILD_QUIET_MILLISECONDS` — `tools/preview-server.ts`
+- `REBUILD_QUIET_MILLISECONDS` — `tools/preview-serve.ts`
 - `RECORDINGS_MAXIMUM` — `tools/recorded-material.ts`
+- `RECORDING_OPERANDS` — `tools/recorded-material.ts`
 - `RECORDING_SUFFIX` — `tools/recorded-material.ts`
-- `REDUCTION_BASE` — `tools/fabricated-fight.ts`
-- `REDUCTION_PER_PLACE` — `tools/fabricated-fight.ts`
+- `REDUCTION_BASE` — `tools/fight-fabricate.ts`
+- `REDUCTION_PER_PLACE` — `tools/fight-fabricate.ts`
 - `REGIONS_ASKED_MAXIMUM` — `tools/panel-giving-way.ts`
 - `REGION_ANCHOR` — `tools/panel-giving-way.ts`
 - `REGISTER_PATH` — `tools/help-claim-register.ts`
 - `RELATED_WINDOW_NAMES` — `tools/build-userscript.ts`
 - `RELEASE_EDITION` — `tools/build-userscript.ts`
-- `RELEASE_FLAG` — `tools/preview-site.ts`
-- `RELEASE_INSTALL_NOTE` — `tools/changelog.ts`
-- `RELOAD_SCRIPT` — `tools/preview-server.ts`
+- `RELEASE_INSTALL_NOTE` — `tools/release-notes.ts`
+- `RELOAD_SCRIPT` — `tools/preview-serve.ts`
 - `REMOVED_COUNT` — `tools/capture-intake.ts`
 - `REMOVED_DESCRIPTION` — `tools/capture-intake.ts`
 - `REMOVED_DESCRIPTIONS` — `tools/capture-intake.ts`
-- `ROLE` — `tools/status-bit-table.ts`
-- `ROUNDS_DEFAULT` — `tools/fabricated-fight.ts`
-- `ROUNDS_FLAG` — `tools/fabricated-fight.ts`
-- `ROWS_MAXIMUM` — `tools/skill-table.ts`
-- `ROW_BY_PART` — `tools/drill-report.ts`
-- `ROW_OPEN` — `tools/skill-table.ts`
-- `ROW_WIDTH` — `tools/drill-report.ts`
-- `RUNG_WIDTH` — `tools/drill-report.ts`
-- `RUNS` — `tools/payload-cost.ts`
-- `RUNS_MAXIMUM` — `tools/aura-lifetime.ts`
+- `ROLE` — `tools/margonem-status-bits.ts`
+- `ROUNDS_DEFAULT` — `tools/fight-fabricate.ts`
+- `ROWS_MAXIMUM` — `tools/margonem-skill-table.ts`
+- `ROW_BY_PART` — `tools/panel-drill-levels.ts`
+- `ROW_OPEN` — `tools/margonem-skill-table.ts`
+- `ROW_WIDTH` — `tools/panel-drill-levels.ts`
+- `RUNG_WIDTH` — `tools/panel-drill-levels.ts`
+- `RUNS` — `tools/fight-payload-cost.ts`
+- `RUNS_MAXIMUM` — `tools/fight-status-lifetime.ts`
 - `SAYS_COLUMN` — `tools/margonem-readings.ts`
-- `SCREEN_WIDTH` — `tools/drill-report.ts`
-- `SCRIPT_TYPE` — `tools/preview-server.ts`
+- `SCREEN_WIDTH` — `tools/panel-drill-levels.ts`
+- `SCRIPT_TYPE` — `tools/preview-serve.ts`
 - `SEAM_GUTTER_PIXELS` — `tools/preview-page.ts`
-- `SECTIONS_MAXIMUM` — `tools/develop-reports.ts`
-- `SECTION_OPENER` — `tools/changelog.ts`
-- `SEGMENT_INDEX` — `tools/protocol-key-table.ts`
-- `SENTENCE_END` — `tools/protocol-key-shape.ts`
-- `SERVED_FILE_PATHS` — `tools/preview-server.ts`
-- `SHAPE_MARKER` — `tools/protocol-key-shape.ts`
-- `SHAPE_STEP` — `tools/protocol-key-table.ts`
-- `SHOTS_MAXIMUM` — `tools/panel-shots.ts`
-- `SHOT_DIRECTORY` — `tools/panel-shots.ts`
-- `SHOT_MOMENT` — `tools/panel-shots.ts`
-- `SHOUT_ACT` — `tools/fabricated-fight.ts`
-- `SHOUT_SKILL` — `tools/fabricated-fight.ts`
-- `SIDECAR_INDENT_SPACES` — `tools/panel-shots.ts`
-- `SIDECAR_NAME` — `tools/panel-shots.ts`
-- `SIDES` — `tools/fabricated-fight.ts`
+- `SECTIONS_MAXIMUM` — `tools/fight-compare-with-develop.ts`
+- `SECTION_OPENER` — `tools/release-notes.ts`
+- `SEGMENT_INDEX` — `tools/margonem-protocol-keys.ts`
+- `SENTENCE_END` — `tools/fight-protocol-key-shapes.ts`
+- `SERVED_FILE_PATHS` — `tools/preview-serve.ts`
+- `SHAPE_MARKER` — `tools/fight-protocol-key-shapes.ts`
+- `SHAPE_STEP` — `tools/margonem-protocol-keys.ts`
+- `SHORT_FLAG_OPENER` — `tools/command-line.ts`
+- `SHOTS_MAXIMUM` — `tools/panel-screenshots.ts`
+- `SHOT_DIRECTORY` — `tools/panel-screenshots.ts`
+- `SHOT_MOMENT` — `tools/panel-screenshots.ts`
+- `SHOUT_ACT` — `tools/fight-fabricate.ts`
+- `SHOUT_SKILL` — `tools/fight-fabricate.ts`
+- `SIDECAR_INDENT_SPACES` — `tools/panel-screenshots.ts`
+- `SIDECAR_NAME` — `tools/panel-screenshots.ts`
+- `SIDES` — `tools/fight-fabricate.ts`
 - `SILENCE_CLAIM` — `tools/help-claim-register.ts`
 - `SILENT_MARK` — `tools/preview-page.ts`
-- `SKILLS_ADDRESS` — `tools/skill-table.ts`
-- `SKILLS_MAXIMUM` — `tools/aura-standing.ts`
+- `SITE_FLAG` — `tools/preview-build-site.ts`
+- `SKILLS_ADDRESS` — `tools/margonem-skill-table.ts`
+- `SKILLS_COMMAND` — `tools/margonem-skill-table.ts`
+- `SKILLS_MAXIMUM` — `tools/fight-auras-standing.ts`
 - `SLUG_CHARACTERS` — `tools/capture-intake.ts`
-- `SMALL_PLACES` — `tools/fabricated-fight.ts`
+- `SMALL_PLACES` — `tools/fight-fabricate.ts`
 - `SOURCE_MARK_PIXELS` — `tools/preview-page.ts`
 - `SPLIT_FROM_PIXELS` — `tools/preview-page.ts`
 - `SPLIT_SHORT_PIXELS` — `tools/preview-page.ts`
-- `STALE_AFTER_DAYS` — `tools/help-article.ts`
-- `STATED_SKILLS` — `tools/aura-standing.ts`, `tools/shout-holding.ts`
+- `STALE_AFTER_DAYS` — `tools/margonem-published-help.ts`
+- `STATED_SKILLS` — `tools/fight-auras-standing.ts`, `tools/fight-shout-holding.ts`
 - `STATE_ENTRY_NAME` — `tools/preview-state.ts`
 - `STATE_SCREEN_NAME` — `tools/preview-state.ts`
 - `STATE_STORE_NAME` — `tools/preview-state.ts`
@@ -5116,66 +5158,65 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `STATE_VALUE_MAXIMUM` — `tools/preview-state.ts`
 - `STATE_WAIT_EVERY_MILLISECONDS` — `tools/preview-state.ts`
 - `STATE_WAIT_TRIES` — `tools/preview-state.ts`
-- `STATUS_ROUNDS` — `tools/fabricated-fight.ts`
+- `STATUS_ROUNDS` — `tools/fight-fabricate.ts`
 - `STYLE_IMPORT` — `tools/build-userscript.ts`
 - `STYLE_NAME_CHARACTERS` — `tools/build-userscript.ts`
 - `STYLE_URL_OPEN` — `tools/build-userscript.ts`
 - `SUBSTITUTED_COUNT` — `tools/capture-intake.ts`
-- `SUPPORT_ADDRESS` — `tools/preview-site.ts`
+- `SUPPORT_ADDRESS` — `tools/preview-build-site.ts`
 - `SUPPORT_HEIGHT_PIXELS` — `tools/preview-page.ts`
-- `SUPPORT_PICTURE_ADDRESS` — `tools/preview-site.ts`
+- `SUPPORT_PICTURE_ADDRESS` — `tools/preview-build-site.ts`
 - `SUPPORT_WIDTH_PIXELS` — `tools/preview-page.ts`
-- `SWITCH_ANCHOR` — `tools/protocol-key-table.ts`
-- `SWITCH_SUBJECT_TAIL` — `tools/protocol-key-table.ts`
-- `TAB_DAMAGE_TAKEN` — `tools/panel-shots.ts`
+- `SWITCH_ANCHOR` — `tools/margonem-protocol-keys.ts`
+- `SWITCH_SUBJECT_TAIL` — `tools/margonem-protocol-keys.ts`
+- `TAB_DAMAGE_TAKEN` — `tools/panel-screenshots.ts`
 - `TAGS_BUILT` — `tools/build-userscript.ts`
 - `TAG_CALL` — `tools/build-userscript.ts`
-- `TALLEST_LISTED` — `tools/card-height.ts`
-- `TALLY_MAXIMUM` — `tools/decoding-status.ts`
+- `TALLEST_LISTED` — `tools/panel-card-height.ts`
+- `TALLY_MAXIMUM` — `tools/fight-decoding-status.ts`
 - `TEMPLATE_HOLE` — `tools/build-userscript.ts`
 - `TEMPLATE_QUOTE` — `tools/build-userscript.ts`
 - `TEXT_CHARACTERS_MAXIMUM` — `tools/capture-intake.ts`
-- `TEXT_ENCODER` — `tools/preview-server.ts`
-- `TEXT_NAME` — `tools/help-article.ts`
-- `TIPS_TALL_PIXELS_MINIMUM` — `tools/preview-site.ts`
-- `TOOL_ERROR_CODE` — `tools/margometer-tool-error.ts`
-- `TOOL_NAME` — `tools/fabricated-fight.ts`
-- `TURNS_REPORTED_MAXIMUM` — `tools/shout-holding.ts`
-- `TURN_LOST_SEPARATOR` — `tools/fabricated-fight.ts`
-- `TURN_LOST_TAIL` — `tools/fabricated-fight.ts`
-- `TURN_OUTCOME` — `tools/turn-count.ts`
-- `TURN_OUTCOMES` — `tools/turn-count.ts`
-- `TURN_PLACING` — `tools/turn-count.ts`
-- `TURN_PLACINGS` — `tools/turn-count.ts`
-- `TURN_QUEUE_WIDTH` — `tools/fabricated-fight.ts`
-- `TURN_VERDICT` — `tools/turn-count.ts`
-- `TURN_VERDICTS` — `tools/turn-count.ts`
-- `TURN_WIDTH` — `tools/shout-holding.ts`
-- `UNDERWAY_ENTRY` — `tools/panel-shots.ts`
-- `USAGE` — `tools/changelog.ts`
+- `TEXT_ENCODER` — `tools/preview-serve.ts`
+- `TEXT_NAME` — `tools/margonem-published-help.ts`
+- `TIPS_TALL_PIXELS_MINIMUM` — `tools/preview-build-site.ts`
+- `TOOL_NAME` — `tools/fight-fabricate.ts`
+- `TURNS_REPORTED_MAXIMUM` — `tools/fight-shout-holding.ts`
+- `TURN_LOST_SEPARATOR` — `tools/fight-fabricate.ts`
+- `TURN_LOST_TAIL` — `tools/fight-fabricate.ts`
+- `TURN_OUTCOME` — `tools/fight-turns-taken.ts`
+- `TURN_OUTCOMES` — `tools/fight-turns-taken.ts`
+- `TURN_PLACING` — `tools/fight-turns-taken.ts`
+- `TURN_PLACINGS` — `tools/fight-turns-taken.ts`
+- `TURN_QUEUE_WIDTH` — `tools/fight-fabricate.ts`
+- `TURN_VERDICT` — `tools/fight-turns-taken.ts`
+- `TURN_VERDICTS` — `tools/fight-turns-taken.ts`
+- `TURN_WIDTH` — `tools/fight-shout-holding.ts`
+- `UNDERWAY_ENTRY` — `tools/panel-screenshots.ts`
 - `USERSCRIPT_DOWNLOAD_ADDRESS` — `tools/build-userscript.ts`
 - `USERSCRIPT_NAME` — `tools/build-userscript.ts`
 - `VALUES_MAXIMUM` — `tools/capture-intake.ts`
-- `VALUE_COLUMN` — `tools/protocol-key-shape.ts`
-- `VERDICTS_STATED` — `tools/protocol-key-shape.ts`
-- `VERDICT_DASH` — `tools/protocol-key-shape.ts`
-- `VERDICT_WIDTH` — `tools/drill-report.ts`, `tools/turn-count.ts`
+- `VALUE_COLUMN` — `tools/fight-protocol-key-shapes.ts`
+- `VALUE_SEPARATOR` — `tools/command-line.ts`
+- `VERDICTS_STATED` — `tools/fight-protocol-key-shapes.ts`
+- `VERDICT_DASH` — `tools/fight-protocol-key-shapes.ts`
+- `VERDICT_WIDTH` — `tools/fight-turns-taken.ts`, `tools/panel-drill-levels.ts`
 - `VERDICT_WORDS` — `tools/margonem-readings.ts`
 - `VERSION_CHARACTERS` — `tools/capture-intake.ts`
-- `VERSION_HEADING_OPENER` — `tools/changelog.ts`
+- `VERSION_HEADING_OPENER` — `tools/release-notes.ts`
 - `VERSION_PUNCTUATION` — `tools/capture-intake.ts`
-- `VIEWPORT` — `tools/panel-shots.ts`
-- `WALK_BACK_MAXIMUM` — `tools/status-bit-table.ts`
-- `WHOLE_PERCENT` — `tools/fabricated-fight.ts`
+- `VIEWPORT` — `tools/panel-screenshots.ts`
+- `WALK_BACK_MAXIMUM` — `tools/margonem-status-bits.ts`
+- `WHOLE_PERCENT` — `tools/fight-fabricate.ts`
 - `WINDOWS_ACROSS_PIXELS` — `tools/preview-page.ts`
-- `WINDOWS_WAIT_EVERY_MILLISECONDS` — `tools/preview-site.ts`
-- `WINDOWS_WAIT_TRIES` — `tools/preview-site.ts`
+- `WINDOWS_WAIT_EVERY_MILLISECONDS` — `tools/preview-build-site.ts`
+- `WINDOWS_WAIT_TRIES` — `tools/preview-build-site.ts`
 - `WINDOW_NAMES` — `tools/build-userscript.ts`
-- `WITNESS_KEYS` — `tools/turn-count.ts`
-- `WORDS_MAXIMUM` — `tools/protocol-key-shape.ts`
+- `WITNESS_KEYS` — `tools/fight-turns-taken.ts`
+- `WORDS_MAXIMUM` — `tools/fight-protocol-key-shapes.ts`
 - `WORD_CHARACTERS` — `tools/build-userscript.ts`
-- `WORD_EDGES` — `tools/protocol-key-shape.ts`
-- `WOUND_WEAKENED_PERCENT` — `tools/fabricated-fight.ts`
+- `WORD_EDGES` — `tools/fight-protocol-key-shapes.ts`
+- `WOUND_WEAKENED_PERCENT` — `tools/fight-fabricate.ts`
 
 ### `tests/`
 
@@ -5188,12 +5229,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ACCESS_VERB` — `tests/repository/get-verb.test.ts`
 - `ACROSS` — `tests/e2e/panel-drag.spec.ts`, `tests/e2e/panel-reload.spec.ts`
 - `ACTOR` — `tests/core/injure-rule.test.ts`
-- `ACTS_SCRIPTED` — `tests/tools/fabricated-fight.test.ts`
+- `ACTS_SCRIPTED` — `tests/tools/fight-fabricate.test.ts`
 - `ADD_ON_NAME` — `tests/e2e/panel-tooltip.spec.ts`
 - `ADD_ON_ROW` — `tests/runtime/carried-tooltip.test.ts`
 - `ADD_ON_VERSION` — `tests/runtime/fight-file.test.ts`
 - `AGAINST_NAMES` — `tests/core/fight-decoder.test.ts`
 - `AGAINST_TWO` — `tests/core/aura-standing.test.ts`
+- `ALIAS_OPENER` — `tests/repository/tool-commands.test.ts`
 - `ALONG_THE_BAR` — `tests/e2e/panel-drag.spec.ts`
 - `ALPHABET` — `tests/ui/panel-palette.test.ts`
 - `ALTERNATIVE_SEPARATOR` — `tests/verb-purities.ts`
@@ -5226,11 +5268,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `AUTO` — `tests/core/fight-decoder.test.ts`
 - `A_FEW` — `tests/e2e/panel-states.spec.ts`
 - `BACKTICK` — in 4 files: `tests/`
-- `BACKTICK_BUNDLE` — `tests/tools/protocol-key-table.test.ts`
+- `BACKTICK_BUNDLE` — `tests/tools/margonem-protocol-keys.test.ts`
 - `BACK_ANYWHERE_NOTE` — `tests/e2e/panel-card.spec.ts`
 - `BACK_NOTE` — `tests/e2e/panel-card.spec.ts`
 - `BANDAGE` — `tests/core/bandage-rule.test.ts`
-- `BAND_CLOSING` — `tests/tools/preview-site.test.ts`
+- `BAND_CLOSING` — `tests/tools/preview-build-site.test.ts`
 - `BARE_BLOW` — `tests/core/fight-statistics.test.ts`
 - `BARE_BLOW_AGAIN` — `tests/core/fight-statistics.test.ts`
 - `BAR_CELLS` — `tests/ui/panel-look.test.ts`
@@ -5240,7 +5282,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `BEARER_ID` — `tests/core/carried-figure.test.ts`
 - `BINDING_NODES` — `tests/repository/browser-globals.test.ts`,
   `tests/repository/name-shapes.test.ts`
-- `BIT_CELLS` — `tests/tools/aura-lifetime.test.ts`
+- `BIT_CELLS` — `tests/tools/fight-status-lifetime.test.ts`
 - `BLACK` — `tests/ui/panel-look.test.ts`
 - `BLANK_ELEMENT` — `tests/core/fight-decoder.test.ts`
 - `BLOCKED` — `tests/core/fight-statistics.test.ts`, `tests/ui/panel-content.test.ts`
@@ -5250,22 +5292,22 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `BLOW_AFTER` — `tests/core/fight-decoder.test.ts`
 - `BLOW_AFTER_SELF_HEAL` — `tests/core/fight-decoder.test.ts`
 - `BLOW_BY_ANOTHER` — `tests/core/fight-decoder.test.ts`
-- `BOAR` — `tests/tools/turn-count.test.ts`
+- `BOAR` — `tests/tools/fight-turns-taken.test.ts`
 - `BOLD_MARK` — `tests/repository/documents.test.ts`
 - `BOTH_ENDS_SCREEN` — `tests/ui/full-cast-bound.test.ts`
 - `BOTH_KINDS_OF_PAIR` — `tests/ui/panel-content.test.ts`, `tests/ui/panel-element.test.ts`
 - `BOTH_OKRZYKI` — `tests/core/aura-standing.test.ts`
 - `BOUND` — `tests/e2e/panel-card.spec.ts`
-- `BOUNDED_BY_ITSELF` — `tests/tools/preview-site.test.ts`
-- `BOUNDED_BY_PAGE` — `tests/tools/preview-site.test.ts`
+- `BOUNDED_BY_ITSELF` — `tests/tools/preview-build-site.test.ts`
+- `BOUNDED_BY_PAGE` — `tests/tools/preview-build-site.test.ts`
 - `BRANDED_STOOD_DOWN` — `tests/userscript-entry.test.ts`
 - `BROAD_CATCHES` — `tests/repository/broad-catches.test.ts`
 - `BROWSER_GLOBALS` — `tests/repository/browser-globals.test.ts`
 - `BROWSER_SUITE_DIRECTORY` — `tests/repository/import-paths.test.ts`
 - `BROWSER_SUITE_PREFIXES` — `tests/repository/import-paths.test.ts`
-- `BUILT` — `tests/tools/preview-server.test.ts`
+- `BUILT` — `tests/tools/preview-serve.test.ts`
 - `BUILT_DIRECTORY` — `tests/e2e/build-once.ts`
-- `BUNDLE` — `tests/tools/preview-server.test.ts`
+- `BUNDLE` — `tests/tools/preview-serve.test.ts`
 - `BUNDLED_PREFIXES` — `tests/source-tree.ts`
 - `CALLBACK_INDEX_BY_METHOD` — `tests/repository/handed-callbacks.test.ts`
 - `CALLS` — `tests/tools/preview-page.test.ts`
@@ -5291,16 +5333,16 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `CAVEAT_DOT` — `tests/ui/panel-look.test.ts`
 - `CAVEAT_MARKS` — `tests/ui/panel-look.test.ts`
 - `CAVEAT_STEM` — `tests/ui/panel-look.test.ts`
-- `CELLS` — `tests/tools/shout-holding.test.ts`
+- `CELLS` — `tests/tools/fight-shout-holding.test.ts`
 - `CELL_LENGTH_MAXIMUM` — `tests/repository/design-tokens.test.ts`
 - `CELL_MARK` — `tests/register-table.ts`, `tests/repository/documents.test.ts`
-- `CELL_OPENER` — `tests/tools/drill-report.test.ts`
-- `CELL_SEPARATOR` — `tests/markdown-document.ts`, `tests/tools/drill-report.test.ts`,
+- `CELL_OPENER` — `tests/tools/panel-drill-levels.test.ts`
+- `CELL_SEPARATOR` — `tests/markdown-document.ts`, `tests/tools/panel-drill-levels.test.ts`,
   `tests/verb-purities.ts`
 - `CENSUS_HEADING` — `tests/repository/captured-fight-register.test.ts`
-- `CENTAUR` — `tests/core/fight-turns.test.ts`, `tests/tools/card-height.test.ts`
+- `CENTAUR` — `tests/core/fight-turns.test.ts`, `tests/tools/panel-card-height.test.ts`
 - `CHAIN_DEPTH_MAXIMUM` — `tests/repository/purity.test.ts`
-- `CHANGELOG` — `tests/repository/changelog.test.ts`, `tests/tools/changelog.test.ts`
+- `CHANGELOG` — `tests/repository/changelog.test.ts`, `tests/tools/release-notes.test.ts`
 - `CHANGELOG_PATH` — `tests/repository/changelog.test.ts`
 - `CHANGING_METHODS` — `tests/repository/purity.test.ts`
 - `CHANGING_NODES` — `tests/repository/purity.test.ts`
@@ -5311,8 +5353,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `CLAIM_TERMINATORS` — `tests/repository/protocol-keys.test.ts`
 - `CLASSES_MAXIMUM` — `tests/repository/name-register.test.ts`
 - `CLASS_NODES` — `tests/repository/throws.test.ts`
-- `CLAUSE_CELLS` — `tests/tools/aura-lifetime.test.ts`
-- `CLAUSE_OPENERS` — `tests/tools/aura-lifetime.test.ts`
+- `CLASS_OPENER` — `tests/repository/tool-commands.test.ts`
+- `CLAUSE_CELLS` — `tests/tools/fight-status-lifetime.test.ts`
+- `CLAUSE_OPENERS` — `tests/tools/fight-status-lifetime.test.ts`
 - `CLIENT_LIST_CLAIM` — `tests/repository/protocol-keys.test.ts`
 - `CLIMB_DEPTH_MAXIMUM` — `tests/repository/get-verb.test.ts`
 - `CLIMB_MAXIMUM` — `tests/repository/browser-globals.test.ts`,
@@ -5324,7 +5367,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `COMMIT_CALLERS` — `tests/repository/event-entries.test.ts`
 - `COMMIT_VERB` — `tests/repository/event-entries.test.ts`
 - `CONFIGURATION_FILE` — `tests/repository/fabricated-fights.test.ts`
-- `CONFIGURATION_PATH` — `tests/repository/name-register.test.ts`
+- `CONFIGURATION_PATH` — `tests/repository/name-register.test.ts`,
+  `tests/repository/tool-commands.test.ts`
 - `CONSTRUCTOR_NAME` — `tests/repository/name-register.test.ts`,
   `tests/repository/regular-expressions.test.ts`
 - `CONST_NAME` — `tests/repository/name-register.test.ts`,
@@ -5358,9 +5402,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `DECLARED_ON_SKILL` — `tests/core/fight-decoder.test.ts`
 - `DECLARING_NODES` — `tests/repository/name-register.test.ts`,
   `tests/repository/name-shapes.test.ts`
-- `DECODED_VERDICT` — `tests/tools/fabricated-fight.test.ts`
+- `DECODED_VERDICT` — `tests/tools/fight-fabricate.test.ts`
 - `DEEPEST` — `tests/e2e/panel-crawl.spec.ts`
-- `DEFAULT_ROUNDS` — `tests/tools/fabricated-fight.test.ts`
+- `DEFAULT_ROUNDS` — `tests/tools/fight-fabricate.test.ts`
 - `DELETE_OPERATOR` — `tests/repository/record-shapes.test.ts`
 - `DENIED_TOOLS` — `tests/repository/documents.test.ts`
 - `DENSITY_FLOOR_BY_DIRECTORY` — `tests/repository/assertion-density.test.ts`
@@ -5369,7 +5413,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `DESCENDING` — `tests/e2e/panel-crawler.ts`
 - `DESIGN_PATH` — `tests/repository/design-tokens.test.ts`, `tests/repository/event-entries.test.ts`
 - `DETAILS_SELECTOR_WORD` — `tests/ui/panel-look.test.ts`
-- `DETAILS_TAB_WORDS` — `tests/tools/preview-site.test.ts`
+- `DETAILS_TAB_WORDS` — `tests/tools/preview-build-site.test.ts`
 - `DEVELOP_MARK` — `tests/repository/cited-paths.test.ts`
 - `DEVELOP_REVISION` — `tests/recording-sources.ts`
 - `DEVELOP_ROOT_PREFIX` — `tests/ui/panel-look.test.ts`
@@ -5381,11 +5425,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `DIRECTIVE_OPENER` — `tests/repository/type-assertions.test.ts`
 - `DIRECTORY_ROOTS` — `tests/repository/comment-share.test.ts`
 - `DIRECTORY_SHARE_PERCENT_MAXIMUM` — `tests/repository/comment-share.test.ts`
-- `DISPUTED` — `tests/tools/turn-reading.test.ts`
+- `DISPUTED` — `tests/tools/fight-turn-reading.test.ts`
 - `DOCBLOCK_OPENER` — `tests/repository/comment-share.test.ts`
 - `DOCBLOCK_PROSE_MAXIMUM` — `tests/repository/comment-share.test.ts`
+- `DOCUMENTS_EXCUSED` — `tests/repository/tool-commands.test.ts`
 - `DOCUMENTS_LEAD` — `tests/repository/documents.test.ts`
 - `DOCUMENT_OPENER` — `tests/repository/documents.test.ts`
+- `DOCUMENT_SUFFIX` — `tests/repository/tool-commands.test.ts`
 - `DOM_HEADING` — `tests/repository/browser-support.test.ts`
 - `DOUBLE_BREATH` — `tests/core/fight-turns.test.ts`
 - `DOWN` — `tests/e2e/panel-drag.spec.ts`, `tests/e2e/panel-reload.spec.ts`
@@ -5393,7 +5439,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `DRAUGR` — `tests/core/fight-turns.test.ts`, `tests/ui/panel-details.test.ts`
 - `DUEL` — in 5 files: `tests/`
 - `DUET` — `tests/runtime/carried-tooltip.test.ts`
-- `ELSEWHERE` — `tests/tools/protocol-key-shape.test.ts`
+- `ELSEWHERE` — `tests/tools/fight-protocol-key-shapes.test.ts`
 - `ELSEWHERE_KEYS` — `tests/core/granted-blow-rule.test.ts`
 - `EMPTY` — `tests/runtime/shelf.test.ts`
 - `ENDING` — in 6 files: `tests/`
@@ -5407,7 +5453,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ENTRIES` — `tests/repository/event-entries.test.ts`
 - `ENTRY_CLOSERS` — `tests/repository/changelog.test.ts`
 - `ENTRY_KINDS` — `tests/repository/changelog.test.ts`
-- `ENTRY_MARK` — `tests/tools/aura-lifetime.test.ts`
+- `ENTRY_MARK` — `tests/repository/tool-commands.test.ts`,
+  `tests/tools/fight-status-lifetime.test.ts`
 - `ENVELOPE` — `tests/e2e/panel-save.spec.ts`
 - `ERROR_NAME` — `tests/repository/throws.test.ts`
 - `ESCAPE` — `tests/libs/text-walk.test.ts`
@@ -5417,6 +5464,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `EVIDENCE_PREFIX` — `tests/repository/name-register.test.ts`
 - `EXCLUSIONS` — `tests/repository/fabricated-fights.test.ts`
 - `EXPORT_NODE` — `tests/repository/name-shapes.test.ts`
+- `FAILURE_BASE` — `tests/repository/tool-commands.test.ts`
 - `FAILURE_KINDS` — `tests/simulation.ts`
 - `FAILURE_LINE` — `tests/e2e/panel-boot.spec.ts`
 - `FAILURE_ROOT` — `tests/repository/name-register.test.ts`
@@ -5424,14 +5472,15 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `FAULTS_KEPT` — `tests/e2e/panel-crawler.ts`
 - `FAULT_FREE` — `tests/simulation.ts`
 - `FED_THROUGH` — `tests/e2e/panel-level.spec.ts`, `tests/e2e/panel-scroll.spec.ts`
-- `FIGHT` — `tests/tools/fabricated-fight.test.ts`, `tests/ui/panel-screen.test.ts`
+- `FIGHT` — `tests/tools/fight-fabricate.test.ts`, `tests/ui/panel-screen.test.ts`
 - `FIGHTS` — `tests/tools/preview-page.test.ts`
 - `FILES_MAXIMUM` — `tests/source-tree.ts`
+- `FILE_SEPARATOR` — `tests/repository/tool-commands.test.ts`
 - `FILE_SUFFIXES` — `tests/repository/names.test.ts`
 - `FIRE_AND_COLD_DEALER_ID` — `tests/ui/panel-element.test.ts`
 - `FIRST` — `tests/runtime/defect-ledger.test.ts`
 - `FIRST_OF_A_PAIR` — `tests/runtime/margometer-runtime.test.ts`
-- `FLED` — `tests/tools/fabricated-fight.test.ts`
+- `FLED` — `tests/tools/fight-fabricate.test.ts`
 - `FLOOR_HEADING` — `tests/repository/browser-support.test.ts`
 - `FOCUSED` — `tests/e2e/panel-details.spec.ts`
 - `FOLD_MARK` — `tests/e2e/panel-fold.spec.ts`, `tests/e2e/panel-helper.spec.ts`
@@ -5460,34 +5509,34 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `HAND_KEPT_KEYS` — `tests/ui/panel-words.test.ts`
 - `HAND_KEPT_LIST` — `tests/repository/cited-paths.test.ts`, `tests/repository/documents.test.ts`
 - `HEADER_LINES_MAXIMUM` — `tests/repository/decisions.test.ts`
-- `HEADING` — `tests/tools/aura-lifetime.test.ts`, `tests/tools/shout-holding.test.ts`
+- `HEADING` — `tests/tools/fight-shout-holding.test.ts`, `tests/tools/fight-status-lifetime.test.ts`
 - `HEADING_MARK` — `tests/repository/readmes.test.ts`
 - `HEAL` — `tests/core/fight-decoder.test.ts`, `tests/core/fight-statistics.test.ts`
 - `HEALER` — `tests/ui/panel-element.test.ts`
 - `HEALTH_CLAIM` — `tests/repository/protocol-keys.test.ts`
 - `HEALTH_MARKER` — `tests/repository/protocol-keys.test.ts`
-- `HEALTH_MOVED` — `tests/tools/turn-reading.test.ts`
+- `HEALTH_MOVED` — `tests/tools/fight-turn-reading.test.ts`
 - `HEAL_KEY` — `tests/core/last-heal-rule.test.ts`
 - `HEAL_ON_ANOTHER` — `tests/core/fight-decoder.test.ts`
 - `HEAL_TARGET` — `tests/core/fight-decoder.test.ts`
 - `HELD_BUILD` — `tests/tools/margonem-readings.test.ts`
 - `HELD_DATE` — `tests/tools/frozen-files.test.ts`
-- `HELD_STRIKES_ELSEWHERE` — `tests/tools/shout-holding.test.ts`
-- `HELD_STRIKES_SHOUTER` — `tests/tools/shout-holding.test.ts`
+- `HELD_STRIKES_ELSEWHERE` — `tests/tools/fight-shout-holding.test.ts`
+- `HELD_STRIKES_SHOUTER` — `tests/tools/fight-shout-holding.test.ts`
 - `HELPER_ABSENCES` — `tests/ui/panel-words.test.ts`
 - `HELPER_FOLD_KEY` — `tests/e2e/panel-helper.spec.ts`
 - `HELPER_GRIP` — `tests/e2e/panel-size.spec.ts`
 - `HELPER_POSITION_KEY` — `tests/e2e/panel-helper.spec.ts`
 - `HELPER_SIZE_KEY` — `tests/e2e/panel-size.spec.ts`
 - `HELPER_WORD_ENDINGS` — `tests/ui/panel-words.test.ts`
-- `HELP_MARK` — `tests/tools/aura-lifetime.test.ts`
+- `HELP_MARK` — `tests/tools/fight-status-lifetime.test.ts`
 - `HEX_BASE` — `tests/ui/panel-look.test.ts`
 - `HEX_COLOUR_LENGTH` — `tests/ui/panel-look.test.ts`
 - `HEX_DIGITS` — `tests/ui/panel-look.test.ts`
 - `HILDUR` — in 16 files: `tests/`
 - `HILDUR_EARLY_CASTER_ID` — `tests/core/fight-turns.test.ts`
 - `HILDUR_ID` — `tests/ui/panel-element.test.ts`
-- `HILDUR_NAME` — `tests/tools/card-height.test.ts`
+- `HILDUR_NAME` — `tests/tools/panel-card-height.test.ts`
 - `HISTORY_MARK` — `tests/repository/cited-paths.test.ts`
 - `HISTORY_SPLIT` — `tests/repository/cited-paths.test.ts`
 - `HIT` — `tests/core/message-grammar.test.ts`
@@ -5516,10 +5565,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `KEYED_NODES` — `tests/repository/browser-globals.test.ts`
 - `KEYS` — `tests/libs/unknown-value.test.ts`
 - `KEYS_FOUND_MINIMUM` — `tests/repository/browser-suite-keys.test.ts`
-- `KEYS_HEADING` — `tests/tools/turn-reading.test.ts`
+- `KEYS_HEADING` — `tests/tools/fight-turn-reading.test.ts`
 - `KEY_OWNER_PATH` — `tests/repository/protocol-keys.test.ts`
-- `KEY_REGISTER_PATH` — `tests/tools/aura-lifetime.test.ts`
-- `KEY_SEPARATOR` — `tests/tools/drill-report.test.ts`
+- `KEY_REGISTER_PATH` — `tests/tools/fight-status-lifetime.test.ts`
+- `KEY_SEPARATOR` — `tests/tools/panel-drill-levels.test.ts`
 - `KEY_SUFFIX` — `tests/repository/browser-suite-keys.test.ts`
 - `KILLING_HIT` — `tests/core/message-grammar.test.ts`
 - `LANDING_POISONED_ID` — `tests/core/fight-turns.test.ts`
@@ -5529,27 +5578,27 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `LAYER_DIRECTORIES` — `tests/repository/single-importer.test.ts`
 - `LEAST_OPENED` — `tests/e2e/panel-crawl.spec.ts`
 - `LEAVE` — `tests/ui/details-focus.test.ts`
-- `LIGHTINGS` — `tests/tools/aura-lifetime.test.ts`
+- `LIGHTINGS` — `tests/tools/fight-status-lifetime.test.ts`
 - `LINE` — `tests/e2e/panel-card.spec.ts`
 - `LINE_BREAK` — `tests/register-table.ts`
 - `LINE_COMMENT_OPENER` — `tests/repository/comment-share.test.ts`
-- `LINK_INLINE` — `tests/tools/preview-site.test.ts`
-- `LINK_OPENING` — `tests/tools/preview-site.test.ts`
+- `LINK_INLINE` — `tests/tools/preview-build-site.test.ts`
+- `LINK_OPENING` — `tests/tools/preview-build-site.test.ts`
 - `LISTING_INDENT` — `tests/repository/comment-share.test.ts`
 - `LIVE` — `tests/e2e/panel-shelf.spec.ts`
 - `LIVE_EMPTY` — `tests/runtime/fight-file.test.ts`
 - `LIVE_FED_THROUGH` — `tests/runtime/margometer-runtime.test.ts`
 - `LIVE_OPENED_AT` — `tests/runtime/panel-frame.test.ts`
-- `LOADED_FROM_ELSEWHERE` — `tests/tools/preview-site.test.ts`
+- `LOADED_FROM_ELSEWHERE` — `tests/tools/preview-build-site.test.ts`
 - `LOG_LINE` — `tests/core/fight-decoder.test.ts`
 - `LONG` — `tests/ui/card-window.test.ts`
 - `LONGEST_DECLARATION` — `tests/ui/panel-look.test.ts`
 - `LONGEST_RULE` — `tests/style-sheet.ts`
 - `LONG_PLACE` — `tests/e2e/panel-card.spec.ts`
-- `LOOKED_UP_BY_HELPER` — `tests/tools/preview-site.test.ts`
+- `LOOKED_UP_BY_HELPER` — `tests/tools/preview-build-site.test.ts`
 - `LOOKS_STATED` — `tests/runtime/margonem-engine-search.test.ts`
 - `LOOKS_TIER` — `tests/repository/browser-support.test.ts`
-- `LOOKUP_OPENINGS` — `tests/tools/preview-site.test.ts`
+- `LOOKUP_OPENINGS` — `tests/tools/preview-build-site.test.ts`
 - `LOOT` — `tests/core/fight-statistics.test.ts`
 - `LOST` — `tests/core/fight-decoder.test.ts`
 - `MANIFEST_PATH` — `tests/repository/name-register.test.ts`
@@ -5564,7 +5613,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `MARKS_ON_THE_SCREENS` — `tests/e2e/panel-strips.spec.ts`
 - `MATH_NAME` — `tests/repository/get-verb.test.ts`
 - `MAXIMUM_PRESSES` — `tests/e2e/panel-crawler.ts`
-- `MEASURED` — `tests/tools/protocol-key-shape.test.ts`, `tests/tools/shout-holding.test.ts`
+- `MEASURED` — `tests/tools/fight-protocol-key-shapes.test.ts`,
+  `tests/tools/fight-shout-holding.test.ts`
 - `MEMBERS_BY_PART` — `tests/userscript-entry.test.ts`
 - `MEMBER_NODE` — `tests/repository/browser-globals.test.ts`
 - `MESSAGES_READ` — `tests/ui/panel-content.test.ts`
@@ -5574,7 +5624,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/e2e/panel-reload.spec.ts`
 - `METER_SIZE_KEY` — `tests/e2e/panel-size.spec.ts`
 - `METHOD_NODES` — `tests/repository/event-entries.test.ts`
-- `MILLISECONDS_PER_DAY` — `tests/tools/help-article.test.ts`,
+- `MILLISECONDS_PER_DAY` — `tests/tools/margonem-published-help.test.ts`,
   `tests/tools/margonem-readings.test.ts`
 - `MINUS_SIGN` — `tests/ui/level-drawn.test.ts`
 - `MONSTER` — `tests/core/charged-skill.test.ts`
@@ -5604,13 +5654,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `NARROW_PART_PIXELS` — `tests/ui/details-focus.test.ts`
 - `NEGATIVE_HEAL` — `tests/core/fight-decoder.test.ts`
 - `NEITHER_END` — `tests/ui/panel-content.test.ts`
-- `NESTED_KIND` — `tests/tools/drill-report.test.ts`
+- `NESTED_KIND` — `tests/tools/panel-drill-levels.test.ts`
 - `NESTED_NODES` — `tests/source-tree.ts`
 - `NESTED_RULES_NAME` — `tests/repository/documents.test.ts`
 - `NESTING_DEPTH_MAXIMUM` — `tests/source-tree.ts`
 - `NEVER` — `tests/repository/browser-support.test.ts`
 - `NEVER_SAID` — `tests/e2e/panel-fixture.ts`
-- `NEWER_BUNDLE` — `tests/tools/protocol-key-table.test.ts`
+- `NEWER_BUNDLE` — `tests/tools/margonem-protocol-keys.test.ts`
 - `NEWER_PAGE` — `tests/tools/margonem-client-source.test.ts`
 - `NEWEST` — `tests/runtime/fight-file.test.ts`
 - `NOBODY` — `tests/core/combatant-roster.test.ts`, `tests/ports/fight-capture.test.ts`,
@@ -5622,7 +5672,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `NOTHING_WAITING` — `tests/panel-view.ts`
 - `NOTHING_YET` — `tests/e2e/panel-states.spec.ts`
 - `NOT_A_BATTLE_KEY` — `tests/repository/protocol-keys.test.ts`
-- `NOT_A_MESSAGE_KEY` — `tests/tools/fabricated-fight.test.ts`
+- `NOT_A_MESSAGE_KEY` — `tests/tools/fight-fabricate.test.ts`
 - `NOT_KNOWN` — `tests/ui/level-drawn.test.ts`
 - `NO_BUILD` — `tests/repository/captured-fight-register.test.ts`
 - `NO_FIGHT_WORDS` — `tests/e2e/panel-boot.spec.ts`
@@ -5632,23 +5682,23 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `NO_SNAPSHOTS` — `tests/ports/recorded-session.test.ts`
 - `NPC_HEAL` — `tests/core/npc-heal-rule.test.ts`
 - `NUMBER_WIDTH` — `tests/repository/decisions.test.ts`
-- `OLDER_BUNDLE` — `tests/tools/protocol-key-table.test.ts`
+- `OLDER_BUNDLE` — `tests/tools/margonem-protocol-keys.test.ts`
 - `OLDER_PAGE` — `tests/tools/margonem-client-source.test.ts`
 - `ONE_LINE_NOTE` — `tests/ui/card-window.test.ts`
 - `OPAQUE_GROUP_OPENERS` — `tests/repository/browser-support.test.ts`
 - `OPEN` — `tests/e2e/panel-details.spec.ts`
 - `OPENED` — `tests/ui/panel-details.test.ts`
 - `OPENED_AT` — `tests/runtime/live-fight.test.ts`
-- `OPENED_AT_A_PATH` — `tests/tools/preview-server.test.ts`
+- `OPENED_AT_A_PATH` — `tests/tools/preview-serve.test.ts`
 - `OPENED_EMPTY` — `tests/runtime/shelf.test.ts`
-- `OPENERS_HEADING` — `tests/tools/turn-reading.test.ts`
+- `OPENERS_HEADING` — `tests/tools/fight-turn-reading.test.ts`
 - `OPENING` — `tests/core/fight-session.test.ts`
 - `OPENING_BEARER_IDS` — `tests/runtime/carried-tooltip.test.ts`
 - `OPENING_HASTE` — `tests/runtime/carried-tooltip.test.ts`
 - `OPENS_NOTE` — `tests/e2e/panel-card.spec.ts`
 - `OPPOSING_SIDE` — `tests/ui/panel-helper.test.ts`
-- `OTHER` — `tests/runtime/screen-intent.test.ts`, `tests/tools/develop-reports.test.ts`
-- `OTHER_NAME` — `tests/tools/develop-reports.test.ts`
+- `OTHER` — `tests/runtime/screen-intent.test.ts`, `tests/tools/fight-compare-with-develop.test.ts`
+- `OTHER_NAME` — `tests/tools/fight-compare-with-develop.test.ts`
 - `OTHER_SCREEN` — `tests/e2e/panel-scroll.spec.ts`
 - `OURS` — in 4 files: `tests/`
 - `OUR_VOCABULARY` — `tests/ui/panel-words.test.ts`
@@ -5679,10 +5729,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `PATHS_LISTED_MAXIMUM` — `tests/repository/name-register.test.ts`
 - `PATTERNS_HEADING` — `tests/repository/browser-support.test.ts`
 - `PAYLOAD_HEADING_OPENER` — `tests/repository/event-entries.test.ts`
-- `PERCENT` — `tests/simulation.ts`, `tests/tools/shout-holding.test.ts`
+- `PERCENT` — `tests/simulation.ts`, `tests/tools/fight-shout-holding.test.ts`
 - `PERCENT_PLACES` — `tests/core/combatant-health.test.ts`
 - `PERSON` — `tests/runtime/screen-intent.test.ts`
-- `PICKER_ID` — `tests/tools/preview-site.test.ts`
+- `PICKER_ID` — `tests/tools/preview-build-site.test.ts`
 - `PICTURE_CLOSER` — `tests/repository/readmes.test.ts`
 - `PICTURE_MARK` — `tests/repository/readmes.test.ts`
 - `PIN_BY_ACTION` — `tests/repository/workflows.test.ts`
@@ -5701,13 +5751,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/ui/panel-content.test.ts`
 - `POISONED` — `tests/core/carried-status.test.ts`, `tests/ui/panel-content.test.ts`
 - `POISONED_ID` — `tests/ui/panel-content.test.ts`
-- `POLISH_LETTERS` — `tests/tools/preview-site.test.ts`
+- `POLISH_LETTERS` — `tests/tools/preview-build-site.test.ts`
 - `POOL_RAISE_KEY` — `tests/core/health-witness.test.ts`
 - `PREDICATE_RULE_CLOSER` — `tests/verb-purities.ts`
 - `PREDICATE_RULE_OPENER` — `tests/verb-purities.ts`
 - `PREFIX` — `tests/repository/browser-support.test.ts`
 - `PREFIXED_HEADING` — `tests/repository/browser-support.test.ts`
-- `PREPARATION` — `tests/tools/turn-reading.test.ts`
+- `PREPARATION` — `tests/tools/fight-turn-reading.test.ts`
 - `PREPARE_ALONE` — `tests/core/fight-statistics.test.ts`
 - `PREPARE_BESIDE` — `tests/core/fight-statistics.test.ts`
 - `PREPARE_BLOW` — `tests/core/fight-statistics.test.ts`
@@ -5725,7 +5775,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `QUANTITY_FLOOR` — `tests/core/skill-announcement-rule.test.ts`
 - `QUEUE_ENTRIES_MAXIMUM` — `tests/ports/payload-envelope.test.ts`
 - `QUOTE` — in 8 files: `tests/`
-- `QUOTED_ROW_OPENER` — `tests/tools/turn-reading.test.ts`
+- `QUOTED_ROW_OPENER` — `tests/tools/fight-turn-reading.test.ts`
 - `QUOTES` — `tests/ui/panel-words.test.ts`
 - `RANGE_MARK` — `tests/repository/captured-fight-register.test.ts`
 - `RANKED_FIGHT` — `tests/ui/panel-look.test.ts`
@@ -5738,34 +5788,37 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `READER_FILES` — `tests/repository/reader-layer.test.ts`
 - `READER_ID` — `tests/runtime/live-fight.test.ts`
 - `READER_SIDE` — `tests/ui/panel-helper.test.ts`
+- `READINGS` — `tests/tools/command-line.test.ts`
 - `READINGS_COMPARED` — `tests/core/health-witness.test.ts`
 - `README_PATHS` — `tests/repository/readmes.test.ts`
 - `READOUT` — `tests/e2e/panel-details.spec.ts`
-- `READ_AT` — `tests/tools/help-article.test.ts`, `tests/tools/margonem-readings.test.ts`
-- `READ_AT_MILLISECONDS` — `tests/tools/help-article.test.ts`,
+- `READ_AT` — `tests/tools/margonem-published-help.test.ts`, `tests/tools/margonem-readings.test.ts`
+- `READ_AT_MILLISECONDS` — `tests/tools/margonem-published-help.test.ts`,
   `tests/tools/margonem-readings.test.ts`
 - `READ_BUILD` — `tests/tools/margonem-readings.test.ts`
 - `READ_DATE` — `tests/tools/frozen-files.test.ts`
+- `READ_MARK` — `tests/repository/tool-commands.test.ts`
 - `RECORDED_KEYS` — `tests/ports/margonem-engine-warriors.test.ts`
 - `RECORDINGS_DIRECTORY` — `tests/recording-sources.ts`
 - `RECORDINGS_HEADING` — `tests/repository/captured-fight-register.test.ts`
 - `RECORDING_EXTENSION` — `tests/recorded-fights.ts`
-- `RECORDING_OPENER` — `tests/tools/turn-reading.test.ts`
+- `RECORDING_OPENER` — `tests/tools/fight-turn-reading.test.ts`
 - `RECORDING_SUFFIX` — `tests/repository/fabricated-fights.test.ts`
 - `RECORD_NAME` — `tests/repository/decisions.test.ts`
 - `REDUCER_KEY` — `tests/core/skill-announcement-rule.test.ts`
 - `REDUCTION_NOTE` — `tests/ui/panel-card.test.ts`
 - `REFUSAL` — `tests/ports/browser-store.test.ts`, `tests/runtime/settings.test.ts`
-- `REFUSED_CLOSING` — `tests/tools/fabricated-fight.test.ts`
-- `REGISTER` — `tests/repository/protocol-keys.test.ts`, `tests/tools/protocol-key-shape.test.ts`
-- `REGISTERED` — `tests/tools/protocol-key-shape.test.ts`
+- `REFUSED_CLOSING` — `tests/tools/fight-fabricate.test.ts`
+- `REGISTER` — `tests/repository/protocol-keys.test.ts`,
+  `tests/tools/fight-protocol-key-shapes.test.ts`
+- `REGISTERED` — `tests/tools/fight-protocol-key-shapes.test.ts`
 - `REGISTER_HEADING` — in 5 files: `tests/`
 - `REGISTER_PATH` — in 9 files: `tests/`
 - `REGISTRIES` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `RENDER_CALLERS` — `tests/repository/event-entries.test.ts`
 - `RENDER_VERB` — `tests/repository/event-entries.test.ts`
-- `REPLAY` — `tests/tools/fabricated-fight.test.ts`
-- `REPORT` — `tests/tools/develop-reports.test.ts`
+- `REPLAY` — `tests/tools/fight-fabricate.test.ts`
+- `REPORT` — `tests/tools/command-line.test.ts`, `tests/tools/fight-compare-with-develop.test.ts`
 - `RESISTANCES_ON_SKILL` — `tests/core/fight-decoder.test.ts`
 - `RESTORED_TO_A_STRANGER` — `tests/core/fight-statistics.test.ts`
 - `RESTORED_TO_NOBODY` — `tests/core/fight-statistics.test.ts`
@@ -5783,7 +5836,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ROW_FILLS` — `tests/ui/panel-look.test.ts`
 - `ROW_MARK_CELLS` — `tests/ui/panel-element.test.ts`
 - `ROW_OPENER` — `tests/register-table.ts`, `tests/repository/captured-fight-register.test.ts`,
-  `tests/tools/turn-reading.test.ts`
+  `tests/tools/fight-turn-reading.test.ts`
 - `ROW_PITCH_PIXELS` — `tests/ui/details-focus.test.ts`
 - `RULES_IN_A_SHEET` — `tests/style-sheet.ts`
 - `RULES_PATH` — `tests/repository/documents.test.ts`, `tests/verb-purities.ts`
@@ -5795,7 +5848,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `RUN_MAXIMUM` — `tests/core/granted-blow-rule.test.ts`
 - `SAID_OUT_OF` — `tests/ui/panel-words.test.ts`
 - `SAME_PERCENT` — `tests/core/last-heal-rule.test.ts`
-- `SAMPLE` — `tests/tools/protocol-key-shape.test.ts`
+- `SAMPLE` — `tests/tools/fight-protocol-key-shapes.test.ts`
+- `SAMPLE_LINE` — `tests/tools/recorded-material.test.ts`
 - `SCOPE_NODES` — `tests/repository/browser-globals.test.ts`
 - `SCOPE_SUFFIXES` — `tests/repository/protocol-keys.test.ts`
 - `SCREENS` — `tests/ui/panel-content.test.ts`
@@ -5818,7 +5872,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `SENTENCE_ENDS` — `tests/repository/changelog.test.ts`
 - `SEPARATORS` — `tests/repository/protocol-keys.test.ts`
 - `SEPTEMBER` — `tests/ports/browser-clock.test.ts`
-- `SERVED_FILE_PATHS` — `tests/tools/preview-server.test.ts`
+- `SERVED_FILE_PATHS` — `tests/tools/preview-serve.test.ts`
 - `SETTINGS_ID` — `tests/e2e/margonem-page.ts`
 - `SETTLED_HEADING` — `tests/repository/browser-support.test.ts`
 - `SETTLED_LABELS` — `tests/repository/browser-support.test.ts`
@@ -5833,21 +5887,21 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `SHORT` — in 4 files: `tests/`
 - `SHORTENING` — `tests/ui/panel-look.test.ts`
 - `SHORTER_WINDOW` — `tests/e2e/panel-card.spec.ts`
-- `SHORT_NAME` — `tests/tools/develop-reports.test.ts`
+- `SHORT_NAME` — `tests/tools/fight-compare-with-develop.test.ts`
 - `SHORT_WINDOW` — `tests/e2e/panel-card.spec.ts`
 - `SHOTS_PATH` — `tests/repository/readmes.test.ts`
 - `SHOUTED_LENGTH_MINIMUM` — `tests/repository/protocol-keys.test.ts`
-- `SHOUTER_STEPS` — `tests/tools/shout-holding.test.ts`
+- `SHOUTER_STEPS` — `tests/tools/fight-shout-holding.test.ts`
 - `SHOUTS` — `tests/core/aura-standing.test.ts`
-- `SHOUT_AT_HELD` — `tests/tools/shout-holding.test.ts`
-- `SHOUT_HEADING` — `tests/tools/aura-standing.test.ts`
+- `SHOUT_AT_HELD` — `tests/tools/fight-shout-holding.test.ts`
+- `SHOUT_HEADING` — `tests/tools/fight-auras-standing.test.ts`
 - `SHOWN_LIST` — `tests/shown-screen.ts`
-- `SHUT_HEADING` — `tests/tools/drill-report.test.ts`
-- `SHUT_OPENING` — `tests/tools/drill-report.test.ts`
+- `SHUT_HEADING` — `tests/tools/panel-drill-levels.test.ts`
+- `SHUT_OPENING` — `tests/tools/panel-drill-levels.test.ts`
 - `SIBLING_PREFIX` — `tests/repository/import-paths.test.ts`, `tests/source-tree.ts`
 - `SIDES_ON_A_FIGHT` — `tests/e2e/panel-strips.spec.ts`
 - `SIDE_CHOICES` — `tests/ui/level-drawn.test.ts`
-- `SIDE_COUNTED` — `tests/tools/drill-report.test.ts`
+- `SIDE_COUNTED` — `tests/tools/panel-drill-levels.test.ts`
 - `SIDE_HEAL_SKILL` — `tests/ui/panel-details.test.ts`
 - `SIDE_IN_THE_NAME` — `tests/core/aura-standing.test.ts`
 - `SIGNATURE_NODES` — `tests/repository/name-register.test.ts`,
@@ -5863,29 +5917,29 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `SLOW_BIT` — `tests/core/carried-figure.test.ts`
 - `SOMEBODY` — `tests/ports/fight-capture.test.ts`
 - `SOMEBODY_ELSE` — `tests/core/legendary-standing.test.ts`
-- `SOMEBODY_ELSE_STEPS` — `tests/tools/shout-holding.test.ts`
-- `SOMETIMES_HEADING` — `tests/tools/drill-report.test.ts`
+- `SOMEBODY_ELSE_STEPS` — `tests/tools/fight-shout-holding.test.ts`
+- `SOMETIMES_HEADING` — `tests/tools/panel-drill-levels.test.ts`
 - `SOMEWHERE` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-scroll.test.ts`
 - `SOMEWHERE_DOWN` — `tests/fake-document.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/panel-scroll.test.ts`
 - `SOURCE_DIRECTORIES` — `tests/source-tree.ts`
-- `SOURCE_HEADING` — `tests/tools/aura-standing.test.ts`
+- `SOURCE_HEADING` — `tests/tools/fight-auras-standing.test.ts`
 - `SPACED_MARKS` — `tests/e2e/panel-targets.spec.ts`
 - `SPAN_MARK` — `tests/repository/cited-paths.test.ts`, `tests/repository/name-register.test.ts`
 - `SPEED_BIT` — `tests/core/carried-figure.test.ts`
 - `SPEED_UP` — `tests/core/carried-status.test.ts`
 - `STANDARD_PREFIX` — `tests/repository/import-paths.test.ts`
 - `STANDING_WIDTH` — `tests/ui/panel-drag.test.ts`
-- `STATED_SKILLS` — `tests/frozen-tables.ts`, `tests/tools/fabricated-fight.test.ts`
+- `STATED_SKILLS` — `tests/frozen-tables.ts`, `tests/tools/fight-fabricate.test.ts`
 - `STATUS_OPENER` — `tests/repository/decisions.test.ts`
 - `STEP` — `tests/core/fight-statistics.test.ts`, `tests/core/message-grammar.test.ts`,
   `tests/ui/card-window.test.ts`
-- `STEPPED` — `tests/tools/aura-standing.test.ts`, `tests/tools/recorded-material.test.ts`
+- `STEPPED` — `tests/tools/fight-auras-standing.test.ts`, `tests/tools/recorded-material.test.ts`
 - `STEPS` — `tests/e2e/panel-options.spec.ts`, `tests/e2e/panel-targets.spec.ts`,
   `tests/e2e/panel-type.spec.ts`
 - `STEPS_MOST` — `tests/e2e/panel-level.spec.ts`, `tests/e2e/panel-states.spec.ts`
 - `STEP_AFTER` — `tests/core/fight-decoder.test.ts`
-- `STEP_AND_PREPARATION` — `tests/tools/turn-reading.test.ts`
+- `STEP_AND_PREPARATION` — `tests/tools/fight-turn-reading.test.ts`
 - `STEP_TAKEN` — `tests/core/fight-decoder.test.ts`
 - `STILL_CLOCK` — `tests/runtime/live-fight.test.ts`
 - `STORAGE_KEY` — in 4 files: `tests/`
@@ -5897,7 +5951,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `STRUCTURE_HEADING` — `tests/repository/documents.test.ts`
 - `STRUCTURE_OPENER` — `tests/repository/documents.test.ts`
 - `STRUCTURE_PATH` — `tests/repository/documents.test.ts`
-- `STUN_OPENER` — `tests/tools/turn-count.test.ts`
+- `STUN_OPENER` — `tests/tools/fight-turns-taken.test.ts`
 - `STYLE_ATTRIBUTE` — `tests/ui/level-drawn.test.ts`
 - `STYLE_FLOOR_HEADING` — `tests/repository/browser-support.test.ts`
 - `SUBTITLE_ON_ONE_LINE` — `tests/ui/card-window.test.ts`
@@ -5916,11 +5970,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `TABLE_NAME_KEY` — `tests/core/skill-announcement-rule.test.ts`
 - `TABLE_OPENER` — `tests/repository/design-tokens.test.ts`
 - `TALLER` — `tests/e2e/panel-size.spec.ts`
-- `TALLEST_LISTED` — `tests/tools/card-height.test.ts`
+- `TALLEST_LISTED` — `tests/tools/panel-card-height.test.ts`
 - `TARGET` — `tests/core/injure-rule.test.ts`
 - `TARGET_HEADING` — `tests/repository/browser-support.test.ts`
 - `TARGET_MARKS` — `tests/e2e/panel-targets.spec.ts`
 - `TARGET_PIXELS_MINIMUM` — `tests/e2e/panel-targets.spec.ts`
+- `TASK_RUN` — `tests/repository/tool-commands.test.ts`
+- `TASK_SEPARATOR` — `tests/repository/tool-commands.test.ts`
 - `TERMINAL_DIRECTORIES` — `tests/repository/throws.test.ts`
 - `TEST_VERSION` — `tests/panel-view.ts`
 - `THEIRS` — in 5 files: `tests/`
@@ -5940,6 +5996,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `TOOLTIP_ROWS_MAXIMUM` — `tests/ports/margonem-engine-tooltip.test.ts`,
   `tests/ui/panel-words.test.ts`
 - `TOOL_ERROR_PATH` — `tests/repository/throws.test.ts`
+- `TOOL_RUN` — `tests/repository/tool-commands.test.ts`
+- `TOOL_SUFFIX` — `tests/repository/tool-commands.test.ts`
 - `TOP_NODES` — `tests/repository/name-register.test.ts`
 - `TO_THE_LEFT` — `tests/e2e/panel-card.spec.ts`
 - `TO_THE_RIGHT` — `tests/e2e/panel-card.spec.ts`
@@ -5966,9 +6024,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `UNDERSCORE` — `tests/repository/protocol-keys.test.ts`
 - `UNDRAWN_SELECTOR` — `tests/e2e/panel-fixture.ts`
 - `UNFOLD_MARK` — `tests/e2e/panel-fold.spec.ts`, `tests/e2e/panel-helper.spec.ts`
-- `UNMINIFIED_BUNDLE` — `tests/tools/protocol-key-table.test.ts`
+- `UNMINIFIED_BUNDLE` — `tests/tools/margonem-protocol-keys.test.ts`
 - `UNNAMED_KINDS` — `tests/ui/panel-content.test.ts`
-- `UNNARRATED` — `tests/tools/turn-count.test.ts`
+- `UNNARRATED` — `tests/tools/fight-turns-taken.test.ts`
 - `UNREAD` — `tests/core/fight-decoder.test.ts`
 - `UNREDUCED_CAUSES` — `tests/core/fight-turns.test.ts`
 - `UNSETTLED` — `tests/core/fight-statistics.test.ts`
@@ -5979,11 +6037,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `VARIABLE_CALL_OPENER` — `tests/ui/panel-look.test.ts`
 - `VARIABLE_OPENER` — `tests/ui/panel-look.test.ts`
 - `VERB_ROW_OPENER` — `tests/verb-purities.ts`
-- `VERSION` — `tests/tools/preview-site.test.ts`
+- `VERSION` — `tests/tools/preview-build-site.test.ts`
 - `VERSION_HEADING` — `tests/repository/changelog.test.ts`
 - `VERSION_OPENER` — `tests/e2e/build-once.ts`
 - `VIEWPORT` — `tests/ui/panel-gesture.test.ts`, `tests/ui/view-failure.test.ts`
-- `VIEWPORT_WIDTH` — `tests/tools/panel-shots.test.ts`
+- `VIEWPORT_WIDTH` — `tests/tools/panel-screenshots.test.ts`
 - `VIEW_HEIGHT_PIXELS` — `tests/ui/details-focus.test.ts`
 - `VISIBLE_LEAST` — `tests/e2e/panel-drag.spec.ts`
 - `WARRIOR_FIELDS` — `tests/recorded-fights.ts`
@@ -5995,7 +6053,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `WIDEST_HELPER_WINDOW` — `tests/ui/share-bound.test.ts`
 - `WIDEST_SCREEN` — `tests/ui/share-bound.test.ts`
 - `WIDEST_SECTION` — `tests/ui/share-bound.test.ts`
-- `WIDTH_DECLARATION` — `tests/tools/preview-site.test.ts`
+- `WIDTH_DECLARATION` — `tests/tools/preview-build-site.test.ts`
 - `WIDTH_ROOM` — `tests/ui/card-window.test.ts`
 - `WINDOW` — `tests/e2e/panel-details.spec.ts`, `tests/ui/panel-drag.test.ts`
 - `WINDOW_HEIGHT` — `tests/e2e/panel-drag.spec.ts`
@@ -6015,11 +6073,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `WOUNDED_THRICE` — `tests/core/injure-rule.test.ts`
 - `WRAP_FAILURES_MAXIMUM` — `tests/ports/margonem-engine-battle.test.ts`
 - `WRITE_FLAG` — `tests/repository/name-register.test.ts`
-- `gradesHeld` — `tests/tools/turn-count.test.ts`
+- `gradesHeld` — `tests/tools/fight-turns-taken.test.ts`
 - `lint` — `tests/source-tree.ts`
 - `recordedFights` — `tests/recorded-fights.ts`
 - `test` — `tests/e2e/panel-fixture.ts`
-- `walksHeld` — `tests/tools/turn-reading.test.ts`
+- `walksHeld` — `tests/tools/fight-turn-reading.test.ts`
 
 ## Import aliases
 
@@ -6047,7 +6105,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 ### `tools/`
 
 - `errors` — in 12 files: `tools/`
-- `parseJsonc` — `tools/build-userscript.ts`, `tools/panel-shots.ts`
+- `parseJsonc` — `tools/build-userscript.ts`, `tools/panel-screenshots.ts`
 
 ### `tests/`
 
@@ -6060,7 +6118,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `TICK_KEY` — `tests/core/injure-rule.test.ts`
 - `base` — `tests/e2e/panel-fixture.ts`
 - `errors` — in 23 files: `tests/`
-- `parseJsonc` — `tests/repository/documents.test.ts`, `tests/repository/name-register.test.ts`
+- `parseJsonc` — `tests/repository/documents.test.ts`, `tests/repository/name-register.test.ts`,
+  `tests/repository/tool-commands.test.ts`
 - `protocolKeys` — `tests/core/aura-standing.test.ts`
 
 ## Locals
@@ -7593,65 +7652,67 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `tools/`
 
-- `act` — `tools/fabricated-fight.ts`
-- `actor` — `tools/fabricated-fight.ts`
-- `actorId` — `tools/turn-reading.ts`
+- `act` — `tools/fight-fabricate.ts`
+- `actor` — `tools/fight-fabricate.ts`
+- `actorId` — `tools/fight-turn-reading.ts`
 - `addOn` — `tools/capture-intake.ts`
 - `added` — `tools/margonem-readings.ts`
-- `adding` — `tools/turn-reading.ts`
-- `advance` — `tools/turn-count.ts`
-- `after` — `tools/build-userscript.ts`, `tools/panel-shots.ts`, `tools/status-bit-table.ts`
-- `afterText` — `tools/panel-shots.ts`
-- `age` — `tools/help-article.ts`
-- `ahead` — `tools/fabricated-fight.ts`
-- `aligned` — `tools/aura-standing.ts`
-- `ally` — `tools/fabricated-fight.ts`
-- `amounts` — `tools/skill-table.ts`
-- `anchor` — `tools/panel-giving-way.ts`, `tools/protocol-key-table.ts`
-- `anguish` — `tools/fabricated-fight.ts`
-- `announcement` — `tools/turn-reading.ts`
-- `answered` — `tools/payload-cost.ts`
-- `apart` — `tools/aura-lifetime.ts`
-- `appended` — `tools/turn-reading.ts`
-- `applied` — `tools/fabricated-fight.ts`
-- `archive` — `tools/develop-reports.ts`
-- `arriving` — `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `article` — `tools/help-article.ts`
-- `asked` — in 7 files: `tools/`
-- `assignmentAt` — `tools/skill-table.ts`
-- `atFirst` — `tools/turn-count.ts`
-- `atLast` — `tools/turn-count.ts`
-- `atOnce` — `tools/aura-standing.ts`
-- `atShouter` — `tools/shout-holding.ts`
-- `atSomebodyElse` — `tools/shout-holding.ts`
-- `aura` — `tools/aura-standing.ts`
-- `auraSkills` — `tools/skill-table.ts`
-- `auras` — `tools/skill-table.ts`
-- `aurasText` — `tools/skill-table.ts`
-- `awaiting` — `tools/fabricated-fight.ts`
-- `back` — `tools/protocol-key-table.ts`
+- `adding` — `tools/fight-turn-reading.ts`
+- `advance` — `tools/fight-turns-taken.ts`
+- `after` — `tools/build-userscript.ts`, `tools/margonem-status-bits.ts`,
+  `tools/panel-screenshots.ts`
+- `afterText` — `tools/panel-screenshots.ts`
+- `age` — `tools/margonem-published-help.ts`
+- `ahead` — `tools/fight-fabricate.ts`
+- `aligned` — `tools/fight-auras-standing.ts`
+- `ally` — `tools/fight-fabricate.ts`
+- `amounts` — `tools/margonem-skill-table.ts`
+- `anchor` — `tools/margonem-protocol-keys.ts`, `tools/panel-giving-way.ts`
+- `anguish` — `tools/fight-fabricate.ts`
+- `announcement` — `tools/fight-turn-reading.ts`
+- `answered` — `tools/fight-payload-cost.ts`
+- `apart` — `tools/fight-status-lifetime.ts`
+- `appended` — `tools/fight-turn-reading.ts`
+- `applied` — `tools/fight-fabricate.ts`
+- `archive` — `tools/fight-compare-with-develop.ts`
+- `argument` — `tools/command-line.ts`
+- `arriving` — `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`
+- `article` — `tools/margonem-published-help.ts`
+- `asked` — in 24 files: `tools/`
+- `assignmentAt` — `tools/margonem-skill-table.ts`
+- `atFirst` — `tools/fight-turns-taken.ts`
+- `atLast` — `tools/fight-turns-taken.ts`
+- `atOnce` — `tools/fight-auras-standing.ts`
+- `atShouter` — `tools/fight-shout-holding.ts`
+- `atSomebodyElse` — `tools/fight-shout-holding.ts`
+- `aura` — `tools/fight-auras-standing.ts`
+- `auraSkills` — `tools/margonem-skill-table.ts`
+- `auras` — `tools/margonem-skill-table.ts`
+- `aurasText` — `tools/margonem-skill-table.ts`
+- `awaiting` — `tools/fight-fabricate.ts`
+- `back` — `tools/margonem-protocol-keys.ts`
 - `bare` — `tools/preview-state.ts`
-- `baseline` — `tools/shout-holding.ts`
-- `battle` — `tools/payload-cost.ts`
+- `baseline` — `tools/fight-shout-holding.ts`
+- `battle` — `tools/fight-payload-cost.ts`
 - `before` — in 5 files: `tools/`
-- `beforeText` — `tools/panel-shots.ts`
-- `below` — `tools/develop-reports.ts`
-- `beside` — `tools/fabricated-fight.ts`
+- `beforeText` — `tools/panel-screenshots.ts`
+- `below` — `tools/fight-compare-with-develop.ts`
+- `beside` — `tools/fight-fabricate.ts`
 - `bindings` — `tools/preview-page.ts`
-- `bit` — `tools/aura-lifetime.ts`, `tools/fabricated-fight.ts`, `tools/margonem-readings.ts`
-- `bitName` — `tools/aura-lifetime.ts`
-- `bits` — `tools/margonem-readings.ts`, `tools/status-bit-table.ts`
-- `block` — `tools/protocol-key-table.ts`
-- `blows` — `tools/skill-table.ts`
-- `blowsGrantedMinimum` — `tools/skill-table.ts`
-- `blowsText` — `tools/skill-table.ts`
-- `body` — `tools/help-claim-register.ts`, `tools/preview-server.ts`
+- `bit` — `tools/fight-fabricate.ts`, `tools/fight-status-lifetime.ts`, `tools/margonem-readings.ts`
+- `bitName` — `tools/fight-status-lifetime.ts`
+- `bits` — `tools/margonem-readings.ts`, `tools/margonem-status-bits.ts`
+- `block` — `tools/margonem-protocol-keys.ts`
+- `blows` — `tools/margonem-skill-table.ts`
+- `blowsGrantedMinimum` — `tools/margonem-skill-table.ts`
+- `blowsText` — `tools/margonem-skill-table.ts`
+- `body` — `tools/help-claim-register.ts`, `tools/preview-serve.ts`
 - `border` — `tools/preview-page.ts`
-- `bottom` — `tools/panel-shots.ts`
-- `boundaries` — `tools/turn-count.ts`
-- `boundary` — `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `boxes` — `tools/panel-shots.ts`
-- `browser` — `tools/panel-giving-way.ts`, `tools/panel-shots.ts`
+- `bottom` — `tools/panel-screenshots.ts`
+- `boundaries` — `tools/fight-turns-taken.ts`
+- `boundary` — `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`
+- `boxes` — `tools/panel-screenshots.ts`
+- `browser` — `tools/panel-giving-way.ts`, `tools/panel-screenshots.ts`
 - `build` — in 4 files: `tools/`
 - `built` — `tools/panel-giving-way.ts`
 - `bundle` — in 7 files: `tools/`
@@ -7659,587 +7720,612 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `bundled` — `tools/build-userscript.ts`
 - `bundling` — `tools/build-userscript.ts`
 - `button` — `tools/preview-page.ts`
-- `byCombatantId` — `tools/turn-count.ts`
-- `byKey` — `tools/turn-reading.ts`
-- `byMoment` — `tools/aura-lifetime.ts`
-- `byOrdinals` — `tools/turn-reading.ts`
-- `bySide` — `tools/fight-figures.ts`
-- `byTurn` — `tools/shout-holding.ts`
+- `byCombatantId` — `tools/fight-turns-taken.ts`
+- `byKey` — `tools/fight-turn-reading.ts`
+- `byMoment` — `tools/fight-status-lifetime.ts`
+- `byOrdinals` — `tools/fight-turn-reading.ts`
+- `bySide` — `tools/fight-figures-per-combatant.ts`
+- `byTurn` — `tools/fight-shout-holding.ts`
 - `cached` — in 4 files: `tools/`
 - `cachedSource` — `tools/margonem-client-source.ts`
 - `call` — `tools/capture-intake.ts`
 - `callAt` — `tools/build-userscript.ts`
-- `calls` — `tools/fabricated-fight.ts`, `tools/recorded-material.ts`
+- `calls` — `tools/fight-fabricate.ts`, `tools/recorded-material.ts`
 - `capitalAt` — `tools/build-userscript.ts`
-- `caption` — `tools/fight-figures.ts`
+- `caption` — `tools/fight-figures-per-combatant.ts`
 - `capturedAt` — `tools/capture-intake.ts`
 - `card` — `tools/panel-giving-way.ts`
 - `carried` — in 4 files: `tools/`
-- `cases` — `tools/aura-lifetime.ts`, `tools/drill-report.ts`
-- `casterIds` — `tools/aura-standing.ts`
-- `casterIdsByKey` — `tools/aura-standing.ts`
+- `cases` — `tools/fight-status-lifetime.ts`, `tools/panel-drill-levels.ts`
+- `casterIds` — `tools/fight-auras-standing.ts`
+- `casterIdsByKey` — `tools/fight-auras-standing.ts`
 - `category` — `tools/preview-page.ts`
-- `ceiling` — `tools/fabricated-fight.ts`
+- `ceiling` — `tools/fight-fabricate.ts`
 - `cells` — in 4 files: `tools/`
-- `change` — `tools/develop-reports.ts`
+- `change` — `tools/fight-compare-with-develop.ts`
 - `changed` — `tools/capture-intake.ts`
-- `changes` — `tools/develop-reports.ts`
+- `changes` — `tools/fight-compare-with-develop.ts`
 - `channel` — `tools/margonem-client-source.ts`
 - `character` — `tools/build-userscript.ts`, `tools/capture-intake.ts`,
-  `tools/protocol-key-table.ts`
+  `tools/margonem-protocol-keys.ts`
 - `characters` — `tools/build-userscript.ts`, `tools/capture-intake.ts`
-- `chosen` — `tools/develop-reports.ts`, `tools/fabricated-fight.ts`
-- `cited` — `tools/help-article.ts`
+- `choices` — `tools/command-line.ts`
+- `chosen` — `tools/fight-compare-with-develop.ts`, `tools/fight-fabricate.ts`
+- `cited` — `tools/margonem-published-help.ts`
 - `claim` — `tools/help-claim-register.ts`
-- `claims` — `tools/help-claim-register.ts`, `tools/protocol-key-shape.ts`
+- `claims` — `tools/fight-protocol-key-shapes.ts`, `tools/help-claim-register.ts`
 - `client` — `tools/margonem-readings.ts`
 - `clientState` — `tools/margonem-readings.ts`
-- `clip` — `tools/panel-shots.ts`
-- `clocks` — `tools/shout-holding.ts`
+- `clip` — `tools/panel-screenshots.ts`
+- `clocks` — `tools/fight-shout-holding.ts`
 - `close` — in 4 files: `tools/`
-- `closed` — `tools/aura-lifetime.ts`
+- `closed` — `tools/fight-status-lifetime.ts`
 - `closes` — `tools/build-userscript.ts`
 - `closesAt` — `tools/build-userscript.ts`
-- `closing` — `tools/drill-report.ts`
+- `closing` — `tools/panel-drill-levels.ts`
 - `code` — `tools/build-userscript.ts`
 - `collision` — `tools/capture-intake.ts`
 - `column` — `tools/preview-page.ts`
-- `columns` — `tools/fight-figures.ts`
-- `combatant` — `tools/fabricated-fight.ts`, `tools/fight-figures.ts`
-- `combatantId` — `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `combatants` — `tools/fabricated-fight.ts`
-- `command` — in 5 files: `tools/`
-- `commit` — `tools/panel-shots.ts`
-- `committed` — `tools/panel-shots.ts`
-- `common` — `tools/aura-lifetime.ts`
-- `commonAfter` — `tools/develop-reports.ts`
-- `comparison` — `tools/develop-reports.ts`
+- `columns` — `tools/fight-figures-per-combatant.ts`
+- `combatant` — `tools/fight-fabricate.ts`, `tools/fight-figures-per-combatant.ts`
+- `combatantId` — `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`
+- `combatants` — `tools/fight-fabricate.ts`
+- `command` — `tools/command-line.ts`
+- `commandWord` — `tools/command-line.ts`
+- `commit` — `tools/panel-screenshots.ts`
+- `committed` — `tools/panel-screenshots.ts`
+- `common` — `tools/fight-status-lifetime.ts`
+- `commonAfter` — `tools/fight-compare-with-develop.ts`
+- `comparison` — `tools/fight-compare-with-develop.ts`
 - `composed` — `tools/capture-intake.ts`
 - `configuration` — `tools/build-userscript.ts`
-- `contested` — `tools/turn-reading.ts`
-- `context` — `tools/turn-reading.ts`
-- `cooldownsText` — `tools/skill-table.ts`
-- `cooled` — `tools/skill-table.ts`
-- `cooling` — `tools/skill-table.ts`
-- `cost` — `tools/payload-cost.ts`
-- `costs` — `tools/payload-cost.ts`
+- `contested` — `tools/fight-turn-reading.ts`
+- `context` — `tools/fight-turn-reading.ts`
+- `cooldownsText` — `tools/margonem-skill-table.ts`
+- `cooled` — `tools/margonem-skill-table.ts`
+- `cooling` — `tools/margonem-skill-table.ts`
+- `cost` — `tools/fight-payload-cost.ts`
+- `costs` — `tools/fight-payload-cost.ts`
 - `count` — in 6 files: `tools/`
-- `countByLines` — `tools/card-height.ts`
+- `countByLines` — `tools/panel-card-height.ts`
 - `counted` — in 5 files: `tools/`
-- `counts` — `tools/fight-figures.ts`, `tools/help-article.ts`, `tools/turn-count.ts`
-- `coverageMinimum` — `tools/skill-table.ts`
-- `cut` — `tools/drill-report.ts`
-- `date` — `tools/help-article.ts`
-- `dated` — `tools/skill-table.ts`
+- `counts` — `tools/fight-figures-per-combatant.ts`, `tools/fight-turns-taken.ts`,
+  `tools/margonem-published-help.ts`
+- `coverageMinimum` — `tools/margonem-skill-table.ts`
+- `cut` — `tools/panel-drill-levels.ts`
+- `date` — `tools/margonem-published-help.ts`
+- `dated` — `tools/margonem-skill-table.ts`
 - `day` — `tools/capture-intake.ts`
-- `days` — `tools/help-article.ts`
-- `dealt` — `tools/fabricated-fight.ts`
-- `dealtSign` — `tools/protocol-key-table.ts`
-- `declared` — `tools/build-userscript.ts`
-- `decoded` — `tools/turn-reading.ts`
-- `decoding` — `tools/develop-reports.ts`
-- `delta` — `tools/turn-count.ts`
-- `depth` — `tools/build-userscript.ts`, `tools/protocol-key-table.ts`
+- `days` — `tools/margonem-published-help.ts`
+- `dealt` — `tools/fight-fabricate.ts`
+- `dealtSign` — `tools/margonem-protocol-keys.ts`
+- `declaration` — `tools/command-line.ts`
+- `declared` — `tools/build-userscript.ts`, `tools/command-line.ts`
+- `decoded` — `tools/fight-turn-reading.ts`
+- `decoding` — `tools/fight-compare-with-develop.ts`
+- `delta` — `tools/fight-turns-taken.ts`
+- `depth` — `tools/build-userscript.ts`, `tools/margonem-protocol-keys.ts`
 - `described` — `tools/capture-intake.ts`
 - `descriptionAt` — `tools/capture-intake.ts`
-- `details` — `tools/fight-figures.ts`, `tools/preview-page.ts`
-- `develop` — `tools/develop-reports.ts`
-- `developCount` — `tools/develop-reports.ts`
-- `developFigures` — `tools/develop-reports.ts`
-- `developIndex` — `tools/develop-reports.ts`
-- `developLine` — `tools/develop-reports.ts`
-- `developLines` — `tools/develop-reports.ts`
-- `developNames` — `tools/develop-reports.ts`
+- `details` — `tools/fight-figures-per-combatant.ts`, `tools/preview-page.ts`
+- `develop` — `tools/fight-compare-with-develop.ts`
+- `developCount` — `tools/fight-compare-with-develop.ts`
+- `developFigures` — `tools/fight-compare-with-develop.ts`
+- `developIndex` — `tools/fight-compare-with-develop.ts`
+- `developLine` — `tools/fight-compare-with-develop.ts`
+- `developLines` — `tools/fight-compare-with-develop.ts`
+- `developNames` — `tools/fight-compare-with-develop.ts`
 - `dictionary` — `tools/preview-page.ts`
 - `did` — `tools/margonem-readings.ts`
-- `differ` — `tools/develop-reports.ts`
-- `difference` — `tools/develop-reports.ts`
-- `digits` — `tools/protocol-key-table.ts`
+- `differ` — `tools/fight-compare-with-develop.ts`
+- `difference` — `tools/fight-compare-with-develop.ts`
+- `digits` — `tools/margonem-protocol-keys.ts`
 - `directives` — `tools/build-userscript.ts`
-- `directory` — `tools/develop-reports.ts`, `tools/help-article.ts`,
-  `tools/margonem-client-source.ts`
-- `disagreed` — `tools/protocol-key-shape.ts`
-- `dispute` — `tools/turn-reading.ts`
-- `disputed` — `tools/turn-reading.ts`
-- `distinct` — `tools/help-article.ts`, `tools/protocol-key-table.ts`
+- `directory` — `tools/fight-compare-with-develop.ts`, `tools/margonem-client-source.ts`,
+  `tools/margonem-published-help.ts`
+- `disagreed` — `tools/fight-protocol-key-shapes.ts`
+- `dispute` — `tools/fight-turn-reading.ts`
+- `disputed` — `tools/fight-turn-reading.ts`
+- `distinct` — `tools/margonem-protocol-keys.ts`, `tools/margonem-published-help.ts`
 - `document` — `tools/recorded-material.ts`
 - `domain` — `tools/build-userscript.ts`
-- `drawn` — `tools/panel-shots.ts`
-- `drill` — `tools/drill-report.ts`
-- `drillCase` — `tools/drill-report.ts`
+- `drawn` — `tools/panel-screenshots.ts`
+- `drill` — `tools/panel-drill-levels.ts`
+- `drillCase` — `tools/panel-drill-levels.ts`
 - `driver` — `tools/preview-page.ts`
 - `dump` — `tools/margonem-readings.ts`
 - `dumped` — `tools/margonem-readings.ts`
-- `durations` — `tools/skill-table.ts`
-- `effect` — `tools/skill-table.ts`
-- `effects` — `tools/skill-table.ts`
-- `elapsed` — `tools/shout-holding.ts`
-- `elementKeys` — `tools/fabricated-fight.ts`
-- `elsewhere` — `tools/turn-count.ts`
-- `emptied` — `tools/develop-reports.ts`
-- `encoded` — `tools/fabricated-fight.ts`
+- `durations` — `tools/margonem-skill-table.ts`
+- `effect` — `tools/margonem-skill-table.ts`
+- `effects` — `tools/margonem-skill-table.ts`
+- `elapsed` — `tools/fight-shout-holding.ts`
+- `elementKeys` — `tools/fight-fabricate.ts`
+- `elsewhere` — `tools/fight-turns-taken.ts`
+- `emptied` — `tools/fight-compare-with-develop.ts`
+- `encoded` — `tools/fight-fabricate.ts`
 - `end` — in 4 files: `tools/`
-- `ending` — `tools/fabricated-fight.ts`, `tools/protocol-key-shape.ts`
-- `endings` — `tools/aura-lifetime.ts`
-- `engine` — `tools/payload-cost.ts`
+- `ending` — `tools/fight-fabricate.ts`, `tools/fight-protocol-key-shapes.ts`
+- `endings` — `tools/fight-status-lifetime.ts`
+- `engine` — `tools/fight-payload-cost.ts`
 - `english` — `tools/capture-intake.ts`
-- `entries` — `tools/protocol-key-shape.ts`
-- `entryIndex` — `tools/preview-server.ts`
+- `entries` — `tools/fight-protocol-key-shapes.ts`
+- `entryIndex` — `tools/preview-serve.ts`
 - `entryName` — `tools/preview-state.ts`
 - `envelope` — `tools/capture-intake.ts`
-- `episode` — `tools/shout-holding.ts`
-- `episodes` — `tools/shout-holding.ts`
+- `episode` — `tools/fight-shout-holding.ts`
+- `episodes` — `tools/fight-shout-holding.ts`
 - `event` — in 5 files: `tools/`
-- `eventIndex` — `tools/shout-holding.ts`
-- `events` — `tools/shout-holding.ts`, `tools/turn-reading.ts`
-- `eventsByKind` — `tools/decoding-status.ts`
-- `excerpts` — `tools/help-article.ts`
-- `expected` — `tools/turn-count.ts`
-- `families` — `tools/protocol-key-shape.ts`
-- `family` — `tools/protocol-key-table.ts`
-- `familyFields` — `tools/protocol-key-table.ts`
-- `fedThrough` — `tools/panel-giving-way.ts`, `tools/panel-shots.ts`
+- `eventIndex` — `tools/fight-shout-holding.ts`
+- `events` — `tools/fight-shout-holding.ts`, `tools/fight-turn-reading.ts`
+- `eventsByKind` — `tools/fight-decoding-status.ts`
+- `excerpts` — `tools/margonem-published-help.ts`
+- `expected` — `tools/fight-turns-taken.ts`
+- `families` — `tools/fight-protocol-key-shapes.ts`
+- `family` — `tools/margonem-protocol-keys.ts`
+- `familyFields` — `tools/margonem-protocol-keys.ts`
+- `fedThrough` — `tools/panel-giving-way.ts`, `tools/panel-screenshots.ts`
 - `fetched` — `tools/build-userscript.ts`
-- `fetchedAt` — `tools/help-article.ts`, `tools/margonem-client-source.ts`, `tools/skill-table.ts`
-- `fetchedDay` — `tools/help-article.ts`
-- `field` — `tools/capture-intake.ts`, `tools/help-article.ts`, `tools/margonem-client-source.ts`
+- `fetchedAt` — `tools/margonem-client-source.ts`, `tools/margonem-published-help.ts`,
+  `tools/margonem-skill-table.ts`
+- `fetchedDay` — `tools/margonem-published-help.ts`
+- `field` — `tools/capture-intake.ts`, `tools/margonem-client-source.ts`,
+  `tools/margonem-published-help.ts`
 - `fieldValue` — `tools/capture-intake.ts`
-- `fields` — `tools/protocol-key-table.ts`
+- `fields` — `tools/margonem-protocol-keys.ts`
 - `fight` — in 11 files: `tools/`
-- `fightIndex` — `tools/payload-cost.ts`
-- `fightName` — `tools/panel-shots.ts`
-- `fights` — `tools/preview-server.ts`, `tools/recorded-material.ts`
-- `figure` — `tools/fabricated-fight.ts`
+- `fightIndex` — `tools/fight-payload-cost.ts`
+- `fightName` — `tools/panel-screenshots.ts`
+- `fights` — `tools/preview-serve.ts`, `tools/recorded-material.ts`
+- `figure` — `tools/fight-fabricate.ts`
 - `figures` — in 6 files: `tools/`
-- `file` — `tools/preview-site.ts`
-- `files` — `tools/build-userscript.ts`, `tools/preview-site.ts`
+- `file` — `tools/preview-build-site.ts`
+- `files` — `tools/build-userscript.ts`, `tools/preview-build-site.ts`
 - `finished` — `tools/build-userscript.ts`
 - `firstHeld` — `tools/frozen-files.ts`
-- `firstIndex` — `tools/turn-count.ts`
-- `firstRow` — `tools/panel-shots.ts`
-- `firstRun` — `tools/aura-lifetime.ts`
-- `firstStatement` — `tools/turn-count.ts`
-- `flag` — `tools/capture-intake.ts`
-- `flags` — `tools/panel-giving-way.ts`, `tools/preview-server.ts`
-- `flowing` — `tools/protocol-key-shape.ts`
+- `firstIndex` — `tools/fight-turns-taken.ts`
+- `firstRow` — `tools/panel-screenshots.ts`
+- `firstRun` — `tools/fight-status-lifetime.ts`
+- `firstStatement` — `tools/fight-turns-taken.ts`
+- `flag` — `tools/command-line.ts`
+- `flagged` — `tools/command-line.ts`
+- `flags` — `tools/command-line.ts`, `tools/panel-giving-way.ts`, `tools/preview-serve.ts`
+- `flagsEnd` — `tools/command-line.ts`
+- `flowing` — `tools/fight-protocol-key-shapes.ts`
 - `fold` — `tools/panel-giving-way.ts`
 - `folded` — `tools/build-userscript.ts`
-- `fought` — `tools/capture-intake.ts`, `tools/fabricated-fight.ts`
-- `fragment` — `tools/help-article.ts`
-- `fragments` — `tools/help-article.ts`
+- `fought` — `tools/capture-intake.ts`, `tools/fight-fabricate.ts`
+- `fragment` — `tools/margonem-published-help.ts`
+- `fragments` — `tools/margonem-published-help.ts`
 - `from` — in 5 files: `tools/`
-- `fromPaths` — `tools/preview-server.ts`
+- `fromPaths` — `tools/preview-serve.ts`
 - `fromPictures` — `tools/panel-giving-way.ts`
 - `frozen` — in 4 files: `tools/`
 - `frozenBuild` — `tools/margonem-readings.ts`
 - `frozenKeys` — `tools/margonem-readings.ts`
 - `frozenName` — `tools/margonem-readings.ts`
-- `given` — `tools/fabricated-fight.ts`
-- `grade` — `tools/turn-count.ts`
-- `graded` — `tools/turn-count.ts`
-- `grades` — `tools/turn-count.ts`
-- `granted` — `tools/skill-table.ts`, `tools/turn-count.ts`
-- `grantedBlows` — `tools/skill-table.ts`
-- `group` — `tools/preview-site.ts`
+- `given` — `tools/command-line.ts`, `tools/fight-fabricate.ts`
+- `grade` — `tools/fight-turns-taken.ts`
+- `graded` — `tools/fight-turns-taken.ts`
+- `grades` — `tools/fight-turns-taken.ts`
+- `granted` — `tools/fight-turns-taken.ts`, `tools/margonem-skill-table.ts`
+- `grantedBlows` — `tools/margonem-skill-table.ts`
+- `group` — `tools/preview-build-site.ts`
 - `guide` — `tools/preview-page.ts`
-- `hasMoved` — `tools/help-article.ts`
+- `hasMoved` — `tools/margonem-published-help.ts`
 - `hash` — `tools/preview-state.ts`
-- `haystack` — `tools/help-article.ts`
-- `head` — `tools/protocol-key-table.ts`
-- `headAt` — `tools/protocol-key-table.ts`
-- `heading` — `tools/aura-lifetime.ts`, `tools/develop-reports.ts`, `tools/protocol-key-shape.ts`
-- `headings` — `tools/aura-standing.ts`, `tools/turn-count.ts`
-- `healthMaximum` — `tools/fabricated-fight.ts`
-- `height` — `tools/card-height.ts`
-- `heights` — `tools/card-height.ts`
+- `haystack` — `tools/margonem-published-help.ts`
+- `head` — `tools/margonem-protocol-keys.ts`
+- `headAt` — `tools/margonem-protocol-keys.ts`
+- `heading` — `tools/fight-compare-with-develop.ts`, `tools/fight-protocol-key-shapes.ts`,
+  `tools/fight-status-lifetime.ts`
+- `headings` — `tools/fight-auras-standing.ts`, `tools/fight-turns-taken.ts`
+- `healthMaximum` — `tools/fight-fabricate.ts`
+- `height` — `tools/panel-card-height.ts`
+- `heights` — `tools/panel-card-height.ts`
 - `held` — in 10 files: `tools/`
 - `heldDate` — `tools/frozen-files.ts`
 - `helds` — `tools/frozen-files.ts`
-- `helperOffset` — `tools/panel-shots.ts`
-- `hit` — `tools/help-article.ts`
-- `holder` — `tools/turn-count.ts`
+- `helperOffset` — `tools/panel-screenshots.ts`
+- `hit` — `tools/margonem-published-help.ts`
+- `holder` — `tools/fight-turns-taken.ts`
 - `host` — `tools/margonem-client-source.ts`
 - `hover` — `tools/panel-giving-way.ts`
 - `html` — in 4 files: `tools/`
-- `hurt` — `tools/fabricated-fight.ts`
-- `id` — `tools/capture-intake.ts`, `tools/fight-figures.ts`, `tools/skill-table.ts`
+- `hurt` — `tools/fight-fabricate.ts`
+- `id` — `tools/capture-intake.ts`, `tools/fight-figures-per-combatant.ts`,
+  `tools/margonem-skill-table.ts`
 - `importAt` — `tools/build-userscript.ts`
-- `index` — in 7 files: `tools/`
-- `indexes` — `tools/fabricated-fight.ts`
-- `indices` — `tools/turn-count.ts`
+- `index` — in 8 files: `tools/`
+- `indexes` — `tools/fight-fabricate.ts`
+- `indices` — `tools/fight-turns-taken.ts`
+- `inline` — `tools/command-line.ts`
 - `inside` — `tools/capture-intake.ts`
 - `install` — `tools/preview-page.ts`
 - `intake` — `tools/capture-intake.ts`
 - `into` — `tools/panel-giving-way.ts`
 - `introduction` — `tools/preview-page.ts`
-- `isAbsent` — `tools/preview-server.ts`
+- `isAbsent` — `tools/preview-serve.ts`
 - `isAhead` — `tools/margonem-readings.ts`
-- `isAlike` — `tools/develop-reports.ts`
-- `isBanner` — `tools/preview-server.ts`
+- `isAlike` — `tools/fight-compare-with-develop.ts`
+- `isBanner` — `tools/preview-serve.ts`
 - `isDash` — `tools/capture-intake.ts`
-- `isDefault` — `tools/fabricated-fight.ts`
+- `isDefault` — `tools/fight-fabricate.ts`
 - `isKept` — `tools/frozen-files.ts`
 - `isNameTail` — `tools/build-userscript.ts`
-- `isNarrated` — `tools/turn-count.ts`
+- `isNarrated` — `tools/fight-turns-taken.ts`
 - `isPlayer` — `tools/capture-intake.ts`
-- `isReaderSide` — `tools/fabricated-fight.ts`
+- `isReaderSide` — `tools/fight-fabricate.ts`
 - `isSilent` — `tools/help-claim-register.ts`
 - `items` — `tools/preview-page.ts`
-- `keepAlive` — `tools/preview-server.ts`
+- `keepAlive` — `tools/preview-serve.ts`
 - `kept` — in 4 files: `tools/`
-- `keptByAdding` — `tools/develop-reports.ts`
-- `keptByRemoving` — `tools/develop-reports.ts`
+- `keptByAdding` — `tools/fight-compare-with-develop.ts`
+- `keptByRemoving` — `tools/fight-compare-with-develop.ts`
 - `key` — in 9 files: `tools/`
-- `keyValue` — `tools/protocol-key-shape.ts`
+- `keyValue` — `tools/fight-protocol-key-shapes.ts`
 - `keys` — in 4 files: `tools/`
-- `keysByCast` — `tools/aura-standing.ts`
-- `keywordAt` — `tools/protocol-key-table.ts`
-- `kind` — `tools/drill-report.ts`, `tools/turn-reading.ts`
-- `kindPlace` — `tools/drill-report.ts`
+- `keysByCast` — `tools/fight-auras-standing.ts`
+- `keywordAt` — `tools/margonem-protocol-keys.ts`
+- `kind` — `tools/fight-turn-reading.ts`, `tools/panel-drill-levels.ts`
+- `kindPlace` — `tools/panel-drill-levels.ts`
 - `known` — `tools/capture-intake.ts`
-- `label` — `tools/capture-intake.ts`, `tools/fight-figures.ts`
-- `labels` — `tools/capture-intake.ts`, `tools/preview-page.ts`, `tools/protocol-key-table.ts`
-- `largest` — `tools/payload-cost.ts`
-- `lastIndex` — `tools/turn-count.ts`
-- `lastStatement` — `tools/turn-count.ts`
-- `lastStep` — `tools/turn-count.ts`
-- `later` — `tools/shout-holding.ts`
-- `laterEvent` — `tools/shout-holding.ts`
+- `label` — `tools/capture-intake.ts`, `tools/fight-figures-per-combatant.ts`
+- `labels` — `tools/capture-intake.ts`, `tools/margonem-protocol-keys.ts`, `tools/preview-page.ts`
+- `largest` — `tools/fight-payload-cost.ts`
+- `lastIndex` — `tools/fight-turns-taken.ts`
+- `lastStatement` — `tools/fight-turns-taken.ts`
+- `lastStep` — `tools/fight-turns-taken.ts`
+- `later` — `tools/fight-shout-holding.ts`
+- `laterEvent` — `tools/fight-shout-holding.ts`
 - `least` — `tools/preview-page.ts`
-- `left` — `tools/panel-shots.ts`
-- `length` — `tools/aura-lifetime.ts`, `tools/margonem-readings.ts`, `tools/skill-table.ts`
-- `level` — `tools/skill-table.ts`
-- `levelValue` — `tools/skill-table.ts`
+- `left` — `tools/panel-screenshots.ts`
+- `length` — `tools/fight-status-lifetime.ts`, `tools/margonem-readings.ts`,
+  `tools/margonem-skill-table.ts`
+- `level` — `tools/margonem-skill-table.ts`
+- `levelValue` — `tools/margonem-skill-table.ts`
 - `liftedKeys` — `tools/margonem-readings.ts`
 - `liftedName` — `tools/margonem-readings.ts`
-- `lightings` — `tools/aura-lifetime.ts`
-- `line` — in 5 files: `tools/`
+- `lightings` — `tools/fight-status-lifetime.ts`
+- `line` — in 6 files: `tools/`
 - `lineEnd` — `tools/build-userscript.ts`
-- `lines` — in 13 files: `tools/`
-- `links` — `tools/preview-server.ts`
-- `listed` — `tools/preview-server.ts`
-- `listener` — `tools/preview-server.ts`
-- `litAt` — `tools/aura-lifetime.ts`
-- `literal` — `tools/frozen-files.ts`, `tools/protocol-key-table.ts`, `tools/status-bit-table.ts`
+- `lines` — in 14 files: `tools/`
+- `links` — `tools/preview-serve.ts`
+- `listed` — `tools/preview-serve.ts`
+- `listener` — `tools/preview-serve.ts`
+- `litAt` — `tools/fight-status-lifetime.ts`
+- `literal` — `tools/frozen-files.ts`, `tools/margonem-protocol-keys.ts`,
+  `tools/margonem-status-bits.ts`
 - `look` — in 9 files: `tools/`
-- `lost` — `tools/fabricated-fight.ts`, `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `lostNow` — `tools/turn-count.ts`
-- `made` — `tools/build-userscript.ts`, `tools/help-article.ts`
-- `manifestPath` — `tools/help-article.ts`
-- `manifestWritten` — `tools/help-article.ts`
+- `lost` — `tools/fight-fabricate.ts`, `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`
+- `lostNow` — `tools/fight-turns-taken.ts`
+- `made` — `tools/build-userscript.ts`, `tools/margonem-published-help.ts`
+- `manifestPath` — `tools/margonem-published-help.ts`
+- `manifestWritten` — `tools/margonem-published-help.ts`
 - `mapped` — `tools/capture-intake.ts`
 - `margin` — `tools/preview-page.ts`
-- `margonemEngineBattle` — `tools/payload-cost.ts`
-- `margonemEngineMilliseconds` — `tools/payload-cost.ts`
-- `mark` — `tools/develop-reports.ts`, `tools/preview-state.ts`
-- `marked` — `tools/develop-reports.ts`, `tools/skill-table.ts`
-- `marker` — `tools/help-claim-register.ts`, `tools/protocol-key-table.ts`
-- `markerAt` — `tools/protocol-key-table.ts`
-- `markerLength` — `tools/protocol-key-table.ts`
+- `margonemEngineBattle` — `tools/fight-payload-cost.ts`
+- `margonemEngineMilliseconds` — `tools/fight-payload-cost.ts`
+- `mark` — `tools/fight-compare-with-develop.ts`, `tools/preview-state.ts`
+- `marked` — `tools/fight-compare-with-develop.ts`, `tools/margonem-skill-table.ts`
+- `marker` — `tools/help-claim-register.ts`, `tools/margonem-protocol-keys.ts`
+- `markerAt` — `tools/margonem-protocol-keys.ts`
+- `markerLength` — `tools/margonem-protocol-keys.ts`
 - `material` — in 5 files: `tools/`
-- `median` — `tools/card-height.ts`, `tools/payload-cost.ts`
+- `median` — `tools/fight-payload-cost.ts`, `tools/panel-card-height.ts`
 - `member` — `tools/capture-intake.ts`
-- `members` — `tools/fight-figures.ts`
-- `message` — `tools/protocol-key-shape.ts`, `tools/turn-reading.ts`
-- `messageIndex` — `tools/turn-reading.ts`
-- `messages` — `tools/fabricated-fight.ts`, `tools/payload-cost.ts`
-- `messagesRead` — `tools/payload-cost.ts`
+- `members` — `tools/fight-figures-per-combatant.ts`
+- `message` — `tools/fight-protocol-key-shapes.ts`, `tools/fight-turn-reading.ts`
+- `messageIndex` — `tools/fight-turn-reading.ts`
+- `messages` — `tools/fight-fabricate.ts`, `tools/fight-payload-cost.ts`
+- `messagesRead` — `tools/fight-payload-cost.ts`
 - `metadata` — `tools/build-userscript.ts`
 - `metadataWritten` — `tools/build-userscript.ts`
-- `milliseconds` — `tools/help-article.ts`
-- `mine` — `tools/aura-lifetime.ts`, `tools/turn-count.ts`
-- `missing` — `tools/help-article.ts`
-- `mode` — `tools/aura-lifetime.ts`
+- `milliseconds` — `tools/margonem-published-help.ts`
+- `mine` — `tools/fight-status-lifetime.ts`, `tools/fight-turns-taken.ts`
+- `missing` — `tools/command-line.ts`, `tools/margonem-published-help.ts`
+- `mode` — `tools/fight-status-lifetime.ts`
 - `monsterName` — `tools/capture-intake.ts`
 - `most` — `tools/preview-page.ts`
 - `moved` — in 5 files: `tools/`
-- `name` — in 11 files: `tools/`
+- `name` — in 12 files: `tools/`
 - `nameAt` — `tools/build-userscript.ts`
-- `named` — in 9 files: `tools/`
-- `namedBySkillId` — `tools/aura-standing.ts`
+- `named` — in 10 files: `tools/`
+- `namedBySkillId` — `tools/fight-auras-standing.ts`
 - `names` — in 4 files: `tools/`
-- `needle` — `tools/help-article.ts`
-- `newer` — `tools/develop-reports.ts`
+- `needle` — `tools/margonem-published-help.ts`
+- `newer` — `tools/fight-compare-with-develop.ts`
 - `nonPlayer` — `tools/capture-intake.ts`
-- `normalised` — `tools/fabricated-fight.ts`
-- `note` — `tools/protocol-key-shape.ts`
-- `notes` — `tools/card-height.ts`
-- `nothingAt` — `tools/status-bit-table.ts`
-- `now` — `tools/margonem-readings.ts`, `tools/shout-holding.ts`
+- `normalised` — `tools/fight-fabricate.ts`
+- `note` — `tools/fight-protocol-key-shapes.ts`
+- `notes` — `tools/panel-card-height.ts`
+- `nothingAt` — `tools/margonem-status-bits.ts`
+- `now` — `tools/fight-shout-holding.ts`, `tools/margonem-readings.ts`
 - `objectAt` — `tools/build-userscript.ts`
 - `objectEnd` — `tools/build-userscript.ts`
-- `occurrences` — `tools/protocol-key-shape.ts`
+- `occurrences` — `tools/fight-protocol-key-shapes.ts`
 - `offer` — `tools/preview-page.ts`
 - `offered` — `tools/capture-intake.ts`
-- `offset` — `tools/help-claim-register.ts`, `tools/protocol-key-shape.ts`
-- `only` — `tools/protocol-key-shape.ts`
+- `offset` — `tools/fight-protocol-key-shapes.ts`, `tools/help-claim-register.ts`
+- `only` — `tools/fight-protocol-key-shapes.ts`
 - `open` — in 5 files: `tools/`
-- `openSection` — `tools/develop-reports.ts`
+- `openSection` — `tools/fight-compare-with-develop.ts`
 - `opened` — in 4 files: `tools/`
-- `openedPart` — `tools/drill-report.ts`
-- `opener` — `tools/changelog.ts`, `tools/frozen-files.ts`, `tools/turn-reading.ts`
+- `openedPart` — `tools/panel-drill-levels.ts`
+- `opener` — `tools/fight-turn-reading.ts`, `tools/frozen-files.ts`, `tools/release-notes.ts`
 - `openerAt` — `tools/frozen-files.ts`
-- `openerId` — `tools/turn-reading.ts`
-- `opening` — `tools/preview-server.ts`
-- `opens` — `tools/drill-report.ts`, `tools/fabricated-fight.ts`
+- `openerId` — `tools/fight-turn-reading.ts`
+- `opening` — `tools/preview-serve.ts`
+- `opens` — `tools/fight-fabricate.ts`, `tools/panel-drill-levels.ts`
 - `opensAt` — `tools/build-userscript.ts`
-- `opposingSide` — `tools/fabricated-fight.ts`
+- `operandWord` — `tools/command-line.ts`
+- `operands` — `tools/command-line.ts`
+- `opposingSide` — `tools/fight-fabricate.ts`
 - `order` — `tools/capture-intake.ts`
-- `ordered` — `tools/card-height.ts`, `tools/payload-cost.ts`
-- `ordinal` — `tools/fabricated-fight.ts`
-- `otherEnd` — `tools/drill-report.ts`
+- `ordered` — `tools/fight-payload-cost.ts`, `tools/panel-card-height.ts`
+- `ordinal` — `tools/fight-fabricate.ts`
+- `otherEnd` — `tools/panel-drill-levels.ts`
 - `outbound` — `tools/build-userscript.ts`
-- `outcome` — `tools/fight-figures.ts`, `tools/turn-count.ts`
-- `outcomes` — `tools/turn-count.ts`
+- `outcome` — `tools/fight-figures-per-combatant.ts`, `tools/fight-turns-taken.ts`
+- `outcomes` — `tools/fight-turns-taken.ts`
 - `outer` — `tools/build-userscript.ts`
-- `output` — `tools/build-userscript.ts`, `tools/develop-reports.ts`
-- `own` — `tools/aura-lifetime.ts`, `tools/payload-cost.ts`
-- `ownTurnsEach` — `tools/aura-lifetime.ts`
+- `output` — `tools/build-userscript.ts`, `tools/fight-compare-with-develop.ts`
+- `outside` — `tools/command-line.ts`
+- `own` — `tools/fight-payload-cost.ts`, `tools/fight-status-lifetime.ts`
+- `ownTurnsEach` — `tools/fight-status-lifetime.ts`
+- `padded` — `tools/command-line.ts`
 - `page` — in 5 files: `tools/`
-- `pageLength` — `tools/skill-table.ts`
-- `pagePath` — `tools/skill-table.ts`
+- `pageLength` — `tools/margonem-skill-table.ts`
+- `pagePath` — `tools/margonem-skill-table.ts`
 - `paged` — `tools/margonem-readings.ts`
 - `pair` — in 4 files: `tools/`
-- `pairPart` — `tools/drill-report.ts`
-- `pairs` — `tools/capture-intake.ts`, `tools/shout-holding.ts`
-- `panel` — `tools/panel-shots.ts`, `tools/preview-page.ts`, `tools/preview-state.ts`
-- `paragraph` — `tools/protocol-key-shape.ts`
-- `parameter` — `tools/protocol-key-shape.ts`
-- `parameters` — `tools/protocol-key-shape.ts`, `tools/turn-reading.ts`
-- `parsed` — in 14 files: `tools/`
+- `pairPart` — `tools/panel-drill-levels.ts`
+- `pairs` — `tools/capture-intake.ts`, `tools/fight-shout-holding.ts`
+- `panel` — `tools/panel-screenshots.ts`, `tools/preview-page.ts`, `tools/preview-state.ts`
+- `paragraph` — `tools/fight-protocol-key-shapes.ts`
+- `parameter` — `tools/fight-protocol-key-shapes.ts`
+- `parameters` — `tools/fight-protocol-key-shapes.ts`, `tools/fight-turn-reading.ts`
+- `parsed` — in 7 files: `tools/`
 - `parser` — `tools/preview-state.ts`
-- `partRow` — `tools/drill-report.ts`
+- `partRow` — `tools/panel-drill-levels.ts`
 - `parts` — `tools/build-userscript.ts`
-- `past` — `tools/shout-holding.ts`
+- `past` — `tools/fight-shout-holding.ts`
 - `path` — in 7 files: `tools/`
-- `pathAt` — `tools/protocol-key-shape.ts`
-- `paths` — in 8 files: `tools/`
-- `payload` — `tools/capture-intake.ts`, `tools/fabricated-fight.ts`, `tools/turn-reading.ts`
-- `payloads` — `tools/payload-cost.ts`
-- `pending` — `tools/capture-intake.ts`, `tools/turn-reading.ts`
-- `percent` — `tools/fabricated-fight.ts`
-- `person` — `tools/drill-report.ts`
-- `phrase` — `tools/help-article.ts`, `tools/help-claim-register.ts`
-- `phrases` — `tools/help-article.ts`, `tools/help-claim-register.ts`
+- `pathAt` — `tools/fight-protocol-key-shapes.ts`
+- `paths` — `tools/fight-status-lifetime.ts`, `tools/preview-serve.ts`
+- `payload` — `tools/capture-intake.ts`, `tools/fight-fabricate.ts`, `tools/fight-turn-reading.ts`
+- `payloads` — `tools/fight-payload-cost.ts`
+- `pending` — `tools/capture-intake.ts`, `tools/fight-turn-reading.ts`
+- `percent` — `tools/fight-fabricate.ts`
+- `person` — `tools/panel-drill-levels.ts`
+- `phrase` — `tools/help-claim-register.ts`, `tools/margonem-published-help.ts`
+- `phrases` — `tools/help-claim-register.ts`, `tools/margonem-published-help.ts`
 - `picks` — `tools/preview-page.ts`
-- `pinned` — `tools/drill-report.ts`
-- `pinnedScreen` — `tools/drill-report.ts`
-- `place` — `tools/drill-report.ts`, `tools/fabricated-fight.ts`, `tools/turn-reading.ts`
-- `placed` — `tools/turn-count.ts`
-- `placement` — `tools/protocol-key-shape.ts`
-- `placements` — `tools/protocol-key-shape.ts`
-- `placing` — `tools/turn-count.ts`
+- `pinned` — `tools/panel-drill-levels.ts`
+- `pinnedScreen` — `tools/panel-drill-levels.ts`
+- `place` — `tools/fight-fabricate.ts`, `tools/fight-turn-reading.ts`, `tools/panel-drill-levels.ts`
+- `placed` — `tools/fight-turns-taken.ts`
+- `placement` — `tools/fight-protocol-key-shapes.ts`
+- `placements` — `tools/fight-protocol-key-shapes.ts`
+- `placing` — `tools/fight-turns-taken.ts`
 - `players` — `tools/capture-intake.ts`
-- `poison` — `tools/fabricated-fight.ts`
-- `port` — `tools/panel-giving-way.ts`, `tools/preview-server.ts`
-- `position` — `tools/capture-intake.ts`, `tools/protocol-key-shape.ts`,
-  `tools/protocol-key-table.ts`
+- `poison` — `tools/fight-fabricate.ts`
+- `port` — `tools/panel-giving-way.ts`, `tools/preview-serve.ts`
+- `position` — `tools/capture-intake.ts`, `tools/fight-protocol-key-shapes.ts`,
+  `tools/margonem-protocol-keys.ts`
 - `prefix` — `tools/build-userscript.ts`
-- `preview` — `tools/panel-giving-way.ts`, `tools/preview-server.ts`
-- `previousActorId` — `tools/turn-reading.ts`
-- `previousEnd` — `tools/help-article.ts`
-- `profession` — `tools/fabricated-fight.ts`
-- `provocation` — `tools/aura-standing.ts`, `tools/shout-holding.ts`
-- `provokedIds` — `tools/shout-holding.ts`
-- `provokedIdsByCasterId` — `tools/shout-holding.ts`
-- `queue` — `tools/fabricated-fight.ts`
-- `quote` — `tools/build-userscript.ts`, `tools/protocol-key-table.ts`
-- `quoted` — `tools/protocol-key-table.ts`
-- `ranked` — `tools/fight-figures.ts`
-- `raw` — `tools/fabricated-fight.ts`, `tools/protocol-key-shape.ts`
-- `reach` — `tools/aura-standing.ts`
+- `preview` — `tools/panel-giving-way.ts`, `tools/preview-serve.ts`
+- `previousActorId` — `tools/fight-turn-reading.ts`
+- `previousEnd` — `tools/margonem-published-help.ts`
+- `profession` — `tools/fight-fabricate.ts`
+- `provocation` — `tools/fight-auras-standing.ts`, `tools/fight-shout-holding.ts`
+- `provokedIds` — `tools/fight-shout-holding.ts`
+- `provokedIdsByCasterId` — `tools/fight-shout-holding.ts`
+- `queue` — `tools/fight-fabricate.ts`
+- `quote` — `tools/build-userscript.ts`, `tools/margonem-protocol-keys.ts`
+- `quoted` — `tools/margonem-protocol-keys.ts`
+- `ranked` — `tools/fight-figures-per-combatant.ts`
+- `raw` — `tools/fight-fabricate.ts`, `tools/fight-protocol-key-shapes.ts`
+- `reach` — `tools/fight-auras-standing.ts`
 - `reached` — `tools/build-userscript.ts`
 - `readerSide` — `tools/preview-page.ts`
-- `reading` — in 9 files: `tools/`
-- `readings` — `tools/payload-cost.ts`, `tools/turn-reading.ts`
-- `reason` — `tools/preview-server.ts`
-- `rebuild` — `tools/preview-server.ts`
-- `record` — `tools/panel-shots.ts`, `tools/recorded-material.ts`
-- `recorded` — `tools/turn-count.ts`, `tools/turn-reading.ts`
+- `reading` — in 10 files: `tools/`
+- `readings` — `tools/fight-payload-cost.ts`, `tools/fight-turn-reading.ts`
+- `reason` — `tools/preview-serve.ts`
+- `rebuild` — `tools/preview-serve.ts`
+- `record` — `tools/panel-screenshots.ts`, `tools/recorded-material.ts`
+- `recorded` — `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`
 - `recording` — `tools/capture-intake.ts`
 - `redraw` — `tools/panel-giving-way.ts`
-- `reduction` — `tools/fabricated-fight.ts`
+- `reduction` — `tools/fight-fabricate.ts`
+- `refused` — `tools/command-line.ts`
 - `region` — `tools/panel-giving-way.ts`
 - `regions` — `tools/panel-giving-way.ts`
-- `register` — `tools/help-article.ts`
+- `register` — `tools/margonem-published-help.ts`
 - `removed` — in 4 files: `tools/`
 - `renamed` — `tools/capture-intake.ts`
+- `repeats` — `tools/command-line.ts`
 - `replayed` — in 5 files: `tools/`
-- `replayedFight` — `tools/card-height.ts`, `tools/drill-report.ts`
-- `report` — `tools/protocol-key-shape.ts`
+- `replayedFight` — `tools/panel-card-height.ts`, `tools/panel-drill-levels.ts`
+- `report` — `tools/fight-protocol-key-shapes.ts`
 - `response` — `tools/margonem-client-source.ts`
-- `rest` — `tools/capture-intake.ts`, `tools/changelog.ts`, `tools/protocol-key-shape.ts`
-- `restored` — `tools/fabricated-fight.ts`
-- `rewrite` — `tools/develop-reports.ts`
-- `rewriteCount` — `tools/develop-reports.ts`
-- `rewriteIndex` — `tools/develop-reports.ts`
-- `rewriteLine` — `tools/develop-reports.ts`
-- `rewriteLines` — `tools/develop-reports.ts`
-- `role` — `tools/status-bit-table.ts`
+- `rest` — `tools/capture-intake.ts`, `tools/fight-protocol-key-shapes.ts`, `tools/release-notes.ts`
+- `restored` — `tools/fight-fabricate.ts`
+- `rewrite` — `tools/fight-compare-with-develop.ts`
+- `rewriteCount` — `tools/fight-compare-with-develop.ts`
+- `rewriteIndex` — `tools/fight-compare-with-develop.ts`
+- `rewriteLine` — `tools/fight-compare-with-develop.ts`
+- `rewriteLines` — `tools/fight-compare-with-develop.ts`
+- `role` — `tools/margonem-status-bits.ts`
 - `roll` — `tools/capture-intake.ts`
 - `root` — `tools/panel-giving-way.ts`
-- `roster` — `tools/drill-report.ts`, `tools/turn-reading.ts`
-- `round` — `tools/fabricated-fight.ts`
+- `roster` — `tools/fight-turn-reading.ts`, `tools/panel-drill-levels.ts`
+- `round` — `tools/fight-fabricate.ts`
 - `row` — in 6 files: `tools/`
-- `rows` — in 4 files: `tools/`
-- `ruleAt` — `tools/protocol-key-shape.ts`
-- `run` — `tools/aura-lifetime.ts`, `tools/payload-cost.ts`
-- `runEnd` — `tools/protocol-key-table.ts`, `tools/status-bit-table.ts`
-- `rungs` — `tools/drill-report.ts`
-- `runs` — `tools/aura-lifetime.ts`
-- `runsByLength` — `tools/aura-lifetime.ts`
+- `rows` — in 5 files: `tools/`
+- `ruleAt` — `tools/fight-protocol-key-shapes.ts`
+- `run` — `tools/fight-payload-cost.ts`, `tools/fight-status-lifetime.ts`
+- `runEnd` — `tools/margonem-protocol-keys.ts`, `tools/margonem-status-bits.ts`
+- `rungs` — `tools/panel-drill-levels.ts`
+- `runs` — `tools/fight-status-lifetime.ts`
+- `runsByLength` — `tools/fight-status-lifetime.ts`
 - `said` — in 8 files: `tools/`
-- `scale` — `tools/fabricated-fight.ts`
-- `scaled` — `tools/fabricated-fight.ts`
-- `screen` — `tools/card-height.ts`, `tools/drill-report.ts`, `tools/preview-state.ts`
-- `screens` — `tools/drill-report.ts`
+- `scale` — `tools/fight-fabricate.ts`
+- `scaled` — `tools/fight-fabricate.ts`
+- `screen` — `tools/panel-card-height.ts`, `tools/panel-drill-levels.ts`, `tools/preview-state.ts`
+- `screens` — `tools/panel-drill-levels.ts`
 - `script` — `tools/build-userscript.ts`, `tools/preview-page.ts`
 - `scriptWritten` — `tools/build-userscript.ts`
 - `second` — `tools/build-userscript.ts`
-- `section` — `tools/changelog.ts`, `tools/develop-reports.ts`
-- `sections` — `tools/develop-reports.ts`
-- `sentence` — `tools/fabricated-fight.ts`, `tools/protocol-key-shape.ts`
-- `separator` — `tools/status-bit-table.ts`
-- `served` — `tools/margonem-client-source.ts`, `tools/panel-shots.ts`
-- `servedPaths` — `tools/preview-server.ts`
-- `server` — `tools/preview-server.ts`
+- `section` — `tools/fight-compare-with-develop.ts`, `tools/release-notes.ts`
+- `sections` — `tools/fight-compare-with-develop.ts`
+- `sentence` — `tools/fight-fabricate.ts`, `tools/fight-protocol-key-shapes.ts`
+- `separator` — `tools/command-line.ts`, `tools/margonem-status-bits.ts`
+- `served` — `tools/margonem-client-source.ts`, `tools/panel-screenshots.ts`
+- `servedPaths` — `tools/preview-serve.ts`
+- `server` — `tools/preview-serve.ts`
 - `settings` — `tools/preview-page.ts`
-- `shape` — `tools/fabricated-fight.ts`, `tools/protocol-key-shape.ts`
-- `shapes` — `tools/protocol-key-shape.ts`
-- `share` — `tools/fabricated-fight.ts`, `tools/shout-holding.ts`
-- `shared` — `tools/aura-lifetime.ts`, `tools/develop-reports.ts`
+- `shape` — `tools/fight-fabricate.ts`, `tools/fight-protocol-key-shapes.ts`
+- `shapes` — `tools/fight-protocol-key-shapes.ts`
+- `share` — `tools/fight-fabricate.ts`, `tools/fight-shout-holding.ts`
+- `shared` — `tools/fight-compare-with-develop.ts`, `tools/fight-status-lifetime.ts`
 - `sheet` — `tools/preview-page.ts`
-- `shelved` — `tools/decoding-status.ts`
+- `shelved` — `tools/fight-decoding-status.ts`
 - `shift` — `tools/margonem-readings.ts`
 - `shifts` — `tools/margonem-readings.ts`
-- `shot` — `tools/panel-giving-way.ts`, `tools/panel-shots.ts`
-- `shots` — `tools/panel-shots.ts`
-- `shout` — `tools/skill-table.ts`
-- `shoutSkills` — `tools/skill-table.ts`
-- `shoutStated` — `tools/aura-standing.ts`
-- `shouted` — `tools/skill-table.ts`
-- `shouter` — `tools/fabricated-fight.ts`
-- `shouts` — `tools/fabricated-fight.ts`, `tools/skill-table.ts`
+- `shot` — `tools/panel-giving-way.ts`, `tools/panel-screenshots.ts`
+- `shots` — `tools/panel-screenshots.ts`
+- `shout` — `tools/margonem-skill-table.ts`
+- `shoutSkills` — `tools/margonem-skill-table.ts`
+- `shoutStated` — `tools/fight-auras-standing.ts`
+- `shouted` — `tools/margonem-skill-table.ts`
+- `shouter` — `tools/fight-fabricate.ts`
+- `shouts` — `tools/fight-fabricate.ts`, `tools/margonem-skill-table.ts`
 - `shown` — `tools/panel-giving-way.ts`
 - `side` — in 4 files: `tools/`
-- `sides` — `tools/capture-intake.ts`, `tools/fight-figures.ts`
-- `signal` — `tools/preview-page.ts`, `tools/preview-server.ts`
-- `silent` — `tools/help-article.ts`
-- `size` — `tools/card-height.ts`, `tools/help-article.ts`
-- `skill` — `tools/drill-report.ts`, `tools/skill-table.ts`
-- `skillId` — `tools/aura-standing.ts`
-- `skillRow` — `tools/drill-report.ts`
-- `skills` — `tools/capture-intake.ts`, `tools/margonem-readings.ts`, `tools/skill-table.ts`
+- `sides` — `tools/capture-intake.ts`, `tools/fight-figures-per-combatant.ts`
+- `signal` — `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `silent` — `tools/margonem-published-help.ts`
+- `size` — `tools/margonem-published-help.ts`, `tools/panel-card-height.ts`
+- `skill` — `tools/margonem-skill-table.ts`, `tools/panel-drill-levels.ts`
+- `skillId` — `tools/fight-auras-standing.ts`
+- `skillRow` — `tools/panel-drill-levels.ts`
+- `skills` — `tools/capture-intake.ts`, `tools/margonem-readings.ts`,
+  `tools/margonem-skill-table.ts`
 - `slug` — `tools/capture-intake.ts`
 - `sorted` — `tools/help-claim-register.ts`
 - `source` — `tools/capture-intake.ts`, `tools/panel-giving-way.ts`, `tools/preview-page.ts`
-- `sources` — `tools/aura-standing.ts`
-- `staging` — `tools/panel-shots.ts`
+- `sources` — `tools/fight-auras-standing.ts`
+- `staging` — `tools/panel-screenshots.ts`
 - `stale` — `tools/margonem-readings.ts`
 - `stamped` — `tools/build-userscript.ts`
 - `standing` — in 7 files: `tools/`
-- `standsFromRight` — `tools/panel-shots.ts`
+- `standsFromRight` — `tools/panel-screenshots.ts`
 - `start` — in 4 files: `tools/`
-- `started` — `tools/payload-cost.ts`
+- `started` — `tools/fight-payload-cost.ts`
 - `state` — in 5 files: `tools/`
-- `stated` — in 8 files: `tools/`
-- `statedIndex` — `tools/turn-count.ts`
+- `stated` — in 10 files: `tools/`
+- `statedIndex` — `tools/fight-turns-taken.ts`
 - `states` — `tools/margonem-readings.ts`
-- `statistics` — `tools/drill-report.ts`, `tools/fight-figures.ts`, `tools/turn-count.ts`
-- `status` — `tools/aura-lifetime.ts`, `tools/decoding-status.ts`
+- `statistics` — `tools/fight-figures-per-combatant.ts`, `tools/fight-turns-taken.ts`,
+  `tools/panel-drill-levels.ts`
+- `status` — `tools/fight-decoding-status.ts`, `tools/fight-status-lifetime.ts`
 - `step` — in 6 files: `tools/`
-- `stepIndex` — `tools/aura-lifetime.ts`
-- `stepReading` — `tools/turn-reading.ts`
+- `stepIndex` — `tools/fight-status-lifetime.ts`
+- `stepReading` — `tools/fight-turn-reading.ts`
 - `stepped` — `tools/recorded-material.ts`
 - `steps` — in 5 files: `tools/`
 - `stood` — `tools/preview-page.ts`
 - `store` — `tools/preview-state.ts`
-- `stretch` — `tools/turn-count.ts`
-- `strongest` — `tools/protocol-key-shape.ts`
-- `subject` — `tools/protocol-key-table.ts`
+- `stretch` — `tools/fight-turns-taken.ts`
+- `strongest` — `tools/fight-protocol-key-shapes.ts`
+- `subject` — `tools/margonem-protocol-keys.ts`
 - `substituted` — `tools/capture-intake.ts`
 - `substitutions` — `tools/capture-intake.ts`
 - `support` — `tools/preview-page.ts`
-- `survivor` — `tools/fabricated-fight.ts`
+- `survivor` — `tools/fight-fabricate.ts`
+- `switches` — `tools/command-line.ts`
 - `table` — `tools/margonem-readings.ts`
 - `tag` — `tools/build-userscript.ts`
 - `tags` — `tools/build-userscript.ts`
-- `tail` — `tools/payload-cost.ts`
-- `tailAt` — `tools/protocol-key-table.ts`
-- `taken` — `tools/fabricated-fight.ts`, `tools/panel-shots.ts`, `tools/turn-count.ts`
-- `takenAt` — `tools/panel-shots.ts`
-- `takenNow` — `tools/turn-count.ts`
-- `tallest` — `tools/card-height.ts`
-- `tallies` — `tools/aura-standing.ts`, `tools/protocol-key-shape.ts`, `tools/turn-reading.ts`
+- `tail` — `tools/fight-payload-cost.ts`
+- `tailAt` — `tools/margonem-protocol-keys.ts`
+- `taken` — `tools/fight-fabricate.ts`, `tools/fight-turns-taken.ts`, `tools/panel-screenshots.ts`
+- `takenAt` — `tools/panel-screenshots.ts`
+- `takenNow` — `tools/fight-turns-taken.ts`
+- `tallest` — `tools/panel-card-height.ts`
+- `tallies` — `tools/fight-auras-standing.ts`, `tools/fight-protocol-key-shapes.ts`,
+  `tools/fight-turn-reading.ts`
 - `tally` — in 7 files: `tools/`
-- `target` — `tools/capture-intake.ts`, `tools/fabricated-fight.ts`
+- `target` — `tools/capture-intake.ts`, `tools/fight-fabricate.ts`
 - `targetAt` — `tools/build-userscript.ts`
 - `task` — `tools/capture-intake.ts`
 - `templateDepths` — `tools/build-userscript.ts`
-- `terminator` — `tools/protocol-key-table.ts`
+- `terminator` — `tools/margonem-protocol-keys.ts`
 - `text` — in 14 files: `tools/`
-- `textLength` — `tools/help-article.ts`
-- `textPath` — `tools/help-article.ts`
-- `textWritten` — `tools/help-article.ts`
+- `textLength` — `tools/margonem-published-help.ts`
+- `textPath` — `tools/margonem-published-help.ts`
+- `textWritten` — `tools/margonem-published-help.ts`
 - `texts` — `tools/frozen-files.ts`
 - `tips` — `tools/preview-page.ts`
-- `told` — `tools/preview-server.ts`
-- `took` — `tools/payload-cost.ts`
-- `tookMilliseconds` — `tools/payload-cost.ts`
+- `told` — `tools/preview-serve.ts`
+- `took` — `tools/fight-payload-cost.ts`
+- `tookMilliseconds` — `tools/fight-payload-cost.ts`
 - `total` — in 5 files: `tools/`
 - `trimmed` — `tools/help-claim-register.ts`
-- `turn` — `tools/fabricated-fight.ts`, `tools/turn-reading.ts`
+- `turn` — `tools/fight-fabricate.ts`, `tools/fight-turn-reading.ts`
 - `turns` — in 6 files: `tools/`
-- `turnsAtGoingOut` — `tools/aura-lifetime.ts`
-- `turnsAtShout` — `tools/shout-holding.ts`
-- `turnsNow` — `tools/aura-lifetime.ts`
-- `twice` — `tools/status-bit-table.ts`
+- `turnsAtGoingOut` — `tools/fight-status-lifetime.ts`
+- `turnsAtShout` — `tools/fight-shout-holding.ts`
+- `turnsNow` — `tools/fight-status-lifetime.ts`
+- `twice` — `tools/margonem-status-bits.ts`
 - `unasked` — `tools/margonem-readings.ts`
 - `undecided` — `tools/capture-intake.ts`
-- `under` — `tools/drill-report.ts`
-- `unknown` — `tools/panel-giving-way.ts`
-- `unnamed` — `tools/drill-report.ts`
-- `unread` — `tools/decoding-status.ts`
-- `unreadKeys` — `tools/decoding-status.ts`
-- `untold` — `tools/turn-count.ts`
-- `upTo` — `tools/shout-holding.ts`
-- `update` — `tools/payload-cost.ts`, `tools/recorded-material.ts`, `tools/turn-count.ts`
+- `under` — `tools/panel-drill-levels.ts`
+- `unnamed` — `tools/panel-drill-levels.ts`
+- `unread` — `tools/fight-decoding-status.ts`
+- `unreadKeys` — `tools/fight-decoding-status.ts`
+- `untold` — `tools/fight-turns-taken.ts`
+- `upTo` — `tools/fight-shout-holding.ts`
+- `update` — `tools/fight-payload-cost.ts`, `tools/fight-turns-taken.ts`,
+  `tools/recorded-material.ts`
 - `updates` — `tools/recorded-material.ts`
-- `url` — `tools/help-article.ts`, `tools/preview-server.ts`, `tools/skill-table.ts`
+- `url` — `tools/margonem-published-help.ts`, `tools/margonem-skill-table.ts`,
+  `tools/preview-serve.ts`
 - `urlAt` — `tools/build-userscript.ts`
-- `usage` — `tools/capture-intake.ts`
-- `valueClaim` — `tools/protocol-key-shape.ts`
-- `values` — `tools/skill-table.ts`
-- `verdict` — `tools/margonem-readings.ts`, `tools/protocol-key-shape.ts`
-- `version` — `tools/build-userscript.ts`, `tools/changelog.ts`, `tools/preview-server.ts`
+- `usage` — `tools/command-line.ts`
+- `valueClaim` — `tools/fight-protocol-key-shapes.ts`
+- `valueWord` — `tools/command-line.ts`
+- `values` — `tools/command-line.ts`, `tools/margonem-skill-table.ts`
+- `verdict` — `tools/fight-protocol-key-shapes.ts`, `tools/margonem-readings.ts`
+- `version` — `tools/build-userscript.ts`, `tools/preview-serve.ts`, `tools/release-notes.ts`
 - `view` — in 4 files: `tools/`
-- `walk` — `tools/turn-reading.ts`
-- `walked` — `tools/drill-report.ts`
+- `walk` — `tools/fight-turn-reading.ts`
+- `walked` — `tools/panel-drill-levels.ts`
 - `walkedValue` — `tools/capture-intake.ts`
-- `walks` — `tools/turn-reading.ts`
-- `wanted` — `tools/capture-intake.ts`, `tools/preview-server.ts`
-- `warning` — `tools/help-article.ts`
+- `walks` — `tools/fight-turn-reading.ts`
+- `wanted` — `tools/capture-intake.ts`, `tools/preview-serve.ts`
+- `warning` — `tools/margonem-published-help.ts`
 - `warriors` — `tools/capture-intake.ts`
 - `wasDash` — `tools/capture-intake.ts`
 - `watch` — `tools/preview-state.ts`
-- `watcher` — `tools/preview-server.ts`
-- `when` — `tools/help-article.ts`
+- `watcher` — `tools/preview-serve.ts`
+- `when` — `tools/margonem-published-help.ts`
 - `width` — `tools/preview-page.ts`
-- `widths` — `tools/aura-standing.ts`
-- `window` — `tools/payload-cost.ts`
-- `wiped` — `tools/fabricated-fight.ts`
-- `without` — `tools/turn-reading.ts`
-- `won` — `tools/fabricated-fight.ts`
-- `word` — `tools/protocol-key-shape.ts`
-- `wordIndex` — `tools/protocol-key-shape.ts`
-- `words` — `tools/protocol-key-shape.ts`
-- `worked` — `tools/panel-shots.ts`
+- `widths` — `tools/fight-auras-standing.ts`
+- `window` — `tools/fight-payload-cost.ts`
+- `wiped` — `tools/fight-fabricate.ts`
+- `without` — `tools/fight-turn-reading.ts`
+- `won` — `tools/fight-fabricate.ts`
+- `word` — `tools/fight-protocol-key-shapes.ts`
+- `wordIndex` — `tools/fight-protocol-key-shapes.ts`
+- `words` — `tools/command-line.ts`, `tools/fight-protocol-key-shapes.ts`
+- `worked` — `tools/panel-screenshots.ts`
 - `world` — `tools/capture-intake.ts`
-- `wrapped` — `tools/payload-cost.ts`
+- `wrapped` — `tools/fight-payload-cost.ts`
 - `writing` — `tools/preview-state.ts`
 - `written` — in 11 files: `tools/`
-- `wrong` — `tools/turn-count.ts`
-- `x` — `tools/panel-shots.ts`
+- `wrong` — `tools/fight-turns-taken.ts`
+- `x` — `tools/panel-screenshots.ts`
 
 ### `tests/`
 
@@ -8252,7 +8338,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ROW` — `tests/e2e/panel-level.spec.ts`
 - `WINDOW_LEFT` — `tests/ui/panel-drag.test.ts`
 - `_` — `tests/ports/margonem-engine-warriors.test.ts`
-- `_dropped` — `tests/tools/help-article.test.ts`, `tests/tools/margonem-client-source.test.ts`
+- `_dropped` — `tests/tools/margonem-client-source.test.ts`,
+  `tests/tools/margonem-published-help.test.ts`
 - `abandoned` — `tests/runtime/margonem-engine-search.test.ts`
 - `abandons` — `tests/runtime/margonem-engine-search.test.ts`
 - `above` — in 5 files: `tests/`
@@ -8270,21 +8357,23 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `addOn` — `tests/repository/captured-fight-register.test.ts`
 - `added` — in 4 files: `tests/`
 - `addon` — `tests/tools/preview-page.test.ts`
-- `adds` — `tests/tools/turn-reading.test.ts`
+- `adds` — `tests/tools/fight-turn-reading.test.ts`
 - `admitted` — `tests/runtime/fight-file.test.ts`
-- `after` — in 22 files: `tests/`
+- `after` — in 23 files: `tests/`
 - `afterAnother` — `tests/core/turn-clock.test.ts`
 - `afterBlow` — `tests/core/charged-skill.test.ts`
 - `afterRow` — `tests/e2e/panel-drag.spec.ts`
 - `afterTheYear` — `tests/ui/panel-words.test.ts`
 - `afterUnplaced` — `tests/core/aura-standing.test.ts`
 - `again` — in 8 files: `tests/`
-- `agreed` — `tests/tools/develop-reports.test.ts`, `tests/tools/turn-count.test.ts`,
-  `tests/ui/panel-content.test.ts`
+- `agreed` — `tests/tools/fight-compare-with-develop.test.ts`,
+  `tests/tools/fight-turns-taken.test.ts`, `tests/ui/panel-content.test.ts`
 - `agreeing` — `tests/core/figure-course.test.ts`, `tests/repository/design-tokens.test.ts`
 - `ahead` — `tests/core/fight-turns.test.ts`
 - `aimed` — `tests/core/aura-standing.test.ts`, `tests/core/fight-statistics.test.ts`
 - `air` — `tests/e2e/panel-options.spec.ts`, `tests/ui/panel-look.test.ts`
+- `alias` — `tests/repository/tool-commands.test.ts`
+- `aliases` — `tests/repository/tool-commands.test.ts`
 - `allowed` — `tests/e2e/panel-fixture.ts`, `tests/repository/layers.test.ts`
 - `alone` — in 13 files: `tests/`
 - `along` — `tests/e2e/panel-probe.ts`
@@ -8301,7 +8390,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `announcement` — `tests/core/message-grammar.test.ts`
 - `announcementName` — `tests/runtime/margometer-runtime.test.ts`
 - `announcements` — `tests/core/anguish-rule.test.ts`, `tests/repository/skill-durations.test.ts`
-- `announcingOnSide` — `tests/tools/drill-report.test.ts`
+- `announcingOnSide` — `tests/tools/panel-drill-levels.test.ts`
 - `another` — `tests/core/carried-figure.test.ts`
 - `anotherBlow` — `tests/core/fight-decoder.test.ts`
 - `answer` — in 7 files: `tests/`
@@ -8312,23 +8401,24 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `any` — `tests/ui/panel-content.test.ts`
 - `anywhere` — `tests/ui/panel-element.test.ts`
 - `apart` — in 6 files: `tests/`
-- `apartAgreeing` — `tests/tools/aura-lifetime.test.ts`
+- `apartAgreeing` — `tests/tools/fight-status-lifetime.test.ts`
 - `applied` — in 4 files: `tests/`
 - `applier` — `tests/core/anguish-rule.test.ts`
 - `appliers` — `tests/core/anguish-rule.test.ts`
 - `approximate` — `tests/core/combatant-health.test.ts`
 - `areDetailsAhead` — `tests/ui/panel-element.test.ts`
 - `area` — `tests/e2e/panel-details.spec.ts`
+- `args` — `tests/tools/command-line.test.ts`
 - `arrives` — `tests/runtime/shelf.test.ts`
 - `arrow` — `tests/core/fight-statistics.test.ts`
 - `asked` — in 13 files: `tests/`
 - `asserted` — `tests/repository/non-null-assertions.test.ts`
 - `assertion` — `tests/repository/type-assertions.test.ts`
 - `assertions` — `tests/repository/non-null-assertions.test.ts`
-- `asset` — `tests/tools/preview-site.test.ts`
-- `astray` — `tests/tools/panel-shots.test.ts`
+- `asset` — `tests/tools/preview-build-site.test.ts`
+- `astray` — `tests/tools/panel-screenshots.test.ts`
 - `asynchronous` — `tests/repository/synchronous-bundle.test.ts`
-- `atBound` — in 15 files: `tests/`
+- `atBound` — in 20 files: `tests/`
 - `atFirstCall` — `tests/tools/preview-state.test.ts`
 - `atIntake` — `tests/runtime/fight-file.test.ts`
 - `atMaximum` — `tests/ui/panel-helper.test.ts`
@@ -8343,17 +8433,17 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `back` — in 6 files: `tests/`
 - `backFile` — `tests/repository/control-flow.test.ts`
 - `backTaken` — `tests/ui/panel-screen.test.ts`
-- `backtickAt` — `tests/tools/drill-report.test.ts`
+- `backtickAt` — `tests/tools/panel-drill-levels.test.ts`
 - `backtickIndex` — `tests/repository/captured-fight-register.test.ts`
 - `backward` — `tests/ui/panel-details.test.ts`
 - `balance` — `tests/core/fight-statistics.test.ts`
-- `band` — `tests/e2e/panel-details.spec.ts`, `tests/tools/preview-site.test.ts`,
+- `band` — `tests/e2e/panel-details.spec.ts`, `tests/tools/preview-build-site.test.ts`,
   `tests/ui/details-focus.test.ts`
 - `bandaged` — `tests/core/fight-statistics.test.ts`
 - `banner` — `tests/e2e/build-once.ts`, `tests/tools/build-userscript.test.ts`,
-  `tests/tools/preview-server.test.ts`
+  `tests/tools/preview-serve.test.ts`
 - `bar` — in 14 files: `tests/`
-- `bare` — in 11 files: `tests/`
+- `bare` — in 13 files: `tests/`
 - `bareCount` — `tests/repository/browser-support.test.ts`
 - `bareRow` — `tests/repository/browser-support.test.ts`
 - `bareRows` — `tests/repository/browser-support.test.ts`
@@ -8361,14 +8451,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `bareVerbs` — `tests/repository/name-shapes.test.ts`
 - `bars` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-look.test.ts`
 - `base` — in 4 files: `tests/`
-- `baseline` — `tests/tools/shout-holding.test.ts`
+- `baseline` — `tests/tools/fight-shout-holding.test.ts`
 - `battle` — in 8 files: `tests/`
 - `bearerId` — `tests/runtime/carried-tooltip.test.ts`
 - `before` — in 25 files: `tests/`
 - `beforeMidnight` — `tests/ui/panel-words.test.ts`
 - `beforeTheHour` — `tests/ui/panel-words.test.ts`
 - `beforeTheYear` — `tests/ui/panel-words.test.ts`
-- `began` — `tests/tools/preview-site.test.ts`
+- `began` — `tests/tools/preview-build-site.test.ts`
 - `behaviour` — `tests/libs/json-text.test.ts`
 - `below` — `tests/repository/changelog.test.ts`, `tests/repository/workflows.test.ts`,
   `tests/ui/panel-look.test.ts`
@@ -8407,12 +8497,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `border` — `tests/ui/panel-look.test.ts`
 - `both` — in 15 files: `tests/`
 - `bothIds` — `tests/core/fight-decoder.test.ts`
-- `bothSides` — `tests/tools/aura-standing.test.ts`
+- `bothSides` — `tests/tools/fight-auras-standing.test.ts`
 - `bottom` — `tests/e2e/panel-targets.spec.ts`, `tests/libs/number-range.test.ts`
 - `bound` — in 5 files: `tests/`
 - `boundNode` — `tests/repository/purity.test.ts`
-- `boundaries` — `tests/tools/turn-count.test.ts`
-- `bounded` — `tests/core/granted-blow-rule.test.ts`, `tests/tools/turn-count.test.ts`
+- `boundaries` — `tests/tools/fight-turns-taken.test.ts`
+- `bounded` — `tests/core/granted-blow-rule.test.ts`, `tests/tools/fight-turns-taken.test.ts`
 - `bounds` — `tests/ui/panel-drag.test.ts`
 - `box` — in 11 files: `tests/`
 - `boxes` — `tests/e2e/panel-camera.ts`, `tests/e2e/panel-marks.spec.ts`
@@ -8420,7 +8510,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `breaches` — `tests/repository/event-entries.test.ts`, `tests/repository/purity.test.ts`
 - `breaking` — `tests/runtime/live-fight.test.ts`, `tests/runtime/margonem-engine-search.test.ts`
 - `breaksWritten` — `tests/ports/margonem-engine-tooltip.test.ts`
-- `broken` — in 13 files: `tests/`
+- `broken` — in 14 files: `tests/`
 - `brokenPart` — `tests/ui/panel-content.test.ts`
 - `brokenStatistics` — `tests/ui/panel-content.test.ts`
 - `build` — in 4 files: `tests/`
@@ -8432,7 +8522,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `byId` — `tests/recorded-fights.ts`
 - `byKey` — `tests/ui/panel-content.test.ts`
 - `byMessage` — `tests/core/health-witness.test.ts`
-- `byName` — `tests/repository/decisions.test.ts`
+- `byName` — `tests/repository/decisions.test.ts`, `tests/repository/tool-commands.test.ts`
 - `byOneCaster` — `tests/core/carried-figure.test.ts`
 - `byProfession` — `tests/repository/captured-fight-register.test.ts`
 - `byVerb` — `tests/repository/name-register.test.ts`
@@ -8471,8 +8561,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `casterGiven` — `tests/ui/panel-details.test.ts`
 - `casterUnknown` — `tests/core/combatant-health.test.ts`
 - `casters` — `tests/core/absorption-destruction-rule.test.ts`,
-  `tests/tools/fabricated-fight.test.ts`
-- `castersSide` — `tests/tools/aura-standing.test.ts`
+  `tests/tools/fight-fabricate.test.ts`
+- `castersSide` — `tests/tools/fight-auras-standing.test.ts`
 - `casts` — in 4 files: `tests/`
 - `cause` — `tests/simulation.ts`
 - `causes` — `tests/ui/panel-details.test.ts`
@@ -8485,7 +8575,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `chainLink` — `tests/repository/purity.test.ts`
 - `change` — `tests/core/fight-statistics.test.ts`, `tests/ui/panel-screen.test.ts`
 - `changed` — `tests/repository/purity.test.ts`, `tests/tools/capture-intake.test.ts`,
-  `tests/tools/develop-reports.test.ts`
+  `tests/tools/fight-compare-with-develop.test.ts`
 - `changedNode` — `tests/repository/purity.test.ts`
 - `changedNodes` — `tests/repository/purity.test.ts`
 - `changes` — `tests/repository/purity.test.ts`
@@ -8498,7 +8588,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `chargeStatements` — `tests/core/fight-session.test.ts`
 - `charged` — in 6 files: `tests/`
 - `charges` — `tests/ui/panel-helper.test.ts`
-- `charging` — `tests/tools/panel-shots.test.ts`, `tests/ui/helper-window.test.ts`
+- `charging` — `tests/tools/panel-screenshots.test.ts`, `tests/ui/helper-window.test.ts`
 - `chart` — `tests/e2e/panel-details.spec.ts`, `tests/runtime/margometer-runtime.test.ts`
 - `chartLine` — `tests/ui/panel-details.test.ts`
 - `charted` — `tests/ui/details-focus.test.ts`
@@ -8520,8 +8610,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `claims` — `tests/repository/protocol-keys.test.ts`
 - `className` — `tests/ui/panel-element.test.ts`
 - `classes` — in 4 files: `tests/`
-- `clause` — `tests/tools/aura-lifetime.test.ts`
-- `clauses` — `tests/tools/aura-lifetime.test.ts`
+- `clause` — `tests/tools/fight-status-lifetime.test.ts`
+- `clauses` — `tests/tools/fight-status-lifetime.test.ts`
 - `clean` — `tests/runtime/margometer-runtime.test.ts`, `tests/ui/panel-card.test.ts`
 - `cleanse` — `tests/core/protocol-key.test.ts`
 - `clear` — `tests/e2e/panel-layer.spec.ts`
@@ -8534,7 +8624,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `closed` — in 12 files: `tests/`
 - `closer` — `tests/runtime/margometer-runtime.test.ts`
 - `closes` — `tests/repository/captured-fight-register.test.ts`,
-  `tests/repository/protocol-keys.test.ts`, `tests/tools/drill-report.test.ts`
+  `tests/repository/protocol-keys.test.ts`, `tests/tools/panel-drill-levels.test.ts`
 - `closest` — `tests/core/last-heal-rule.test.ts`
 - `closing` — in 4 files: `tests/`
 - `closure` — `tests/repository/handed-callbacks.test.ts`
@@ -8556,27 +8646,27 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `combatants` — in 12 files: `tests/`
 - `combatantsBefore` — `tests/runtime/live-fight.test.ts`
 - `combinator` — `tests/ui/panel-look.test.ts`
-- `command` — `tests/repository/name-register.test.ts`
+- `command` — `tests/repository/name-register.test.ts`, `tests/repository/tool-commands.test.ts`
+- `commands` — `tests/tools/command-line.test.ts`
 - `comment` — `tests/repository/comment-share.test.ts`, `tests/source-tree.ts`
 - `commentTexts` — `tests/source-tree.ts`
 - `commented` — `tests/core/aura-standing.test.ts`
-- `committed` — `tests/tools/panel-shots.test.ts`
+- `committed` — `tests/tools/panel-screenshots.test.ts`
 - `compared` — `tests/ports/margonem-engine-warriors.test.ts`
-- `comparison` — `tests/tools/develop-reports.test.ts`
+- `comparison` — `tests/tools/fight-compare-with-develop.test.ts`
 - `compose` — `tests/tools/preview-state.test.ts`, `tests/ui/panel-look.test.ts`
 - `composed` — in 4 files: `tests/`
 - `composedLine` — `tests/repository/name-register.test.ts`
 - `composedLines` — `tests/repository/name-register.test.ts`
 - `compounds` — `tests/ui/panel-look.test.ts`
 - `computed` — `tests/repository/cited-paths.test.ts`
-- `computedFamily` — `tests/tools/protocol-key-table.test.ts`
-- `config` — `tests/tools/panel-shots.test.ts`
-- `configuration` — `tests/repository/documents.test.ts`,
-  `tests/repository/fabricated-fights.test.ts`, `tests/repository/name-register.test.ts`
+- `computedFamily` — `tests/tools/margonem-protocol-keys.test.ts`
+- `config` — `tests/tools/panel-screenshots.test.ts`
+- `configuration` — in 4 files: `tests/`
 - `console` — `tests/tools/preview-state.test.ts`
 - `construct` — `tests/repository/browser-support.test.ts`
 - `constructs` — `tests/repository/browser-support.test.ts`
-- `contested` — `tests/tools/turn-reading.test.ts`
+- `contested` — `tests/tools/fight-turn-reading.test.ts`
 - `context` — in 11 files: `tests/`
 - `continued` — `tests/repository/protocol-keys.test.ts`
 - `continuedEntry` — `tests/repository/changelog.test.ts`
@@ -8622,28 +8712,28 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `dangling` — `tests/repository/cited-paths.test.ts`, `tests/repository/documents.test.ts`
 - `dated` — in 4 files: `tests/`
 - `datedPast` — `tests/core/aura-standing.test.ts`
-- `day` — `tests/tools/help-article.test.ts`
+- `day` — `tests/tools/margonem-published-help.test.ts`
 - `deaf` — `tests/ui/helper-window.test.ts`
 - `dealer` — `tests/core/fight-statistics.test.ts`, `tests/runtime/fight-file.test.ts`
 - `dealt` — in 5 files: `tests/`
 - `dealtByKind` — `tests/core/fight-statistics.test.ts`
 - `dealtRows` — `tests/ui/panel-content.test.ts`
 - `dealtTogether` — `tests/ui/panel-content.test.ts`
-- `dealtTotal` — `tests/tools/drill-report.test.ts`
+- `dealtTotal` — `tests/tools/panel-drill-levels.test.ts`
 - `deaths` — `tests/core/fight-turns.test.ts`, `tests/ui/panel-details.test.ts`
 - `declaration` — in 13 files: `tests/`
 - `declarationStart` — `tests/repository/browser-support.test.ts`
 - `declarations` — `tests/repository/browser-support.test.ts`
 - `declarator` — in 5 files: `tests/`
 - `declarators` — `tests/repository/handed-callbacks.test.ts`
-- `declared` — in 11 files: `tests/`
+- `declared` — in 12 files: `tests/`
 - `declaredFunction` — `tests/repository/purity.test.ts`
 - `declaredKeys` — `tests/core/skill-announcement-rule.test.ts`
 - `declaringNode` — `tests/repository/name-register.test.ts`
 - `decoded` — in 4 files: `tests/`
-- `decoder` — `tests/tools/preview-server.test.ts`
+- `decoder` — `tests/tools/preview-serve.test.ts`
 - `decoding` — `tests/recorded-fights.ts`
-- `decoy` — `tests/tools/preview-server.test.ts`
+- `decoy` — `tests/tools/preview-serve.test.ts`
 - `deep` — `tests/core/fight-statistics.test.ts`
 - `deeper` — `tests/e2e/panel-drill.spec.ts`
 - `deepest` — `tests/repository/called-once.test.ts`, `tests/repository/nesting-depth.test.ts`
@@ -8661,10 +8751,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `derived` — `tests/repository/declaration-order.test.ts`,
   `tests/repository/skill-durations.test.ts`
 - `descendant` — in 4 files: `tests/`
+- `description` — `tests/repository/tool-commands.test.ts`
 - `design` — `tests/repository/event-entries.test.ts`
 - `destroyed` — `tests/ui/blow-vocabulary.test.ts`
 - `detail` — in 5 files: `tests/`
-- `details` — `tests/core/turn-detail.test.ts`, `tests/tools/panel-shots.test.ts`,
+- `details` — `tests/core/turn-detail.test.ts`, `tests/tools/panel-screenshots.test.ts`,
   `tests/ui/panel-details.test.ts`
 - `detailsStep` — `tests/ui/panel-look.test.ts`
 - `detailsTokens` — `tests/ui/panel-look.test.ts`
@@ -8673,7 +8764,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `developRules` — `tests/ui/panel-look.test.ts`
 - `dictionary` — `tests/ports/margonem-client-dictionary.test.ts`
 - `differed` — `tests/ui/panel-content.test.ts`
-- `difference` — `tests/tools/develop-reports.test.ts`
+- `difference` — `tests/tools/fight-compare-with-develop.test.ts`
 - `digits` — `tests/e2e/panel-details.spec.ts`
 - `digitsFrom` — `tests/repository/documents.test.ts`
 - `dimmed` — `tests/ui/panel-look.test.ts`
@@ -8684,17 +8775,19 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `disagreeing` — `tests/core/absorption-destruction-rule.test.ts`,
   `tests/repository/protocol-keys.test.ts`
 - `disagreement` — `tests/core/health-witness.test.ts`
-- `disagreements` — `tests/repository/design-tokens.test.ts`, `tests/tools/panel-shots.test.ts`
-- `disputed` — `tests/tools/turn-reading.test.ts`
+- `disagreements` — `tests/repository/design-tokens.test.ts`,
+  `tests/tools/panel-screenshots.test.ts`
+- `disputed` — `tests/tools/fight-turn-reading.test.ts`
 - `distance` — `tests/core/combatant-health.test.ts`, `tests/ui/card-window.test.ts`
 - `distinct` — `tests/core/combatant-roster.test.ts`
-- `distribution` — `tests/tools/card-height.test.ts`
+- `distribution` — `tests/tools/panel-card-height.test.ts`
 - `docblock` — `tests/repository/comment-share.test.ts`
-- `document` — in 15 files: `tests/`
-- `documented` — `tests/tools/aura-lifetime.test.ts`, `tests/tools/aura-standing.test.ts`
-- `documents` — `tests/repository/documents.test.ts`
+- `document` — in 16 files: `tests/`
+- `documented` — `tests/tools/fight-auras-standing.test.ts`,
+  `tests/tools/fight-status-lifetime.test.ts`
+- `documents` — `tests/repository/documents.test.ts`, `tests/repository/tool-commands.test.ts`
 - `doesCarryUnsizedShare` — `tests/core/health-witness.test.ts`
-- `doesOpen` — `tests/tools/drill-report.test.ts`, `tests/ui/panel-element.test.ts`
+- `doesOpen` — `tests/tools/panel-drill-levels.test.ts`, `tests/ui/panel-element.test.ts`
 - `doesState` — `tests/ui/level-drawn.test.ts`
 - `dot` — `tests/ui/panel-look.test.ts`
 - `dotHeight` — `tests/ui/panel-look.test.ts`
@@ -8718,10 +8811,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `drawnPin` — `tests/runtime/margometer-runtime.test.ts`
 - `dressed` — `tests/tools/preview-page.test.ts`
 - `drill` — in 6 files: `tests/`
-- `drillCase` — `tests/tools/drill-report.test.ts`
+- `drillCase` — `tests/tools/panel-drill-levels.test.ts`
 - `driver` — `tests/tools/preview-page.test.ts`
 - `dropped` — `tests/ui/view-failure.test.ts`
-- `duel` — `tests/tools/fabricated-fight.test.ts`
+- `duel` — `tests/tools/fight-fabricate.test.ts`
 - `during` — `tests/ui/panel-details.test.ts`
 - `earlier` — `tests/recorded-fights.ts`
 - `earliestSection` — `tests/repository/changelog.test.ts`
@@ -8731,7 +8824,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `edge` — in 4 files: `tests/`
 - `edited` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/frozen-files.test.ts`
 - `edition` — `tests/tools/build-userscript.test.ts`
-- `editions` — `tests/tools/preview-server.test.ts`
+- `editions` — `tests/tools/preview-serve.test.ts`
 - `eightIn` — `tests/core/carried-figure.test.ts`
 - `elapsed` — `tests/core/aura-standing.test.ts`
 - `element` — `tests/e2e/panel-targets.spec.ts`, `tests/ui/panel-look.test.ts`,
@@ -8748,7 +8841,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `enclosing` — `tests/repository/assertion-density.test.ts`,
   `tests/repository/handed-callbacks.test.ts`
 - `encode` — `tests/tools/frozen-files.test.ts`
-- `end` — in 12 files: `tests/`
+- `end` — in 13 files: `tests/`
 - `ended` — in 4 files: `tests/`
 - `ending` — `tests/runtime/margometer-runtime.test.ts`, `tests/ui/card-window.test.ts`,
   `tests/ui/panel-words.test.ts`
@@ -8763,11 +8856,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `entries` — in 7 files: `tests/`
 - `entryFile` — `tests/repository/reader-layer.test.ts`
 - `entryPath` — `tests/tools/build-userscript.test.ts`
-- `entryStart` — `tests/tools/aura-lifetime.test.ts`
+- `entryStart` — `tests/tools/fight-status-lifetime.test.ts`
 - `entryText` — `tests/repository/changelog.test.ts`
-- `envelope` — `tests/tools/fabricated-fight.test.ts`
-- `error` — `tests/tools/changelog.test.ts`, `tests/tools/fight-figures.test.ts`,
-  `tests/tools/recorded-material.test.ts`
+- `envelope` — `tests/tools/fight-fabricate.test.ts`
+- `error` — `tests/tools/fight-figures-per-combatant.test.ts`,
+  `tests/tools/recorded-material.test.ts`, `tests/tools/release-notes.test.ts`
 - `errorClass` — `tests/repository/throws.test.ts`
 - `escaped` — `tests/tools/preview-state.test.ts`
 - `event` — in 16 files: `tests/`
@@ -8783,11 +8876,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `exceeded` — `tests/core/message-grammar.test.ts`
 - `excluded` — `tests/repository/documents.test.ts`
 - `expected` — in 7 files: `tests/`
-- `explained` — `tests/tools/drill-report.test.ts`
+- `explained` — `tests/tools/panel-drill-levels.test.ts`
 - `exported` — `tests/repository/names.test.ts`
 - `extra` — `tests/core/turn-clock.test.ts`
 - `extras` — `tests/core/turn-clock.test.ts`
-- `fabricated` — `tests/tools/fabricated-fight.test.ts`
+- `fabricated` — `tests/tools/fight-fabricate.test.ts`
 - `factors` — `tests/ui/panel-look.test.ts`
 - `failed` — `tests/libs/errors.test.ts`, `tests/runtime/live-fight.test.ts`
 - `failing` — `tests/runtime/margonem-engine-search.test.ts`
@@ -8798,7 +8891,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `faked` — `tests/fake-window.ts`
 - `fallen` — in 4 files: `tests/`
 - `family` — `tests/tools/frozen-files.test.ts`
-- `far` — `tests/tools/help-article.test.ts`
+- `far` — `tests/tools/margonem-published-help.test.ts`
 - `faulted` — `tests/simulation.test.ts`
 - `faults` — `tests/repository/changelog.test.ts`, `tests/simulation.test.ts`,
   `tests/ui/panel-words.test.ts`
@@ -8807,6 +8900,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fell` — `tests/ui/panel-details.test.ts`
 - `fence` — `tests/repository/name-register.test.ts`
 - `fetchHeld` — `tests/tools/margonem-client-source.test.ts`
+- `fetched` — `tests/tools/command-line.test.ts`
 - `few` — `tests/repository/name-register.test.ts`
 - `field` — `tests/e2e/panel-save.spec.ts`, `tests/ports/payload-envelope.test.ts`
 - `fieldText` — `tests/repository/decisions.test.ts`
@@ -8814,7 +8908,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fieldValue` — `tests/repository/captured-fight-register.test.ts`
 - `fight` — in 48 files: `tests/`
 - `fightDealt` — `tests/core/fight-statistics.test.ts`
-- `fightIndex` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/preview-server.test.ts`,
+- `fightIndex` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/preview-serve.test.ts`,
   `tests/tools/recorded-material.test.ts`
 - `fightNumber` — `tests/runtime/margometer-runtime.test.ts`
 - `fightTaken` — `tests/core/fight-statistics.test.ts`
@@ -8827,7 +8921,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/ui/panel-words.test.ts`
 - `figures` — in 22 files: `tests/`
 - `figuresPerEvent` — `tests/core/fight-statistics.test.ts`
-- `file` — in 12 files: `tests/`
+- `file` — in 13 files: `tests/`
 - `fileNames` — `tests/repository/name-register.test.ts`
 - `fileSaid` — `tests/runtime/margometer-runtime.test.ts`
 - `files` — in 17 files: `tests/`
@@ -8849,7 +8943,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `firstKind` — `tests/ui/panel-element.test.ts`
 - `firstLine` — `tests/tools/preview-page.test.ts`
 - `firstPinned` — `tests/runtime/shelf.test.ts`
-- `firstReading` — `tests/tools/turn-reading.test.ts`
+- `firstReading` — `tests/tools/fight-turn-reading.test.ts`
 - `firstRegistry` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `firstScreen` — `tests/ui/panel-card.test.ts`
 - `firstShape` — `tests/e2e/panel-drill.spec.ts`
@@ -8859,7 +8953,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fitting` — `tests/ui/blow-vocabulary.test.ts`, `tests/ui/panel-words.test.ts`
 - `five` — `tests/core/fight-decoder.test.ts`
 - `fixture` — `tests/repository/name-register.test.ts`
-- `flagged` — in 7 files: `tests/`
+- `flagged` — in 9 files: `tests/`
+- `flags` — `tests/tools/panel-giving-way.test.ts`, `tests/tools/preview-serve.test.ts`
 - `flat` — `tests/core/fight-statistics.test.ts`, `tests/libs/json-text.test.ts`
 - `fled` — in 5 files: `tests/`
 - `floor` — `tests/repository/assertion-density.test.ts`
@@ -8884,13 +8979,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `four` — `tests/runtime/shelf.test.ts`
 - `fraction` — `tests/ports/payload-envelope.test.ts`, `tests/runtime/settings.test.ts`,
   `tests/runtime/shelf.test.ts`
-- `fragments` — `tests/tools/help-article.test.ts`
+- `fragments` — `tests/tools/margonem-published-help.test.ts`
 - `frame` — in 4 files: `tests/`
 - `frames` — `tests/ports/browser-frame.test.ts`, `tests/runtime-world.ts`
 - `freed` — `tests/core/aura-standing.test.ts`
 - `fresh` — `tests/core/fight-decoder.test.ts`, `tests/ports/margonem-engine-tooltip.test.ts`
 - `freshestByWounded` — `tests/core/injure-rule.test.ts`
-- `from` — in 11 files: `tests/`
+- `from` — in 12 files: `tests/`
 - `fromDealt` — `tests/ui/panel-screen.test.ts`
 - `fromDevelop` — `tests/runtime/shelf.test.ts`
 - `fromNobody` — `tests/core/fight-statistics.test.ts`
@@ -8923,10 +9018,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `goFile` — `tests/repository/control-flow.test.ts`
 - `goingRow` — `tests/ui/panel-element.test.ts`
 - `gone` — `tests/core/charged-skill.test.ts`, `tests/repository/protocol-keys.test.ts`,
-  `tests/tools/fabricated-fight.test.ts`
-- `grade` — `tests/tools/fabricated-fight.test.ts`, `tests/tools/turn-count.test.ts`
-- `grades` — `tests/tools/turn-count.test.ts`
-- `granted` — `tests/core/granted-blow-rule.test.ts`, `tests/tools/turn-count.test.ts`
+  `tests/tools/fight-fabricate.test.ts`
+- `grade` — `tests/tools/fight-fabricate.test.ts`, `tests/tools/fight-turns-taken.test.ts`
+- `grades` — `tests/tools/fight-turns-taken.test.ts`
+- `granted` — `tests/core/granted-blow-rule.test.ts`, `tests/tools/fight-turns-taken.test.ts`
 - `green` — `tests/ui/panel-look.test.ts`
 - `grip` — in 4 files: `tests/`
 - `ground` — `tests/e2e/panel-size.spec.ts`, `tests/ui/panel-look.test.ts`
@@ -8988,19 +9083,19 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/core/wound-rule.test.ts`
 - `healthPercent` — `tests/recorded-fights.ts`
 - `healthReadings` — `tests/recorded-fights.ts`
-- `heard` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/turn-count.test.ts`,
+- `heard` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/fight-turns-taken.test.ts`,
   `tests/ui/panel-content.test.ts`
 - `height` — `tests/ui/panel-look.test.ts`, `tests/userscript-entry.test.ts`
-- `heights` — `tests/e2e/panel-details.spec.ts`, `tests/tools/card-height.test.ts`,
+- `heights` — `tests/e2e/panel-details.spec.ts`, `tests/tools/panel-card-height.test.ts`,
   `tests/ui/panel-details.test.ts`
 - `held` — in 47 files: `tests/`
 - `heldAt` — `tests/ui/panel-element.test.ts`
 - `heldPlace` — `tests/e2e/panel-drag.spec.ts`
-- `heldShare` — `tests/tools/shout-holding.test.ts`
+- `heldShare` — `tests/tools/fight-shout-holding.test.ts`
 - `heldState` — `tests/runtime/shelf-keeper.test.ts`
 - `heldString` — `tests/repository/name-register.test.ts`
 - `heldValue` — `tests/repository/name-register.test.ts`
-- `help` — `tests/tools/frozen-files.test.ts`
+- `help` — `tests/tools/command-line.test.ts`, `tests/tools/frozen-files.test.ts`
 - `helper` — `tests/repository/declaration-order.test.ts`, `tests/ui/panel-drag.test.ts`,
   `tests/ui/panel-look.test.ts`
 - `helperWindow` — `tests/ui/helper-window.test.ts`
@@ -9011,7 +9106,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `hidden` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`
 - `high` — `tests/ui/panel-look.test.ts`
 - `highest` — in 5 files: `tests/`
-- `highestAfter` — `tests/tools/shout-holding.test.ts`
+- `highestAfter` — `tests/tools/fight-shout-holding.test.ts`
 - `hint` — `tests/ui/panel-element.test.ts`
 - `hints` — `tests/ui/panel-element.test.ts`
 - `history` — `tests/repository/cited-paths.test.ts`
@@ -9026,7 +9121,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `holdingCopy` — `tests/runtime/margometer-runtime.test.ts`
 - `holed` — `tests/runtime/shelf.test.ts`
 - `host` — in 14 files: `tests/`
-- `hour` — `tests/tools/help-article.test.ts`
+- `hour` — `tests/tools/margonem-published-help.test.ts`
 - `html` — `tests/e2e/panel-fixture.ts`
 - `hue` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-look.test.ts`
 - `hues` — `tests/ui/panel-look.test.ts`
@@ -9047,7 +9142,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ignoring` — `tests/ports/margonem-engine-battle.test.ts`
 - `illegible` — `tests/runtime/panel-frame.test.ts`
 - `imported` — `tests/repository/purity.test.ts`, `tests/source-tree.ts`,
-  `tests/tools/panel-shots.test.ts`
+  `tests/tools/panel-screenshots.test.ts`
 - `importer` — `tests/repository/name-shapes.test.ts`, `tests/repository/single-importer.test.ts`
 - `importers` — `tests/repository/single-importer.test.ts`
 - `importersByModule` — `tests/repository/single-importer.test.ts`
@@ -9063,7 +9158,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `inline` — `tests/tools/build-userscript.test.ts`
 - `innermost` — `tests/source-tree.ts`
 - `input` — `tests/repository/workflows.test.ts`
-- `inserted` — `tests/tools/develop-reports.test.ts`
+- `inserted` — `tests/tools/fight-compare-with-develop.test.ts`
 - `insetAbove` — `tests/ui/panel-look.test.ts`
 - `insetBelow` — `tests/ui/panel-look.test.ts`
 - `inside` — in 9 files: `tests/`
@@ -9092,7 +9187,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isFunction` — `tests/repository/name-register.test.ts`
 - `isHaste` — `tests/core/fight-turns.test.ts`
 - `isInit` — `tests/core/fight-figures.test.ts`
-- `isInside` — `tests/tools/turn-count.test.ts`, `tests/tools/turn-reading.test.ts`
+- `isInside` — `tests/tools/fight-turn-reading.test.ts`, `tests/tools/fight-turns-taken.test.ts`
 - `isKeyed` — `tests/ui/panel-details.test.ts`
 - `isLiteral` — `tests/repository/regular-expressions.test.ts`
 - `isLocal` — `tests/userscript-entry.test.ts`
@@ -9115,6 +9210,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isThrowing` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `isTick` — `tests/core/wound-rule.test.ts`
 - `isTold` — `tests/runtime/carried-tooltip.test.ts`
+- `isToolOrSuite` — `tests/repository/tool-commands.test.ts`
 - `isTop` — `tests/repository/name-register.test.ts`
 - `isUndivided` — `tests/ui/panel-element.test.ts`
 - `isWrite` — `tests/simulation.ts`
@@ -9133,7 +9229,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `kepts` — `tests/runtime/margometer-runtime.test.ts`
 - `key` — in 22 files: `tests/`
 - `keyIndex` — `tests/ports/fight-capture.test.ts`, `tests/ui/details-focus.test.ts`
-- `keyTally` — `tests/tools/turn-reading.test.ts`
+- `keyTally` — `tests/tools/fight-turn-reading.test.ts`
 - `keyed` — in 6 files: `tests/`
 - `keyedBadly` — `tests/ui/panel-content.test.ts`
 - `keyedPast` — `tests/ports/payload-envelope.test.ts`
@@ -9165,9 +9261,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lastShout` — `tests/core/aura-standing.test.ts`
 - `late` — in 7 files: `tests/`
 - `lateClock` — `tests/runtime/margonem-engine-search.test.ts`
-- `lateMilliseconds` — `tests/tools/help-article.test.ts`
+- `lateMilliseconds` — `tests/tools/margonem-published-help.test.ts`
 - `latePage` — `tests/runtime/margonem-engine-search.test.ts`
-- `later` — `tests/tools/drill-report.test.ts`, `tests/ui/card-window.test.ts`
+- `later` — `tests/tools/panel-drill-levels.test.ts`, `tests/ui/card-window.test.ts`
 - `laterMessage` — `tests/core/granted-blow-rule.test.ts`
 - `layer` — `tests/repository/layers.test.ts`, `tests/repository/name-register.test.ts`
 - `layered` — `tests/ports/margonem-engine-battle.test.ts`
@@ -9177,7 +9273,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `leader` — `tests/ui/view-failure.test.ts`
 - `leadingCharacter` — `tests/repository/changelog.test.ts`
 - `leaves` — `tests/ui/panel-element.test.ts`
-- `lede` — `tests/tools/preview-site.test.ts`
+- `lede` — `tests/tools/preview-build-site.test.ts`
 - `ledger` — `tests/runtime/defect-ledger.test.ts`, `tests/ui/view-failure.test.ts`
 - `left` — in 6 files: `tests/`
 - `legal` — `tests/repository/protocol-keys.test.ts`
@@ -9193,23 +9289,23 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `library` — `tests/repository/layers.test.ts`, `tests/source-tree.ts`
 - `libs` — `tests/source-tree.ts`
 - `lightest` — `tests/ui/panel-look.test.ts`
-- `lightings` — `tests/tools/aura-lifetime.test.ts`
-- `line` — in 28 files: `tests/`
+- `lightings` — `tests/tools/fight-status-lifetime.test.ts`
+- `line` — in 30 files: `tests/`
 - `lineHeights` — `tests/ui/panel-look.test.ts`
 - `lineTop` — `tests/e2e/panel-details.spec.ts`
-- `lines` — in 23 files: `tests/`
-- `linkAt` — `tests/tools/preview-site.test.ts`
+- `lines` — in 24 files: `tests/`
+- `linkAt` — `tests/tools/preview-build-site.test.ts`
 - `list` — in 10 files: `tests/`
 - `listEnd` — `tests/repository/name-shapes.test.ts`
 - `listStart` — `tests/repository/name-shapes.test.ts`
-- `listed` — in 14 files: `tests/`
+- `listed` — in 15 files: `tests/`
 - `listedPart` — `tests/ui/panel-element.test.ts`
 - `listedRow` — `tests/ui/panel-details.test.ts`
 - `listener` — `tests/ports/margonem-engine-battle.test.ts`, `tests/runtime/live-fight.test.ts`,
   `tests/runtime/margonem-engine-search.test.ts`
-- `listeners` — `tests/tools/preview-server.test.ts`
+- `listeners` — `tests/tools/preview-serve.test.ts`
 - `lists` — `tests/tools/capture-intake.test.ts`
-- `lit` — `tests/core/fight-session.test.ts`, `tests/tools/fabricated-fight.test.ts`,
+- `lit` — `tests/core/fight-session.test.ts`, `tests/tools/fight-fabricate.test.ts`,
   `tests/ui/helper-window.test.ts`
 - `litExpected` — `tests/ui/helper-window.test.ts`
 - `literal` — `tests/repository/protocol-keys.test.ts`,
@@ -9224,16 +9320,16 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `longCast` — `tests/e2e/panel-helper.spec.ts`
 - `longDrawn` — `tests/e2e/panel-helper.spec.ts`
 - `longWanted` — `tests/e2e/panel-helper.spec.ts`
-- `longer` — `tests/core/granted-blow-rule.test.ts`, `tests/tools/develop-reports.test.ts`,
-  `tests/ui/card-window.test.ts`
+- `longer` — `tests/core/granted-blow-rule.test.ts`,
+  `tests/tools/fight-compare-with-develop.test.ts`, `tests/ui/card-window.test.ts`
 - `longest` — in 5 files: `tests/`
 - `longhand` — `tests/ui/panel-look.test.ts`
 - `look` — `tests/core/granted-blow-rule.test.ts`, `tests/ui/panel-words.test.ts`
-- `looked` — `tests/repository/protocol-keys.test.ts`, `tests/tools/preview-site.test.ts`
+- `looked` — `tests/repository/protocol-keys.test.ts`, `tests/tools/preview-build-site.test.ts`
 - `looks` — `tests/runtime/margonem-engine-search.test.ts`
-- `lookupAt` — `tests/tools/preview-site.test.ts`
+- `lookupAt` — `tests/tools/preview-build-site.test.ts`
 - `lopsided` — `tests/ui/card-window.test.ts`
-- `losing` — `tests/tools/turn-reading.test.ts`
+- `losing` — `tests/tools/fight-turn-reading.test.ts`
 - `losses` — `tests/ui/panel-details.test.ts`
 - `lost` — in 11 files: `tests/`
 - `lostCount` — `tests/e2e/panel-details.spec.ts`
@@ -9245,12 +9341,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `lower` — `tests/repository/declaration-order.test.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/panel-look.test.ts`
 - `lowest` — `tests/repository/captured-fight-register.test.ts`
-- `lowestInside` — `tests/tools/shout-holding.test.ts`
+- `lowestInside` — `tests/tools/fight-shout-holding.test.ts`
 - `made` — `tests/repository/cited-paths.test.ts`
 - `main` — `tests/e2e/panel-details.spec.ts`, `tests/ui/details-focus.test.ts`
-- `managerAt` — `tests/tools/preview-site.test.ts`
+- `managerAt` — `tests/tools/preview-build-site.test.ts`
 - `manifest` — `tests/repository/name-register.test.ts`,
-  `tests/tools/margonem-client-source.test.ts`, `tests/tools/skill-table.test.ts`
+  `tests/tools/margonem-client-source.test.ts`, `tests/tools/margonem-skill-table.test.ts`
 - `many` — in 6 files: `tests/`
 - `map` — `tests/runtime/margometer-runtime.test.ts`
 - `margin` — `tests/ui/panel-look.test.ts`
@@ -9263,9 +9359,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `markValue` — `tests/ui/panel-intent.test.ts`
 - `marked` — in 13 files: `tests/`
 - `markedNoun` — `tests/ui/panel-screen.test.ts`
-- `marker` — `tests/repository/protocol-keys.test.ts`, `tests/tools/protocol-key-table.test.ts`
-- `markerAt` — `tests/tools/protocol-key-table.test.ts`
-- `markerLength` — `tests/tools/protocol-key-table.test.ts`
+- `marker` — `tests/repository/protocol-keys.test.ts`, `tests/tools/margonem-protocol-keys.test.ts`
+- `markerAt` — `tests/tools/margonem-protocol-keys.test.ts`
+- `markerLength` — `tests/tools/margonem-protocol-keys.test.ts`
 - `marks` — in 6 files: `tests/`
 - `mask` — in 4 files: `tests/`
 - `masked` — `tests/core/fight-session.test.ts`
@@ -9281,8 +9377,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `memory` — `tests/ports/browser-store.test.ts`
 - `mentions` — `tests/repository/called-once.test.ts`, `tests/repository/declaration-order.test.ts`
 - `message` — in 15 files: `tests/`
-- `messagePosition` — `tests/tools/turn-reading.test.ts`
-- `messageReading` — `tests/tools/turn-reading.test.ts`
+- `messagePosition` — `tests/tools/fight-turn-reading.test.ts`
+- `messageReading` — `tests/tools/fight-turn-reading.test.ts`
 - `messages` — in 11 files: `tests/`
 - `messagesRead` — `tests/core/message-grammar.test.ts`
 - `met` — `tests/runtime/settings.test.ts`
@@ -9296,39 +9392,40 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `middle` — in 4 files: `tests/`
 - `middleAcross` — `tests/e2e/panel-targets.spec.ts`
 - `middleDown` — `tests/e2e/panel-targets.spec.ts`
-- `misnamed` — `tests/repository/names.test.ts`
-- `misplaced` — `tests/repository/declaration-order.test.ts`
+- `misnamed` — `tests/repository/names.test.ts`, `tests/repository/tool-commands.test.ts`
+- `misplaced` — `tests/repository/declaration-order.test.ts`,
+  `tests/repository/tool-commands.test.ts`
 - `missed` — `tests/repository/skill-durations.test.ts`
 - `missing` — in 9 files: `tests/`
-- `misspelt` — `tests/repository/import-paths.test.ts`
-- `mixed` — `tests/ports/margonem-client-build.test.ts`, `tests/tools/turn-count.test.ts`
-- `module` — `tests/ui/panel-look.test.ts`
+- `misspelt` — in 4 files: `tests/`
+- `mixed` — `tests/ports/margonem-client-build.test.ts`, `tests/tools/fight-turns-taken.test.ts`
+- `module` — `tests/repository/tool-commands.test.ts`, `tests/ui/panel-look.test.ts`
 - `moduleStates` — `tests/repository/purity.test.ts`
 - `moment` — `tests/runtime/margometer-runtime.test.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/panel-words.test.ts`
 - `moments` — `tests/runtime/live-fight.test.ts`
-- `momentsWithTwo` — `tests/tools/aura-standing.test.ts`
+- `momentsWithTwo` — `tests/tools/fight-auras-standing.test.ts`
 - `month` — `tests/ui/panel-words.test.ts`
 - `more` — `tests/ui/details-focus.test.ts`
-- `most` — `tests/core/injure-rule.test.ts`
+- `most` — `tests/core/injure-rule.test.ts`, `tests/tools/command-line.test.ts`
 - `mounts` — `tests/runtime/margometer-runtime.test.ts`
 - `moved` — in 18 files: `tests/`
 - `movedBySelector` — `tests/ui/panel-look.test.ts`
 - `much` — `tests/e2e/panel-card.spec.ts`
 - `mute` — `tests/tools/capture-intake.test.ts`
-- `name` — in 44 files: `tests/`
+- `name` — in 45 files: `tests/`
 - `nameCell` — `tests/ui/panel-element.test.ts`
-- `named` — in 33 files: `tests/`
+- `named` — in 35 files: `tests/`
 - `nameless` — in 4 files: `tests/`
 - `names` — in 14 files: `tests/`
 - `namesRead` — `tests/repository/redacted-names.test.ts`
 - `namespaced` — `tests/repository/name-shapes.test.ts`
 - `namespaces` — `tests/repository/purity.test.ts`
-- `narrow` — `tests/e2e/panel-card.spec.ts`, `tests/tools/aura-lifetime.test.ts`,
+- `narrow` — `tests/e2e/panel-card.spec.ts`, `tests/tools/fight-status-lifetime.test.ts`,
   `tests/tools/preview-page.test.ts`
 - `narrowed` — `tests/ui/blow-vocabulary.test.ts`, `tests/ui/panel-content.test.ts`,
   `tests/ui/panel-element.test.ts`
-- `near` — `tests/tools/help-article.test.ts`, `tests/ui/panel-drag.test.ts`
+- `near` — `tests/tools/margonem-published-help.test.ts`, `tests/ui/panel-drag.test.ts`
 - `nearly` — `tests/runtime/shelf.test.ts`
 - `nearlyFull` — `tests/core/fight-session.test.ts`
 - `needed` — `tests/ui/panel-element.test.ts`
@@ -9338,10 +9435,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `neighbourAcross` — `tests/e2e/panel-targets.spec.ts`
 - `neighbourDown` — `tests/e2e/panel-targets.spec.ts`
 - `neither` — `tests/core/turn-clock.test.ts`
-- `nested` — `tests/repository/called-once.test.ts`, `tests/tools/drill-report.test.ts`
+- `nested` — `tests/repository/called-once.test.ts`, `tests/tools/panel-drill-levels.test.ts`
 - `never` — `tests/e2e/panel-fixture.ts`, `tests/ui/panel-details.test.ts`
 - `newcomer` — `tests/core/fight-session.test.ts`
-- `newer` — `tests/tools/develop-reports.test.ts`, `tests/tools/protocol-key-table.test.ts`
+- `newer` — `tests/tools/fight-compare-with-develop.test.ts`,
+  `tests/tools/margonem-protocol-keys.test.ts`
 - `newest` — `tests/runtime/margometer-runtime.test.ts`
 - `newlineIndex` — `tests/source-tree.ts`
 - `nextTurn` — `tests/core/charged-skill.test.ts`
@@ -9351,7 +9449,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `nobodyNamed` — `tests/core/message-grammar.test.ts`
 - `nodes` — `tests/repository/non-null-assertions.test.ts`
 - `nonFigure` — `tests/ui/panel-words.test.ts`
-- `none` — in 7 files: `tests/`
+- `none` — in 8 files: `tests/`
 - `notANumber` — `tests/runtime/settings.test.ts`
 - `notListed` — `tests/runtime/shelf.test.ts`
 - `notMethod` — `tests/ports/margonem-engine-battle.test.ts`
@@ -9371,10 +9469,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `nowhere` — `tests/runtime/shelf.test.ts`
 - `number` — `tests/repository/decisions.test.ts`
 - `numberBefore` — `tests/ui/level-drawn.test.ts`
-- `numbered` — in 4 files: `tests/`
+- `numbered` — in 5 files: `tests/`
 - `numbers` — `tests/repository/documents.test.ts`
 - `object` — `tests/repository/name-register.test.ts`
-- `objections` — `tests/tools/panel-shots.test.ts`
+- `objections` — `tests/tools/panel-screenshots.test.ts`
 - `occurrence` — `tests/core/last-heal-rule.test.ts`
 - `occurrences` — `tests/core/last-heal-rule.test.ts`
 - `odd` — `tests/libs/errors.test.ts`, `tests/ports/browser-store.test.ts`,
@@ -9382,7 +9480,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `off` — in 4 files: `tests/`
 - `offShelf` — `tests/runtime/shelf.test.ts`
 - `offer` — `tests/tools/preview-page.test.ts`, `tests/ui/panel-element.test.ts`
-- `offerAt` — `tests/tools/preview-site.test.ts`
+- `offerAt` — `tests/tools/preview-build-site.test.ts`
 - `offered` — in 4 files: `tests/`
 - `offeredAt` — `tests/ui/panel-element.test.ts`
 - `offers` — `tests/ui/panel-element.test.ts`
@@ -9393,10 +9491,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `older` — `tests/runtime/shelf.test.ts`, `tests/tools/capture-intake.test.ts`
 - `oldest` — `tests/runtime/margometer-runtime.test.ts`
 - `onCard` — `tests/e2e/panel-marks.spec.ts`
-- `onReaderSide` — `tests/tools/fabricated-fight.test.ts`
+- `onReaderSide` — `tests/tools/fight-fabricate.test.ts`
 - `onSelf` — `tests/ui/panel-details.test.ts`
-- `onSide` — `tests/tools/drill-report.test.ts`
-- `onThatShape` — `tests/tools/turn-reading.test.ts`
+- `onSide` — `tests/tools/panel-drill-levels.test.ts`
+- `onThatShape` — `tests/tools/fight-turn-reading.test.ts`
 - `onTime` — `tests/runtime/margonem-engine-search.test.ts`
 - `onTimeClock` — `tests/runtime/margonem-engine-search.test.ts`
 - `onTimePage` — `tests/runtime/margonem-engine-search.test.ts`
@@ -9405,12 +9503,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `oneList` — `tests/ui/panel-details.test.ts`
 - `oneMore` — `tests/core/turn-clock.test.ts`
 - `onePayload` — `tests/runtime/shelf.test.ts`
-- `oneSection` — `tests/tools/develop-reports.test.ts`
+- `oneSection` — `tests/tools/fight-compare-with-develop.test.ts`
 - `oneUnpinned` — `tests/runtime/shelf.test.ts`
 - `only` — in 4 files: `tests/`
 - `onlyKind` — `tests/ui/panel-element.test.ts`
 - `onlyName` — `tests/ports/margonem-engine-place.test.ts`
-- `onlyOne` — `tests/tools/develop-reports.test.ts`
+- `onlyOne` — `tests/tools/fight-compare-with-develop.test.ts`
 - `onlyX` — `tests/ports/margonem-engine-place.test.ts`
 - `onlyY` — `tests/ports/margonem-engine-place.test.ts`
 - `onto` — `tests/e2e/panel-drill.spec.ts`, `tests/e2e/panel-probe.ts`
@@ -9423,15 +9521,15 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `openedClass` — `tests/e2e/panel-camera.ts`
 - `openedPart` — `tests/ui/level-drawn.test.ts`, `tests/ui/share-column.test.ts`
 - `openedShelf` — `tests/runtime/shelf.test.ts`
-- `opener` — in 12 files: `tests/`
+- `opener` — in 13 files: `tests/`
 - `openerId` — `tests/core/granted-blow-rule.test.ts`
 - `openerIndex` — `tests/style-sheet.ts`, `tests/ui/panel-look.test.ts`
-- `openerTally` — `tests/tools/turn-reading.test.ts`
+- `openerTally` — `tests/tools/fight-turn-reading.test.ts`
 - `openers` — `tests/core/fight-decoder.test.ts`, `tests/core/turn-clock.test.ts`,
-  `tests/tools/turn-reading.test.ts`
+  `tests/tools/fight-turn-reading.test.ts`
 - `opening` — in 12 files: `tests/`
 - `openingLine` — `tests/repository/readmes.test.ts`
-- `opens` — `tests/tools/preview-server.test.ts`
+- `opens` — `tests/tools/preview-serve.test.ts`
 - `opensOnCode` — `tests/repository/comment-share.test.ts`
 - `operation` — `tests/repository/get-verb.test.ts`
 - `operator` — `tests/repository/get-verb.test.ts`
@@ -9449,9 +9547,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `otherEnd` — `tests/runtime/opened-readings.test.ts`, `tests/ui/panel-content.test.ts`,
   `tests/ui/panel-element.test.ts`
 - `otherEndRow` — `tests/ui/level-drawn.test.ts`, `tests/ui/share-column.test.ts`
-- `otherFight` — `tests/tools/develop-reports.test.ts`
+- `otherFight` — `tests/tools/fight-compare-with-develop.test.ts`
 - `otherName` — `tests/runtime/margometer-runtime.test.ts`
-- `otherSide` — `tests/tools/aura-standing.test.ts`
+- `otherSide` — `tests/tools/fight-auras-standing.test.ts`
 - `others` — `tests/e2e/panel-scroll.spec.ts`
 - `ourRows` — `tests/ui/panel-details.test.ts`
 - `ours` — in 4 files: `tests/`
@@ -9475,7 +9573,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `padded` — `tests/ports/payload-envelope.test.ts`
 - `page` — in 17 files: `tests/`
 - `pagePart` — `tests/userscript-entry.test.ts`
-- `pagePath` — `tests/tools/skill-table.test.ts`
+- `pagePath` — `tests/tools/margonem-skill-table.test.ts`
 - `paint` — `tests/ui/panel-look.test.ts`
 - `painted` — `tests/ui/panel-look.test.ts`
 - `pair` — in 7 files: `tests/`
@@ -9487,7 +9585,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `palette` — `tests/ui/panel-palette.test.ts`
 - `panel` — in 13 files: `tests/`
 - `panelBox` — `tests/e2e/panel-helper.spec.ts`
-- `panelLeft` — `tests/tools/panel-shots.test.ts`, `tests/ui/panel-element.test.ts`
+- `panelLeft` — `tests/tools/panel-screenshots.test.ts`, `tests/ui/panel-element.test.ts`
 - `parameter` — in 9 files: `tests/`
 - `parameters` — `tests/core/message-grammar.test.ts`
 - `parent` — in 4 files: `tests/`
@@ -9502,13 +9600,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `parts` — in 12 files: `tests/`
 - `pass` — `tests/repository/name-register.test.ts`
 - `passed` — `tests/ports/margonem-client-build.test.ts`
-- `past` — in 20 files: `tests/`
+- `past` — in 21 files: `tests/`
 - `pastBound` — in 4 files: `tests/`
 - `pastMidnight` — `tests/ui/panel-words.test.ts`
 - `pastTheHour` — `tests/ui/panel-words.test.ts`
 - `pastTheMonth` — `tests/ui/panel-words.test.ts`
-- `path` — in 37 files: `tests/`
-- `paths` — in 9 files: `tests/`
+- `path` — in 38 files: `tests/`
+- `paths` — in 8 files: `tests/`
 - `pathsByName` — `tests/repository/name-register.test.ts`
 - `pattern` — `tests/repository/browser-globals.test.ts`, `tests/repository/purity.test.ts`
 - `patternNames` — `tests/repository/purity.test.ts`
@@ -9520,7 +9618,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pendingById` — `tests/core/health-witness.test.ts`
 - `pendingName` — `tests/repository/control-flow.test.ts`
 - `people` — `tests/ui/panel-content.test.ts`, `tests/ui/panel-details.test.ts`
-- `perFight` — `tests/tools/card-height.test.ts`
+- `perFight` — `tests/tools/panel-card-height.test.ts`
 - `percent` — in 5 files: `tests/`
 - `percentAfter` — `tests/core/health-witness.test.ts`
 - `percentBefore` — `tests/core/health-witness.test.ts`
@@ -9530,7 +9628,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `person` — in 6 files: `tests/`
 - `personNotes` — `tests/ui/panel-element.test.ts`
 - `phrase` — `tests/repository/protocol-keys.test.ts`
-- `picture` — `tests/tools/preview-site.test.ts`
+- `picture` — `tests/tools/preview-build-site.test.ts`
 - `pictures` — `tests/repository/readmes.test.ts`
 - `pin` — in 6 files: `tests/`
 - `pinned` — in 12 files: `tests/`
@@ -9552,7 +9650,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `placeName` — `tests/ui/panel-screen.test.ts`
 - `placed` — in 5 files: `tests/`
 - `placeholders` — `tests/repository/name-shapes.test.ts`
-- `placements` — `tests/tools/protocol-key-shape.test.ts`
+- `placements` — `tests/tools/fight-protocol-key-shapes.test.ts`
 - `places` — `tests/runtime/live-fight.test.ts`, `tests/ui/level-drawn.test.ts`,
   `tests/ui/panel-content.test.ts`
 - `plain` — in 5 files: `tests/`
@@ -9585,17 +9683,17 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pressedName` — `tests/e2e/panel-level.spec.ts`
 - `pressedNode` — `tests/e2e/panel-level.spec.ts`
 - `prevented` — `tests/ui/panel-gesture.test.ts`
-- `preview` — `tests/tools/preview-server.test.ts`
+- `preview` — `tests/tools/preview-serve.test.ts`
 - `procs` — `tests/ui/panel-content.test.ts`
 - `produced` — `tests/core/battle-event.test.ts`
 - `profession` — `tests/recorded-fights.ts`, `tests/repository/captured-fight-register.test.ts`
 - `professions` — `tests/repository/captured-fight-register.test.ts`,
-  `tests/tools/fabricated-fight.test.ts`
+  `tests/tools/fight-fabricate.test.ts`
 - `program` — `tests/repository/declaration-order.test.ts`
 - `property` — in 4 files: `tests/`
 - `propertyValue` — `tests/repository/name-register.test.ts`
 - `prose` — `tests/repository/comment-share.test.ts`, `tests/repository/design-tokens.test.ts`
-- `provoked` — `tests/runtime/carried-tooltip.test.ts`, `tests/tools/fabricated-fight.test.ts`
+- `provoked` — `tests/runtime/carried-tooltip.test.ts`, `tests/tools/fight-fabricate.test.ts`
 - `pseudo` — `tests/repository/browser-support.test.ts`
 - `published` — `tests/tools/preview-page.test.ts`
 - `purities` — `tests/repository/purity.test.ts`, `tests/verb-purities.ts`
@@ -9609,7 +9707,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `quoted` — in 4 files: `tests/`
 - `radius` — `tests/e2e/panel-targets.spec.ts`
 - `ran` — `tests/ports/browser-frame.test.ts`, `tests/ports/browser-interval.test.ts`,
-  `tests/tools/fabricated-fight.test.ts`
+  `tests/tools/fight-fabricate.test.ts`
 - `random` — `tests/simulation.ts`
 - `range` — `tests/e2e/panel-card.spec.ts`, `tests/e2e/panel-helper.spec.ts`,
   `tests/repository/declaration-order.test.ts`
@@ -9629,18 +9727,18 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/repository/browser-globals.test.ts`, `tests/ui/panel-look.test.ts`
 - `readPreviewState` — `tests/tools/preview-state.test.ts`
 - `readable` — `tests/ui/panel-content.test.ts`
-- `reader` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/preview-server.test.ts`
+- `reader` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/preview-serve.test.ts`
 - `readerId` — `tests/ui/panel-details.test.ts`
 - `readerIds` — `tests/ui/panel-details.test.ts`
 - `readerLabels` — `tests/ui/panel-details.test.ts`
 - `readerOutcome` — `tests/repository/captured-fight-register.test.ts`
 - `readerSide` — in 7 files: `tests/`
-- `reading` — in 32 files: `tests/`
+- `reading` — in 35 files: `tests/`
 - `readings` — `tests/runtime/panel-frame.test.ts`
 - `readingsChecked` — `tests/core/combatant-health.test.ts`
 - `reads` — `tests/repository/browser-suite-keys.test.ts`
 - `reason` — `tests/tools/recorded-material.test.ts`
-- `reasons` — `tests/tools/fabricated-fight.test.ts`
+- `reasons` — `tests/tools/fight-fabricate.test.ts`
 - `received` — `tests/ui/panel-content.test.ts`
 - `receiver` — `tests/core/fight-statistics.test.ts`, `tests/ui/panel-content.test.ts`
 - `receiverId` — `tests/ui/panel-content.test.ts`
@@ -9648,7 +9746,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `record` — in 11 files: `tests/`
 - `recordFile` — `tests/repository/decisions.test.ts`
 - `recorded` — `tests/core/fight-turns.test.ts`, `tests/runtime/panel-frame.test.ts`,
-  `tests/tools/fabricated-fight.test.ts`
+  `tests/tools/fight-fabricate.test.ts`
 - `recording` — in 4 files: `tests/`
 - `recordingRows` — `tests/repository/captured-fight-register.test.ts`
 - `recordings` — `tests/core/injure-rule.test.ts`, `tests/core/message-grammar.test.ts`,
@@ -9672,7 +9770,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `register` — in 7 files: `tests/`
 - `registered` — in 5 files: `tests/`
 - `registeredKey` — `tests/repository/protocol-keys.test.ts`,
-  `tests/tools/protocol-key-shape.test.ts`
+  `tests/tools/fight-protocol-key-shapes.test.ts`
 - `registries` — `tests/ports/margonem-engine-tooltip.test.ts`, `tests/rebuilding-battle.ts`,
   `tests/runtime/carried-tooltip.test.ts`
 - `registry` — `tests/ports/margonem-engine-tooltip.test.ts`, `tests/rebuilding-battle.ts`,
@@ -9690,26 +9788,26 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `replaceWith` — `tests/ui/view-failure.test.ts`
 - `replaced` — `tests/ports/recorded-session.test.ts`, `tests/repository/decisions.test.ts`
 - `replacing` — `tests/repository/decisions.test.ts`
-- `replay` — `tests/tools/fabricated-fight.test.ts`, `tests/ui/level-drawn.test.ts`,
+- `replay` — `tests/tools/fight-fabricate.test.ts`, `tests/ui/level-drawn.test.ts`,
   `tests/ui/panel-content.test.ts`
 - `replayBefore` — `tests/runtime/panel-frame.test.ts`
 - `replayed` — in 15 files: `tests/`
 - `replayedOffShelf` — `tests/runtime/shelf.test.ts`
 - `replays` — `tests/ui/level-drawn.test.ts`, `tests/ui/panel-content.test.ts`
 - `report` — in 9 files: `tests/`
-- `reported` — `tests/tools/aura-standing.test.ts`, `tests/ui/card-window.test.ts`
+- `reported` — `tests/tools/fight-auras-standing.test.ts`, `tests/ui/card-window.test.ts`
 - `reports` — `tests/core/absorption-destruction-rule.test.ts`,
   `tests/ports/browser-interval.test.ts`
 - `requested` — `tests/ports/browser-frame.test.ts`, `tests/runtime/margometer-runtime.test.ts`
 - `rescue` — `tests/core/fight-session.test.ts`
 - `reset` — `tests/runtime/margometer-runtime.test.ts`
 - `resolved` — `tests/repository/name-register.test.ts`
-- `response` — `tests/tools/preview-server.test.ts`
+- `response` — `tests/tools/preview-serve.test.ts`
 - `rest` — in 6 files: `tests/`
 - `restIndex` — `tests/ui/panel-element.test.ts`
 - `restored` — in 6 files: `tests/`
 - `retired` — `tests/repository/names.test.ts`
-- `reversed` — `tests/tools/develop-reports.test.ts`
+- `reversed` — `tests/tools/fight-compare-with-develop.test.ts`
 - `revision` — `tests/repository/cited-paths.test.ts`
 - `right` — `tests/e2e/panel-targets.spec.ts`, `tests/ui/card-window.test.ts`,
   `tests/ui/panel-drag.test.ts`
@@ -9739,16 +9837,17 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `rulesFromN22` — `tests/repository/name-shapes.test.ts`
 - `run` — `tests/core/granted-blow-rule.test.ts`, `tests/e2e/panel-details.spec.ts`,
   `tests/libs/html-text.test.ts`
-- `rung` — `tests/tools/drill-report.test.ts`
-- `running` — in 4 files: `tests/`
-- `runs` — `tests/core/granted-blow-rule.test.ts`, `tests/repository/browser-support.test.ts`
+- `rung` — `tests/tools/panel-drill-levels.test.ts`
+- `running` — in 5 files: `tests/`
+- `runs` — `tests/core/granted-blow-rule.test.ts`, `tests/repository/browser-support.test.ts`,
+  `tests/repository/tool-commands.test.ts`
 - `runtime` — `tests/userscript-entry.test.ts`
-- `said` — in 24 files: `tests/`
+- `said` — in 25 files: `tests/`
 - `saidByKey` — `tests/ui/level-drawn.test.ts`
 - `saids` — `tests/ui/panel-words.test.ts`
 - `same` — `tests/tools/margonem-readings.test.ts`
 - `sameTurn` — `tests/core/charged-skill.test.ts`
-- `sample` — in 36 files: `tests/`
+- `sample` — in 37 files: `tests/`
 - `sampleCitations` — `tests/repository/cited-paths.test.ts`
 - `sampleKeys` — `tests/repository/browser-suite-keys.test.ts`,
   `tests/repository/protocol-keys.test.ts`
@@ -9763,12 +9862,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `screen` — in 8 files: `tests/`
 - `screens` — `tests/e2e/panel-reload.spec.ts`, `tests/ui/panel-element.test.ts`
 - `screensRead` — `tests/ui/panel-content.test.ts`
-- `script` — `tests/repository/browser-support.test.ts`, `tests/tools/preview-server.test.ts`
+- `script` — `tests/repository/browser-support.test.ts`, `tests/tools/preview-serve.test.ts`
 - `scrolled` — `tests/e2e/panel-details.spec.ts`
 - `scrolledCount` — `tests/e2e/panel-details.spec.ts`
 - `search` — `tests/runtime/margonem-engine-search.test.ts`
 - `seat` — `tests/repository/captured-fight-register.test.ts`
-- `seated` — `tests/core/fight-session.test.ts`, `tests/tools/fabricated-fight.test.ts`
+- `seated` — `tests/core/fight-session.test.ts`, `tests/tools/fight-fabricate.test.ts`
 - `seatless` — in 4 files: `tests/`
 - `seats` — `tests/ui/panel-content.test.ts`, `tests/ui/share-column.test.ts`
 - `second` — in 7 files: `tests/`
@@ -9802,17 +9901,17 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `setAttribute` — `tests/ui/view-failure.test.ts`
 - `settings` — `tests/e2e/margonem-page.ts`, `tests/repository/documents.test.ts`,
   `tests/runtime/shelf-keeper.test.ts`
-- `settled` — `tests/repository/browser-support.test.ts`, `tests/tools/fabricated-fight.test.ts`
+- `settled` — `tests/repository/browser-support.test.ts`, `tests/tools/fight-fabricate.test.ts`
 - `sevenIn` — `tests/core/carried-figure.test.ts`
 - `shape` — in 5 files: `tests/`
 - `shapeChanges` — `tests/repository/record-shapes.test.ts`
-- `shaped` — `tests/tools/protocol-key-table.test.ts`
-- `shapes` — `tests/ports/fight-capture.test.ts`, `tests/tools/protocol-key-shape.test.ts`,
+- `shaped` — `tests/tools/margonem-protocol-keys.test.ts`
+- `shapes` — `tests/ports/fight-capture.test.ts`, `tests/tools/fight-protocol-key-shapes.test.ts`,
   `tests/ui/panel-element.test.ts`
 - `share` — `tests/core/last-heal-rule.test.ts`, `tests/repository/comment-share.test.ts`,
-  `tests/tools/drill-report.test.ts`
+  `tests/tools/panel-drill-levels.test.ts`
 - `shareByCaster` — `tests/core/absorption-destruction-rule.test.ts`
-- `shared` — `tests/core/fight-decoder.test.ts`, `tests/tools/aura-lifetime.test.ts`,
+- `shared` — `tests/core/fight-decoder.test.ts`, `tests/tools/fight-status-lifetime.test.ts`,
   `tests/ui/level-drawn.test.ts`
 - `shares` — in 8 files: `tests/`
 - `sheet` — in 4 files: `tests/`
@@ -9820,35 +9919,35 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `shelf` — in 7 files: `tests/`
 - `shelfRow` — `tests/ui/panel-element.test.ts`
 - `shelved` — `tests/runtime/shelf-keeper.test.ts`, `tests/tools/capture-intake.test.ts`,
-  `tests/tools/decoding-status.test.ts`
+  `tests/tools/fight-decoding-status.test.ts`
 - `shelves` — `tests/runtime-world.ts`, `tests/runtime/shelf-keeper.test.ts`
 - `shifted` — `tests/ui/panel-element.test.ts`
 - `short` — in 7 files: `tests/`
 - `shortDrawn` — `tests/e2e/panel-helper.spec.ts`
-- `shortFight` — `tests/tools/develop-reports.test.ts`
+- `shortFight` — `tests/tools/fight-compare-with-develop.test.ts`
 - `shortWanted` — `tests/e2e/panel-helper.spec.ts`
 - `shortened` — `tests/core/figure-course.test.ts`
 - `shortest` — `tests/ports/browser-file.test.ts`
 - `shortfall` — `tests/ui/level-drawn.test.ts`
 - `shorthand` — `tests/ui/panel-look.test.ts`
-- `shot` — `tests/tools/panel-shots.test.ts`
-- `shots` — `tests/repository/readmes.test.ts`, `tests/tools/panel-shots.test.ts`
+- `shot` — `tests/tools/panel-screenshots.test.ts`
+- `shots` — `tests/repository/readmes.test.ts`, `tests/tools/panel-screenshots.test.ts`
 - `shout` — in 4 files: `tests/`
 - `shoutStated` — `tests/userscript-entry.test.ts`
 - `shouted` — in 4 files: `tests/`
-- `shouts` — `tests/tools/aura-standing.test.ts`
+- `shouts` — `tests/tools/fight-auras-standing.test.ts`
 - `shown` — in 8 files: `tests/`
 - `shownAfter` — `tests/ui/details-focus.test.ts`
 - `shownAt` — `tests/ui/panel-element.test.ts`
 - `shownBefore` — `tests/ui/details-focus.test.ts`
-- `shut` — `tests/tools/drill-report.test.ts`, `tests/ui/panel-element.test.ts`,
+- `shut` — `tests/tools/panel-drill-levels.test.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/panel-look.test.ts`
 - `side` — in 12 files: `tests/`
 - `sideHeadings` — `tests/ui/panel-details.test.ts`
 - `sideHealByEvent` — `tests/core/turn-detail.test.ts`
 - `sideIndex` — `tests/e2e/panel-strips.spec.ts`
 - `sideShapes` — `tests/ui/panel-details.test.ts`
-- `sidecar` — `tests/tools/panel-shots.test.ts`
+- `sidecar` — `tests/tools/panel-screenshots.test.ts`
 - `sided` — `tests/ui/panel-details.test.ts`
 - `sides` — in 8 files: `tests/`
 - `sidesSeen` — `tests/core/combatant-roster.test.ts`
@@ -9858,19 +9957,18 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `signals` — `tests/ui/panel-details.test.ts`, `tests/ui/panel-look.test.ts`
 - `signs` — `tests/ui/panel-details.test.ts`
 - `silent` — in 6 files: `tests/`
-- `single` — `tests/core/figure-course.test.ts`, `tests/ui/card-window.test.ts`,
-  `tests/ui/panel-element.test.ts`
+- `single` — in 4 files: `tests/`
 - `singleImported` — `tests/repository/single-importer.test.ts`
 - `singleWidth` — `tests/ui/card-window.test.ts`
 - `sinkThrows` — `tests/ports/browser-file.test.ts`
-- `sixth` — `tests/tools/help-article.test.ts`
+- `sixth` — `tests/tools/margonem-published-help.test.ts`
 - `size` — in 6 files: `tests/`
 - `sized` — in 5 files: `tests/`
 - `sizes` — `tests/e2e/panel-type.spec.ts`, `tests/runtime/margometer-runtime.test.ts`,
   `tests/userscript-entry.test.ts`
 - `skewed` — `tests/core/fight-figures.test.ts`
 - `skill` — in 9 files: `tests/`
-- `skillId` — `tests/tools/aura-standing.test.ts`
+- `skillId` — `tests/tools/fight-auras-standing.test.ts`
 - `skillIds` — `tests/core/aura-standing.test.ts`
 - `skillLevel` — `tests/ui/panel-element.test.ts`
 - `skillName` — `tests/ui/panel-details.test.ts`
@@ -9891,14 +9989,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `sorted` — `tests/repository/name-register.test.ts`, `tests/ui/panel-details.test.ts`
 - `source` — in 9 files: `tests/`
 - `sources` — in 5 files: `tests/`
-- `spaced` — `tests/libs/json-text.test.ts`, `tests/tools/protocol-key-shape.test.ts`,
+- `spaced` — `tests/libs/json-text.test.ts`, `tests/tools/fight-protocol-key-shapes.test.ts`,
   `tests/ui/panel-look.test.ts`
 - `spacedIndex` — `tests/ui/panel-details.test.ts`
-- `spans` — `tests/repository/design-tokens.test.ts`, `tests/tools/drill-report.test.ts`
+- `spans` — `tests/repository/design-tokens.test.ts`, `tests/tools/panel-drill-levels.test.ts`
 - `spare` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-look.test.ts`
 - `specifier` — `tests/repository/name-shapes.test.ts`, `tests/repository/purity.test.ts`,
   `tests/source-tree.ts`
-- `spelled` — in 6 files: `tests/`
+- `spelled` — in 7 files: `tests/`
 - `spelling` — `tests/ui/panel-look.test.ts`
 - `spending` — `tests/repository/design-tokens.test.ts`
 - `spent` — `tests/core/legendary-standing.test.ts`, `tests/core/skill-announcement-rule.test.ts`,
@@ -9935,14 +10033,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `statuses` — `tests/core/carried-status.test.ts`, `tests/ui/panel-words.test.ts`
 - `stayed` — `tests/e2e/panel-card.spec.ts`
 - `staying` — `tests/tools/build-userscript.test.ts`
-- `stem` — `tests/repository/names.test.ts`, `tests/repository/protocol-keys.test.ts`,
-  `tests/ui/panel-look.test.ts`
+- `stem` — in 4 files: `tests/`
 - `stemHeight` — `tests/ui/panel-look.test.ts`
 - `stemTop` — `tests/ui/panel-look.test.ts`
 - `stemWidth` — `tests/ui/panel-look.test.ts`
 - `step` — in 18 files: `tests/`
 - `stepConstructs` — `tests/repository/browser-support.test.ts`
-- `stepped` — `tests/core/fight-decoder.test.ts`, `tests/tools/aura-lifetime.test.ts`
+- `stepped` — `tests/core/fight-decoder.test.ts`, `tests/tools/fight-status-lifetime.test.ts`
 - `stepper` — `tests/ui/panel-details.test.ts`
 - `steps` — in 6 files: `tests/`
 - `stood` — in 5 files: `tests/`
@@ -9957,8 +10054,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `stray` — in 4 files: `tests/`
 - `strays` — `tests/e2e/panel-details.spec.ts`, `tests/ui/panel-details.test.ts`,
   `tests/ui/panel-intent.test.ts`
-- `stretch` — `tests/tools/turn-count.test.ts`
-- `stretches` — `tests/tools/turn-count.test.ts`
+- `stretch` — `tests/tools/fight-turns-taken.test.ts`
+- `stretches` — `tests/tools/fight-turns-taken.test.ts`
 - `striker` — `tests/core/fight-statistics.test.ts`, `tests/ui/panel-content.test.ts`
 - `striking` — `tests/ui/panel-card.test.ts`
 - `strings` — `tests/repository/name-register.test.ts`
@@ -9972,8 +10069,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `structurePaths` — `tests/repository/documents.test.ts`
 - `stubborn` — `tests/ports/browser-frame.test.ts`, `tests/runtime/shelf-keeper.test.ts`
 - `stuck` — `tests/ports/browser-interval.test.ts`, `tests/runtime/margonem-engine-search.test.ts`
-- `stunned` — `tests/tools/turn-count.test.ts`
-- `stuns` — `tests/tools/turn-count.test.ts`
+- `stunned` — `tests/tools/fight-turns-taken.test.ts`
+- `stuns` — `tests/tools/fight-turns-taken.test.ts`
 - `style` — in 7 files: `tests/`
 - `styles` — `tests/runtime/margometer-runtime.test.ts`
 - `subject` — `tests/runtime/fight-file.test.ts`, `tests/ui/panel-card.test.ts`
@@ -9983,7 +10080,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `suffix` — `tests/repository/names.test.ts`
 - `suite` — `tests/repository/name-register.test.ts`
 - `sum` — `tests/ui/share-bound.test.ts`, `tests/ui/share-column.test.ts`
-- `summary` — `tests/e2e/panel-size.spec.ts`
+- `summary` — `tests/e2e/panel-size.spec.ts`, `tests/repository/tool-commands.test.ts`
 - `summed` — `tests/repository/comment-share.test.ts`, `tests/runtime/fight-file.test.ts`,
   `tests/runtime/margometer-runtime.test.ts`
 - `surface` — `tests/e2e/panel-layer.spec.ts`, `tests/ui/panel-look.test.ts`
@@ -9992,20 +10089,20 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `suspicion` — `tests/ui/panel-element.test.ts`
 - `svg` — `tests/e2e/panel-type.spec.ts`
 - `swap` — `tests/ui/card-window.test.ts`
-- `switchAt` — `tests/tools/preview-site.test.ts`
+- `switchAt` — `tests/tools/preview-build-site.test.ts`
 - `swung` — `tests/ui/panel-content.test.ts`
 - `synchronous` — `tests/repository/synchronous-bundle.test.ts`
 - `tab` — in 5 files: `tests/`
-- `tabIndex` — `tests/tools/panel-shots.test.ts`
+- `tabIndex` — `tests/tools/panel-screenshots.test.ts`
 - `table` — `tests/core/granted-blow-rule.test.ts`, `tests/ui/panel-details.test.ts`,
   `tests/ui/panel-words.test.ts`
 - `tableRows` — `tests/repository/captured-fight-register.test.ts`
 - `tabled` — `tests/repository/browser-support.test.ts`, `tests/repository/name-register.test.ts`
 - `tabledStale` — `tests/repository/browser-support.test.ts`
-- `tables` — `tests/core/granted-blow-rule.test.ts`, `tests/tools/panel-shots.test.ts`,
+- `tables` — `tests/core/granted-blow-rule.test.ts`, `tests/tools/panel-screenshots.test.ts`,
   `tests/userscript-entry.test.ts`
 - `tabs` — `tests/e2e/panel-details.spec.ts`
-- `tag` — `tests/tools/preview-site.test.ts`
+- `tag` — `tests/tools/preview-build-site.test.ts`
 - `tail` — `tests/repository/protocol-keys.test.ts`
 - `taken` — in 12 files: `tests/`
 - `takenByOpponent` — `tests/core/fight-statistics.test.ts`
@@ -10017,10 +10114,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tallest` — `tests/ui/panel-drag.test.ts`
 - `tallied` — `tests/core/figure-course.test.ts`, `tests/core/turn-detail.test.ts`
 - `tally` — `tests/core/fight-decoder.test.ts`, `tests/core/legendary-standing.test.ts`,
-  `tests/tools/turn-reading.test.ts`
+  `tests/tools/fight-turn-reading.test.ts`
 - `tallyTakenByKind` — `tests/core/fight-statistics.test.ts`
-- `target` — in 12 files: `tests/`
+- `target` — in 13 files: `tests/`
 - `targets` — in 5 files: `tests/`
+- `task` — `tests/repository/tool-commands.test.ts`
+- `tasks` — `tests/repository/tool-commands.test.ts`
 - `tearing` — `tests/ports/margonem-engine-battle.test.ts`
 - `tenacity` — `tests/core/protocol-key.test.ts`
 - `terms` — `tests/ui/panel-look.test.ts`
@@ -10059,18 +10158,19 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `title` — in 4 files: `tests/`
 - `titled` — `tests/ui/panel-element.test.ts`
 - `to` — `tests/repository/called-once.test.ts`, `tests/style-sheet.ts`,
-  `tests/tools/turn-reading.test.ts`
+  `tests/tools/fight-turn-reading.test.ts`
 - `toNobody` — `tests/core/fight-statistics.test.ts`
 - `together` — `tests/ui/panel-content.test.ts`
 - `token` — `tests/repository/design-tokens.test.ts`, `tests/ui/panel-look.test.ts`
 - `tokens` — `tests/ui/panel-drag.test.ts`, `tests/ui/panel-look.test.ts`
 - `told` — in 7 files: `tests/`
-- `toldAt` — `tests/tools/preview-site.test.ts`
+- `toldAt` — `tests/tools/preview-build-site.test.ts`
 - `tolerance` — `tests/core/combatant-health.test.ts`, `tests/core/health-witness.test.ts`
 - `tone` — `tests/ui/panel-details.test.ts`
 - `tooMany` — `tests/runtime/margometer-runtime.test.ts`
 - `tooNarrow` — `tests/ui/card-window.test.ts`
 - `tool` — `tests/repository/documents.test.ts`
+- `tools` — `tests/repository/tool-commands.test.ts`
 - `top` — `tests/libs/number-range.test.ts`, `tests/repository/nesting-depth.test.ts`
 - `topItem` — `tests/repository/declaration-order.test.ts`
 - `topRow` — `tests/ui/panel-content.test.ts`, `tests/ui/panel-element.test.ts`,
@@ -10097,8 +10197,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tried` — in 6 files: `tests/`
 - `trimmed` — `tests/core/aura-standing.test.ts`, `tests/repository/comment-share.test.ts`,
   `tests/ui/panel-words.test.ts`
-- `truncated` — `tests/runtime/panel-frame.test.ts`, `tests/tools/help-article.test.ts`,
-  `tests/tools/margonem-client-source.test.ts`
+- `truncated` — `tests/runtime/panel-frame.test.ts`, `tests/tools/margonem-client-source.test.ts`,
+  `tests/tools/margonem-published-help.test.ts`
 - `turn` — in 9 files: `tests/`
 - `turnCount` — `tests/e2e/panel-details.spec.ts`, `tests/ui/panel-details.test.ts`
 - `turnIndex` — in 5 files: `tests/`
@@ -10109,7 +10209,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/runtime/panel-frame.test.ts`
 - `turnsByCombatantId` — `tests/core/carried-figure.test.ts`, `tests/core/turn-clock.test.ts`
 - `turnsDrawn` — `tests/runtime/margometer-runtime.test.ts`
-- `turnsElapsed` — `tests/tools/shout-holding.test.ts`, `tests/ui/helper-window.test.ts`
+- `turnsElapsed` — `tests/tools/fight-shout-holding.test.ts`, `tests/ui/helper-window.test.ts`
 - `turnsLeft` — `tests/ui/helper-window.test.ts`
 - `turnsOpened` — `tests/e2e/panel-details.spec.ts`, `tests/runtime/margometer-runtime.test.ts`
 - `turnsTaken` — `tests/core/fight-turns.test.ts`
@@ -10127,24 +10227,25 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `ui` — `tests/repository/reader-layer.test.ts`
 - `unasked` — `tests/tools/margonem-readings.test.ts`, `tests/ui/blow-vocabulary.test.ts`
 - `unbalanced` — `tests/core/fight-statistics.test.ts`
-- `unbounded` — `tests/tools/preview-site.test.ts`
-- `uncertain` — `tests/tools/drill-report.test.ts`
+- `unbounded` — `tests/tools/preview-build-site.test.ts`
+- `uncertain` — `tests/tools/panel-drill-levels.test.ts`
 - `unclamped` — `tests/ui/panel-words.test.ts`
-- `unclaused` — `tests/tools/aura-lifetime.test.ts`
+- `unclaused` — `tests/tools/fight-status-lifetime.test.ts`
 - `uncounted` — `tests/repository/protocol-keys.test.ts`
 - `undated` — `tests/tools/frozen-files.test.ts`
 - `under` — in 14 files: `tests/`
-- `underAnnouncement` — `tests/tools/drill-report.test.ts`
+- `underAnnouncement` — `tests/tools/panel-drill-levels.test.ts`
 - `underHand` — `tests/e2e/panel-level.spec.ts`
-- `underway` — `tests/tools/panel-shots.test.ts`, `tests/ui/helper-window.test.ts`,
+- `underway` — `tests/tools/panel-screenshots.test.ts`, `tests/ui/helper-window.test.ts`,
   `tests/ui/panel-helper.test.ts`
-- `undisputed` — `tests/tools/turn-reading.test.ts`
+- `undescribed` — `tests/repository/tool-commands.test.ts`
+- `undisputed` — `tests/tools/fight-turn-reading.test.ts`
 - `undivided` — `tests/ui/panel-element.test.ts`
 - `undrawn` — `tests/ui/view-failure.test.ts`
 - `undressed` — `tests/ui/panel-element.test.ts`
 - `unexpected` — `tests/e2e/panel-fixture.ts`
 - `unfolding` — `tests/runtime/margometer-runtime.test.ts`
-- `ungraded` — `tests/tools/turn-count.test.ts`
+- `ungraded` — `tests/tools/fight-turns-taken.test.ts`
 - `unguarded` — `tests/repository/handed-callbacks.test.ts`
 - `unheld` — `tests/core/legendary-standing.test.ts`, `tests/ports/margonem-engine-battle.test.ts`,
   `tests/repository/design-tokens.test.ts`
@@ -10153,40 +10254,41 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `unlisted` — `tests/runtime/live-fight.test.ts`
 - `unmarked` — `tests/e2e/panel-targets.spec.ts`, `tests/ports/margonem-engine-battle.test.ts`,
   `tests/ui/panel-element.test.ts`
-- `unminified` — `tests/tools/status-bit-table.test.ts`
+- `unminified` — `tests/tools/margonem-status-bits.test.ts`
 - `unmoved` — `tests/ui/panel-drag.test.ts`
 - `unnamed` — in 6 files: `tests/`
 - `unnamedCell` — `tests/ui/panel-element.test.ts`
-- `unnumbered` — `tests/ports/margonem-engine-warriors.test.ts`, `tests/tools/turn-count.test.ts`
+- `unnumbered` — `tests/ports/margonem-engine-warriors.test.ts`,
+  `tests/tools/fight-turns-taken.test.ts`
 - `unpaired` — `tests/ui/panel-palette.test.ts`
 - `unpinned` — `tests/ui/panel-details.test.ts`, `tests/ui/panel-element.test.ts`
 - `unplaced` — in 5 files: `tests/`
 - `unprinted` — `tests/ui/panel-words.test.ts`
-- `unread` — in 11 files: `tests/`
+- `unread` — in 12 files: `tests/`
 - `unreadable` — `tests/tools/capture-intake.test.ts`
-- `unrecognised` — `tests/tools/protocol-key-table.test.ts`
+- `unrecognised` — `tests/tools/margonem-protocol-keys.test.ts`
 - `unregistered` — `tests/repository/browser-support.test.ts`
 - `unsaid` — `tests/ui/panel-element.test.ts`
-- `unshouted` — `tests/tools/shout-holding.test.ts`
+- `unshouted` — `tests/tools/fight-shout-holding.test.ts`
 - `unsized` — `tests/core/fight-statistics.test.ts`
 - `unstated` — in 6 files: `tests/`
 - `unstatused` — `tests/ui/panel-details.test.ts`
 - `untabled` — `tests/repository/name-register.test.ts`
-- `untallied` — `tests/tools/turn-reading.test.ts`
+- `untallied` — `tests/tools/fight-turn-reading.test.ts`
 - `untimedRow` — `tests/ui/panel-element.test.ts`
-- `untold` — `tests/tools/turn-count.test.ts`
+- `untold` — `tests/tools/fight-turns-taken.test.ts`
 - `untouched` — `tests/ui/panel-card.test.ts`
 - `untried` — `tests/repository/protocol-keys.test.ts`
 - `untyped` — `tests/libs/unknown-value.test.ts`, `tests/repository/changelog.test.ts`
 - `unused` — `tests/runtime/failure-fate.test.ts`
 - `unworded` — `tests/ui/blow-vocabulary.test.ts`
-- `unwritten` — `tests/tools/turn-count.test.ts`, `tests/tools/turn-reading.test.ts`
+- `unwritten` — `tests/tools/fight-turn-reading.test.ts`, `tests/tools/fight-turns-taken.test.ts`
 - `update` — in 9 files: `tests/`
 - `updateData` — in 5 files: `tests/`
 - `updates` — in 4 files: `tests/`
 - `upperLeft` — `tests/ui/details-focus.test.ts`
 - `upward` — `tests/repository/layers.test.ts`, `tests/ui/panel-look.test.ts`
-- `url` — `tests/tools/help-article.test.ts`
+- `url` — `tests/tools/margonem-published-help.test.ts`
 - `used` — `tests/core/fight-decoder.test.ts`, `tests/repository/workflows.test.ts`,
   `tests/runtime/failure-fate.test.ts`
 - `usesIndex` — `tests/repository/workflows.test.ts`
@@ -10198,8 +10300,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `vanished` — `tests/repository/design-tokens.test.ts`
 - `verb` — `tests/repository/name-register.test.ts`
 - `verbs` — `tests/verb-purities.ts`
-- `verdict` — `tests/tools/drill-report.test.ts`, `tests/tools/margonem-readings.test.ts`,
-  `tests/tools/turn-count.test.ts`
+- `verdict` — `tests/tools/fight-turns-taken.test.ts`, `tests/tools/margonem-readings.test.ts`,
+  `tests/tools/panel-drill-levels.test.ts`
 - `verdicts` — `tests/core/fight-turns.test.ts`, `tests/ui/panel-details.test.ts`
 - `version` — `tests/runtime/shelf.test.ts`, `tests/tools/build-userscript.test.ts`
 - `versions` — `tests/repository/browser-support.test.ts`
@@ -10208,13 +10310,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `visited` — `tests/fake-document.ts`
 - `visitors` — `tests/source-tree.ts`
 - `vocabulary` — `tests/repository/name-register.test.ts`
-- `waited` — `tests/runtime/panel-frame.test.ts`, `tests/tools/preview-site.test.ts`
+- `waited` — `tests/runtime/panel-frame.test.ts`, `tests/tools/preview-build-site.test.ts`
 - `waiting` — in 4 files: `tests/`
 - `walk` — in 7 files: `tests/`
 - `walkIndex` — `tests/fake-document.ts`
 - `walked` — in 4 files: `tests/`
 - `walkedFile` — `tests/source-tree.ts`
-- `walks` — `tests/tools/turn-reading.test.ts`
+- `walks` — `tests/tools/fight-turn-reading.test.ts`
 - `warned` — `tests/tools/preview-page.test.ts`, `tests/tools/preview-state.test.ts`
 - `warrior` — in 5 files: `tests/`
 - `warriorEntry` — `tests/ports/warrior-entries.test.ts`
@@ -10230,7 +10332,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `watched` — `tests/runtime/shelf.test.ts`
 - `weakened` — `tests/core/injure-rule.test.ts`, `tests/core/protocol-key.test.ts`
 - `weakeningPercent` — `tests/core/injure-rule.test.ts`
-- `week` — `tests/tools/help-article.test.ts`
+- `week` — `tests/tools/margonem-published-help.test.ts`
 - `where` — in 5 files: `tests/`
 - `which` — `tests/e2e/panel-drill.spec.ts`
 - `whole` — in 28 files: `tests/`
@@ -10242,22 +10344,22 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `wide` — in 4 files: `tests/`
 - `wideEnough` — `tests/ui/card-window.test.ts`
 - `widened` — `tests/ui/panel-content.test.ts`
-- `wider` — `tests/tools/turn-count.test.ts`
+- `wider` — `tests/tools/fight-turns-taken.test.ts`
 - `width` — in 5 files: `tests/`
-- `widths` — `tests/tools/preview-site.test.ts`, `tests/ui/level-drawn.test.ts`,
+- `widths` — `tests/tools/preview-build-site.test.ts`, `tests/ui/level-drawn.test.ts`,
   `tests/ui/panel-look.test.ts`
 - `willFail` — `tests/ui/card-window.test.ts`
 - `willThrow` — `tests/ui/panel-element.test.ts`
 - `window` — in 13 files: `tests/`
-- `withCard` — `tests/tools/panel-shots.test.ts`
+- `withCard` — `tests/tools/panel-screenshots.test.ts`
 - `withOneBlock` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `withReader` — `tests/runtime/shelf.test.ts`
 - `withSelf` — `tests/ui/panel-content.test.ts`
-- `withUnread` — `tests/tools/decoding-status.test.ts`
+- `withUnread` — `tests/tools/fight-decoding-status.test.ts`
 - `within` — `tests/ui/panel-details.test.ts`, `tests/ui/panel-element.test.ts`
 - `without` — `tests/ui/helper-window.test.ts`, `tests/ui/panel-card.test.ts`
 - `withoutSnapshot` — `tests/ports/margonem-engine-warriors.test.ts`
-- `witnessed` — `tests/tools/fabricated-fight.test.ts`
+- `witnessed` — `tests/tools/fight-fabricate.test.ts`
 - `wojownik` — `tests/core/aura-standing.test.ts`
 - `won` — `tests/core/fight-decoder.test.ts`, `tests/ui/panel-element.test.ts`
 - `word` — in 10 files: `tests/`
@@ -11087,327 +11189,346 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `tools/`
 
-- `act` — `tools/fabricated-fight.ts`
-- `acting` — `tools/fabricated-fight.ts`
-- `actor` — `tools/fabricated-fight.ts`
+- `act` — `tools/fight-fabricate.ts`
+- `acting` — `tools/fight-fabricate.ts`
+- `actor` — `tools/fight-fabricate.ts`
 - `address` — `tools/margonem-client-source.ts`
 - `admitted` — `tools/capture-intake.ts`
-- `advance` — `tools/turn-count.ts`
-- `after` — `tools/turn-count.ts`
-- `amount` — `tools/fabricated-fight.ts`, `tools/fight-figures.ts`
-- `args` — in 5 files: `tools/`
-- `argument` — in 10 files: `tools/`
-- `arriving` — `tools/turn-count.ts`
-- `article` — `tools/help-article.ts`
-- `asked` — `tools/fabricated-fight.ts`, `tools/panel-shots.ts`
-- `atShouter` — `tools/shout-holding.ts`
-- `atSomebodyElse` — `tools/shout-holding.ts`
-- `aura` — `tools/skill-table.ts`
-- `auras` — `tools/skill-table.ts`
-- `base` — `tools/fabricated-fight.ts`
-- `before` — `tools/fabricated-fight.ts`, `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `bits` — `tools/status-bit-table.ts`
-- `body` — `tools/protocol-key-table.ts`
-- `boundary` — `tools/turn-count.ts`
-- `box` — `tools/panel-shots.ts`
-- `boxes` — `tools/panel-shots.ts`
-- `browser` — `tools/panel-shots.ts`
-- `build` — `tools/protocol-key-table.ts`, `tools/status-bit-table.ts`
+- `advance` — `tools/fight-turns-taken.ts`
+- `after` — `tools/fight-turns-taken.ts`
+- `amount` — `tools/fight-fabricate.ts`, `tools/fight-figures-per-combatant.ts`
+- `args` — `tools/command-line.ts`, `tools/fight-compare-with-develop.ts`,
+  `tools/panel-screenshots.ts`
+- `arriving` — `tools/fight-turns-taken.ts`
+- `article` — `tools/margonem-published-help.ts`
+- `asked` — `tools/fight-fabricate.ts`, `tools/panel-screenshots.ts`
+- `atShouter` — `tools/fight-shout-holding.ts`
+- `atSomebodyElse` — `tools/fight-shout-holding.ts`
+- `aura` — `tools/margonem-skill-table.ts`
+- `auras` — `tools/margonem-skill-table.ts`
+- `base` — `tools/fight-fabricate.ts`
+- `before` — `tools/fight-fabricate.ts`, `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`
+- `bits` — `tools/margonem-status-bits.ts`
+- `body` — `tools/margonem-protocol-keys.ts`
+- `boundary` — `tools/fight-turns-taken.ts`
+- `box` — `tools/panel-screenshots.ts`
+- `boxes` — `tools/panel-screenshots.ts`
+- `browser` — `tools/panel-screenshots.ts`
+- `build` — `tools/margonem-protocol-keys.ts`, `tools/margonem-status-bits.ts`
 - `bundle` — in 4 files: `tools/`
 - `cached` — `tools/margonem-readings.ts`
-- `call` — `tools/build-userscript.ts`, `tools/capture-intake.ts`, `tools/fabricated-fight.ts`
-- `calls` — `tools/panel-shots.ts`
-- `candidate` — `tools/capture-intake.ts`
-- `caption` — `tools/decoding-status.ts`, `tools/develop-reports.ts`, `tools/fight-figures.ts`
-- `cardCount` — `tools/card-height.ts`
-- `carried` — `tools/protocol-key-shape.ts`
-- `cases` — `tools/drill-report.ts`
-- `cause` — `tools/panel-shots.ts`
-- `cell` — `tools/aura-standing.ts`, `tools/skill-table.ts`, `tools/turn-count.ts`
-- `cells` — `tools/aura-standing.ts`
-- `change` — `tools/develop-reports.ts`
-- `changelog` — `tools/changelog.ts`
+- `call` — `tools/build-userscript.ts`, `tools/capture-intake.ts`, `tools/fight-fabricate.ts`
+- `calls` — `tools/panel-screenshots.ts`
+- `candidate` — `tools/capture-intake.ts`, `tools/command-line.ts`
+- `caption` — `tools/fight-compare-with-develop.ts`, `tools/fight-decoding-status.ts`,
+  `tools/fight-figures-per-combatant.ts`
+- `cardCount` — `tools/panel-card-height.ts`
+- `carried` — `tools/fight-protocol-key-shapes.ts`
+- `cases` — `tools/panel-drill-levels.ts`
+- `cause` — `tools/panel-screenshots.ts`
+- `cell` — `tools/fight-auras-standing.ts`, `tools/fight-turns-taken.ts`,
+  `tools/margonem-skill-table.ts`
+- `cells` — `tools/fight-auras-standing.ts`
+- `change` — `tools/fight-compare-with-develop.ts`
+- `changelog` — `tools/release-notes.ts`
 - `channel` — `tools/margonem-client-source.ts`
-- `character` — `tools/build-userscript.ts`, `tools/protocol-key-table.ts`
-- `claim` — `tools/help-claim-register.ts`, `tools/protocol-key-shape.ts`
-- `claims` — `tools/protocol-key-shape.ts`
-- `clock` — `tools/shout-holding.ts`
-- `clocks` — `tools/shout-holding.ts`
+- `character` — `tools/build-userscript.ts`, `tools/margonem-protocol-keys.ts`
+- `claim` — `tools/fight-protocol-key-shapes.ts`, `tools/help-claim-register.ts`
+- `claims` — `tools/fight-protocol-key-shapes.ts`
+- `clock` — `tools/fight-shout-holding.ts`
+- `clocks` — `tools/fight-shout-holding.ts`
 - `closesAt` — `tools/build-userscript.ts`
 - `code` — `tools/build-userscript.ts`, `tools/margometer-tool-error.ts`
-- `column` — `tools/aura-standing.ts`
-- `combatant` — `tools/fabricated-fight.ts`
-- `combatantId` — `tools/drill-report.ts`
-- `combatants` — `tools/fabricated-fight.ts`
-- `command` — `tools/develop-reports.ts`
-- `committed` — `tools/panel-shots.ts`
-- `comparison` — `tools/develop-reports.ts`
+- `column` — `tools/fight-auras-standing.ts`
+- `combatant` — `tools/fight-fabricate.ts`
+- `combatantId` — `tools/panel-drill-levels.ts`
+- `combatants` — `tools/fight-fabricate.ts`
+- `command` — `tools/command-line.ts`, `tools/fight-compare-with-develop.ts`
+- `committed` — `tools/panel-screenshots.ts`
+- `comparison` — `tools/fight-compare-with-develop.ts`
 - `configuration` — `tools/build-userscript.ts`
-- `context` — `tools/help-article.ts`, `tools/turn-reading.ts`
-- `controller` — `tools/preview-server.ts`
-- `cooling` — `tools/skill-table.ts`
-- `cost` — `tools/payload-cost.ts`
-- `costs` — `tools/payload-cost.ts`
+- `context` — `tools/fight-turn-reading.ts`, `tools/margonem-published-help.ts`
+- `controller` — `tools/preview-serve.ts`
+- `cooling` — `tools/margonem-skill-table.ts`
+- `cost` — `tools/fight-payload-cost.ts`
+- `costs` — `tools/fight-payload-cost.ts`
 - `count` — in 8 files: `tools/`
-- `counted` — `tools/drill-report.ts`, `tools/turn-count.ts`
-- `counts` — `tools/help-article.ts`
-- `cut` — `tools/fight-figures.ts`
-- `cutPart` — `tools/fight-figures.ts`
+- `counted` — `tools/fight-turns-taken.ts`, `tools/panel-drill-levels.ts`
+- `counts` — `tools/margonem-published-help.ts`
+- `cut` — `tools/fight-figures-per-combatant.ts`
+- `cutPart` — `tools/fight-figures-per-combatant.ts`
 - `date` — in 5 files: `tools/`
 - `dateField` — `tools/frozen-files.ts`
-- `declared` — `tools/aura-standing.ts`, `tools/shout-holding.ts`
-- `delta` — `tools/turn-count.ts`
+- `declaration` — `tools/command-line.ts`
+- `declared` — `tools/command-line.ts`, `tools/fight-auras-standing.ts`,
+  `tools/fight-shout-holding.ts`
+- `delta` — `tools/fight-turns-taken.ts`
 - `details` — `tools/preview-page.ts`
-- `develop` — `tools/develop-reports.ts`
-- `developLines` — `tools/develop-reports.ts`
-- `developNames` — `tools/develop-reports.ts`
-- `developText` — `tools/develop-reports.ts`
+- `develop` — `tools/fight-compare-with-develop.ts`
+- `developLines` — `tools/fight-compare-with-develop.ts`
+- `developNames` — `tools/fight-compare-with-develop.ts`
+- `developText` — `tools/fight-compare-with-develop.ts`
 - `developmentInstall` — `tools/preview-page.ts`
 - `developmentVersion` — `tools/build-userscript.ts`
 - `dictionary` — `tools/preview-page.ts`
-- `difference` — `tools/develop-reports.ts`
-- `directory` — `tools/develop-reports.ts`, `tools/preview-server.ts`
-- `directoryEntry` — `tools/preview-server.ts`
-- `disputed` — `tools/turn-reading.ts`
-- `document` — `tools/fabricated-fight.ts`
-- `doesCloseOnShouts` — `tools/fabricated-fight.ts`
+- `difference` — `tools/fight-compare-with-develop.ts`
+- `directory` — `tools/fight-compare-with-develop.ts`, `tools/preview-serve.ts`
+- `directoryEntry` — `tools/preview-serve.ts`
+- `disputed` — `tools/fight-turn-reading.ts`
+- `document` — `tools/fight-fabricate.ts`
+- `doesCloseOnShouts` — `tools/fight-fabricate.ts`
 - `doesOfferFights` — `tools/preview-page.ts`
-- `doesOpen` — `tools/drill-report.ts`
+- `doesOpen` — `tools/panel-drill-levels.ts`
 - `doesStartFromEmpty` — `tools/preview-page.ts`
 - `done` — `tools/capture-intake.ts`
 - `dotAt` — `tools/build-userscript.ts`
-- `drill` — `tools/drill-report.ts`
-- `drillCase` — `tools/drill-report.ts`
-- `edition` — `tools/build-userscript.ts`, `tools/preview-server.ts`
-- `effect` — `tools/skill-table.ts`
-- `encodable` — `tools/capture-intake.ts`, `tools/protocol-key-table.ts`
-- `encode` — `tools/fabricated-fight.ts`, `tools/frozen-files.ts`
-- `ending` — `tools/fabricated-fight.ts`
+- `drill` — `tools/panel-drill-levels.ts`
+- `drillCase` — `tools/panel-drill-levels.ts`
+- `edition` — `tools/build-userscript.ts`, `tools/preview-serve.ts`
+- `effect` — `tools/margonem-skill-table.ts`
+- `encodable` — `tools/capture-intake.ts`, `tools/margonem-protocol-keys.ts`
+- `encode` — `tools/fight-fabricate.ts`, `tools/frozen-files.ts`
+- `ending` — `tools/fight-fabricate.ts`
 - `entryPath` — `tools/build-userscript.ts`
 - `envelope` — `tools/capture-intake.ts`
-- `episodesMaximum` — `tools/shout-holding.ts`
-- `event` — `tools/preview-server.ts`, `tools/shout-holding.ts`, `tools/turn-reading.ts`
-- `events` — `tools/aura-standing.ts`, `tools/shout-holding.ts`, `tools/turn-reading.ts`
-- `expected` — `tools/turn-count.ts`
-- `extra` — `tools/fabricated-fight.ts`
-- `fabricatedPaths` — `tools/preview-server.ts`
-- `failure` — in 4 files: `tools/`
-- `fallback` — `tools/fabricated-fight.ts`
-- `family` — `tools/protocol-key-shape.ts`, `tools/protocol-key-table.ts`
-- `fedThrough` — `tools/panel-shots.ts`
-- `fetchedAt` — `tools/help-article.ts`, `tools/margonem-readings.ts`
-- `fetchedMilliseconds` — `tools/help-article.ts`
+- `episodesMaximum` — `tools/fight-shout-holding.ts`
+- `event` — `tools/fight-shout-holding.ts`, `tools/fight-turn-reading.ts`, `tools/preview-serve.ts`
+- `events` — `tools/fight-auras-standing.ts`, `tools/fight-shout-holding.ts`,
+  `tools/fight-turn-reading.ts`
+- `example` — `tools/command-line.ts`
+- `expected` — `tools/fight-turns-taken.ts`
+- `extra` — `tools/fight-fabricate.ts`
+- `fabricatedPaths` — `tools/preview-serve.ts`
+- `failure` — in 5 files: `tools/`
+- `fallback` — `tools/fight-fabricate.ts`
+- `family` — `tools/fight-protocol-key-shapes.ts`, `tools/margonem-protocol-keys.ts`
+- `fedThrough` — `tools/panel-screenshots.ts`
+- `fetchedAt` — `tools/margonem-published-help.ts`, `tools/margonem-readings.ts`
+- `fetchedMilliseconds` — `tools/margonem-published-help.ts`
 - `field` — `tools/capture-intake.ts`
-- `fields` — `tools/protocol-key-table.ts`
+- `fields` — `tools/margonem-protocol-keys.ts`
 - `fight` — in 10 files: `tools/`
-- `fights` — `tools/preview-server.ts`, `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `figure` — `tools/fabricated-fight.ts`
-- `figures` — `tools/fight-figures.ts`, `tools/turn-count.ts`
-- `file` — `tools/preview-site.ts`
-- `files` — `tools/preview-server.ts`
-- `flag` — in 7 files: `tools/`
+- `fights` — `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`, `tools/preview-serve.ts`
+- `figure` — `tools/fight-fabricate.ts`
+- `figures` — `tools/fight-figures-per-combatant.ts`, `tools/fight-turns-taken.ts`
+- `file` — `tools/preview-build-site.ts`
+- `files` — `tools/preview-serve.ts`
+- `flag` — `tools/command-line.ts`, `tools/fight-fabricate.ts`
 - `flags` — `tools/panel-giving-way.ts`
-- `fled` — `tools/fabricated-fight.ts`
+- `fled` — `tools/fight-fabricate.ts`
 - `follower` — `tools/build-userscript.ts`
-- `from` — `tools/protocol-key-table.ts`, `tools/status-bit-table.ts`
-- `fromPaths` — `tools/preview-server.ts`
+- `from` — `tools/margonem-protocol-keys.ts`, `tools/margonem-status-bits.ts`
+- `fromPaths` — `tools/preview-serve.ts`
 - `frozen` — `tools/frozen-files.ts`, `tools/margonem-readings.ts`
-- `gathered` — `tools/aura-lifetime.ts`
-- `getTurns` — `tools/turn-count.ts`
-- `grade` — `tools/turn-count.ts`
-- `grades` — `tools/turn-count.ts`
-- `grant` — `tools/skill-table.ts`
-- `granted` — `tools/skill-table.ts`
-- `group` — `tools/card-height.ts`
+- `gathered` — `tools/fight-status-lifetime.ts`
+- `getTurns` — `tools/fight-turns-taken.ts`
+- `grade` — `tools/fight-turns-taken.ts`
+- `grades` — `tools/fight-turns-taken.ts`
+- `grant` — `tools/margonem-skill-table.ts`
+- `granted` — `tools/margonem-skill-table.ts`
+- `group` — `tools/panel-card-height.ts`
 - `guide` — `tools/preview-page.ts`
-- `heading` — `tools/fight-figures.ts`, `tools/turn-count.ts`
-- `height` — `tools/card-height.ts`
-- `heights` — `tools/card-height.ts`
+- `heading` — `tools/fight-figures-per-combatant.ts`, `tools/fight-turns-taken.ts`
+- `height` — `tools/panel-card-height.ts`
+- `heights` — `tools/panel-card-height.ts`
 - `heldDate` — `tools/frozen-files.ts`
 - `helds` — `tools/frozen-files.ts`
-- `highest` — `tools/protocol-key-table.ts`
+- `highest` — `tools/margonem-protocol-keys.ts`
 - `host` — `tools/build-userscript.ts`, `tools/margonem-client-source.ts`
-- `html` — `tools/margonem-client-source.ts`, `tools/panel-shots.ts`, `tools/skill-table.ts`
-- `id` — `tools/capture-intake.ts`, `tools/fight-figures.ts`
+- `html` — `tools/margonem-client-source.ts`, `tools/margonem-skill-table.ts`,
+  `tools/panel-screenshots.ts`
+- `id` — `tools/capture-intake.ts`, `tools/fight-figures-per-combatant.ts`
+- `indent` — `tools/command-line.ts`
 - `index` — in 4 files: `tools/`
 - `install` — `tools/preview-page.ts`
 - `into` — `tools/panel-giving-way.ts`
 - `introduction` — `tools/preview-page.ts`
-- `isAtShouter` — `tools/shout-holding.ts`
-- `isMember` — `tools/protocol-key-table.ts`
+- `isAtShouter` — `tools/fight-shout-holding.ts`
+- `isMember` — `tools/margonem-protocol-keys.ts`
+- `isRelease` — `tools/preview-build-site.ts`
 - `key` — in 8 files: `tools/`
-- `keyCount` — `tools/decoding-status.ts`
-- `keys` — `tools/margonem-readings.ts`, `tools/protocol-key-table.ts`
-- `keysMaximum` — `tools/aura-standing.ts`, `tools/protocol-key-shape.ts`, `tools/turn-reading.ts`
-- `kind` — `tools/decoding-status.ts`
+- `keyCount` — `tools/fight-decoding-status.ts`
+- `keys` — `tools/margonem-protocol-keys.ts`, `tools/margonem-readings.ts`
+- `keysMaximum` — `tools/fight-auras-standing.ts`, `tools/fight-protocol-key-shapes.ts`,
+  `tools/fight-turn-reading.ts`
+- `kind` — `tools/fight-decoding-status.ts`
 - `knownMarker` — `tools/help-claim-register.ts`
-- `label` — `tools/capture-intake.ts`, `tools/fight-figures.ts`
-- `labelId` — `tools/payload-cost.ts`
-- `largestSoFar` — `tools/payload-cost.ts`
-- `left` — `tools/aura-standing.ts`
-- `level` — `tools/fabricated-fight.ts`
-- `levelTurns` — `tools/skill-table.ts`
+- `label` — `tools/capture-intake.ts`, `tools/fight-figures-per-combatant.ts`
+- `labelId` — `tools/fight-payload-cost.ts`
+- `largestSoFar` — `tools/fight-payload-cost.ts`
+- `left` — `tools/command-line.ts`, `tools/fight-auras-standing.ts`
+- `level` — `tools/fight-fabricate.ts`
+- `levelTurns` — `tools/margonem-skill-table.ts`
 - `lifted` — `tools/margonem-readings.ts`
-- `lightings` — `tools/aura-lifetime.ts`
-- `line` — in 7 files: `tools/`
-- `lineCount` — `tools/card-height.ts`
-- `lineNumber` — `tools/help-claim-register.ts`, `tools/protocol-key-shape.ts`
-- `lines` — `tools/develop-reports.ts`
-- `listeners` — `tools/preview-server.ts`
-- `lowest` — `tools/protocol-key-table.ts`
-- `manifest` — `tools/help-article.ts`, `tools/margonem-client-source.ts`, `tools/skill-table.ts`
+- `lightings` — `tools/fight-status-lifetime.ts`
+- `line` — in 8 files: `tools/`
+- `lineCount` — `tools/panel-card-height.ts`
+- `lineNumber` — `tools/fight-protocol-key-shapes.ts`, `tools/help-claim-register.ts`
+- `lines` — `tools/fight-compare-with-develop.ts`
+- `listeners` — `tools/preview-serve.ts`
+- `lowest` — `tools/margonem-protocol-keys.ts`
+- `manifest` — `tools/margonem-client-source.ts`, `tools/margonem-published-help.ts`,
+  `tools/margonem-skill-table.ts`
 - `mapText` — `tools/capture-intake.ts`
 - `mapped` — `tools/capture-intake.ts`
 - `material` — in 8 files: `tools/`
-- `maximum` — `tools/fabricated-fight.ts`, `tools/help-article.ts`
-- `message` — `tools/turn-reading.ts`
-- `messages` — `tools/fabricated-fight.ts`
-- `messagesLost` — `tools/fight-figures.ts`
-- `microseconds` — `tools/payload-cost.ts`
-- `mine` — `tools/turn-count.ts`
-- `minimum` — `tools/fabricated-fight.ts`
-- `moment` — `tools/build-userscript.ts`, `tools/panel-shots.ts`
-- `moved` — `tools/fabricated-fight.ts`
-- `name` — in 9 files: `tools/`
-- `named` — `tools/help-article.ts`, `tools/recorded-material.ts`
-- `namedIds` — `tools/fabricated-fight.ts`
+- `maximum` — `tools/fight-fabricate.ts`, `tools/margonem-published-help.ts`
+- `message` — `tools/fight-turn-reading.ts`
+- `messages` — `tools/fight-fabricate.ts`
+- `messagesLost` — `tools/fight-figures-per-combatant.ts`
+- `microseconds` — `tools/fight-payload-cost.ts`
+- `mine` — `tools/fight-turns-taken.ts`
+- `minimum` — `tools/fight-fabricate.ts`
+- `moment` — `tools/build-userscript.ts`, `tools/panel-screenshots.ts`
+- `moved` — `tools/fight-fabricate.ts`
+- `name` — in 11 files: `tools/`
+- `named` — `tools/margonem-published-help.ts`
+- `namedIds` — `tools/fight-fabricate.ts`
 - `names` — `tools/capture-intake.ts`
 - `need` — `tools/preview-page.ts`
-- `nothingAt` — `tools/status-bit-table.ts`
-- `now` — `tools/help-article.ts`, `tools/margonem-readings.ts`
-- `open` — `tools/protocol-key-table.ts`, `tools/status-bit-table.ts`
-- `opened` — `tools/drill-report.ts`
-- `openedPart` — `tools/drill-report.ts`
-- `opener` — `tools/turn-reading.ts`
-- `openerId` — `tools/turn-reading.ts`
+- `nothingAt` — `tools/margonem-status-bits.ts`
+- `now` — `tools/margonem-published-help.ts`, `tools/margonem-readings.ts`
+- `open` — `tools/margonem-protocol-keys.ts`, `tools/margonem-status-bits.ts`
+- `opened` — `tools/panel-drill-levels.ts`
+- `openedPart` — `tools/panel-drill-levels.ts`
+- `opener` — `tools/fight-turn-reading.ts`
+- `openerId` — `tools/fight-turn-reading.ts`
 - `opensAt` — `tools/build-userscript.ts`
-- `options` — `tools/margometer-tool-error.ts`, `tools/preview-page.ts`, `tools/preview-server.ts`
-- `ordered` — `tools/card-height.ts`
-- `ordinal` — `tools/fabricated-fight.ts`
-- `otherCount` — `tools/card-height.ts`
-- `otherCutPart` — `tools/fight-figures.ts`
-- `otherDrillCase` — `tools/drill-report.ts`
-- `otherHeight` — `tools/card-height.ts`
-- `otherId` — `tools/capture-intake.ts`, `tools/fight-figures.ts`
-- `otherKeyCount` — `tools/decoding-status.ts`
-- `otherMicroseconds` — `tools/payload-cost.ts`
+- `operand` — `tools/command-line.ts`
+- `options` — in 23 files: `tools/`
+- `ordered` — `tools/panel-card-height.ts`
+- `ordinal` — `tools/fight-fabricate.ts`
+- `otherCount` — `tools/panel-card-height.ts`
+- `otherCutPart` — `tools/fight-figures-per-combatant.ts`
+- `otherDrillCase` — `tools/panel-drill-levels.ts`
+- `otherHeight` — `tools/panel-card-height.ts`
+- `otherId` — `tools/capture-intake.ts`, `tools/fight-figures-per-combatant.ts`
+- `otherKeyCount` — `tools/fight-decoding-status.ts`
+- `otherMicroseconds` — `tools/fight-payload-cost.ts`
 - `otherPair` — `tools/capture-intake.ts`
-- `otherRow` — `tools/aura-lifetime.ts`
-- `otherSideGroup` — `tools/fight-figures.ts`
-- `otherSkill` — `tools/fight-figures.ts`
-- `otherTally` — `tools/aura-lifetime.ts`, `tools/card-height.ts`, `tools/turn-reading.ts`
-- `otherTurns` — `tools/aura-lifetime.ts`, `tools/shout-holding.ts`
-- `outcomes` — `tools/turn-count.ts`
-- `ownTurns` — `tools/aura-lifetime.ts`
-- `page` — `tools/help-article.ts`
+- `otherRow` — `tools/fight-status-lifetime.ts`
+- `otherSideGroup` — `tools/fight-figures-per-combatant.ts`
+- `otherSkill` — `tools/fight-figures-per-combatant.ts`
+- `otherTally` — `tools/fight-status-lifetime.ts`, `tools/fight-turn-reading.ts`,
+  `tools/panel-card-height.ts`
+- `otherTurns` — `tools/fight-shout-holding.ts`, `tools/fight-status-lifetime.ts`
+- `outcomes` — `tools/fight-turns-taken.ts`
+- `ownTurns` — `tools/fight-status-lifetime.ts`
+- `page` — `tools/margonem-published-help.ts`
 - `pair` — `tools/capture-intake.ts`
 - `pairs` — `tools/capture-intake.ts`
-- `paragraph` — `tools/protocol-key-shape.ts`
-- `parameter` — `tools/fabricated-fight.ts`, `tools/protocol-key-shape.ts`, `tools/turn-reading.ts`
-- `parameters` — `tools/fabricated-fight.ts`
+- `paragraph` — `tools/fight-protocol-key-shapes.ts`
+- `parameter` — `tools/fight-fabricate.ts`, `tools/fight-protocol-key-shapes.ts`,
+  `tools/fight-turn-reading.ts`
+- `parameters` — `tools/fight-fabricate.ts`
 - `path` — in 6 files: `tools/`
 - `paths` — `tools/frozen-files.ts`, `tools/recorded-material.ts`
-- `payload` — `tools/fabricated-fight.ts`, `tools/payload-cost.ts`, `tools/turn-reading.ts`
-- `payloadIndex` — `tools/payload-cost.ts`
-- `perSide` — `tools/fabricated-fight.ts`
-- `phrase` — `tools/help-article.ts`, `tools/help-claim-register.ts`
-- `phrases` — `tools/help-article.ts`
-- `pinnedCase` — `tools/drill-report.ts`
-- `place` — `tools/drill-report.ts`, `tools/fabricated-fight.ts`
-- `placement` — `tools/protocol-key-shape.ts`
-- `placements` — `tools/protocol-key-shape.ts`
-- `port` — `tools/preview-server.ts`
-- `position` — `tools/status-bit-table.ts`
+- `payload` — `tools/fight-fabricate.ts`, `tools/fight-payload-cost.ts`,
+  `tools/fight-turn-reading.ts`
+- `payloadIndex` — `tools/fight-payload-cost.ts`
+- `perSide` — `tools/fight-fabricate.ts`
+- `phrase` — `tools/help-claim-register.ts`, `tools/margonem-published-help.ts`
+- `phrases` — `tools/margonem-published-help.ts`
+- `pinnedCase` — `tools/panel-drill-levels.ts`
+- `place` — `tools/fight-fabricate.ts`, `tools/panel-drill-levels.ts`
+- `placement` — `tools/fight-protocol-key-shapes.ts`
+- `placements` — `tools/fight-protocol-key-shapes.ts`
+- `port` — `tools/preview-serve.ts`
+- `position` — `tools/margonem-status-bits.ts`
 - `readDate` — `tools/frozen-files.ts`
-- `reading` — `tools/shout-holding.ts`, `tools/turn-reading.ts`
-- `reason` — `tools/margometer-tool-error.ts`
+- `reading` — in 5 files: `tools/`
+- `reason` — in 22 files: `tools/`
 - `record` — `tools/capture-intake.ts`
 - `recording` — `tools/capture-intake.ts`
 - `region` — `tools/panel-giving-way.ts`
 - `regions` — `tools/panel-giving-way.ts`
-- `register` — `tools/protocol-key-shape.ts`
-- `registered` — `tools/protocol-key-shape.ts`
-- `registeredKey` — `tools/protocol-key-shape.ts`
+- `register` — `tools/fight-protocol-key-shapes.ts`
+- `registered` — `tools/fight-protocol-key-shapes.ts`
+- `registeredKey` — `tools/fight-protocol-key-shapes.ts`
 - `replayed` — in 6 files: `tools/`
-- `request` — `tools/preview-server.ts`
-- `revision` — `tools/develop-reports.ts`
-- `rewrite` — `tools/develop-reports.ts`
-- `rewriteLines` — `tools/develop-reports.ts`
-- `rewriteText` — `tools/develop-reports.ts`
-- `right` — `tools/aura-standing.ts`
+- `request` — `tools/preview-serve.ts`
+- `revision` — `tools/fight-compare-with-develop.ts`
+- `rewrite` — `tools/fight-compare-with-develop.ts`
+- `rewriteLines` — `tools/fight-compare-with-develop.ts`
+- `rewriteText` — `tools/fight-compare-with-develop.ts`
+- `right` — `tools/command-line.ts`, `tools/fight-auras-standing.ts`
 - `roll` — `tools/capture-intake.ts`
 - `root` — `tools/build-userscript.ts`, `tools/capture-intake.ts`
-- `roster` — `tools/fight-figures.ts`
-- `round` — `tools/fabricated-fight.ts`
-- `rounds` — `tools/fabricated-fight.ts`
+- `roster` — `tools/fight-figures-per-combatant.ts`
+- `round` — `tools/fight-fabricate.ts`
+- `rounds` — `tools/fight-fabricate.ts`
 - `row` — in 5 files: `tools/`
-- `rows` — `tools/aura-lifetime.ts`, `tools/aura-standing.ts`
-- `run` — `tools/aura-lifetime.ts`
-- `runs` — `tools/aura-lifetime.ts`, `tools/payload-cost.ts`
-- `runsMaximum` — `tools/aura-lifetime.ts`
+- `rows` — `tools/fight-auras-standing.ts`, `tools/fight-status-lifetime.ts`
+- `run` — `tools/fight-status-lifetime.ts`
+- `runs` — `tools/fight-payload-cost.ts`, `tools/fight-status-lifetime.ts`
+- `runsMaximum` — `tools/fight-status-lifetime.ts`
 - `said` — `tools/margonem-readings.ts`
-- `screen` — `tools/card-height.ts`, `tools/drill-report.ts`
-- `screens` — `tools/drill-report.ts`
+- `screen` — `tools/panel-card-height.ts`, `tools/panel-drill-levels.ts`
+- `screens` — `tools/panel-drill-levels.ts`
 - `script` — `tools/preview-page.ts`
-- `sentence` — `tools/protocol-key-shape.ts`
+- `sentence` — `tools/fight-protocol-key-shapes.ts`
 - `served` — `tools/margonem-readings.ts`
 - `setting` — `tools/build-userscript.ts`
-- `settled` — `tools/aura-standing.ts`
-- `shape` — `tools/fabricated-fight.ts`, `tools/protocol-key-shape.ts`
-- `shapes` — `tools/protocol-key-shape.ts`
-- `share` — `tools/shout-holding.ts`
+- `settled` — `tools/fight-auras-standing.ts`
+- `shape` — `tools/fight-fabricate.ts`, `tools/fight-protocol-key-shapes.ts`
+- `shapes` — `tools/fight-protocol-key-shapes.ts`
+- `share` — `tools/fight-shout-holding.ts`
 - `shift` — `tools/margonem-readings.ts`
-- `shot` — `tools/panel-shots.ts`
-- `shout` — `tools/skill-table.ts`
-- `shouts` — `tools/skill-table.ts`
-- `side` — `tools/fabricated-fight.ts`
-- `sideGroup` — `tools/fight-figures.ts`
-- `skill` — `tools/fabricated-fight.ts`, `tools/fight-figures.ts`, `tools/skill-table.ts`
-- `skillId` — `tools/aura-standing.ts`
-- `skillName` — `tools/aura-standing.ts`
-- `skills` — `tools/fight-figures.ts`, `tools/skill-table.ts`
-- `skillsMaximum` — `tools/aura-standing.ts`
-- `slowestSoFar` — `tools/payload-cost.ts`
+- `shot` — `tools/panel-screenshots.ts`
+- `shout` — `tools/margonem-skill-table.ts`
+- `shouts` — `tools/margonem-skill-table.ts`
+- `side` — `tools/fight-fabricate.ts`
+- `sideGroup` — `tools/fight-figures-per-combatant.ts`
+- `skill` — `tools/fight-fabricate.ts`, `tools/fight-figures-per-combatant.ts`,
+  `tools/margonem-skill-table.ts`
+- `skillId` — `tools/fight-auras-standing.ts`
+- `skillName` — `tools/fight-auras-standing.ts`
+- `skills` — `tools/fight-figures-per-combatant.ts`, `tools/margonem-skill-table.ts`
+- `skillsMaximum` — `tools/fight-auras-standing.ts`
+- `slowestSoFar` — `tools/fight-payload-cost.ts`
 - `slug` — `tools/capture-intake.ts`
-- `source` — `tools/capture-intake.ts`, `tools/panel-giving-way.ts`, `tools/protocol-key-table.ts`
-- `standing` — `tools/turn-reading.ts`
-- `start` — `tools/protocol-key-table.ts`
-- `state` — `tools/fabricated-fight.ts`, `tools/margonem-readings.ts`, `tools/preview-server.ts`
-- `stated` — in 7 files: `tools/`
-- `statistics` — `tools/fight-figures.ts`, `tools/turn-count.ts`
-- `status` — `tools/fabricated-fight.ts`
-- `step` — `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `stepped` — `tools/aura-lifetime.ts`, `tools/aura-standing.ts`
-- `steps` — `tools/aura-lifetime.ts`, `tools/protocol-key-table.ts`, `tools/turn-count.ts`
+- `source` — `tools/capture-intake.ts`, `tools/margonem-protocol-keys.ts`,
+  `tools/panel-giving-way.ts`
+- `standing` — `tools/fight-turn-reading.ts`
+- `start` — `tools/margonem-protocol-keys.ts`
+- `state` — `tools/fight-fabricate.ts`, `tools/margonem-readings.ts`, `tools/preview-serve.ts`
+- `stated` — in 5 files: `tools/`
+- `statistics` — `tools/fight-figures-per-combatant.ts`, `tools/fight-turns-taken.ts`
+- `status` — `tools/fight-fabricate.ts`
+- `step` — `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`
+- `stepped` — `tools/fight-auras-standing.ts`, `tools/fight-status-lifetime.ts`
+- `steps` — `tools/fight-status-lifetime.ts`, `tools/fight-turns-taken.ts`,
+  `tools/margonem-protocol-keys.ts`
 - `subject` — `tools/margonem-readings.ts`
 - `substitutions` — `tools/capture-intake.ts`
-- `sum` — `tools/fabricated-fight.ts`, `tools/payload-cost.ts`
-- `tab` — `tools/panel-shots.ts`, `tools/preview-page.ts`, `tools/preview-site.ts`
-- `tabIndex` — `tools/panel-shots.ts`
+- `sum` — `tools/fight-fabricate.ts`, `tools/fight-payload-cost.ts`
+- `tab` — `tools/panel-screenshots.ts`, `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `tabIndex` — `tools/panel-screenshots.ts`
 - `tag` — `tools/build-userscript.ts`
-- `tallies` — `tools/turn-reading.ts`
+- `tallies` — `tools/fight-turn-reading.ts`
 - `tally` — in 6 files: `tools/`
-- `tallyMaximum` — `tools/decoding-status.ts`
-- `target` — `tools/fabricated-fight.ts`
-- `task` — `tools/develop-reports.ts`
+- `tallyMaximum` — `tools/fight-decoding-status.ts`
+- `target` — `tools/fight-fabricate.ts`
+- `task` — `tools/fight-compare-with-develop.ts`
 - `text` — in 12 files: `tools/`
-- `turn` — `tools/fabricated-fight.ts`, `tools/shout-holding.ts`
-- `turns` — `tools/aura-lifetime.ts`, `tools/shout-holding.ts`
-- `turnsElapsed` — `tools/shout-holding.ts`
+- `turn` — `tools/fight-fabricate.ts`, `tools/fight-shout-holding.ts`
+- `turns` — `tools/fight-shout-holding.ts`, `tools/fight-status-lifetime.ts`
+- `turnsElapsed` — `tools/fight-shout-holding.ts`
 - `unit` — `tools/margonem-readings.ts`
-- `update` — `tools/turn-count.ts`
-- `url` — `tools/help-article.ts`, `tools/preview-server.ts`
-- `values` — `tools/protocol-key-shape.ts`
+- `update` — `tools/fight-turns-taken.ts`
+- `url` — `tools/margonem-published-help.ts`, `tools/preview-serve.ts`
+- `valueKind` — `tools/command-line.ts`
+- `values` — `tools/fight-protocol-key-shapes.ts`
 - `version` — in 5 files: `tools/`
-- `view` — `tools/shout-holding.ts`
-- `viewportWidth` — `tools/panel-shots.ts`
-- `walk` — `tools/turn-reading.ts`
-- `walks` — `tools/turn-reading.ts`
-- `watcher` — `tools/preview-server.ts`
-- `widths` — `tools/aura-standing.ts`
-- `word` — `tools/protocol-key-shape.ts`
-- `words` — `tools/preview-page.ts`
-- `worked` — `tools/panel-shots.ts`
+- `view` — `tools/fight-shout-holding.ts`
+- `viewportWidth` — `tools/panel-screenshots.ts`
+- `walk` — `tools/fight-turn-reading.ts`
+- `walks` — `tools/fight-turn-reading.ts`
+- `watcher` — `tools/preview-serve.ts`
+- `widths` — `tools/fight-auras-standing.ts`
+- `word` — `tools/command-line.ts`, `tools/fight-protocol-key-shapes.ts`
+- `words` — `tools/command-line.ts`, `tools/preview-page.ts`
+- `worked` — `tools/panel-screenshots.ts`
 
 ### `tests/`
 
@@ -11422,6 +11543,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `actorIds` — `tests/core/injure-rule.test.ts`
 - `addName` — `tests/repository/name-register.test.ts`
 - `after` — `tests/runtime/live-fight.test.ts`, `tests/ui/panel-details.test.ts`
+- `aliases` — `tests/repository/tool-commands.test.ts`
 - `all` — `tests/e2e/panel-details.spec.ts`, `tests/e2e/panel-options.spec.ts`,
   `tests/ui/panel-content.test.ts`
 - `alpha` — `tests/ui/panel-look.test.ts`
@@ -11431,7 +11553,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `answer` — in 12 files: `tests/`
 - `answerElement` — `tests/e2e/panel-options.spec.ts`
 - `appended` — `tests/fake-window.ts`
-- `args` — in 4 files: `tests/`
+- `args` — in 7 files: `tests/`
 - `around` — `tests/runtime/fight-file.test.ts`
 - `asked` — `tests/e2e/panel-targets.spec.ts`
 - `assertion` — `tests/repository/non-null-assertions.test.ts`,
@@ -11455,12 +11577,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `body` — in 4 files: `tests/`
 - `bonus` — `tests/ui/panel-details.test.ts`
 - `bottom` — `tests/ui/panel-look.test.ts`
-- `boundary` — `tests/tools/turn-count.test.ts`
+- `boundary` — `tests/tools/fight-turns-taken.test.ts`
 - `box` — `tests/e2e/panel-details.spec.ts`
 - `broken` — `tests/core/last-heal-rule.test.ts`
 - `brokenFigures` — `tests/runtime/panel-frame.test.ts`
 - `browser` — `tests/e2e/panel-camera.ts`
-- `bucket` — `tests/tools/card-height.test.ts`
+- `bucket` — `tests/tools/panel-card-height.test.ts`
 - `build` — `tests/tools/margonem-readings.test.ts`
 - `built` — `tests/e2e/panel-boot.spec.ts`, `tests/e2e/panel-fixture.ts`,
   `tests/runtime/margometer-runtime.test.ts`
@@ -11475,7 +11597,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `candidate` — in 6 files: `tests/`
 - `capture` — `tests/runtime/panel-frame.test.ts`
 - `card` — `tests/ui/card-window.test.ts`
-- `caseKey` — `tests/tools/drill-report.test.ts`
+- `caseKey` — `tests/tools/panel-drill-levels.test.ts`
 - `cast` — `tests/repository/captured-fight-register.test.ts`
 - `castIndex` — `tests/core/carried-figure.test.ts`
 - `casterId` — `tests/core/aura-standing.test.ts`, `tests/ui/helper-window.test.ts`,
@@ -11484,15 +11606,15 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `casts` — `tests/core/carried-figure.test.ts`
 - `catchClause` — `tests/repository/broad-catches.test.ts`
 - `category` — `tests/runtime/carried-tooltip.test.ts`
-- `cause` — `tests/tools/decoding-status.test.ts`
+- `cause` — `tests/tools/fight-decoding-status.test.ts`
 - `cell` — in 12 files: `tests/`
 - `cellSelector` — `tests/e2e/panel-helper.spec.ts`
 - `cells` — in 5 files: `tests/`
 - `chain` — `tests/repository/purity.test.ts`
-- `change` — `tests/core/fight-statistics.test.ts`, `tests/tools/develop-reports.test.ts`
+- `change` — `tests/core/fight-statistics.test.ts`, `tests/tools/fight-compare-with-develop.test.ts`
 - `changedNode` — `tests/repository/purity.test.ts`
 - `channels` — `tests/ui/panel-look.test.ts`
-- `character` — in 8 files: `tests/`
+- `character` — in 9 files: `tests/`
 - `charge` — `tests/ui/panel-helper.test.ts`
 - `chargedSkill` — `tests/core/fight-session.test.ts`, `tests/ui/panel-helper.test.ts`
 - `chargedSkills` — `tests/ui/view-failure.test.ts`
@@ -11516,9 +11638,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `column` — `tests/ui/panel-details.test.ts`
 - `columns` — `tests/ui/card-window.test.ts`
 - `combatant` — in 11 files: `tests/`
-- `combatantFigures` — `tests/tools/fabricated-fight.test.ts`
+- `combatantFigures` — `tests/tools/fight-fabricate.test.ts`
 - `combatantId` — in 14 files: `tests/`
 - `combatantIndex` — `tests/ui/panel-content.test.ts`
+- `command` — `tests/repository/tool-commands.test.ts`
 - `comparison` — `tests/core/health-witness.test.ts`
 - `compose` — `tests/ui/card-window.test.ts`
 - `composed` — `tests/repository/name-register.test.ts`
@@ -11546,8 +11669,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `declaration` — in 7 files: `tests/`
 - `declarator` — `tests/repository/name-register.test.ts`
 - `declarators` — `tests/repository/handed-callbacks.test.ts`
-- `declared` — `tests/core/fight-decoder.test.ts`, `tests/core/health-witness.test.ts`,
-  `tests/repository/assertion-density.test.ts`
+- `declared` — in 4 files: `tests/`
 - `declaredEffect` — `tests/core/aura-standing.test.ts`, `tests/core/fight-decoder.test.ts`,
   `tests/core/health-witness.test.ts`
 - `decoys` — `tests/ports/margonem-client-build.test.ts`
@@ -11566,19 +11688,19 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `directories` — `tests/source-tree.ts`
 - `directory` — `tests/repository/assertion-density.test.ts`,
   `tests/repository/import-paths.test.ts`, `tests/repository/name-register.test.ts`
-- `directoryEntry` — `tests/tools/panel-shots.test.ts`
-- `disputed` — `tests/tools/turn-reading.test.ts`
+- `directoryEntry` — `tests/tools/panel-screenshots.test.ts`
+- `disputed` — `tests/tools/fight-turn-reading.test.ts`
 - `distance` — `tests/ui/panel-drag.test.ts`
-- `document` — in 4 files: `tests/`
+- `document` — in 5 files: `tests/`
 - `doesFakeClock` — `tests/e2e/panel-fixture.ts`
 - `doesLoadTwice` — `tests/e2e/panel-fixture.ts`
 - `drawn` — in 8 files: `tests/`
 - `drill` — `tests/ui/level-drawn.test.ts`, `tests/ui/panel-element.test.ts`
-- `drillCase` — `tests/tools/drill-report.test.ts`
-- `edition` — `tests/tools/preview-server.test.ts`
+- `drillCase` — `tests/tools/panel-drill-levels.test.ts`
+- `edition` — `tests/tools/preview-serve.test.ts`
 - `effect` — in 4 files: `tests/`
 - `effectKey` — `tests/core/aura-standing.test.ts`
-- `effects` — `tests/tools/skill-table.test.ts`
+- `effects` — `tests/tools/margonem-skill-table.test.ts`
 - `element` — in 6 files: `tests/`
 - `elementKey` — `tests/core/fight-decoder.test.ts`
 - `elementRow` — `tests/ui/level-drawn.test.ts`, `tests/ui/panel-content.test.ts`,
@@ -11590,18 +11712,20 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `engine` — in 4 files: `tests/`
 - `engineIndex` — `tests/repository/browser-support.test.ts`
 - `entries` — `tests/repository/event-entries.test.ts`
-- `entryNumber` — `tests/tools/panel-shots.test.ts`
+- `entryNumber` — `tests/tools/panel-screenshots.test.ts`
 - `errorClass` — `tests/repository/throws.test.ts`
 - `event` — in 13 files: `tests/`
 - `eventIndex` — `tests/core/fight-turns.test.ts`
 - `events` — in 6 files: `tests/`
 - `eventsAtSeating` — `tests/core/aura-standing.test.ts`
 - `everyMilliseconds` — `tests/ports/browser-interval.test.ts`
+- `excused` — `tests/repository/tool-commands.test.ts`
 - `executablePath` — `tests/e2e/panel-camera.ts`
 - `expected` — `tests/libs/unknown-value.test.ts`, `tests/ports/payload-envelope.test.ts`
 - `extra` — `tests/tools/recorded-material.test.ts`, `tests/ui/panel-element.test.ts`
 - `failure` — in 11 files: `tests/`
-- `fakeElement` — `tests/runtime/margometer-runtime.test.ts`, `tests/tools/drill-report.test.ts`
+- `fakeElement` — `tests/runtime/margometer-runtime.test.ts`,
+  `tests/tools/panel-drill-levels.test.ts`
 - `fate` — `tests/runtime/failure-fate.test.ts`
 - `fault` — `tests/repository/changelog.test.ts`
 - `fedThrough` — `tests/e2e/panel-fixture.ts`
@@ -11612,9 +11736,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fights` — `tests/runtime/shelf.test.ts`
 - `figure` — in 9 files: `tests/`
 - `figureText` — `tests/core/last-heal-rule.test.ts`
-- `figures` — `tests/e2e/panel-details.spec.ts`, `tests/tools/turn-count.test.ts`,
+- `figures` — `tests/e2e/panel-details.spec.ts`, `tests/tools/fight-turns-taken.test.ts`,
   `tests/ui/panel-content.test.ts`
-- `file` — in 29 files: `tests/`
+- `file` — in 30 files: `tests/`
 - `fileNames` — `tests/repository/name-register.test.ts`
 - `filename` — `tests/source-tree.ts`
 - `files` — in 8 files: `tests/`
@@ -11628,7 +11752,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fragment` — `tests/e2e/panel-fixture.ts`
 - `frames` — `tests/runtime-world.ts`
 - `from` — in 4 files: `tests/`
-- `fromPaths` — `tests/tools/preview-server.test.ts`
+- `fromPaths` — `tests/tools/preview-serve.test.ts`
 - `functions` — `tests/repository/declaration-order.test.ts`,
   `tests/repository/handed-callbacks.test.ts`, `tests/source-tree.ts`
 - `gestures` — `tests/e2e/panel-camera.ts`
@@ -11637,8 +11761,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `given` — `tests/runtime/margonem-engine-search.test.ts`
 - `glyph` — `tests/ui/panel-details.test.ts`
 - `gone` — `tests/ui/panel-look.test.ts`
-- `grade` — `tests/tools/turn-count.test.ts`
-- `gradeKey` — `tests/tools/turn-count.test.ts`
+- `grade` — `tests/tools/fight-turns-taken.test.ts`
+- `gradeKey` — `tests/tools/fight-turns-taken.test.ts`
 - `grip` — `tests/ui/panel-gesture.test.ts`
 - `ground` — `tests/ui/panel-look.test.ts`
 - `grounds` — `tests/ui/panel-look.test.ts`
@@ -11672,7 +11796,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `id` — in 18 files: `tests/`
 - `identifier` — `tests/repository/browser-globals.test.ts`, `tests/repository/called-once.test.ts`
 - `index` — in 28 files: `tests/`
-- `indices` — `tests/tools/turn-count.test.ts`
+- `indices` — `tests/tools/fight-turns-taken.test.ts`
 - `info` — `tests/e2e/panel-fixture.ts`
 - `init` — `tests/repository/name-register.test.ts`, `tests/repository/purity.test.ts`
 - `ink` — `tests/ui/panel-look.test.ts`
@@ -11694,10 +11818,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `keptCall` — `tests/runtime/live-fight.test.ts`
 - `keptFight` — `tests/runtime/shelf-keeper.test.ts`
 - `key` — in 24 files: `tests/`
-- `keyCell` — `tests/tools/aura-lifetime.test.ts`
+- `keyCell` — `tests/tools/fight-status-lifetime.test.ts`
 - `keyCount` — `tests/ports/fight-capture.test.ts`
-- `keyIndex` — `tests/tools/protocol-key-shape.test.ts`, `tests/ui/panel-element.test.ts`
-- `keyTally` — `tests/tools/turn-reading.test.ts`
+- `keyIndex` — `tests/tools/fight-protocol-key-shapes.test.ts`, `tests/ui/panel-element.test.ts`
+- `keyTally` — `tests/tools/fight-turn-reading.test.ts`
 - `keyedNode` — `tests/repository/name-register.test.ts`
 - `keys` — in 4 files: `tests/`
 - `kind` — in 17 files: `tests/`
@@ -11705,7 +11829,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `kindMarker` — `tests/repository/changelog.test.ts`
 - `kinds` — `tests/source-tree.ts`
 - `known` — `tests/repository/purity.test.ts`, `tests/repository/redacted-names.test.ts`
-- `label` — `tests/tools/protocol-key-table.test.ts`, `tests/ui/card-window.test.ts`,
+- `label` — `tests/tools/margonem-protocol-keys.test.ts`, `tests/ui/card-window.test.ts`,
   `tests/ui/panel-words.test.ts`
 - `labelClaim` — `tests/repository/protocol-keys.test.ts`
 - `labelElement` — `tests/e2e/panel-card.spec.ts`
@@ -11717,15 +11841,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `left` — in 15 files: `tests/`
 - `legendEntry` — `tests/ui/panel-details.test.ts`
 - `legendaryBonuses` — `tests/ui/panel-card.test.ts`
-- `length` — `tests/runtime/settings.test.ts`, `tests/tools/skill-table.test.ts`,
+- `length` — `tests/runtime/settings.test.ts`, `tests/tools/margonem-skill-table.test.ts`,
   `tests/ui/card-window.test.ts`
 - `lengthMaximum` — `tests/runtime/shelf-keeper.test.ts`, `tests/runtime/shelf.test.ts`
 - `letter` — `tests/repository/captured-fight-register.test.ts`
 - `level` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-words.test.ts`
-- `line` — in 26 files: `tests/`
-- `lineIndex` — `tests/tools/develop-reports.test.ts`
-- `lines` — `tests/repository/comment-share.test.ts`, `tests/source-tree.ts`,
-  `tests/tools/card-height.test.ts`
+- `line` — in 27 files: `tests/`
+- `lineIndex` — `tests/tools/fight-compare-with-develop.test.ts`
+- `lines` — in 4 files: `tests/`
 - `listed` — `tests/ui/panel-details.test.ts`
 - `listedRow` — `tests/ui/panel-details.test.ts`
 - `listener` — `tests/ports/margonem-engine-battle.test.ts`
@@ -11746,7 +11869,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `members` — `tests/core/fight-decoder.test.ts`
 - `mentionIndex` — `tests/repository/declaration-order.test.ts`
 - `message` — in 13 files: `tests/`
-- `messageReading` — `tests/tools/turn-reading.test.ts`
+- `messageReading` — `tests/tools/fight-turn-reading.test.ts`
 - `messages` — in 8 files: `tests/`
 - `met` — `tests/runtime/settings.test.ts`
 - `meter` — `tests/e2e/panel-options.spec.ts`, `tests/e2e/panel-type.spec.ts`
@@ -11756,7 +11879,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `minute` — `tests/ui/panel-words.test.ts`
 - `monthFromZero` — `tests/ui/panel-words.test.ts`
 - `moved` — `tests/ui/panel-look.test.ts`
-- `name` — in 29 files: `tests/`
+- `name` — in 30 files: `tests/`
 - `nameCell` — `tests/ui/helper-window.test.ts`, `tests/ui/panel-element.test.ts`
 - `nameField` — `tests/repository/name-register.test.ts`
 - `nameIndex` — `tests/repository/throws.test.ts`
@@ -11782,12 +11905,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `openedAt` — in 7 files: `tests/`
 - `openedClasses` — `tests/e2e/panel-camera.ts`
 - `opener` — in 7 files: `tests/`
-- `openerTally` — `tests/tools/turn-reading.test.ts`
+- `openerTally` — `tests/tools/fight-turn-reading.test.ts`
 - `opening` — `tests/markdown-document.ts`
 - `operand` — `tests/repository/get-verb.test.ts`
 - `options` — in 4 files: `tests/`
-- `order` — `tests/tools/capture-intake.test.ts`, `tests/tools/develop-reports.test.ts`
-- `ordinal` — `tests/tools/turn-count.test.ts`
+- `order` — `tests/tools/capture-intake.test.ts`, `tests/tools/fight-compare-with-develop.test.ts`
+- `ordinal` — `tests/tools/fight-turns-taken.test.ts`
 - `otherEnd` — `tests/ui/panel-content.test.ts`, `tests/ui/panel-element.test.ts`
 - `otherKey` — `tests/ui/blow-vocabulary.test.ts`
 - `ours` — `tests/core/aura-standing.test.ts`
@@ -11803,13 +11926,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `partRow` — `tests/ui/panel-content.test.ts`
 - `parts` — in 4 files: `tests/`
 - `past` — `tests/repository/changelog.test.ts`
-- `path` — in 29 files: `tests/`
-- `pathIndex` — `tests/tools/preview-server.test.ts`
+- `path` — in 30 files: `tests/`
+- `pathIndex` — `tests/tools/preview-serve.test.ts`
 - `paths` — `tests/repository/name-register.test.ts`, `tests/ui/panel-details.test.ts`
 - `pattern` — `tests/repository/purity.test.ts`, `tests/source-tree.ts`
 - `patterns` — `tests/repository/documents.test.ts`
 - `payload` — in 16 files: `tests/`
-- `payloads` — `tests/runtime/live-fight.test.ts`, `tests/tools/turn-reading.test.ts`
+- `payloads` — `tests/runtime/live-fight.test.ts`, `tests/tools/fight-turn-reading.test.ts`
 - `percent` — `tests/core/last-heal-rule.test.ts`
 - `person` — `tests/ui/panel-details.test.ts`
 - `phrase` — `tests/repository/protocol-keys.test.ts`
@@ -11826,7 +11949,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pointed` — `tests/e2e/panel-level.spec.ts`
 - `pointer` — `tests/fake-document.ts`
 - `pointerId` — `tests/fake-document.ts`
-- `position` — `tests/core/last-heal-rule.test.ts`, `tests/tools/turn-count.test.ts`
+- `position` — `tests/core/last-heal-rule.test.ts`, `tests/tools/fight-turns-taken.test.ts`
 - `prefix` — in 5 files: `tests/`
 - `procs` — `tests/core/fight-decoder.test.ts`, `tests/ui/panel-card.test.ts`
 - `profession` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-look.test.ts`,
@@ -11837,14 +11960,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `provokedId` — `tests/ui/helper-window.test.ts`, `tests/ui/panel-helper.test.ts`
 - `purities` — `tests/repository/name-register.test.ts`, `tests/repository/purity.test.ts`
 - `rankingRow` — `tests/ui/panel-content.test.ts`
-- `reach` — `tests/repository/name-shapes.test.ts`, `tests/tools/aura-standing.test.ts`
+- `reach` — `tests/repository/name-shapes.test.ts`, `tests/tools/fight-auras-standing.test.ts`
 - `reached` — `tests/fake-window.ts`
 - `readerId` — `tests/runtime/shelf.test.ts`
 - `readerSide` — `tests/ui/level-drawn.test.ts`, `tests/ui/panel-content.test.ts`,
   `tests/ui/share-column.test.ts`
 - `reading` — in 9 files: `tests/`
-- `reason` — `tests/tools/fabricated-fight.test.ts`, `tests/tools/protocol-key-shape.test.ts`,
-  `tests/tools/recorded-material.test.ts`
+- `reason` — in 6 files: `tests/`
 - `receiverId` — `tests/ui/panel-content.test.ts`
 - `record` — in 4 files: `tests/`
 - `recorded` — `tests/core/fight-figures.test.ts`, `tests/recorded-fights.ts`
@@ -11853,20 +11975,21 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `recordingFile` — `tests/recorded-fights.ts`, `tests/repository/fabricated-fights.test.ts`
 - `region` — in 5 files: `tests/`
 - `regionUndrawn` — `tests/ui/view-failure.test.ts`
-- `register` — `tests/repository/browser-support.test.ts`, `tests/tools/aura-lifetime.test.ts`
-- `registerRow` — `tests/tools/drill-report.test.ts`, `tests/tools/turn-count.test.ts`,
-  `tests/tools/turn-reading.test.ts`
-- `registeredKey` — `tests/repository/protocol-keys.test.ts`,
-  `tests/tools/fabricated-fight.test.ts`, `tests/tools/protocol-key-shape.test.ts`
+- `register` — `tests/repository/browser-support.test.ts`,
+  `tests/tools/fight-status-lifetime.test.ts`
+- `registerRow` — `tests/tools/fight-turn-reading.test.ts`, `tests/tools/fight-turns-taken.test.ts`,
+  `tests/tools/panel-drill-levels.test.ts`
+- `registeredKey` — `tests/repository/protocol-keys.test.ts`, `tests/tools/fight-fabricate.test.ts`,
+  `tests/tools/fight-protocol-key-shapes.test.ts`
 - `registries` — `tests/rebuilding-battle.ts`
 - `registry` — `tests/ports/margonem-engine-tooltip.test.ts`,
   `tests/runtime/carried-tooltip.test.ts`
 - `renamed` — `tests/runtime/fight-file.test.ts`
 - `replacement` — `tests/fake-document.ts`
-- `replayed` — `tests/ports/recorded-session.test.ts`, `tests/tools/drill-report.test.ts`
+- `replayed` — `tests/ports/recorded-session.test.ts`, `tests/tools/panel-drill-levels.test.ts`
 - `report` — `tests/core/absorption-destruction-rule.test.ts`,
   `tests/runtime/margonem-engine-search.test.ts`
-- `response` — `tests/tools/preview-server.test.ts`
+- `response` — `tests/tools/preview-serve.test.ts`
 - `rest` — `tests/runtime/shelf.test.ts`
 - `right` — in 14 files: `tests/`
 - `root` — `tests/fake-document.ts`, `tests/repository/cited-paths.test.ts`,
@@ -11875,8 +11998,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `roster` — in 5 files: `tests/`
 - `route` — `tests/e2e/panel-camera.ts`, `tests/e2e/panel-fixture.ts`
 - `row` — in 25 files: `tests/`
-- `rowIndex` — `tests/tools/skill-table.test.ts`, `tests/ui/panel-element.test.ts`
-- `rowKey` — `tests/tools/turn-reading.test.ts`
+- `rowIndex` — `tests/tools/margonem-skill-table.test.ts`, `tests/ui/panel-element.test.ts`
+- `rowKey` — `tests/tools/fight-turn-reading.test.ts`
 - `rowPoints` — `tests/ui/panel-content.test.ts`
 - `rowSelector` — `tests/e2e/panel-card.spec.ts`
 - `rows` — in 6 files: `tests/`
@@ -11908,14 +12031,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `settledEntry` — `tests/repository/browser-support.test.ts`
 - `shadowChild` — `tests/ui/view-failure.test.ts`
 - `shape` — `tests/repository/captured-fight-register.test.ts`,
-  `tests/tools/protocol-key-shape.test.ts`
+  `tests/tools/fight-protocol-key-shapes.test.ts`
 - `share` — `tests/ui/panel-content.test.ts`
 - `sheet` — in 5 files: `tests/`
 - `shelfRow` — `tests/runtime/panel-frame.test.ts`
 - `shelfStore` — `tests/runtime/live-fight.test.ts`
-- `shot` — `tests/repository/readmes.test.ts`, `tests/tools/panel-shots.test.ts`
-- `shout` — `tests/repository/skill-durations.test.ts`, `tests/tools/aura-standing.test.ts`,
-  `tests/tools/shout-holding.test.ts`
+- `shot` — `tests/repository/readmes.test.ts`, `tests/tools/panel-screenshots.test.ts`
+- `shout` — `tests/repository/skill-durations.test.ts`, `tests/tools/fight-auras-standing.test.ts`,
+  `tests/tools/fight-shout-holding.test.ts`
 - `shouted` — `tests/core/aura-standing.test.ts`
 - `shouts` — `tests/core/aura-standing.test.ts`
 - `shown` — `tests/tools/preview-state.test.ts`, `tests/ui/full-cast-bound.test.ts`,
@@ -11924,8 +12047,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `sideRelation` — `tests/ui/panel-card.test.ts`
 - `sighting` — `tests/repository/name-register.test.ts`
 - `sightings` — `tests/repository/name-register.test.ts`
-- `skill` — `tests/repository/skill-durations.test.ts`, `tests/tools/aura-standing.test.ts`,
-  `tests/tools/skill-table.test.ts`
+- `skill` — `tests/repository/skill-durations.test.ts`, `tests/tools/fight-auras-standing.test.ts`,
+  `tests/tools/margonem-skill-table.test.ts`
 - `skillId` — `tests/core/aura-standing.test.ts`
 - `skillIndex` — `tests/core/aura-standing.test.ts`, `tests/core/fight-decoder.test.ts`
 - `skillName` — `tests/core/charged-skill.test.ts`, `tests/core/fight-turns.test.ts`,
@@ -11946,8 +12069,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `statement` — in 5 files: `tests/`
 - `statistics` — `tests/ui/level-drawn.test.ts`, `tests/ui/panel-content.test.ts`
 - `status` — `tests/core/carried-status.test.ts`, `tests/core/fight-session.test.ts`
-- `statusClearsAtRound` — `tests/tools/fabricated-fight.test.ts`
-- `statusMask` — `tests/tools/fabricated-fight.test.ts`
+- `statusClearsAtRound` — `tests/tools/fight-fabricate.test.ts`
+- `statusMask` — `tests/tools/fight-fabricate.test.ts`
 - `stem` — `tests/repository/names.test.ts`
 - `step` — in 12 files: `tests/`
 - `store` — `tests/runtime/shelf.test.ts`
@@ -11965,7 +12088,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `surrounded` — `tests/repository/handed-callbacks.test.ts`
 - `suspicion` — `tests/runtime/margometer-runtime.test.ts`
 - `suspicions` — `tests/ui/panel-element.test.ts`
-- `tab` — `tests/tools/panel-shots.test.ts`
+- `tab` — `tests/tools/panel-screenshots.test.ts`
 - `tables` — in 4 files: `tests/`
 - `tag` — in 4 files: `tests/`
 - `tally` — `tests/core/fight-decoder.test.ts`
@@ -11973,7 +12096,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `targetId` — `tests/core/aura-standing.test.ts`, `tests/core/charged-skill.test.ts`,
   `tests/core/legendary-standing.test.ts`
 - `targets` — `tests/e2e/panel-targets.spec.ts`
-- `task` — `tests/repository/name-register.test.ts`
+- `task` — `tests/repository/name-register.test.ts`, `tests/repository/tool-commands.test.ts`
+- `tasks` — `tests/repository/tool-commands.test.ts`
 - `team` — `tests/runtime/margometer-runtime.test.ts`
 - `term` — `tests/ui/panel-look.test.ts`
 - `text` — in 39 files: `tests/`
@@ -12006,8 +12130,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `turn` — in 4 files: `tests/`
 - `turnIndex` — `tests/ui/panel-details.test.ts`
 - `turnPart` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`
-- `turns` — `tests/core/aura-standing.test.ts`, `tests/tools/skill-table.test.ts`,
-  `tests/tools/turn-count.test.ts`
+- `turns` — `tests/core/aura-standing.test.ts`, `tests/tools/fight-turns-taken.test.ts`,
+  `tests/tools/margonem-skill-table.test.ts`
 - `turnsByCombatantId` — `tests/core/carried-figure.test.ts`
 - `turnsElapsed` — `tests/core/charged-skill.test.ts`, `tests/ui/panel-words.test.ts`
 - `turnsStated` — `tests/core/charged-skill.test.ts`
@@ -12024,7 +12148,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `verb` — `tests/repository/called-once.test.ts`, `tests/repository/name-register.test.ts`
 - `verbs` — `tests/repository/event-entries.test.ts`
 - `version` — `tests/e2e/panel-fixture.ts`, `tests/repository/browser-support.test.ts`
-- `view` — `tests/ports/recorded-session.test.ts`, `tests/tools/panel-shots.test.ts`
+- `view` — `tests/ports/recorded-session.test.ts`, `tests/tools/panel-screenshots.test.ts`
 - `visit` — `tests/ports/recorded-session.test.ts`
 - `visitedNode` — `tests/source-tree.ts`
 - `vocabularies` — `tests/repository/name-register.test.ts`
@@ -12040,7 +12164,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `what` — `tests/e2e/panel-details.spec.ts`
 - `where` — in 4 files: `tests/`
 - `wholeFile` — `tests/repository/browser-globals.test.ts`
-- `width` — `tests/tools/turn-reading.test.ts`
+- `width` — `tests/tools/fight-turn-reading.test.ts`
 - `widthPixels` — `tests/ui/panel-drag.test.ts`
 - `window` — `tests/fake-window.ts`, `tests/simulation.ts`, `tests/userscript-entry.test.ts`
 - `windowLayer` — `tests/e2e/panel-layer.spec.ts`
@@ -14160,444 +14284,456 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 ### `tools/`
 
-- `ac` — `tools/fabricated-fight.ts`
-- `act` — `tools/fabricated-fight.ts`
-- `actor` — `tools/fabricated-fight.ts`
-- `actorId` — `tools/turn-reading.ts`
-- `actsReached` — `tools/fabricated-fight.ts`
-- `add` — `tools/fabricated-fight.ts`
-- `added` — `tools/develop-reports.ts`, `tools/margonem-readings.ts`
-- `adding` — `tools/turn-reading.ts`
-- `address` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `adds` — `tools/turn-reading.ts`
-- `advance` — `tools/turn-count.ts`
+- `ac` — `tools/fight-fabricate.ts`
+- `act` — `tools/fight-fabricate.ts`
+- `actor` — `tools/fight-fabricate.ts`
+- `actorId` — `tools/fight-turn-reading.ts`
+- `actsReached` — `tools/fight-fabricate.ts`
+- `add` — `tools/fight-fabricate.ts`
+- `added` — `tools/fight-compare-with-develop.ts`, `tools/margonem-readings.ts`
+- `adding` — `tools/fight-turn-reading.ts`
+- `address` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `adds` — `tools/fight-turn-reading.ts`
+- `advance` — `tools/fight-turns-taken.ts`
 - `afterDriver` — `tools/preview-page.ts`
-- `afterLine` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `agreedNames` — `tools/develop-reports.ts`
-- `agreeing` — `tools/aura-lifetime.ts`
-- `ally` — `tools/fabricated-fight.ts`
-- `alone` — `tools/protocol-key-shape.ts`
-- `always` — `tools/drill-report.ts`, `tools/turn-count.ts`
-- `amounts` — `tools/skill-table.ts`
-- `announcementStanding` — `tools/turn-reading.ts`
-- `anywhere` — `tools/protocol-key-shape.ts`
-- `apart` — `tools/aura-lifetime.ts`
-- `apartAgreeing` — `tools/aura-lifetime.ts`
-- `appendedScript` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `applied` — `tools/fabricated-fight.ts`
-- `args` — `tools/build-userscript.ts`, `tools/develop-reports.ts`, `tools/panel-shots.ts`
-- `armour` — `tools/fabricated-fight.ts`
-- `article` — `tools/help-article.ts`
+- `afterLine` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `agreedNames` — `tools/fight-compare-with-develop.ts`
+- `agreeing` — `tools/fight-status-lifetime.ts`
+- `ally` — `tools/fight-fabricate.ts`
+- `alone` — `tools/fight-protocol-key-shapes.ts`
+- `always` — `tools/fight-turns-taken.ts`, `tools/panel-drill-levels.ts`
+- `amounts` — `tools/margonem-skill-table.ts`
+- `announcementStanding` — `tools/fight-turn-reading.ts`
+- `anywhere` — `tools/fight-protocol-key-shapes.ts`
+- `apart` — `tools/fight-status-lifetime.ts`
+- `apartAgreeing` — `tools/fight-status-lifetime.ts`
+- `appendedScript` — `tools/preview-build-site.ts`, `tools/preview-page.ts`,
+  `tools/preview-serve.ts`
+- `applied` — `tools/fight-fabricate.ts`
+- `args` — `tools/build-userscript.ts`, `tools/fight-compare-with-develop.ts`,
+  `tools/panel-screenshots.ts`
+- `armour` — `tools/fight-fabricate.ts`
+- `article` — `tools/margonem-published-help.ts`
 - `at` — in 5 files: `tools/`
-- `atShouter` — `tools/shout-holding.ts`
-- `atSomebodyElse` — `tools/shout-holding.ts`
-- `auras` — `tools/skill-table.ts`
-- `awaiting` — `tools/fabricated-fight.ts`
-- `backHint` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `baseline` — `tools/shout-holding.ts`
-- `battleground` — `tools/fabricated-fight.ts`
-- `bearers` — `tools/aura-lifetime.ts`
-- `beforeBundle` — `tools/panel-shots.ts`, `tools/preview-page.ts`
-- `bit` — `tools/aura-lifetime.ts`, `tools/margonem-readings.ts`
-- `bitName` — `tools/aura-lifetime.ts`
-- `blowsGrantedMinimum` — `tools/skill-table.ts`
-- `bonuses` — `tools/preview-site.ts`
-- `boolean` — in 8 files: `tools/`
-- `boundary` — `tools/turn-reading.ts`
-- `bounded` — `tools/turn-count.ts`
+- `atShouter` — `tools/fight-shout-holding.ts`
+- `atSomebodyElse` — `tools/fight-shout-holding.ts`
+- `auras` — `tools/margonem-skill-table.ts`
+- `awaiting` — `tools/fight-fabricate.ts`
+- `backHint` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `baseline` — `tools/fight-shout-holding.ts`
+- `battleground` — `tools/fight-fabricate.ts`
+- `bearers` — `tools/fight-status-lifetime.ts`
+- `beforeBundle` — `tools/panel-screenshots.ts`, `tools/preview-page.ts`
+- `bit` — `tools/fight-status-lifetime.ts`, `tools/margonem-readings.ts`
+- `bitName` — `tools/fight-status-lifetime.ts`
+- `blowsGrantedMinimum` — `tools/margonem-skill-table.ts`
+- `bonuses` — `tools/preview-build-site.ts`
+- `boundary` — `tools/fight-turn-reading.ts`
+- `bounded` — `tools/fight-turns-taken.ts`
 - `browser` — `tools/panel-giving-way.ts`
 - `build` — `tools/capture-intake.ts`, `tools/margonem-client-source.ts`
 - `bundlePath` — `tools/margonem-client-source.ts`
-- `cache-control` — `tools/preview-server.ts`
-- `cached` — `tools/help-article.ts`, `tools/skill-table.ts`
+- `cache-control` — `tools/preview-serve.ts`
+- `cached` — `tools/margonem-published-help.ts`, `tools/margonem-skill-table.ts`
 - `calls` — in 5 files: `tools/`
-- `callsAddress` — `tools/preview-page.ts`, `tools/preview-server.ts`
-- `caption` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `captureIntake` — `tools/margometer-tool-error.ts`
-- `cardHeight` — `tools/margometer-tool-error.ts`
-- `casterId` — `tools/shout-holding.ts`
-- `casterIds` — `tools/aura-standing.ts`
-- `casters` — `tools/aura-standing.ts`
-- `category` — `tools/preview-page.ts`, `tools/preview-site.ts`
+- `callsAddress` — `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `caption` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `casterId` — `tools/fight-shout-holding.ts`
+- `casterIds` — `tools/fight-auras-standing.ts`
+- `casters` — `tools/fight-auras-standing.ts`
+- `category` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
 - `cause` — in 16 files: `tools/`
 - `changed` — `tools/capture-intake.ts`
-- `changelog` — `tools/margometer-tool-error.ts`
-- `changes` — `tools/develop-reports.ts`
+- `changes` — `tools/fight-compare-with-develop.ts`
 - `channel` — `tools/margonem-client-source.ts`
-- `closing` — `tools/drill-report.ts`
+- `choices` — in 17 files: `tools/`
+- `closing` — `tools/panel-drill-levels.ts`
+- `closingShouts` — `tools/fight-fabricate.ts`
 - `code` — `tools/margometer-tool-error.ts`
-- `collect` — `tools/panel-giving-way.ts`, `tools/preview-server.ts`
 - `combatantId` — in 4 files: `tools/`
-- `combatants` — `tools/fabricated-fight.ts`
-- `combatantsAfter` — `tools/fabricated-fight.ts`
-- `combatantsBefore` — `tools/fabricated-fight.ts`
-- `combo` — `tools/fabricated-fight.ts`
-- `commit` — `tools/panel-shots.ts`
-- `content-type` — `tools/preview-server.ts`
-- `contents` — `tools/preview-site.ts`
-- `cooldowns` — `tools/fabricated-fight.ts`, `tools/skill-table.ts`
-- `cooling` — `tools/skill-table.ts`
+- `combatants` — `tools/fight-fabricate.ts`
+- `combatantsAfter` — `tools/fight-fabricate.ts`
+- `combatantsBefore` — `tools/fight-fabricate.ts`
+- `combo` — `tools/fight-fabricate.ts`
+- `command` — `tools/command-line.ts`
+- `commands` — in 27 files: `tools/`
+- `commit` — `tools/panel-screenshots.ts`
+- `content-type` — `tools/preview-serve.ts`
+- `contents` — `tools/preview-build-site.ts`
+- `cooldowns` — `tools/fight-fabricate.ts`, `tools/margonem-skill-table.ts`
+- `cooling` — `tools/margonem-skill-table.ts`
 - `count` — `tools/frozen-files.ts`
-- `counted` — `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `counts` — `tools/help-article.ts`
-- `course` — `tools/preview-site.ts`
-- `coverageMinimum` — `tools/aura-standing.ts`, `tools/skill-table.ts`
+- `counted` — `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`
+- `counts` — `tools/margonem-published-help.ts`
+- `course` — `tools/preview-build-site.ts`
+- `coverageMinimum` — `tools/fight-auras-standing.ts`, `tools/margonem-skill-table.ts`
 - `current` — `tools/margonem-readings.ts`
-- `cwd` — `tools/build-userscript.ts`, `tools/develop-reports.ts`
+- `cwd` — `tools/build-userscript.ts`, `tools/fight-compare-with-develop.ts`
 - `date` — `tools/frozen-files.ts`
-- `dealtSign` — `tools/protocol-key-table.ts`
-- `declaredVersion` — `tools/margometer-tool-error.ts`
-- `description` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `details` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `developLines` — `tools/develop-reports.ts`
-- `developReport` — `tools/margometer-tool-error.ts`
+- `dealtSign` — `tools/margonem-protocol-keys.ts`
+- `description` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `details` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `developLines` — `tools/fight-compare-with-develop.ts`
 - `development` — `tools/margonem-client-source.ts`
-- `developmentInstall` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `dictionary` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `differences` — `tools/develop-reports.ts`
-- `digits` — `tools/protocol-key-table.ts`
+- `developmentInstall` — `tools/preview-build-site.ts`, `tools/preview-page.ts`,
+  `tools/preview-serve.ts`
+- `dictionary` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `differences` — `tools/fight-compare-with-develop.ts`
+- `digits` — `tools/margonem-protocol-keys.ts`
 - `dodatek` — `tools/capture-intake.ts`
-- `doesAddressCarryState` — `tools/preview-page.ts`, `tools/preview-server.ts`,
-  `tools/preview-site.ts`
-- `doesCloseOnShouts` — `tools/fabricated-fight.ts`
-- `doesHover` — `tools/panel-giving-way.ts`, `tools/panel-shots.ts`
-- `doesLoadTwice` — `tools/panel-shots.ts`, `tools/preview-page.ts`
-- `doesOpenTurn` — `tools/fabricated-fight.ts`
+- `doesAddressCarryState` — `tools/preview-build-site.ts`, `tools/preview-page.ts`,
+  `tools/preview-serve.ts`
+- `doesCloseOnShouts` — `tools/fight-fabricate.ts`
+- `doesHover` — `tools/panel-giving-way.ts`, `tools/panel-screenshots.ts`
+- `doesLoadTwice` — `tools/panel-screenshots.ts`, `tools/preview-page.ts`
+- `doesOpenTurn` — `tools/fight-fabricate.ts`
 - `doesShoot` — `tools/panel-giving-way.ts`
-- `doesStartFromEmpty` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `drillReport` — `tools/margometer-tool-error.ts`
-- `edition` — `tools/preview-server.ts`
-- `effects` — `tools/preview-site.ts`, `tools/skill-table.ts`
-- `element` — `tools/drill-report.ts`
-- `elsewhere` — `tools/turn-count.ts`
-- `end` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `ending` — `tools/fabricated-fight.ts`
-- `endings` — `tools/aura-lifetime.ts`
-- `energy` — `tools/fabricated-fight.ts`
-- `engine` — `tools/panel-shots.ts`, `tools/preview-page.ts`
+- `doesStartFromEmpty` — `tools/preview-build-site.ts`, `tools/preview-page.ts`,
+  `tools/preview-serve.ts`
+- `edition` — `tools/preview-serve.ts`
+- `effects` — `tools/margonem-skill-table.ts`, `tools/preview-build-site.ts`
+- `element` — `tools/panel-drill-levels.ts`
+- `elsewhere` — `tools/fight-turns-taken.ts`
+- `end` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `ending` — `tools/fight-fabricate.ts`
+- `endings` — `tools/fight-status-lifetime.ts`
+- `energy` — `tools/fight-fabricate.ts`
+- `engine` — `tools/panel-screenshots.ts`, `tools/preview-page.ts`
 - `entry` — in 4 files: `tools/`
 - `entryCount` — `tools/preview-page.ts`
-- `entryIndex` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `episodes` — `tools/shout-holding.ts`
-- `events` — `tools/shout-holding.ts`, `tools/turn-reading.ts`
-- `eventsByKind` — `tools/decoding-status.ts`
-- `exact` — `tools/turn-count.ts`
-- `fabricatedBy` — `tools/fabricated-fight.ts`
-- `fabricatedFight` — `tools/margometer-tool-error.ts`
-- `fabricatedShape` — `tools/fabricated-fight.ts`
-- `fabricationScript` — `tools/fabricated-fight.ts`
-- `fedThrough` — `tools/panel-shots.ts`, `tools/preview-page.ts`
-- `fetchedAt` — `tools/help-article.ts`, `tools/margonem-client-source.ts`, `tools/skill-table.ts`
-- `field` — `tools/protocol-key-table.ts`
+- `entryIndex` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `episodes` — `tools/fight-shout-holding.ts`
+- `events` — `tools/fight-shout-holding.ts`, `tools/fight-turn-reading.ts`
+- `eventsByKind` — `tools/fight-decoding-status.ts`
+- `exact` — `tools/fight-turns-taken.ts`
+- `examples` — in 27 files: `tools/`
+- `fabricated` — `tools/preview-serve.ts`
+- `fabricatedBy` — `tools/fight-fabricate.ts`
+- `fabricatedShape` — `tools/fight-fabricate.ts`
+- `fabricationScript` — `tools/fight-fabricate.ts`
+- `fedThrough` — `tools/panel-screenshots.ts`, `tools/preview-page.ts`
+- `fetch` — `tools/margonem-client-source.ts`, `tools/margonem-published-help.ts`,
+  `tools/margonem-skill-table.ts`
+- `fetchedAt` — `tools/margonem-client-source.ts`, `tools/margonem-published-help.ts`,
+  `tools/margonem-skill-table.ts`
+- `field` — `tools/margonem-protocol-keys.ts`
 - `fight` — in 4 files: `tools/`
-- `fightName` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `fightNames` — `tools/preview-server.ts`
+- `fightName` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `fightNames` — `tools/preview-serve.ts`
 - `fights` — in 5 files: `tools/`
-- `figureBonus` — `tools/fabricated-fight.ts`
-- `figureNow` — `tools/fabricated-fight.ts`
-- `files` — `tools/preview-server.ts`
-- `fled` — `tools/fabricated-fight.ts`
-- `focus` — `tools/fabricated-fight.ts`
-- `from` — `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `fromPaths` — `tools/preview-server.ts`
+- `figureBonus` — `tools/fight-fabricate.ts`
+- `figureNow` — `tools/fight-fabricate.ts`
+- `files` — `tools/preview-serve.ts`
+- `flags` — in 27 files: `tools/`
+- `fled` — `tools/fight-fabricate.ts`
+- `focus` — `tools/fight-fabricate.ts`
+- `freeze` — in 4 files: `tools/`
+- `from` — `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`, `tools/preview-serve.ts`
+- `fromPaths` — `tools/preview-serve.ts`
 - `frozen` — `tools/margonem-readings.ts`
-- `frozenFiles` — `tools/margometer-tool-error.ts`
-- `gender` — `tools/fabricated-fight.ts`
-- `givingWay` — `tools/margometer-tool-error.ts`
-- `granted` — `tools/skill-table.ts`, `tools/turn-count.ts`
-- `gridRow` — `tools/fabricated-fight.ts`
-- `groups` — `tools/card-height.ts`
-- `guide` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `halfNamed` — `tools/drill-report.ts`
+- `gender` — `tools/fight-fabricate.ts`
+- `granted` — `tools/fight-turns-taken.ts`, `tools/margonem-skill-table.ts`
+- `gridRow` — `tools/fight-fabricate.ts`
+- `groups` — `tools/panel-card-height.ts`
+- `guide` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `halfNamed` — `tools/panel-drill-levels.ts`
 - `hasMoved` — `tools/frozen-files.ts`
-- `headers` — `tools/preview-server.ts`
-- `health` — `tools/fabricated-fight.ts`
-- `healthMaximum` — `tools/fabricated-fight.ts`
-- `healthPercent` — `tools/fabricated-fight.ts`
-- `height` — `tools/panel-shots.ts`
-- `heldAtOnce` — `tools/aura-standing.ts`
+- `headers` — `tools/preview-serve.ts`
+- `health` — `tools/fight-fabricate.ts`
+- `healthMaximum` — `tools/fight-fabricate.ts`
+- `healthPercent` — `tools/fight-fabricate.ts`
+- `height` — `tools/panel-screenshots.ts`
+- `heldAtOnce` — `tools/fight-auras-standing.ts`
 - `heldDate` — `tools/frozen-files.ts`
-- `helpArticle` — `tools/margometer-tool-error.ts`
-- `holder` — `tools/turn-count.ts`
+- `holder` — `tools/fight-turns-taken.ts`
 - `host` — `tools/margonem-client-source.ts`
-- `hostname` — `tools/preview-server.ts`
-- `hp` — `tools/fabricated-fight.ts`
-- `html` — `tools/panel-shots.ts`
-- `icon` — `tools/fabricated-fight.ts`
-- `id` — `tools/fabricated-fight.ts`, `tools/skill-table.ts`
-- `inLump` — `tools/turn-count.ts`
-- `index` — `tools/fabricated-fight.ts`
-- `install` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
+- `hostname` — `tools/preview-serve.ts`
+- `hp` — `tools/fight-fabricate.ts`
+- `html` — `tools/panel-screenshots.ts`
+- `icon` — `tools/fight-fabricate.ts`
+- `id` — `tools/fight-fabricate.ts`, `tools/margonem-skill-table.ts`
+- `inLump` — `tools/fight-turns-taken.ts`
+- `index` — `tools/fight-fabricate.ts`
+- `install` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
 - `into` — `tools/panel-giving-way.ts`
-- `introduction` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `isContested` — `tools/turn-reading.ts`
-- `isFabricated` — `tools/fabricated-fight.ts`
-- `isInstallOffered` — `tools/preview-server.ts`
-- `isKeys` — `tools/turn-reading.ts`
-- `isNarrated` — `tools/turn-count.ts`
+- `introduction` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `isContested` — `tools/fight-turn-reading.ts`
+- `isFabricated` — `tools/fight-fabricate.ts`
+- `isHelpAsked` — `tools/command-line.ts`
+- `isInstallOffered` — `tools/preview-serve.ts`
+- `isNarrated` — `tools/fight-turns-taken.ts`
+- `isPath` — in 7 files: `tools/`
 - `isPlayerById` — `tools/capture-intake.ts`
-- `isSilent` — `tools/help-claim-register.ts`, `tools/preview-page.ts`, `tools/preview-site.ts`
+- `isSilent` — `tools/help-claim-register.ts`, `tools/preview-build-site.ts`,
+  `tools/preview-page.ts`
 - `key` — in 5 files: `tools/`
-- `keys` — `tools/turn-reading.ts`
-- `kind` — `tools/develop-reports.ts`, `tools/drill-report.ts`, `tools/protocol-key-table.ts`
-- `kinds` — `tools/turn-reading.ts`
+- `keys` — `tools/fight-turn-reading.ts`
+- `kind` — `tools/fight-compare-with-develop.ts`, `tools/margonem-protocol-keys.ts`,
+  `tools/panel-drill-levels.ts`
+- `kinds` — `tools/fight-turn-reading.ts`
 - `komunikaty` — `tools/capture-intake.ts`
-- `label` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `labels` — `tools/preview-page.ts`, `tools/preview-site.ts`
+- `label` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `labels` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
 - `ladunek` — `tools/capture-intake.ts`
-- `language` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `length` — `tools/aura-lifetime.ts`
-- `level` — `tools/fabricated-fight.ts`
+- `language` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `length` — `tools/fight-status-lifetime.ts`
+- `level` — `tools/fight-fabricate.ts`
 - `lifted` — `tools/margonem-readings.ts`
-- `lightings` — `tools/aura-lifetime.ts`
-- `line` — `tools/develop-reports.ts`, `tools/help-claim-register.ts`, `tools/protocol-key-shape.ts`
-- `lines` — `tools/card-height.ts`
-- `listeners` — `tools/preview-server.ts`
-- `litAt` — `tools/aura-lifetime.ts`
-- `lost` — `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `lostId` — `tools/turn-reading.ts`
-- `lvl` — `tools/fabricated-fight.ts`
-- `mana` — `tools/fabricated-fight.ts`
-- `margonem` — `tools/payload-cost.ts`
-- `margonemClientSource` — `tools/margometer-tool-error.ts`
-- `margonemReadings` — `tools/margometer-tool-error.ts`
-- `margonemUnreachable` — `tools/margometer-tool-error.ts`
-- `mark` — `tools/panel-giving-way.ts`, `tools/panel-shots.ts`
-- `marker` — `tools/protocol-key-table.ts`
-- `markerAt` — `tools/protocol-key-table.ts`
-- `markerLength` — `tools/protocol-key-table.ts`
-- `material` — `tools/develop-reports.ts`, `tools/recorded-material.ts`
-- `member` — `tools/fabricated-fight.ts`
+- `lightings` — `tools/fight-status-lifetime.ts`
+- `line` — in 4 files: `tools/`
+- `lines` — `tools/panel-card-height.ts`
+- `listeners` — `tools/preview-serve.ts`
+- `litAt` — `tools/fight-status-lifetime.ts`
+- `lost` — `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`
+- `lostId` — `tools/fight-turn-reading.ts`
+- `lvl` — `tools/fight-fabricate.ts`
+- `mana` — `tools/fight-fabricate.ts`
+- `many` — `tools/command-line.ts`
+- `margonem` — `tools/fight-payload-cost.ts`
+- `mark` — `tools/panel-giving-way.ts`, `tools/panel-screenshots.ts`
+- `marker` — `tools/margonem-protocol-keys.ts`
+- `markerAt` — `tools/margonem-protocol-keys.ts`
+- `markerLength` — `tools/margonem-protocol-keys.ts`
+- `material` — `tools/fight-compare-with-develop.ts`, `tools/recorded-material.ts`
+- `maximum` — in 7 files: `tools/`
+- `member` — `tools/fight-fabricate.ts`
 - `messages` — in 4 files: `tools/`
-- `messagesLost` — `tools/decoding-status.ts`
-- `messagesRefused` — `tools/decoding-status.ts`
-- `messagesWithUnread` — `tools/decoding-status.ts`
-- `messagesWithoutParameter` — `tools/decoding-status.ts`
-- `messagesWritten` — `tools/fabricated-fight.ts`
+- `messagesLost` — `tools/fight-decoding-status.ts`
+- `messagesRefused` — `tools/fight-decoding-status.ts`
+- `messagesWithUnread` — `tools/fight-decoding-status.ts`
+- `messagesWithoutParameter` — `tools/fight-decoding-status.ts`
+- `messagesWritten` — `tools/fight-fabricate.ts`
 - `metadata` — `tools/build-userscript.ts`
-- `metadataAddress` — `tools/build-userscript.ts`, `tools/preview-server.ts`
-- `microseconds` — `tools/payload-cost.ts`
-- `moment` — `tools/panel-giving-way.ts`, `tools/panel-shots.ts`
-- `momentsFromOne` — `tools/aura-standing.ts`
-- `momentsPastTwo` — `tools/aura-standing.ts`
-- `momentsWithTwo` — `tools/aura-standing.ts`
-- `move` — `tools/fabricated-fight.ts`
-- `moveOpening` — `tools/fabricated-fight.ts`
-- `name` — in 14 files: `tools/`
-- `namedAtOnce` — `tools/aura-standing.ts`
+- `metadataAddress` — `tools/build-userscript.ts`, `tools/preview-serve.ts`
+- `microseconds` — `tools/fight-payload-cost.ts`
+- `minimum` — in 7 files: `tools/`
+- `moment` — `tools/panel-giving-way.ts`, `tools/panel-screenshots.ts`
+- `momentsFromOne` — `tools/fight-auras-standing.ts`
+- `momentsPastTwo` — `tools/fight-auras-standing.ts`
+- `momentsWithTwo` — `tools/fight-auras-standing.ts`
+- `move` — `tools/fight-fabricate.ts`
+- `moveOpening` — `tools/fight-fabricate.ts`
+- `name` — in 24 files: `tools/`
+- `namedAtOnce` — `tools/fight-auras-standing.ts`
 - `namesById` — `tools/capture-intake.ts`
-- `needs` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `neitherEnd` — `tools/drill-report.ts`
-- `never` — `tools/drill-report.ts`, `tools/turn-count.ts`
-- `newer` — `tools/develop-reports.ts`
-- `noKind` — `tools/drill-report.ts`
+- `needs` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `neitherEnd` — `tools/panel-drill-levels.ts`
+- `never` — `tools/fight-turns-taken.ts`, `tools/panel-drill-levels.ts`
+- `newer` — `tools/fight-compare-with-develop.ts`
+- `noKind` — `tools/panel-drill-levels.ts`
 - `nonPlayer` — `tools/recorded-material.ts`
-- `none` — `tools/protocol-key-shape.ts`
-- `notes` — `tools/card-height.ts`
+- `none` — `tools/command-line.ts`, `tools/fight-protocol-key-shapes.ts`
+- `notes` — `tools/panel-card-height.ts`, `tools/release-notes.ts`
 - `nr` — `tools/capture-intake.ts`
-- `number` — `tools/protocol-key-shape.ts`
-- `occurrences` — `tools/protocol-key-shape.ts`
-- `offer` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `onAnnouncement` — `tools/protocol-key-shape.ts`
-- `onBlow` — `tools/protocol-key-shape.ts`
-- `onDamage` — `tools/protocol-key-shape.ts`
-- `opened` — `tools/drill-report.ts`, `tools/turn-reading.ts`
-- `openedAt` — `tools/turn-count.ts`
-- `opener` — `tools/turn-reading.ts`
-- `openerId` — `tools/turn-reading.ts`
-- `openerKey` — `tools/turn-reading.ts`
-- `openerKind` — `tools/turn-reading.ts`
-- `opening` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `opens` — `tools/drill-report.ts`
+- `number` — `tools/fight-protocol-key-shapes.ts`
+- `occurrences` — `tools/fight-protocol-key-shapes.ts`
+- `offer` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `onAnnouncement` — `tools/fight-protocol-key-shapes.ts`
+- `onBlow` — `tools/fight-protocol-key-shapes.ts`
+- `onDamage` — `tools/fight-protocol-key-shapes.ts`
+- `one` — `tools/command-line.ts`
+- `opened` — `tools/fight-turn-reading.ts`, `tools/panel-drill-levels.ts`
+- `openedAt` — `tools/fight-turns-taken.ts`
+- `opener` — `tools/fight-turn-reading.ts`
+- `openerId` — `tools/fight-turn-reading.ts`
+- `openerKey` — `tools/fight-turn-reading.ts`
+- `openerKind` — `tools/fight-turn-reading.ts`
+- `opening` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `opens` — `tools/panel-drill-levels.ts`
+- `operands` — in 27 files: `tools/`
 - `opisow` — `tools/capture-intake.ts`
-- `opposing` — `tools/fabricated-fight.ts`
-- `ordinal` — `tools/fabricated-fight.ts`
-- `originalId` — `tools/fabricated-fight.ts`
-- `otherLevel` — `tools/fabricated-fight.ts`
-- `outcome` — `tools/turn-count.ts`
-- `over` — `tools/panel-shots.ts`, `tools/turn-count.ts`
-- `overview` — `tools/preview-site.ts`
-- `ownTurns` — `tools/aura-lifetime.ts`
-- `ownTurnsCommon` — `tools/aura-lifetime.ts`
-- `ownTurnsCommonRuns` — `tools/aura-lifetime.ts`
-- `ownTurnsEach` — `tools/aura-lifetime.ts`
-- `ownTurnsLongest` — `tools/aura-lifetime.ts`
-- `pageLength` — `tools/skill-table.ts`
-- `pagePath` — `tools/skill-table.ts`
-- `pair` — `tools/drill-report.ts`
-- `pairs` — `tools/shout-holding.ts`
-- `panelShot` — `tools/margometer-tool-error.ts`
-- `parameters` — `tools/fabricated-fight.ts`, `tools/turn-reading.ts`
-- `part` — `tools/drill-report.ts`
-- `paths` — in 6 files: `tools/`
-- `pause` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `payload` — `tools/fabricated-fight.ts`, `tools/turn-reading.ts`
-- `payloadCost` — `tools/margometer-tool-error.ts`
-- `payloadMicroseconds` — `tools/payload-cost.ts`
-- `payloads` — `tools/decoding-status.ts`
-- `perSide` — `tools/fabricated-fight.ts`
-- `person` — `tools/drill-report.ts`, `tools/preview-site.ts`
+- `opposing` — `tools/fight-fabricate.ts`
+- `ordinal` — `tools/fight-fabricate.ts`
+- `originalId` — `tools/fight-fabricate.ts`
+- `otherLevel` — `tools/fight-fabricate.ts`
+- `out` — `tools/fight-fabricate.ts`
+- `outcome` — `tools/fight-turns-taken.ts`
+- `over` — `tools/fight-turns-taken.ts`, `tools/panel-screenshots.ts`
+- `overview` — `tools/preview-build-site.ts`
+- `ownTurns` — `tools/fight-status-lifetime.ts`
+- `ownTurnsCommon` — `tools/fight-status-lifetime.ts`
+- `ownTurnsCommonRuns` — `tools/fight-status-lifetime.ts`
+- `ownTurnsEach` — `tools/fight-status-lifetime.ts`
+- `ownTurnsLongest` — `tools/fight-status-lifetime.ts`
+- `pageLength` — `tools/margonem-skill-table.ts`
+- `pagePath` — `tools/margonem-skill-table.ts`
+- `pair` — `tools/panel-drill-levels.ts`
+- `pairs` — `tools/fight-shout-holding.ts`
+- `parameters` — `tools/fight-fabricate.ts`, `tools/fight-turn-reading.ts`
+- `part` — `tools/panel-drill-levels.ts`
+- `paths` — `tools/fight-auras-standing.ts`, `tools/frozen-files.ts`
+- `pause` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `payload` — `tools/fight-fabricate.ts`, `tools/fight-turn-reading.ts`
+- `payloadMicroseconds` — `tools/fight-payload-cost.ts`
+- `payloads` — `tools/fight-decoding-status.ts`
+- `perSide` — `tools/fight-fabricate.ts`
+- `person` — `tools/panel-drill-levels.ts`, `tools/preview-build-site.ts`
 - `phrases` — `tools/help-claim-register.ts`
-- `picture` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `pictureAddress` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `place` — `tools/panel-shots.ts`, `tools/preview-page.ts`, `tools/turn-reading.ts`
-- `placeName` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `placed` — `tools/turn-count.ts`
-- `placement` — `tools/protocol-key-shape.ts`
-- `placements` — `tools/protocol-key-shape.ts`
-- `placing` — `tools/turn-count.ts`
-- `play` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `playing` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
+- `picture` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `pictureAddress` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `place` — `tools/fight-turn-reading.ts`, `tools/panel-screenshots.ts`, `tools/preview-page.ts`
+- `placeName` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `placed` — `tools/fight-turns-taken.ts`
+- `placement` — `tools/fight-protocol-key-shapes.ts`
+- `placements` — `tools/fight-protocol-key-shapes.ts`
+- `placing` — `tools/fight-turns-taken.ts`
+- `play` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `playing` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
 - `pominietych` — `tools/capture-intake.ts`
-- `poolLeft` — `tools/fabricated-fight.ts`
-- `poolMinimum` — `tools/fabricated-fight.ts`
-- `poolPenalty` — `tools/fabricated-fight.ts`
-- `poolTime` — `tools/fabricated-fight.ts`
-- `poolTotal` — `tools/fabricated-fight.ts`
-- `port` — `tools/panel-giving-way.ts`, `tools/preview-server.ts`
-- `prefix` — `tools/build-userscript.ts`, `tools/panel-giving-way.ts`, `tools/panel-shots.ts`
-- `previewServe` — `tools/margometer-tool-error.ts`
+- `poolLeft` — `tools/fight-fabricate.ts`
+- `poolMinimum` — `tools/fight-fabricate.ts`
+- `poolPenalty` — `tools/fight-fabricate.ts`
+- `poolTime` — `tools/fight-fabricate.ts`
+- `poolTotal` — `tools/fight-fabricate.ts`
+- `port` — `tools/panel-giving-way.ts`, `tools/preview-serve.ts`
+- `prefix` — `tools/build-userscript.ts`, `tools/panel-giving-way.ts`, `tools/panel-screenshots.ts`
+- `preview` — `tools/margonem-readings.ts`
 - `production` — `tools/margonem-client-source.ts`
-- `prof` — `tools/fabricated-fight.ts`
-- `profession` — `tools/fabricated-fight.ts`
-- `protocolKeyShape` — `tools/margometer-tool-error.ts`
-- `protocolKeyTable` — `tools/margometer-tool-error.ts`
-- `provokedId` — `tools/shout-holding.ts`
+- `prof` — `tools/fight-fabricate.ts`
+- `profession` — `tools/fight-fabricate.ts`
+- `provokedId` — `tools/fight-shout-holding.ts`
 - `przegladarka` — `tools/capture-intake.ts`
 - `przy` — `tools/capture-intake.ts`
 - `pseudonimow` — `tools/capture-intake.ts`
-- `quoted` — `tools/protocol-key-table.ts`
-- `ranking` — `tools/drill-report.ts`, `tools/preview-site.ts`
+- `quoted` — `tools/margonem-protocol-keys.ts`
+- `ranking` — `tools/panel-drill-levels.ts`, `tools/preview-build-site.ts`
 - `raport` — `tools/capture-intake.ts`
-- `raw` — `tools/fabricated-fight.ts`
-- `reach` — `tools/aura-standing.ts`
-- `readBundle` — `tools/preview-server.ts`
+- `raw` — `tools/fight-fabricate.ts`
+- `reach` — `tools/fight-auras-standing.ts`
+- `readBundle` — `tools/preview-serve.ts`
 - `readDate` — `tools/frozen-files.ts`
-- `readerSide` — `tools/drill-report.ts`
+- `readerSide` — `tools/panel-drill-levels.ts`
 - `reading` — `tools/recorded-material.ts`
-- `readings` — `tools/turn-reading.ts`
+- `readings` — `tools/fight-turn-reading.ts`
 - `record` — `tools/recorded-material.ts`
-- `recording` — `tools/capture-intake.ts`, `tools/card-height.ts`
-- `recordingRead` — `tools/margometer-tool-error.ts`
-- `recordings` — `tools/aura-standing.ts`, `tools/decoding-status.ts`, `tools/protocol-key-shape.ts`
+- `recording` — `tools/capture-intake.ts`, `tools/panel-card-height.ts`
+- `recordings` — `tools/fight-auras-standing.ts`, `tools/fight-decoding-status.ts`,
+  `tools/fight-protocol-key-shapes.ts`
 - `recursive` — in 8 files: `tools/`
+- `refresh` — `tools/margonem-readings.ts`
+- `region` — `tools/panel-giving-way.ts`
 - `regions` — `tools/panel-giving-way.ts`
-- `removed` — `tools/capture-intake.ts`, `tools/develop-reports.ts`, `tools/margonem-readings.ts`
-- `resistanceFire` — `tools/fabricated-fight.ts`
-- `resistanceFrost` — `tools/fabricated-fight.ts`
-- `resistanceLight` — `tools/fabricated-fight.ts`
-- `rewriteLines` — `tools/develop-reports.ts`
-- `roster` — `tools/drill-report.ts`, `tools/turn-reading.ts`
-- `round` — `tools/fabricated-fight.ts`
-- `rounds` — `tools/fabricated-fight.ts`
-- `row` — `tools/aura-standing.ts`, `tools/drill-report.ts`
-- `rows` — `tools/shout-holding.ts`
-- `rung` — `tools/drill-report.ts`
-- `runs` — `tools/aura-lifetime.ts`
+- `release` — `tools/preview-build-site.ts`
+- `removed` — `tools/capture-intake.ts`, `tools/fight-compare-with-develop.ts`,
+  `tools/margonem-readings.ts`
+- `resistanceFire` — `tools/fight-fabricate.ts`
+- `resistanceFrost` — `tools/fight-fabricate.ts`
+- `resistanceLight` — `tools/fight-fabricate.ts`
+- `rewriteLines` — `tools/fight-compare-with-develop.ts`
+- `roster` — `tools/fight-turn-reading.ts`, `tools/panel-drill-levels.ts`
+- `round` — `tools/fight-fabricate.ts`
+- `rounds` — `tools/fight-fabricate.ts`
+- `row` — `tools/fight-auras-standing.ts`, `tools/panel-drill-levels.ts`
+- `rows` — `tools/fight-shout-holding.ts`
+- `rung` — `tools/panel-drill-levels.ts`
+- `runs` — `tools/fight-status-lifetime.ts`
 - `says` — `tools/margonem-readings.ts`
-- `scale` — `tools/fabricated-fight.ts`
-- `screen` — `tools/card-height.ts`, `tools/drill-report.ts`
-- `script` — `tools/build-userscript.ts`, `tools/panel-shots.ts`
-- `scriptAddress` — `tools/build-userscript.ts`, `tools/preview-server.ts`
-- `scriptDirectory` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `scriptName` — `tools/panel-shots.ts`
-- `segmentKey` — `tools/protocol-key-table.ts`
-- `sentence` — `tools/preview-page.ts`, `tools/preview-site.ts`, `tools/protocol-key-shape.ts`
-- `settled` — `tools/fabricated-fight.ts`
-- `shape` — `tools/fabricated-fight.ts`, `tools/protocol-key-shape.ts`
-- `shared` — `tools/develop-reports.ts`
-- `short` — `tools/turn-count.ts`
-- `shots` — `tools/panel-shots.ts`
-- `shouldListCases` — `tools/drill-report.ts`, `tools/turn-count.ts`
-- `shouldListTallest` — `tools/card-height.ts`
-- `shouldOfferInstall` — `tools/panel-giving-way.ts`, `tools/preview-server.ts`
-- `shouldOpenFabricated` — `tools/preview-server.ts`
-- `shouldWatch` — `tools/panel-giving-way.ts`, `tools/preview-server.ts`
-- `shut` — `tools/drill-report.ts`
-- `side` — `tools/fabricated-fight.ts`
-- `skill` — `tools/drill-report.ts`
-- `skillId` — `tools/aura-standing.ts`
-- `skillName` — `tools/aura-standing.ts`
-- `skillTable` — `tools/margometer-tool-error.ts`
-- `skills` — `tools/preview-site.ts`, `tools/recorded-material.ts`, `tools/skill-table.ts`
-- `skillsComboMaximum` — `tools/fabricated-fight.ts`
-- `skillsDisabled` — `tools/fabricated-fight.ts`
-- `skip` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `sometimes` — `tools/drill-report.ts`, `tools/turn-count.ts`
-- `source` — `tools/drill-report.ts`, `tools/preview-page.ts`, `tools/preview-site.ts`
-- `sourcesAtOnce` — `tools/aura-standing.ts`
+- `scale` — `tools/fight-fabricate.ts`
+- `screen` — `tools/panel-card-height.ts`, `tools/panel-drill-levels.ts`
+- `script` — `tools/build-userscript.ts`, `tools/panel-screenshots.ts`
+- `scriptAddress` — `tools/build-userscript.ts`, `tools/preview-serve.ts`
+- `scriptDirectory` — `tools/preview-build-site.ts`, `tools/preview-page.ts`,
+  `tools/preview-serve.ts`
+- `scriptName` — `tools/panel-screenshots.ts`
+- `search` — `tools/margonem-published-help.ts`
+- `segmentKey` — `tools/margonem-protocol-keys.ts`
+- `sentence` — `tools/fight-protocol-key-shapes.ts`, `tools/preview-build-site.ts`,
+  `tools/preview-page.ts`
+- `settled` — `tools/fight-fabricate.ts`
+- `shape` — `tools/fight-fabricate.ts`, `tools/fight-protocol-key-shapes.ts`
+- `shared` — `tools/fight-compare-with-develop.ts`
+- `short` — `tools/fight-turns-taken.ts`
+- `shots` — `tools/panel-giving-way.ts`, `tools/panel-screenshots.ts`
+- `shouldOfferInstall` — `tools/panel-giving-way.ts`, `tools/preview-serve.ts`
+- `shouldOpenFabricated` — `tools/preview-serve.ts`
+- `shouldWatch` — `tools/panel-giving-way.ts`, `tools/preview-serve.ts`
+- `shut` — `tools/panel-drill-levels.ts`
+- `side` — `tools/fight-fabricate.ts`
+- `skill` — `tools/panel-drill-levels.ts`
+- `skillId` — `tools/fight-auras-standing.ts`
+- `skillName` — `tools/fight-auras-standing.ts`
+- `skills` — `tools/margonem-skill-table.ts`, `tools/preview-build-site.ts`,
+  `tools/recorded-material.ts`
+- `skillsComboMaximum` — `tools/fight-fabricate.ts`
+- `skillsDisabled` — `tools/fight-fabricate.ts`
+- `skip` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `sometimes` — `tools/fight-turns-taken.ts`, `tools/panel-drill-levels.ts`
+- `source` — `tools/panel-drill-levels.ts`, `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `sourcesAtOnce` — `tools/fight-auras-standing.ts`
 - `stale` — `tools/margonem-readings.ts`
-- `standing` — `tools/turn-reading.ts`
-- `standingAtOnce` — `tools/aura-standing.ts`
-- `start` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `statementOrdinal` — `tools/fabricated-fight.ts`
-- `statistics` — `tools/drill-report.ts`
-- `status` — `tools/preview-server.ts`
-- `statusBitTable` — `tools/margometer-tool-error.ts`
-- `statusClearsAtRound` — `tools/fabricated-fight.ts`
-- `statusMask` — `tools/fabricated-fight.ts`
-- `stderr` — `tools/build-userscript.ts`, `tools/develop-reports.ts`, `tools/panel-shots.ts`
-- `stdout` — `tools/build-userscript.ts`, `tools/develop-reports.ts`
+- `standing` — `tools/fight-turn-reading.ts`
+- `standingAtOnce` — `tools/fight-auras-standing.ts`
+- `start` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `statementOrdinal` — `tools/fight-fabricate.ts`
+- `statistics` — `tools/panel-drill-levels.ts`
+- `status` — in 7 files: `tools/`
+- `statusClearsAtRound` — `tools/fight-fabricate.ts`
+- `statusMask` — `tools/fight-fabricate.ts`
+- `stderr` — `tools/build-userscript.ts`, `tools/fight-compare-with-develop.ts`,
+  `tools/panel-screenshots.ts`
+- `stdout` — `tools/build-userscript.ts`, `tools/fight-compare-with-develop.ts`
 - `steps` — in 5 files: `tools/`
-- `stretch` — `tools/turn-count.ts`
-- `string` — in 4 files: `tools/`
+- `stretch` — `tools/fight-turns-taken.ts`
 - `substitutions` — `tools/capture-intake.ts`
 - `suffix` — `tools/build-userscript.ts`
-- `support` — `tools/preview-page.ts`, `tools/preview-site.ts`
+- `summary` — in 28 files: `tools/`
+- `support` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
 - `swiat` — `tools/capture-intake.ts`
-- `tables` — `tools/turn-reading.ts`
-- `tabs` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `taken` — `tools/turn-count.ts`
-- `takenAt` — `tools/panel-shots.ts`
-- `tallyMicroseconds` — `tools/payload-cost.ts`
-- `target` — `tools/fabricated-fight.ts`
-- `team` — `tools/fabricated-fight.ts`
+- `switches` — `tools/command-line.ts`
+- `tables` — `tools/fight-turn-reading.ts`
+- `tabs` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `taken` — `tools/fight-turns-taken.ts`
+- `takenAt` — `tools/panel-screenshots.ts`
+- `tallyMicroseconds` — `tools/fight-payload-cost.ts`
+- `target` — `tools/fight-fabricate.ts`
+- `task` — in 27 files: `tools/`
+- `team` — `tools/fight-fabricate.ts`
 - `text` — in 6 files: `tools/`
-- `textLength` — `tools/help-article.ts`
-- `textPath` — `tools/help-article.ts`
+- `textLength` — `tools/margonem-published-help.ts`
+- `textPath` — `tools/margonem-published-help.ts`
 - `texts` — `tools/frozen-files.ts`
-- `title` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `to` — `tools/turn-count.ts`, `tools/turn-reading.ts`
-- `together` — `tools/aura-lifetime.ts`
-- `tooltips` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
-- `turnCount` — `tools/margometer-tool-error.ts`
-- `turnReading` — `tools/margometer-tool-error.ts`
+- `title` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
+- `to` — `tools/fight-turn-reading.ts`, `tools/fight-turns-taken.ts`
+- `together` — `tools/fight-status-lifetime.ts`
+- `tooltips` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
 - `turns` — in 4 files: `tools/`
-- `turnsAtLighting` — `tools/aura-lifetime.ts`
-- `turnsAtShout` — `tools/shout-holding.ts`
-- `turnsElapsed` — `tools/aura-lifetime.ts`, `tools/shout-holding.ts`
-- `turnsStated` — `tools/aura-standing.ts`
-- `under` — `tools/turn-count.ts`
-- `underway` — `tools/panel-shots.ts`
+- `turnsAtLighting` — `tools/fight-status-lifetime.ts`
+- `turnsAtShout` — `tools/fight-shout-holding.ts`
+- `turnsElapsed` — `tools/fight-shout-holding.ts`, `tools/fight-status-lifetime.ts`
+- `turnsStated` — `tools/fight-auras-standing.ts`
+- `under` — `tools/fight-turns-taken.ts`
+- `underway` — `tools/panel-screenshots.ts`
 - `unknown` — `tools/margonem-readings.ts`
-- `unnamed` — `tools/drill-report.ts`
-- `unnamedCut` — `tools/drill-report.ts`
-- `unnamedPair` — `tools/drill-report.ts`
-- `unreadKeysByFrequency` — `tools/decoding-status.ts`
-- `untold` — `tools/turn-count.ts`
+- `unnamed` — `tools/panel-drill-levels.ts`
+- `unnamedCut` — `tools/panel-drill-levels.ts`
+- `unnamedPair` — `tools/panel-drill-levels.ts`
+- `unreadKeysByFrequency` — `tools/fight-decoding-status.ts`
+- `untold` — `tools/fight-turns-taken.ts`
 - `update` — `tools/recorded-material.ts`
-- `url` — `tools/help-article.ts`, `tools/preview-server.ts`, `tools/skill-table.ts`
+- `url` — `tools/margonem-published-help.ts`, `tools/margonem-skill-table.ts`,
+  `tools/preview-serve.ts`
 - `urwany` — `tools/capture-intake.ts`
-- `userscriptBuild` — `tools/margometer-tool-error.ts`
-- `userscriptName` — `tools/panel-shots.ts`, `tools/preview-page.ts`
-- `value` — `tools/capture-intake.ts`, `tools/fabricated-fight.ts`, `tools/protocol-key-shape.ts`
-- `values` — `tools/protocol-key-shape.ts`, `tools/skill-table.ts`
+- `userscriptName` — `tools/panel-screenshots.ts`, `tools/preview-page.ts`
+- `value` — in 13 files: `tools/`
+- `valueName` — in 12 files: `tools/`
+- `values` — `tools/command-line.ts`, `tools/fight-protocol-key-shapes.ts`,
+  `tools/margonem-skill-table.ts`
 - `verdict` — in 4 files: `tools/`
-- `version` — `tools/panel-shots.ts`
-- `versionLine` — `tools/preview-page.ts`, `tools/preview-site.ts`
-- `viewport` — `tools/panel-shots.ts`
+- `version` — `tools/panel-screenshots.ts`, `tools/release-notes.ts`
+- `versionLine` — `tools/preview-build-site.ts`, `tools/preview-page.ts`
+- `viewport` — `tools/panel-screenshots.ts`
 - `wasRemoved` — `tools/capture-intake.ts`
 - `wasReportRemoved` — `tools/capture-intake.ts`
-- `wentOutAt` — `tools/aura-lifetime.ts`
+- `wentOutAt` — `tools/fight-status-lifetime.ts`
 - `wersja` — `tools/capture-intake.ts`
-- `whole` — `tools/protocol-key-shape.ts`
-- `width` — `tools/panel-shots.ts`
+- `whole` — `tools/fight-protocol-key-shapes.ts`
+- `width` — `tools/panel-screenshots.ts`
 - `wojownicyPo` — `tools/capture-intake.ts`
 - `wojownicyPrzed` — `tools/capture-intake.ts`
-- `words` — `tools/preview-page.ts`, `tools/preview-server.ts`, `tools/preview-site.ts`
+- `words` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
 - `wpisy` — `tools/capture-intake.ts`
-- `x` — `tools/panel-shots.ts`
-- `y` — `tools/panel-shots.ts`
+- `x` — `tools/panel-screenshots.ts`
+- `y` — `tools/panel-screenshots.ts`
 
 ### `tests/`
 
@@ -14667,13 +14803,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `after` — `tests/runtime/live-fight.test.ts`
 - `afterDriver` — `tests/e2e/margonem-page.ts`
 - `afterLine` — `tests/tools/preview-page.test.ts`
-- `agreed` — `tests/core/health-witness.test.ts`, `tests/tools/turn-count.test.ts`
-- `agreeing` — `tests/tools/aura-lifetime.test.ts`
+- `agreed` — `tests/core/health-witness.test.ts`, `tests/tools/fight-turns-taken.test.ts`
+- `agreeing` — `tests/tools/fight-status-lifetime.test.ts`
 - `alias` — `tests/repository/name-register.test.ts`
 - `along` — `tests/e2e/panel-probe.ts`
 - `amount` — in 15 files: `tests/`
 - `amountByKey` — `tests/core/carried-figure.test.ts`
-- `amounts` — `tests/tools/skill-table.test.ts`
+- `amounts` — `tests/tools/margonem-skill-table.test.ts`
 - `anchor` — `tests/ports/browser-file.test.ts`
 - `anchors` — `tests/fake-window.ts`
 - `announced` — in 10 files: `tests/`
@@ -14682,24 +14818,24 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `announcementsActor` — `tests/repository/protocol-keys.test.ts`
 - `answer` — `tests/ports/margonem-engine-battle.test.ts`
 - `answers` — `tests/e2e/margonem-page.ts`, `tests/ui/panel-element.test.ts`
-- `apart` — `tests/tools/aura-lifetime.test.ts`
-- `apartAgreeing` — `tests/tools/aura-lifetime.test.ts`
+- `apart` — `tests/tools/fight-status-lifetime.test.ts`
+- `apartAgreeing` — `tests/tools/fight-status-lifetime.test.ts`
 - `appeared` — `tests/core/health-witness.test.ts`
 - `appended` — `tests/ports/margonem-engine-tooltip.test.ts`, `tests/rebuilding-battle.ts`,
   `tests/runtime/carried-tooltip.test.ts`
 - `appendedScript` — `tests/tools/preview-page.test.ts`
 - `applied` — in 8 files: `tests/`
 - `areDetailsAhead` — in 4 files: `tests/`
-- `args` — in 8 files: `tests/`
+- `args` — in 9 files: `tests/`
 - `argument` — `tests/source-tree.ts`
 - `arguments` — `tests/source-tree.ts`
-- `article` — `tests/tools/help-article.test.ts`
-- `asked` — `tests/tools/turn-count.test.ts`
+- `article` — `tests/tools/margonem-published-help.test.ts`
+- `asked` — `tests/tools/fight-turns-taken.test.ts`
 - `assertions` — `tests/repository/assertion-density.test.ts`
 - `async` — `tests/source-tree.ts`
 - `at` — in 9 files: `tests/`
-- `atShouter` — `tests/tools/shout-holding.test.ts`
-- `atSomebodyElse` — `tests/tools/shout-holding.test.ts`
+- `atShouter` — `tests/tools/fight-shout-holding.test.ts`
+- `atSomebodyElse` — `tests/tools/fight-shout-holding.test.ts`
 - `attacks` — `tests/core/fight-decoder.test.ts`
 - `attributes` — `tests/fake-document.ts`
 - `auraTurnsBySkillId` — `tests/core/aura-standing.test.ts`,
@@ -14719,24 +14855,25 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `behind` — `tests/e2e/panel-scroll.spec.ts`
 - `big` — `tests/runtime/fight-file.test.ts`
 - `bit` — in 6 files: `tests/`
-- `bitName` — `tests/tools/aura-lifetime.test.ts`
+- `bitName` — `tests/tools/fight-status-lifetime.test.ts`
 - `blobs` — `tests/fake-window.ts`
 - `blows` — in 6 files: `tests/`
 - `blowsCritical` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-words.test.ts`
 - `blowsCriticalOffhand` — `tests/ui/panel-words.test.ts`
 - `blowsGrantedBySkillId` — `tests/core/fight-decoder.test.ts`,
   `tests/core/granted-blow-rule.test.ts`, `tests/runtime/live-fight.test.ts`
-- `blowsGrantedMinimum` — `tests/core/fight-decoder.test.ts`, `tests/tools/skill-table.test.ts`
+- `blowsGrantedMinimum` — `tests/core/fight-decoder.test.ts`,
+  `tests/tools/margonem-skill-table.test.ts`
 - `blowsStruck` — `tests/ui/panel-card.test.ts`
 - `blowsWithoutSkill` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-words.test.ts`
 - `body` — in 6 files: `tests/`
-- `bonuses` — `tests/core/turn-detail.test.ts`, `tests/tools/preview-site.test.ts`
+- `bonuses` — `tests/core/turn-detail.test.ts`, `tests/tools/preview-build-site.test.ts`
 - `border` — `tests/repository/design-tokens.test.ts`
 - `both` — `tests/core/fight-turns.test.ts`
 - `bothReduced` — `tests/core/fight-turns.test.ts`
 - `bottom` — `tests/e2e/panel-card.spec.ts`, `tests/e2e/panel-helper.spec.ts`,
   `tests/e2e/panel-size.spec.ts`
-- `bounded` — `tests/tools/turn-count.test.ts`
+- `bounded` — `tests/tools/fight-turns-taken.test.ts`
 - `breaksWritten` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `broken` — `tests/ports/recorded-session.test.ts`
 - `browser` — `tests/tools/panel-giving-way.test.ts`
@@ -14779,7 +14916,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/ui/panel-helper.test.ts`
 - `casterName` — `tests/ui/panel-helper.test.ts`
 - `casterSideRelation` — `tests/ui/panel-helper.test.ts`
-- `casters` — `tests/tools/aura-standing.test.ts`
+- `casters` — `tests/tools/fight-auras-standing.test.ts`
 - `casts` — `tests/core/carried-figure.test.ts`
 - `category` — `tests/tools/preview-page.test.ts`
 - `cause` — `tests/core/fight-turns.test.ts`, `tests/ports/browser-console.test.ts`
@@ -14795,11 +14932,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `charging` — `tests/ports/recorded-session.test.ts`
 - `children` — `tests/fake-document.ts`, `tests/tools/preview-state.test.ts`
 - `choice` — in 4 files: `tests/`
+- `choices` — `tests/tools/command-line.test.ts`
 - `claim` — `tests/repository/protocol-keys.test.ts`
 - `class` — `tests/repository/name-register.test.ts`
 - `className` — in 5 files: `tests/`
 - `classes` — `tests/repository/name-register.test.ts`
-- `clause` — `tests/tools/aura-lifetime.test.ts`
+- `clause` — `tests/tools/fight-status-lifetime.test.ts`
 - `clear` — `tests/e2e/panel-layer.spec.ts`
 - `cleared` — `tests/ports/browser-interval.test.ts`
 - `clientHeight` — `tests/e2e/panel-card.spec.ts`, `tests/fake-document.ts`
@@ -14815,13 +14953,16 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `colour` — `tests/ui/panel-helper.test.ts`, `tests/ui/panel-look.test.ts`,
   `tests/ui/view-failure.test.ts`
 - `combatantId` — in 26 files: `tests/`
-- `combatantIds` — `tests/core/fight-statistics.test.ts`, `tests/tools/decoding-status.test.ts`
+- `combatantIds` — `tests/core/fight-statistics.test.ts`,
+  `tests/tools/fight-decoding-status.test.ts`
 - `combatantNames` — `tests/core/turn-clock.test.ts`, `tests/repository/redacted-names.test.ts`
 - `combatants` — `tests/core/fight-figures.test.ts`, `tests/core/fight-session.test.ts`,
   `tests/recorded-fights.ts`
 - `combatantsAfter` — in 6 files: `tests/`
 - `combatantsBefore` — in 6 files: `tests/`
 - `combatantsMaximum` — `tests/core/fight-session.test.ts`, `tests/runtime/live-fight.test.ts`
+- `command` — `tests/repository/tool-commands.test.ts`
+- `commands` — `tests/tools/command-line.test.ts`, `tests/tools/recorded-material.test.ts`
 - `compared` — `tests/core/health-witness.test.ts`
 - `composed` — `tests/e2e/panel-card.spec.ts`
 - `computed` — `tests/source-tree.ts`
@@ -14834,16 +14975,16 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `constructs` — `tests/repository/browser-support.test.ts`
 - `contentType` — `tests/e2e/panel-camera.ts`, `tests/e2e/panel-fixture.ts`
 - `contents` — `tests/runtime/shelf.test.ts`
-- `cooldowns` — `tests/core/fight-turns.test.ts`, `tests/tools/skill-table.test.ts`
+- `cooldowns` — `tests/core/fight-turns.test.ts`, `tests/tools/margonem-skill-table.test.ts`
 - `cooldownsBySkillId` — in 5 files: `tests/`
 - `count` — in 7 files: `tests/`
-- `counted` — `tests/e2e/panel-card.spec.ts`, `tests/tools/turn-reading.test.ts`,
+- `counted` — `tests/e2e/panel-card.spec.ts`, `tests/tools/fight-turn-reading.test.ts`,
   `tests/ui/panel-details.test.ts`
 - `course` — in 4 files: `tests/`
 - `courseShape` — `tests/runtime/panel-frame.test.ts`, `tests/ui/details-focus.test.ts`,
   `tests/ui/panel-details.test.ts`
-- `coverageMinimum` — `tests/core/aura-standing.test.ts`, `tests/tools/aura-standing.test.ts`,
-  `tests/tools/skill-table.test.ts`
+- `coverageMinimum` — `tests/core/aura-standing.test.ts`,
+  `tests/tools/fight-auras-standing.test.ts`, `tests/tools/margonem-skill-table.test.ts`
 - `covered` — `tests/e2e/panel-layer.spec.ts`
 - `create` — `tests/source-tree.ts`
 - `createObjectURL` — `tests/fake-window.ts`
@@ -14889,7 +15030,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `day` — in 5 files: `tests/`
 - `dealt` — `tests/runtime/fight-file.test.ts`, `tests/tools/capture-intake.test.ts`
 - `dealtByOpponent` — `tests/runtime/fight-file.test.ts`
-- `dealtSign` — `tests/tools/frozen-files.test.ts`, `tests/tools/protocol-key-table.test.ts`
+- `dealtSign` — `tests/tools/frozen-files.test.ts`, `tests/tools/margonem-protocol-keys.test.ts`
 - `dealtTo` — `tests/ui/panel-words.test.ts`
 - `declaration` — `tests/source-tree.ts`
 - `declarations` — `tests/source-tree.ts`
@@ -14902,7 +15043,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `defences` — `tests/ui/blow-vocabulary.test.ts`
 - `denoland/setup-deno` — `tests/repository/workflows.test.ts`
 - `depth` — `tests/repository/nesting-depth.test.ts`
-- `description` — `tests/repository/documents.test.ts`, `tests/tools/preview-page.test.ts`
+- `description` — `tests/repository/documents.test.ts`, `tests/repository/tool-commands.test.ts`,
+  `tests/tools/preview-page.test.ts`
 - `descriptionsRemoved` — `tests/tools/capture-intake.test.ts`
 - `destroyed` — in 10 files: `tests/`
 - `detail` — in 4 files: `tests/`
@@ -14931,7 +15073,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `doesCover` — `tests/e2e/panel-helper.spec.ts`
 - `doesFakeClock` — `tests/e2e/panel-boot.spec.ts`, `tests/e2e/panel-fixture.ts`
 - `doesHover` — `tests/e2e/panel-camera.ts`, `tests/tools/panel-giving-way.test.ts`,
-  `tests/tools/panel-shots.test.ts`
+  `tests/tools/panel-screenshots.test.ts`
 - `doesLoadTwice` — `tests/e2e/margonem-page.ts`, `tests/e2e/panel-boot.spec.ts`,
   `tests/e2e/panel-fixture.ts`
 - `doesOpen` — `tests/ui/panel-card.test.ts`
@@ -14952,7 +15094,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `edge` — `tests/tools/preview-state.test.ts`, `tests/ui/card-window.test.ts`,
   `tests/ui/panel-drag.test.ts`
 - `effect` — in 8 files: `tests/`
-- `effects` — `tests/tools/frozen-files.test.ts`, `tests/tools/preview-site.test.ts`
+- `effects` — `tests/tools/frozen-files.test.ts`, `tests/tools/preview-build-site.test.ts`
 - `either` — `tests/verb-purities.ts`
 - `eitherKind` — `tests/ui/panel-words.test.ts`
 - `element` — in 16 files: `tests/`
@@ -14968,12 +15110,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `entry` — `tests/repository/changelog.test.ts`, `tests/tools/preview-page.test.ts`,
   `tests/tools/preview-state.test.ts`
 - `entryIndex` — `tests/tools/preview-page.test.ts`
-- `episodes` — `tests/tools/shout-holding.test.ts`
+- `episodes` — `tests/tools/fight-shout-holding.test.ts`
 - `events` — in 5 files: `tests/`
 - `eventsAtSeatingByCombatantId` — `tests/core/aura-standing.test.ts`,
   `tests/core/carried-figure.test.ts`
 - `eventsMaximum` — `tests/core/fight-session.test.ts`
-- `exact` — `tests/tools/turn-count.test.ts`
+- `exact` — `tests/tools/fight-turns-taken.test.ts`
+- `examples` — `tests/tools/command-line.test.ts`, `tests/tools/recorded-material.test.ts`
 - `executablePath` — `tests/e2e/panel-camera.ts`
 - `expand` — `tests/ui/panel-words.test.ts`
 - `expression` — `tests/source-tree.ts`
@@ -14989,7 +15132,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fedThrough` — in 10 files: `tests/`
 - `fetchedAt` — in 4 files: `tests/`
 - `field` — `tests/ports/payload-envelope.test.ts`, `tests/repository/name-register.test.ts`
-- `fight` — `tests/tools/preview-server.test.ts`, `tests/tools/protocol-key-shape.test.ts`,
+- `fight` — `tests/tools/fight-protocol-key-shapes.test.ts`, `tests/tools/preview-serve.test.ts`,
   `tests/ui/panel-details.test.ts`
 - `fightName` — `tests/tools/preview-page.test.ts`
 - `fightPlace` — `tests/shown-screen.ts`, `tests/ui/panel-element.test.ts`
@@ -15008,6 +15151,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `fire` — `tests/ports/browser-interval.test.ts`, `tests/runtime/margometer-runtime.test.ts`
 - `firingKind` — `tests/ui/panel-details.test.ts`
 - `first` — `tests/ui/card-window.test.ts`
+- `flags` — `tests/tools/command-line.test.ts`, `tests/tools/recorded-material.test.ts`
 - `fled` — `tests/ui/panel-words.test.ts`
 - `focus` — `tests/runtime/carried-tooltip.test.ts`
 - `folded` — `tests/tools/preview-state.test.ts`
@@ -15025,9 +15169,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `found` — `tests/repository/browser-suite-keys.test.ts`
 - `frame` — `tests/fake-window.ts`, `tests/repository/event-entries.test.ts`
 - `frames` — in 4 files: `tests/`
-- `from` — `tests/tools/turn-reading.test.ts`
+- `from` — `tests/tools/fight-turn-reading.test.ts`
 - `fromOwnTurn` — `tests/core/fight-turns.test.ts`
-- `fromPaths` — `tests/tools/preview-server.test.ts`
+- `fromPaths` — `tests/tools/preview-serve.test.ts`
 - `frozen` — `tests/tools/margonem-readings.test.ts`
 - `fullStop` — `tests/ui/panel-words.test.ts`
 - `function` — `tests/repository/name-register.test.ts`
@@ -15054,10 +15198,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `glyph` — `tests/e2e/panel-type.spec.ts`
 - `grammar-refused` — `tests/core/aura-standing.test.ts`, `tests/core/carried-figure.test.ts`,
   `tests/core/fight-session.test.ts`
-- `granted` — `tests/tools/turn-count.test.ts`
+- `granted` — `tests/tools/fight-turns-taken.test.ts`
 - `grounds` — `tests/ui/panel-look.test.ts`
 - `groupCost` — `tests/e2e/panel-card.spec.ts`
-- `groups` — `tests/drawn-card.ts`, `tests/tools/card-height.test.ts`,
+- `groups` — `tests/drawn-card.ts`, `tests/tools/panel-card-height.test.ts`,
   `tests/ui/card-window.test.ts`
 - `guide` — `tests/tools/preview-page.test.ts`
 - `half` — `tests/core/protocol-key.test.ts`
@@ -15075,7 +15219,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `hasMoved` — `tests/tools/margonem-readings.test.ts`
 - `hasNotText` — `tests/e2e/panel-details.spec.ts`
 - `hasPinRefused` — `tests/runtime/panel-frame.test.ts`, `tests/runtime/shelf-keeper.test.ts`
-- `hasSnapshot` — `tests/recorded-fights.ts`, `tests/tools/decoding-status.test.ts`
+- `hasSnapshot` — `tests/recorded-fights.ts`, `tests/tools/fight-decoding-status.test.ts`
 - `hasSpentLastheal` — `tests/ui/panel-words.test.ts`
 - `hasStoreMadeRoom` — `tests/runtime/panel-frame.test.ts`, `tests/runtime/shelf-keeper.test.ts`
 - `hasStoreRefused` — `tests/runtime/panel-frame.test.ts`, `tests/runtime/shelf-keeper.test.ts`
@@ -15109,7 +15253,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `heightPixels` — `tests/ui/card-window.test.ts`
 - `heights` — `tests/e2e/panel-details.spec.ts`
 - `held` — in 5 files: `tests/`
-- `heldAtOnce` — `tests/tools/aura-standing.test.ts`
+- `heldAtOnce` — `tests/tools/fight-auras-standing.test.ts`
 - `heldDate` — `tests/tools/margonem-readings.test.ts`
 - `helper` — `tests/ui/panel-drag.test.ts`, `tests/ui/panel-element.test.ts`
 - `helperPlacement` — `tests/panel-view.ts`, `tests/ui/panel-element.test.ts`,
@@ -15174,7 +15318,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isGrip` — `tests/e2e/panel-probe.ts`
 - `isInit` — `tests/core/fight-figures.test.ts`, `tests/core/fight-session.test.ts`,
   `tests/ports/payload-envelope.test.ts`
-- `isKeys` — `tests/tools/turn-reading.test.ts`
 - `isLive` — in 4 files: `tests/`
 - `isMeterCollapsed` — `tests/panel-view.ts`, `tests/shown-screen.ts`,
   `tests/ui/panel-element.test.ts`
@@ -15186,6 +15329,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isOpening` — `tests/ports/fight-capture.test.ts`
 - `isOver` — in 5 files: `tests/`
 - `isPastCeiling` — `tests/ports/fight-capture.test.ts`
+- `isPath` — `tests/tools/command-line.test.ts`
 - `isPinnable` — `tests/runtime/panel-frame.test.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/shelf-bound.test.ts`
 - `isPinned` — in 6 files: `tests/`
@@ -15210,7 +15354,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `key` — in 12 files: `tests/`
 - `keyByStatusBit` — `tests/core/carried-figure.test.ts`
 - `keys` — `tests/core/skill-announcement-rule.test.ts`, `tests/repository/name-register.test.ts`,
-  `tests/tools/aura-lifetime.test.ts`
+  `tests/tools/fight-status-lifetime.test.ts`
 - `kind` — in 31 files: `tests/`
 - `kinds` — `tests/e2e/panel-crawler.ts`, `tests/ui/panel-element.test.ts`
 - `kindsSaid` — `tests/simulation.ts`
@@ -15236,11 +15380,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `legendaryHeld` — `tests/ui/panel-words.test.ts`
 - `legendaryReached` — `tests/ui/panel-words.test.ts`
 - `legendaryStandings` — `tests/core/aura-standing.test.ts`, `tests/core/carried-figure.test.ts`
-- `length` — in 33 files: `tests/`
+- `length` — in 34 files: `tests/`
 - `level` — in 19 files: `tests/`
 - `lifted` — `tests/tools/margonem-readings.test.ts`
-- `lightings` — `tests/tools/aura-lifetime.test.ts`
-- `line` — `tests/tools/develop-reports.test.ts`, `tests/tools/protocol-key-shape.test.ts`
+- `lightings` — `tests/tools/fight-status-lifetime.test.ts`
+- `line` — `tests/tools/fight-compare-with-develop.test.ts`,
+  `tests/tools/fight-protocol-key-shapes.test.ts`
 - `lineHeight` — `tests/repository/design-tokens.test.ts`
 - `lineHeightPixels` — `tests/ui/panel-look.test.ts`
 - `lineHeightTitlePixels` — `tests/ui/panel-look.test.ts`
@@ -15257,7 +15402,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `longCast` — `tests/e2e/panel-helper.spec.ts`
 - `longDrawn` — `tests/e2e/panel-helper.spec.ts`
 - `longWanted` — `tests/e2e/panel-helper.spec.ts`
-- `lost` — `tests/tools/turn-count.test.ts`, `tests/ui/panel-words.test.ts`
+- `lost` — `tests/tools/fight-turns-taken.test.ts`, `tests/ui/panel-words.test.ts`
 - `lostNames` — `tests/core/fight-statistics.test.ts`
 - `lvl` — in 4 files: `tests/`
 - `m` — in 10 files: `tests/`
@@ -15271,24 +15416,25 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `margonemEngineBattle` — `tests/runtime/panel-frame.test.ts`
 - `mark` — in 4 files: `tests/`
 - `markSizePixels` — `tests/ui/panel-look.test.ts`
-- `marker` — `tests/tools/frozen-files.test.ts`, `tests/tools/protocol-key-table.test.ts`
-- `markerAt` — `tests/tools/frozen-files.test.ts`, `tests/tools/protocol-key-table.test.ts`
-- `markerLength` — `tests/tools/frozen-files.test.ts`, `tests/tools/protocol-key-table.test.ts`
+- `marker` — `tests/tools/frozen-files.test.ts`, `tests/tools/margonem-protocol-keys.test.ts`
+- `markerAt` — `tests/tools/frozen-files.test.ts`, `tests/tools/margonem-protocol-keys.test.ts`
+- `markerLength` — `tests/tools/frozen-files.test.ts`, `tests/tools/margonem-protocol-keys.test.ts`
 - `marks` — `tests/e2e/panel-marks.spec.ts`, `tests/e2e/panel-targets.spec.ts`
 - `material` — in 12 files: `tests/`
 - `max` — in 5 files: `tests/`
 - `maxHeightShare` — `tests/repository/design-tokens.test.ts`
-- `maximum` — `tests/ports/margonem-engine-warriors.test.ts`, `tests/ports/payload-envelope.test.ts`
+- `maximum` — `tests/ports/margonem-engine-warriors.test.ts`,
+  `tests/ports/payload-envelope.test.ts`, `tests/tools/command-line.test.ts`
 - `message` — in 6 files: `tests/`
 - `messageActor` — `tests/repository/protocol-keys.test.ts`
 - `messages` — in 10 files: `tests/`
-- `messagesByPayload` — `tests/tools/protocol-key-shape.test.ts`
+- `messagesByPayload` — `tests/tools/fight-protocol-key-shapes.test.ts`
 - `messagesLost` — in 4 files: `tests/`
 - `messagesRead` — `tests/core/aura-standing.test.ts`, `tests/core/carried-figure.test.ts`,
   `tests/ui/panel-content.test.ts`
 - `messagesStated` — `tests/core/fight-figures.test.ts`, `tests/core/fight-session.test.ts`
-- `metadata` — `tests/tools/preview-server.test.ts`
-- `metadataAddress` — `tests/tools/build-userscript.test.ts`, `tests/tools/preview-server.test.ts`
+- `metadata` — `tests/tools/preview-serve.test.ts`
+- `metadataAddress` — `tests/tools/build-userscript.test.ts`, `tests/tools/preview-serve.test.ts`
 - `meter` — `tests/ui/panel-drag.test.ts`, `tests/ui/panel-element.test.ts`
 - `meterPlacement` — in 4 files: `tests/`
 - `meterWidth` — `tests/repository/design-tokens.test.ts`
@@ -15297,11 +15443,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `metric` — in 8 files: `tests/`
 - `mi` — `tests/ports/payload-envelope.test.ts`, `tests/runtime/margometer-runtime.test.ts`
 - `midStrike` — `tests/core/granted-blow-rule.test.ts`
+- `minimum` — `tests/tools/command-line.test.ts`
 - `minute` — in 5 files: `tests/`
 - `missing` — `tests/ports/margonem-client-dictionary.test.ts`
-- `momentsFromOne` — `tests/tools/aura-standing.test.ts`
-- `momentsPastTwo` — `tests/tools/aura-standing.test.ts`
-- `momentsWithTwo` — `tests/tools/aura-standing.test.ts`
+- `momentsFromOne` — `tests/tools/fight-auras-standing.test.ts`
+- `momentsPastTwo` — `tests/tools/fight-auras-standing.test.ts`
+- `momentsWithTwo` — `tests/tools/fight-auras-standing.test.ts`
 - `month` — in 5 files: `tests/`
 - `more` — `tests/ports/fight-capture.test.ts`
 - `most` — `tests/ports/fight-capture.test.ts`
@@ -15310,9 +15457,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/ui/panel-look.test.ts`
 - `myteam` — `tests/ports/payload-envelope.test.ts`, `tests/runtime/margometer-runtime.test.ts`
 - `n` — `tests/libs/unknown-value.test.ts`, `tests/ports/margonem-engine-battle.test.ts`
-- `name` — in 53 files: `tests/`
+- `name` — in 55 files: `tests/`
 - `named` — in 5 files: `tests/`
-- `namedAtOnce` — `tests/tools/aura-standing.test.ts`
+- `namedAtOnce` — `tests/tools/fight-auras-standing.test.ts`
 - `namesSubstituted` — `tests/tools/capture-intake.test.ts`
 - `namespaced` — `tests/repository/name-shapes.test.ts`
 - `navigator` — `tests/fake-window.ts`, `tests/ports/browser-surroundings.test.ts`
@@ -15331,7 +15478,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `none` — `tests/core/granted-blow-rule.test.ts`, `tests/e2e/margonem-page.ts`,
   `tests/verb-purities.ts`
 - `note` — `tests/runtime/panel-frame.test.ts`, `tests/ui/panel-element.test.ts`
-- `notes` — `tests/drawn-card.ts`, `tests/tools/card-height.test.ts`
+- `notes` — `tests/drawn-card.ts`, `tests/tools/panel-card-height.test.ts`
 - `nothingHappens` — `tests/ui/panel-words.test.ts`
 - `nothingYet` — `tests/ui/panel-words.test.ts`
 - `now` — `tests/ui/panel-words.test.ts`
@@ -15339,7 +15486,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `nr` — `tests/tools/capture-intake.test.ts`
 - `number` — `tests/repository/decisions.test.ts`, `tests/repository/documents.test.ts`
 - `object` — `tests/source-tree.ts`
-- `occurrences` — `tests/tools/protocol-key-shape.test.ts`
+- `occurrences` — `tests/tools/fight-protocol-key-shapes.test.ts`
 - `offer` — `tests/tools/preview-page.test.ts`
 - `offered` — `tests/fake-window.ts`
 - `offsetHeight` — `tests/fake-document.ts`
@@ -15364,6 +15511,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `openedCombatantId` — `tests/runtime/opened-readings.test.ts`,
   `tests/runtime/screen-intent.test.ts`, `tests/ui/panel-details.test.ts`
 - `opening` — `tests/tools/preview-page.test.ts`
+- `operands` — `tests/tools/command-line.test.ts`, `tests/tools/recorded-material.test.ts`
 - `operator` — `tests/source-tree.ts`
 - `opposing` — `tests/ui/panel-element.test.ts`
 - `option` — `tests/e2e/panel-fixture.ts`
@@ -15381,21 +15529,21 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `outsideNote` — `tests/ui/panel-words.test.ts`
 - `outsideRanking` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-words.test.ts`
 - `outsideRow` — `tests/ui/panel-words.test.ts`
-- `over` — `tests/e2e/panel-options.spec.ts`, `tests/tools/preview-state.test.ts`,
-  `tests/tools/turn-count.test.ts`
+- `over` — `tests/e2e/panel-options.spec.ts`, `tests/tools/fight-turns-taken.test.ts`,
+  `tests/tools/preview-state.test.ts`
 - `overflow` — `tests/e2e/panel-size.spec.ts`
-- `overview` — `tests/tools/preview-site.test.ts`
+- `overview` — `tests/tools/preview-build-site.test.ts`
 - `ownTurn` — `tests/ui/panel-details.test.ts`
-- `ownTurnsCommon` — `tests/tools/aura-lifetime.test.ts`
-- `ownTurnsCommonRuns` — `tests/tools/aura-lifetime.test.ts`
-- `ownTurnsLongest` — `tests/tools/aura-lifetime.test.ts`
+- `ownTurnsCommon` — `tests/tools/fight-status-lifetime.test.ts`
+- `ownTurnsCommonRuns` — `tests/tools/fight-status-lifetime.test.ts`
+- `ownTurnsLongest` — `tests/tools/fight-status-lifetime.test.ts`
 - `page` — in 5 files: `tests/`
-- `pageLength` — `tests/tools/skill-table.test.ts`
-- `pagePath` — `tests/tools/skill-table.test.ts`
+- `pageLength` — `tests/tools/margonem-skill-table.test.ts`
+- `pagePath` — `tests/tools/margonem-skill-table.test.ts`
 - `pair` — `tests/shown-screen.ts`, `tests/ui/level-drawn.test.ts`, `tests/ui/panel-element.test.ts`
 - `pairCombatantId` — `tests/runtime/panel-frame.test.ts`, `tests/runtime/screen-intent.test.ts`
 - `paired` — `tests/core/last-heal-rule.test.ts`
-- `pairs` — `tests/repository/browser-support.test.ts`, `tests/tools/shout-holding.test.ts`
+- `pairs` — `tests/repository/browser-support.test.ts`, `tests/tools/fight-shout-holding.test.ts`
 - `panel` — `tests/e2e/panel-fixture.ts`, `tests/ui/panel-element.test.ts`
 - `panelInset` — `tests/repository/design-tokens.test.ts`
 - `panelLayer` — `tests/repository/design-tokens.test.ts`
@@ -15410,8 +15558,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `part` — in 8 files: `tests/`
 - `parts` — `tests/runtime/panel-frame.test.ts`
 - `past` — `tests/core/last-heal-rule.test.ts`, `tests/ports/fight-capture.test.ts`
-- `path` — in 17 files: `tests/`
-- `paths` — in 4 files: `tests/`
+- `path` — in 18 files: `tests/`
+- `paths` — `tests/tools/frozen-files.test.ts`, `tests/tools/margonem-readings.test.ts`
 - `pattern` — `tests/source-tree.ts`
 - `pause` — `tests/tools/preview-page.test.ts`
 - `payload` — in 10 files: `tests/`
@@ -15424,14 +15572,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `percentAfter` — `tests/core/health-witness.test.ts`
 - `percentBefore` — `tests/core/health-witness.test.ts`, `tests/core/last-heal-rule.test.ts`
 - `percentByName` — `tests/core/last-heal-rule.test.ts`
-- `person` — `tests/tools/preview-site.test.ts`
+- `person` — `tests/tools/preview-build-site.test.ts`
 - `picture` — `tests/tools/preview-page.test.ts`
 - `pictureAddress` — `tests/tools/preview-page.test.ts`
 - `pinned` — `tests/ui/panel-element.test.ts`
 - `pipSizePixels` — `tests/ui/panel-look.test.ts`
 - `place` — in 14 files: `tests/`
 - `placeName` — `tests/tools/preview-page.test.ts`
-- `placement` — `tests/tools/protocol-key-shape.test.ts`
+- `placement` — `tests/tools/fight-protocol-key-shapes.test.ts`
 - `places` — `tests/ui/level-drawn.test.ts`
 - `plain` — `tests/core/granted-blow-rule.test.ts`
 - `plainApplied` — `tests/core/granted-blow-rule.test.ts`
@@ -15441,7 +15589,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `pointersHeld` — `tests/fake-document.ts`
 - `pointersReleased` — `tests/fake-document.ts`
 - `poll` — `tests/ports/fight-capture.test.ts`
-- `port` — `tests/tools/panel-giving-way.test.ts`, `tests/tools/preview-server.test.ts`
+- `port` — `tests/tools/panel-giving-way.test.ts`, `tests/tools/preview-serve.test.ts`
 - `ports` — `tests/runtime-world.ts`
 - `position` — in 5 files: `tests/`
 - `prefix` — in 8 files: `tests/`
@@ -15474,7 +15622,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `rankWidthPixels` — `tests/ui/panel-look.test.ts`
 - `ranking` — in 6 files: `tests/`
 - `raw` — in 10 files: `tests/`
-- `reach` — `tests/core/carried-figure.test.ts`, `tests/tools/aura-standing.test.ts`
+- `reach` — `tests/core/carried-figure.test.ts`, `tests/tools/fight-auras-standing.test.ts`
 - `reachedId` — `tests/core/turn-detail.test.ts`
 - `read` — `tests/e2e/panel-save.spec.ts`, `tests/repository/redacted-names.test.ts`
 - `readDate` — `tests/tools/margonem-readings.test.ts`
@@ -15486,12 +15634,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/runtime/shelf.test.ts`
 - `readerSide` — in 9 files: `tests/`
 - `reading` — in 7 files: `tests/`
-- `readings` — `tests/tools/turn-reading.test.ts`
+- `readings` — `tests/tools/fight-turn-reading.test.ts`
 - `receiverId` — `tests/core/turn-detail.test.ts`
 - `receiverScope` — `tests/runtime/panel-frame.test.ts`, `tests/ui/details-focus.test.ts`,
   `tests/ui/panel-details.test.ts`
 - `recording` — in 10 files: `tests/`
-- `recordings` — `tests/tools/aura-standing.test.ts`
+- `recordings` — `tests/tools/fight-auras-standing.test.ts`
 - `recursive` — in 7 files: `tests/`
 - `refusals` — `tests/runtime/margonem-engine-search.test.ts`
 - `refused` — `tests/ports/margonem-engine-tooltip.test.ts`,
@@ -15508,7 +15656,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `removed` — `tests/tools/margonem-readings.test.ts`
 - `replaced` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `replacedBy` — `tests/fake-document.ts`
-- `replay` — `tests/tools/fabricated-fight.test.ts`, `tests/ui/level-drawn.test.ts`
+- `replay` — `tests/tools/fight-fabricate.test.ts`, `tests/ui/level-drawn.test.ts`
 - `replays` — `tests/ui/panel-content.test.ts`
 - `report` — `tests/runtime/margonem-engine-search.test.ts`, `tests/tools/capture-intake.test.ts`
 - `requestAnimationFrame` — `tests/repository/handed-callbacks.test.ts`
@@ -15534,7 +15682,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `rows` — in 7 files: `tests/`
 - `rowsVisibleCount` — `tests/ui/panel-element.test.ts`
 - `rules` — `tests/source-tree.ts`
-- `rung` — `tests/tools/drill-report.test.ts`
+- `rung` — `tests/tools/panel-drill-levels.test.ts`
 - `runtime` — `tests/runtime-world.ts`
 - `said` — `tests/e2e/panel-card.spec.ts`, `tests/e2e/panel-fixture.ts`,
   `tests/e2e/panel-helper.spec.ts`
@@ -15548,8 +15696,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `screen` — in 4 files: `tests/`
 - `screens` — `tests/e2e/panel-crawler.ts`
 - `script` — `tests/e2e/panel-camera.ts`, `tests/e2e/panel-fixture.ts`,
-  `tests/tools/preview-server.test.ts`
-- `scriptAddress` — `tests/tools/build-userscript.test.ts`, `tests/tools/preview-server.test.ts`
+  `tests/tools/preview-serve.test.ts`
+- `scriptAddress` — `tests/tools/build-userscript.test.ts`, `tests/tools/preview-serve.test.ts`
 - `scriptDirectory` — `tests/e2e/margonem-page.ts`, `tests/tools/preview-page.test.ts`
 - `scriptName` — `tests/e2e/panel-camera.ts`
 - `scripts` — `tests/fake-window.ts`, `tests/repository/name-register.test.ts`
@@ -15573,8 +15721,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `settings` — in 4 files: `tests/`
 - `shadow` — `tests/fake-document.ts`
 - `shape` — in 4 files: `tests/`
-- `share` — `tests/core/absorption-destruction-rule.test.ts`, `tests/tools/shout-holding.test.ts`,
-  `tests/ui/panel-words.test.ts`
+- `share` — `tests/core/absorption-destruction-rule.test.ts`,
+  `tests/tools/fight-shout-holding.test.ts`, `tests/ui/panel-words.test.ts`
 - `shareOfFigure` — `tests/ui/panel-words.test.ts`
 - `shareText` — `tests/ui/panel-element.test.ts`, `tests/ui/share-column.test.ts`
 - `shelf` — in 4 files: `tests/`
@@ -15582,13 +15730,12 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `shelfEmpty` — `tests/ui/panel-words.test.ts`
 - `shiftAcrossPercent` — `tests/ui/details-focus.test.ts`
 - `shiftDownPercent` — `tests/ui/details-focus.test.ts`
-- `short` — `tests/tools/turn-count.test.ts`, `tests/ui/level-drawn.test.ts`
+- `short` — `tests/tools/fight-turns-taken.test.ts`, `tests/ui/level-drawn.test.ts`
 - `shortDrawn` — `tests/e2e/panel-helper.spec.ts`
 - `shortWanted` — `tests/e2e/panel-helper.spec.ts`
-- `shouldListCases` — `tests/tools/turn-count.test.ts`
-- `shouldOfferInstall` — `tests/tools/preview-server.test.ts`
-- `shouldOpenFabricated` — `tests/tools/preview-server.test.ts`
-- `shouldWatch` — `tests/tools/preview-server.test.ts`
+- `shouldOfferInstall` — `tests/tools/preview-serve.test.ts`
+- `shouldOpenFabricated` — `tests/tools/preview-serve.test.ts`
+- `shouldWatch` — `tests/tools/preview-serve.test.ts`
 - `shoutTargetId` — `tests/core/carried-figure.test.ts`
 - `shoutsBySkillId` — `tests/core/aura-standing.test.ts`
 - `shown` — in 8 files: `tests/`
@@ -15608,13 +15755,13 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `skillId` — in 9 files: `tests/`
 - `skillName` — in 17 files: `tests/`
 - `skillUses` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-words.test.ts`
-- `skills` — `tests/tools/capture-intake.test.ts`, `tests/tools/preview-site.test.ts`,
+- `skills` — `tests/tools/capture-intake.test.ts`, `tests/tools/preview-build-site.test.ts`,
   `tests/ui/panel-words.test.ts`
 - `skip` — `tests/tools/preview-page.test.ts`
 - `snapshotBefore` — `tests/runtime/panel-frame.test.ts`
 - `source` — in 12 files: `tests/`
 - `sourceCode` — `tests/source-tree.ts`
-- `sourcesAtOnce` — `tests/tools/aura-standing.test.ts`
+- `sourcesAtOnce` — `tests/tools/fight-auras-standing.test.ts`
 - `spaceBeforeTile` — `tests/e2e/panel-card.spec.ts`
 - `spaceHalf` — `tests/repository/design-tokens.test.ts`
 - `spaceRegion` — `tests/repository/design-tokens.test.ts`
@@ -15631,7 +15778,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `stale` — `tests/runtime/live-fight.test.ts`
 - `standing` — `tests/core/carried-status.test.ts`
 - `standingAt` — `tests/e2e/panel-helper.spec.ts`
-- `standingAtOnce` — `tests/tools/aura-standing.test.ts`
+- `standingAtOnce` — `tests/tools/fight-auras-standing.test.ts`
 - `standings` — `tests/runtime/panel-frame.test.ts`
 - `star` — `tests/e2e/panel-type.spec.ts`
 - `start` — `tests/tools/preview-page.test.ts`
@@ -15646,18 +15793,18 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `statistics` — in 9 files: `tests/`
 - `statisticsDestroyed` — `tests/ui/panel-card.test.ts`
 - `status` — in 6 files: `tests/`
-- `statusClearsAtRound` — `tests/tools/fabricated-fight.test.ts`
-- `statusMask` — `tests/tools/fabricated-fight.test.ts`
+- `statusClearsAtRound` — `tests/tools/fight-fabricate.test.ts`
+- `statusMask` — `tests/tools/fight-fabricate.test.ts`
 - `statusMasksByCombatantId` — `tests/core/fight-figures.test.ts`,
   `tests/core/fight-session.test.ts`
 - `statusNames` — in 5 files: `tests/`
 - `statuses` — `tests/core/carried-figure.test.ts`, `tests/core/turn-detail.test.ts`,
   `tests/ui/panel-words.test.ts`
-- `stderr` — `tests/repository/cited-paths.test.ts`, `tests/tools/fabricated-fight.test.ts`,
+- `stderr` — `tests/repository/cited-paths.test.ts`, `tests/tools/fight-fabricate.test.ts`,
   `tests/tools/margonem-readings.test.ts`
 - `stdin` — `tests/repository/name-register.test.ts`
 - `stdio` — `tests/e2e/build-once.ts`
-- `stdout` — in 5 files: `tests/`
+- `stdout` — in 6 files: `tests/`
 - `step` — in 4 files: `tests/`
 - `steps` — in 9 files: `tests/`
 - `storage` — `tests/ui/panel-element.test.ts`, `tests/ui/panel-words.test.ts`
@@ -15676,7 +15823,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `subjectsOwn` — `tests/repository/protocol-keys.test.ts`
 - `subtitle` — `tests/drawn-card.ts`, `tests/ui/card-window.test.ts`
 - `suffix` — `tests/tools/recorded-material.test.ts`
-- `summary` — `tests/e2e/panel-size.spec.ts`
+- `summary` — in 4 files: `tests/`
 - `superClass` — `tests/source-tree.ts`
 - `super_cast` — `tests/ports/warrior-entries.test.ts`
 - `supersedes` — `tests/repository/decisions.test.ts`
@@ -15692,7 +15839,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tables` — in 21 files: `tests/`
 - `tabs` — `tests/tools/preview-page.test.ts`
 - `tag` — `tests/fake-document.ts`
-- `taken` — `tests/tools/turn-count.test.ts`
+- `taken` — `tests/tools/fight-turns-taken.test.ts`
 - `takenFrom` — `tests/ui/panel-words.test.ts`
 - `tally` — `tests/runtime/panel-frame.test.ts`
 - `target` — in 4 files: `tests/`
@@ -15701,12 +15848,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `targetName` — `tests/core/legendary-standing.test.ts`, `tests/repository/redacted-names.test.ts`,
   `tests/runtime/panel-frame.test.ts`
 - `targets` — `tests/e2e/panel-targets.spec.ts`
+- `task` — `tests/repository/tool-commands.test.ts`, `tests/tools/command-line.test.ts`,
+  `tests/tools/recorded-material.test.ts`
 - `tasks` — `tests/repository/name-register.test.ts`
 - `team` — in 7 files: `tests/`
-- `text` — in 21 files: `tests/`
+- `text` — in 22 files: `tests/`
 - `textContent` — `tests/fake-document.ts`
-- `textLength` — `tests/tools/help-article.test.ts`
-- `textPath` — `tests/tools/help-article.test.ts`
+- `textLength` — `tests/tools/margonem-published-help.test.ts`
+- `textPath` — `tests/tools/margonem-published-help.test.ts`
 - `textQuiet` — `tests/repository/design-tokens.test.ts`
 - `texts` — `tests/tools/margonem-readings.test.ts`
 - `theMargonemEngineBattle` — `tests/ports/margonem-engine-battle.test.ts`
@@ -15720,10 +15869,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `timers` — `tests/ports/browser-file.test.ts`, `tests/ports/browser-interval.test.ts`,
   `tests/runtime/margonem-engine-search.test.ts`
 - `title` — in 6 files: `tests/`
-- `to` — `tests/tools/turn-reading.test.ts`
+- `to` — `tests/tools/fight-turn-reading.test.ts`
 - `toOwnTurn` — `tests/core/fight-turns.test.ts`
 - `toString` — `tests/libs/unknown-value.test.ts`, `tests/tools/capture-intake.test.ts`
-- `together` — `tests/tools/aura-lifetime.test.ts`
+- `together` — `tests/tools/fight-status-lifetime.test.ts`
 - `told` — in 5 files: `tests/`
 - `tone` — `tests/ui/card-window.test.ts`
 - `tooltip` — in 4 files: `tests/`
@@ -15764,7 +15913,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `typeSize` — `tests/ui/panel-words.test.ts`
 - `typeStep` — `tests/panel-view.ts`, `tests/shown-screen.ts`, `tests/ui/panel-element.test.ts`
 - `types` — `tests/repository/declaration-order.test.ts`, `tests/source-tree.ts`
-- `under` — `tests/e2e/panel-options.spec.ts`, `tests/tools/turn-count.test.ts`
+- `under` — `tests/e2e/panel-options.spec.ts`, `tests/tools/fight-turns-taken.test.ts`
 - `undrawn` — `tests/runtime/panel-frame.test.ts`
 - `unexplained` — `tests/core/health-witness.test.ts`
 - `unhandledKinds` — `tests/simulation.ts`
@@ -15781,25 +15930,26 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `unplaced` — `tests/shown-screen.ts`, `tests/ui/panel-element.test.ts`,
   `tests/ui/shelf-bound.test.ts`
 - `unread` — in 5 files: `tests/`
-- `unreadCause` — `tests/core/fight-statistics.test.ts`, `tests/tools/decoding-status.test.ts`
-- `unreadKeys` — `tests/core/fight-statistics.test.ts`, `tests/tools/decoding-status.test.ts`
+- `unreadCause` — `tests/core/fight-statistics.test.ts`, `tests/tools/fight-decoding-status.test.ts`
+- `unreadKeys` — `tests/core/fight-statistics.test.ts`, `tests/tools/fight-decoding-status.test.ts`
 - `unreadMessagesGrammarRefused` — `tests/ui/panel-content.test.ts`
 - `unreadMessagesNoParameter` — `tests/ui/panel-card.test.ts`, `tests/ui/panel-content.test.ts`
 - `unreadMessagesUnknownKey` — in 4 files: `tests/`
 - `unsized` — `tests/core/fight-decoder.test.ts`
-- `untold` — `tests/tools/turn-count.test.ts`
-- `update` — `tests/tools/turn-count.test.ts`
+- `untold` — `tests/tools/fight-turns-taken.test.ts`
+- `update` — `tests/tools/fight-turns-taken.test.ts`
 - `updateData` — `tests/ports/margonem-engine-battle.test.ts`, `tests/rebuilding-battle.ts`
 - `updates` — `tests/recorded-fights.ts`, `tests/runtime/panel-frame.test.ts`,
   `tests/runtime/shelf.test.ts`
-- `url` — `tests/tools/help-article.test.ts`, `tests/tools/skill-table.test.ts`
+- `url` — `tests/tools/margonem-published-help.test.ts`, `tests/tools/margonem-skill-table.test.ts`
 - `userAgent` — `tests/fake-window.ts`, `tests/ports/browser-surroundings.test.ts`,
   `tests/runtime/fight-file.test.ts`
 - `userscriptName` — `tests/e2e/margonem-page.ts`, `tests/e2e/panel-fixture.ts`
 - `uses` — `tests/runtime/fight-file.test.ts`, `tests/ui/panel-content.test.ts`,
   `tests/ui/panel-element.test.ts`
-- `value` — in 12 files: `tests/`
-- `values` — `tests/tools/skill-table.test.ts`
+- `value` — in 13 files: `tests/`
+- `valueName` — `tests/tools/command-line.test.ts`
+- `values` — `tests/tools/margonem-skill-table.test.ts`
 - `vanished` — `tests/core/health-witness.test.ts`
 - `verdict` — in 5 files: `tests/`
 - `version` — in 4 files: `tests/`
@@ -16114,39 +16264,48 @@ Each `as const` object of a module, by its keys.
 
 ### `tools/`
 
-- `CLIENT_FIELDS` — `tools/fabricated-fight.ts`: `battleground`, `skillsDisabled`,
+- `BITS_COMMAND` — `tools/margonem-status-bits.ts`: `status`, `freeze`
+- `CLIENT_COMMAND` — `tools/margonem-client-source.ts`: `status`, `fetch`
+- `CLIENT_FIELDS` — `tools/fight-fabricate.ts`: `battleground`, `skillsDisabled`,
   `skillsComboMaximum`, `poolTime`, `poolTotal`, `poolMinimum`, `poolPenalty`, `poolLeft`,
   `moveOpening`, `move`, `originalId`, `otherLevel`, `gender`, `gridRow`, `icon`, `mana`, `energy`,
   `armour`, `resistanceFire`, `resistanceFrost`, `resistanceLight`, `act`, `focus`, `combo`,
   `cooldowns`, `figureNow`, `figureBonus`, `healthPercent`
-- `DEFAULT_BRANCH_FIELD` — `tools/protocol-key-table.ts`: `marker`, `markerAt`, `markerLength`,
+- `DEFAULT_BRANCH_FIELD` — `tools/margonem-protocol-keys.ts`: `marker`, `markerAt`, `markerLength`,
   `dealtSign`
-- `DRILL_ROW` — `tools/drill-report.ts`: `person`, `halfNamed`, `skill`, `source`, `closing`,
+- `DRILL_ROW` — `tools/panel-drill-levels.ts`: `person`, `halfNamed`, `skill`, `source`, `closing`,
   `kind`, `noKind`, `neitherEnd`
-- `DRILL_RUNG` — `tools/drill-report.ts`: `ranking`, `opened`, `pair`, `part`, `unnamedPair`,
+- `DRILL_RUNG` — `tools/panel-drill-levels.ts`: `ranking`, `opened`, `pair`, `part`, `unnamedPair`,
   `unnamed`, `unnamedCut`
-- `DRILL_VERDICT` — `tools/drill-report.ts`: `always`, `sometimes`, `never`
-- `FABRICATION_ENDING` — `tools/fabricated-fight.ts`: `settled`, `fled`
-- `FABRICATION_FIELDS` — `tools/fabricated-fight.ts`: `isFabricated`, `fabricatedBy`,
+- `DRILL_VERDICT` — `tools/panel-drill-levels.ts`: `always`, `sometimes`, `never`
+- `FABRICATE_FLAG` — `tools/fight-fabricate.ts`: `out`, `perSide`, `rounds`, `level`, `ending`,
+  `closingShouts`
+- `FABRICATION_ENDING` — `tools/fight-fabricate.ts`: `settled`, `fled`
+- `FABRICATION_FIELDS` — `tools/fight-fabricate.ts`: `isFabricated`, `fabricatedBy`,
   `fabricationScript`, `fabricatedShape`
+- `FLAG_VALUE` — `tools/command-line.ts`: `none`, `one`, `many`
+- `GIVING_WAY_FLAG` — `tools/panel-giving-way.ts`: `region`, `port`, `into`, `browser`, `shots`
+- `HELP_COMMAND` — `tools/margonem-published-help.ts`: `status`, `fetch`, `search`, `freeze`
+- `INTAKE_FLAG` — `tools/capture-intake.ts`: `name`
 - `INTAKE_KEYS` — `tools/recorded-material.ts`: `nonPlayer`, `skills`
-- `KEY_PLACEMENT` — `tools/protocol-key-shape.ts`: `alone`, `onAnnouncement`, `onBlow`, `onDamage`,
-  `anywhere`
-- `KEY_VALUE` — `tools/protocol-key-shape.ts`: `none`, `whole`, `number`, `text`
-- `LINE_CHANGE` — `tools/develop-reports.ts`: `removed`, `added`
+- `KEYS_COMMAND` — `tools/margonem-protocol-keys.ts`: `status`, `freeze`
+- `KEY_PLACEMENT` — `tools/fight-protocol-key-shapes.ts`: `alone`, `onAnnouncement`, `onBlow`,
+  `onDamage`, `anywhere`
+- `KEY_VALUE` — `tools/fight-protocol-key-shapes.ts`: `none`, `whole`, `number`, `text`
+- `LINE_CHANGE` — `tools/fight-compare-with-develop.ts`: `removed`, `added`
 - `MARGONEM_CHANNEL` — `tools/margonem-client-source.ts`: `production`, `development`
+- `NOTES_COMMAND` — `tools/release-notes.ts`: `version`, `notes`
+- `PREVIEW_FLAG` — `tools/preview-serve.ts`: `port`, `fight`, `from`, `fabricated`
+- `READINGS_COMMAND` — `tools/margonem-readings.ts`: `status`, `refresh`, `preview`
 - `READING_VERDICT` — `tools/margonem-readings.ts`: `current`, `stale`, `unknown`
-- `SHAPE_STEP` — `tools/protocol-key-table.ts`: `text`, `segmentKey`, `quoted`, `digits`
-- `SHOT_MOMENT` — `tools/panel-shots.ts`: `underway`, `over`
-- `TOOL_ERROR_CODE` — `tools/margometer-tool-error.ts`: `userscriptBuild`, `declaredVersion`,
-  `recordingRead`, `developReport`, `changelog`, `captureIntake`, `margonemClientSource`,
-  `margonemUnreachable`, `protocolKeyTable`, `protocolKeyShape`, `statusBitTable`, `skillTable`,
-  `helpArticle`, `panelShot`, `previewServe`, `drillReport`, `cardHeight`, `givingWay`, `turnCount`,
-  `turnReading`, `fabricatedFight`, `margonemReadings`, `payloadCost`, `frozenFiles`
-- `TURN_OUTCOME` — `tools/turn-count.ts`: `exact`, `over`, `under`
-- `TURN_PLACING` — `tools/turn-count.ts`: `exact`, `elsewhere`
-- `TURN_VERDICT` — `tools/turn-count.ts`: `always`, `sometimes`, `never`, `inLump`
-- `WITNESS_KEYS` — `tools/turn-count.ts`: `holder`
+- `SHAPE_STEP` — `tools/margonem-protocol-keys.ts`: `text`, `segmentKey`, `quoted`, `digits`
+- `SHOT_MOMENT` — `tools/panel-screenshots.ts`: `underway`, `over`
+- `SITE_FLAG` — `tools/preview-build-site.ts`: `release`
+- `SKILLS_COMMAND` — `tools/margonem-skill-table.ts`: `status`, `fetch`, `freeze`
+- `TURN_OUTCOME` — `tools/fight-turns-taken.ts`: `exact`, `over`, `under`
+- `TURN_PLACING` — `tools/fight-turns-taken.ts`: `exact`, `elsewhere`
+- `TURN_VERDICT` — `tools/fight-turns-taken.ts`: `always`, `sometimes`, `never`, `inLump`
+- `WITNESS_KEYS` — `tools/fight-turns-taken.ts`: `holder`
 
 ### `tests/`
 
@@ -16292,7 +16451,7 @@ suite's material.
 - `"-spell-immunity_to_dmg"` — `FROZEN_PROTOCOL_KEYS`
 - `"-tenacity"` — `FROZEN_PROTOCOL_KEYS`
 - `"-thirdatt"` — `FROZEN_PROTOCOL_KEYS`
-- `"DHSqC3Uh"` — `FROZEN_PROTOCOL_KEYS`
+- `"C9Gn1yxf"` — `FROZEN_PROTOCOL_KEYS`
 - `"absolute"` — `FROZEN_PROTOCOL_KEYS`
 - `"achpp_per"` — `FROZEN_PROTOCOL_KEYS`
 - `"active_absorbdest_per"` — `FROZEN_PROTOCOL_KEYS`
@@ -16606,7 +16765,7 @@ suite's material.
 
 ### `frozen/status-bits.ts`
 
-- `"DHSqC3Uh"` — `FROZEN_STATUS_BITS`
+- `"C9Gn1yxf"` — `FROZEN_STATUS_BITS`
 - `"critical_deep_wound"` — `FROZEN_STATUS_BITS`
 - `"deep_wound"` — `FROZEN_STATUS_BITS`
 - `"fire"` — `FROZEN_STATUS_BITS`
@@ -17668,10 +17827,6 @@ suite's material.
 - `"timers"` — `BROWSER_WINDOW_PART`
 - `"window"` — `BROWSER_WINDOW_PART`
 
-### `tools/aura-lifetime.ts`
-
-- `"--cases"` — `CASES_FLAG`
-
 ### `tools/build-userscript.ts`
 
 - `"!="` — `COMPARISONS`
@@ -17708,6 +17863,7 @@ suite's material.
 - `"abcdefghijklmnopqrstuvwxyz"` — `ASCII_LOWER`
 - `"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$"` — `WORD_CHARACTERS`
 - `"audio"` — `FETCHING_TAGS`
+- `"build:userscript"` — `COMMAND_LINE`
 - `"com"` — `MARGONEM_DOMAINS`
 - `"commons"` — `NON_WORLD_HOSTS`
 - `"createElement("` — `TAG_CALL`
@@ -17750,6 +17906,7 @@ suite's material.
 - `"style"` — `TAGS_BUILT`
 - `"top"` — `RELATED_WINDOW_NAMES`
 - `"url("` — `STYLE_URL_OPEN`
+- `"version"` — `COMMAND_LINE`
 - `"video"` — `FETCHING_TAGS`
 - `"window"` — `GLOBAL_OBJECT_NAMES`
 - `"www"` — `NON_WORLD_HOSTS`
@@ -17758,15 +17915,30 @@ suite's material.
 
 - `".-"` — `VERSION_PUNCTUATION`
 - `"abcdefghijklmnopqrstuvwxyz0123456789"` — `SLUG_CHARACTERS`
+- `"capture:intake"` — `COMMAND_LINE`
 - `"dddd-dd-dd"` — `DAY_SHAPE`
 - `"descriptionsRemoved"` — `REMOVED_COUNT`
+- `"name"` — `INTAKE_FLAG`
 - `"namesSubstituted"` — `SUBSTITUTED_COUNT`
+- `"recording.json"` — `COMMAND_LINE`
+- `"slug"` — `COMMAND_LINE`
 
-### `tools/changelog.ts`
+### `tools/command-line.ts`
 
-- `"CHANGELOG.md"` — `CHANGELOG_FILE`
+- `"-"` — `SHORT_FLAG_OPENER`
+- `"--"` — `FLAGS_END`, `FLAG_OPENER`
+- `"--help"` — `HELP_FLAG`
+- `"-h"` — `HELP_FLAG_SHORT`
+- `"="` — `VALUE_SEPARATOR`
+- `"many"` — `FLAG_VALUE`
+- `"none"` — `FLAG_VALUE`
+- `"one"` — `FLAG_VALUE`
 
-### `tools/develop-reports.ts`
+### `tools/fight-auras-standing.ts`
+
+- `"fight:auras-standing"` — `COMMAND_LINE`
+
+### `tools/fight-compare-with-develop.ts`
 
 - `".cache"` — `CACHE_DIRECTORY`
 - `".complete"` — `COMPLETE_MARK`
@@ -17774,6 +17946,7 @@ suite's material.
 - `"captures"` — `DEVELOP_RECORDINGS`
 - `"deno.json"` — `DEVELOP_PATHS`
 - `"deno.lock"` — `DEVELOP_PATHS`
+- `"fight:compare-with-develop"` — `COMMAND_LINE`
 - `"fight:decoding"` — `DECODING_TASK`
 - `"fight:figures"` — `FIGURES_TASK`
 - `"frozen"` — `DEVELOP_PATHS`
@@ -17783,25 +17956,11 @@ suite's material.
 - `"src"` — `DEVELOP_PATHS`
 - `"tools"` — `DEVELOP_PATHS`
 
-### `tools/drill-report.ts`
+### `tools/fight-decoding-status.ts`
 
-- `"always"` — `DRILL_VERDICT`
-- `"closing"` — `DRILL_ROW`
-- `"half-named"` — `DRILL_ROW`
-- `"kind"` — `DRILL_ROW`
-- `"never"` — `DRILL_VERDICT`
-- `"opened"` — `DRILL_RUNG`
-- `"opens"` — `OPENS_WORD`
-- `"pair"` — `DRILL_RUNG`
-- `"part"` — `DRILL_RUNG`
-- `"person"` — `DRILL_ROW`
-- `"ranking"` — `DRILL_RUNG`
-- `"skill"` — `DRILL_ROW`
-- `"sometimes"` — `DRILL_VERDICT`
-- `"source"` — `DRILL_ROW`
-- `"unnamed"` — `DRILL_RUNG`
+- `"fight:decoding-status"` — `COMMAND_LINE`
 
-### `tools/fabricated-fight.ts`
+### `tools/fight-fabricate.ts`
 
 - `"+dmg"` — `ELEMENTS`
 - `"+dmgc"` — `ELEMENTS`
@@ -17821,17 +17980,19 @@ suite's material.
 - `"battleground"` — `CLIENT_FIELDS`
 - `"bonus"` — `CLIENT_FIELDS`
 - `"c"` — `ELEMENTS`
-- `"closing-shouts"` — `CLOSING_SHOUTS_FLAG`
+- `"closing-shouts"` — `FABRICATE_FLAG`
 - `"combo"` — `CLIENT_FIELDS`
 - `"cooldowns"` — `CLIENT_FIELDS`
+- `"count"` — `COMMAND_LINE`
 - `"cur"` — `CLIENT_FIELDS`
 - `"d"` — `ELEMENTS`
-- `"ending"` — `ENDING_FLAG`
+- `"ending"` — `COMMAND_LINE`, `FABRICATE_FLAG`
 - `"f"` — `ELEMENTS`
 - `"fabricated"` — `FABRICATED_DIRECTORY`, `FABRICATED_WORLD`
 - `"fabricatedBy"` — `FABRICATION_FIELDS`
 - `"fabricatedShape"` — `FABRICATION_FIELDS`
 - `"fabricationScript"` — `FABRICATION_FIELDS`
+- `"fight:fabricate"` — `COMMAND_LINE`
 - `"fled"` — `FABRICATION_ENDING`
 - `"flee"` — `FLED_KEY`
 - `"focus"` — `CLIENT_FIELDS`
@@ -17842,22 +18003,23 @@ suite's material.
 - `"isFabricated"` — `FABRICATION_FIELDS`
 - `"l"` — `ELEMENTS`
 - `"left"` — `CLIENT_FIELDS`
-- `"level"` — `LEVEL_FLAG`
+- `"level"` — `COMMAND_LINE`, `FABRICATE_FLAG`
 - `"loser"` — `OUTCOME_LOSER_KEY`
 - `"m"` — `PROFESSIONS`
 - `"minimum"` — `CLIENT_FIELDS`
 - `"move"` — `CLIENT_FIELDS`
 - `"o"` — `ELEMENTS`
 - `"oplvl"` — `CLIENT_FIELDS`
-- `"out"` — `OUTPUT_FLAG`
+- `"out"` — `FABRICATE_FLAG`
 - `"p"` — `PROFESSIONS`
+- `"path"` — `COMMAND_LINE`
 - `"penalty"` — `CLIENT_FIELDS`
-- `"per-side"` — `PER_SIDE_FLAG`
+- `"per-side"` — `FABRICATE_FLAG`
 - `"poolTime"` — `CLIENT_FIELDS`
 - `"resfire"` — `CLIENT_FIELDS`
 - `"resfrost"` — `CLIENT_FIELDS`
 - `"reslight"` — `CLIENT_FIELDS`
-- `"rounds"` — `ROUNDS_FLAG`
+- `"rounds"` — `FABRICATE_FLAG`
 - `"settled"` — `FABRICATION_ENDING`
 - `"shouts"` — `CLOSING_SHOUTS_SUFFIX`
 - `"skills_combo_max"` — `CLIENT_FIELDS`
@@ -17865,34 +18027,70 @@ suite's material.
 - `"start_move"` — `CLIENT_FIELDS`
 - `"t"` — `PROFESSIONS`
 - `"ten-a-side"` — `FABRICATION_SCRIPT`
-- `"tools/fabricated-fight.ts"` — `TOOL_NAME`
+- `"tools/fight-fabricate.ts"` — `TOOL_NAME`
 - `"total"` — `CLIENT_FIELDS`
 - `"w"` — `PROFESSIONS`
 - `"winner"` — `OUTCOME_WINNER_KEY`
 - `"y"` — `CLIENT_FIELDS`
 
-### `tools/fight-figures.ts`
+### `tools/fight-figures-per-combatant.ts`
 
 - `"applied"` — `HEADINGS`
+- `"fight:figures-per-combatant"` — `COMMAND_LINE`
 - `"given"` — `HEADINGS`
 - `"prevented"` — `HEADINGS`
 - `"raw(blow)"` — `HEADINGS`
 - `"restored"` — `HEADINGS`
 - `"taken"` — `HEADINGS`
 
+### `tools/fight-payload-cost.ts`
+
+- `"fight:payload-cost"` — `COMMAND_LINE`
+
+### `tools/fight-protocol-key-shapes.ts`
+
+- `"**"` — `BOLD`
+- ``"*_`.,;:()[]\"'"`` — `WORD_EDGES`
+- `";"` — `CLAIM_SEPARATOR`
+- `"?dmg*"` — `DAMAGE_FAMILY_HEADING`
+- `"_Shape:_"` — `SHAPE_MARKER`
+- `"anywhere"` — `KEY_PLACEMENT`
+- `"fight:protocol-key-shapes"` — `COMMAND_LINE`
+- `"occurrence"` — `OCCURRENCE_STEM`
+- `"occurrences"` — `OCCURRENCE_WORD`
+- `"text"` — `KEY_VALUE`
+
+### `tools/fight-shout-holding.ts`
+
+- `"before"` — `BASELINE_TURN`
+- `"fight:shout-holding"` — `COMMAND_LINE`
+
+### `tools/fight-status-lifetime.ts`
+
+- `"cases"` — `COMMAND_LINE`
+- `"fight:status-lifetime"` — `COMMAND_LINE`
+
+### `tools/fight-turn-reading.ts`
+
+- `"fight:turn-reading"` — `COMMAND_LINE`
+- `"keys"` — `COMMAND_LINE`
+
+### `tools/fight-turns-taken.ts`
+
+- `"always"` — `TURN_VERDICT`
+- `"cases"` — `COMMAND_LINE`
+- `"current"` — `WITNESS_KEYS`
+- `"elsewhere"` — `TURN_PLACING`
+- `"exact"` — `TURN_OUTCOME`, `TURN_PLACING`
+- `"fight:turns-taken"` — `COMMAND_LINE`
+- `"never"` — `TURN_VERDICT`
+- `"over"` — `TURN_OUTCOME`
+- `"sometimes"` — `TURN_VERDICT`
+- `"under"` — `TURN_OUTCOME`
+
 ### `tools/frozen-files.ts`
 
 - `"frozen/"` — `FROZEN_DIRECTORY`
-
-### `tools/help-article.ts`
-
-- `".cache/help/"` — `CACHE_ROOT`
-- `"fetchedAt"` — `FROZEN_DATE_FIELD`
-- `"frozen/help-phrases.ts"` — `FROZEN_PATH`
-- `"https://pomoc.margonem.pl"` — `HELP_HOST`
-- `"pl"` — `LOCALE`
-- `"provenance.json"` — `MANIFEST_NAME`
-- `"text.txt"` — `TEXT_NAME`
 
 ### `tools/help-claim-register.ts`
 
@@ -17902,125 +18100,25 @@ suite's material.
 - `"docs/protocol-keys.md"` — `REGISTER_PATH`
 - `"names"` — `OCCURRENCE_CLAIM`
 
-### `tools/margometer-tool-error.ts`
-
-- `"CaptureIntake"` — `TOOL_ERROR_CODE`
-- `"CardHeight"` — `TOOL_ERROR_CODE`
-- `"Changelog"` — `TOOL_ERROR_CODE`
-- `"DeclaredVersion"` — `TOOL_ERROR_CODE`
-- `"DevelopReport"` — `TOOL_ERROR_CODE`
-- `"DrillReport"` — `TOOL_ERROR_CODE`
-- `"FabricatedFight"` — `TOOL_ERROR_CODE`
-- `"FrozenFiles"` — `TOOL_ERROR_CODE`
-- `"GivingWay"` — `TOOL_ERROR_CODE`
-- `"HelpArticle"` — `TOOL_ERROR_CODE`
-- `"MargonemClientSource"` — `TOOL_ERROR_CODE`
-- `"MargonemReadings"` — `TOOL_ERROR_CODE`
-- `"MargonemUnreachable"` — `TOOL_ERROR_CODE`
-- `"PanelShot"` — `TOOL_ERROR_CODE`
-- `"PayloadCost"` — `TOOL_ERROR_CODE`
-- `"PreviewServe"` — `TOOL_ERROR_CODE`
-- `"ProtocolKeyShape"` — `TOOL_ERROR_CODE`
-- `"ProtocolKeyTable"` — `TOOL_ERROR_CODE`
-- `"RecordingRead"` — `TOOL_ERROR_CODE`
-- `"SkillTable"` — `TOOL_ERROR_CODE`
-- `"StatusBitTable"` — `TOOL_ERROR_CODE`
-- `"TurnCount"` — `TOOL_ERROR_CODE`
-- `"TurnReading"` — `TOOL_ERROR_CODE`
-- `"UserscriptBuild"` — `TOOL_ERROR_CODE`
-
 ### `tools/margonem-client-source.ts`
 
 - `".cache/game-client/"` — `CACHE_ROOT`
 - `"build"` — `MANIFEST_FIELDS`
 - `"bundlePath"` — `MANIFEST_FIELDS`
+- `"channel"` — `COMMAND_LINE`
 - `"development"` — `MARGONEM_CHANNEL`
+- `"fetch"` — `CLIENT_COMMAND`
 - `"fetchedAt"` — `MANIFEST_FIELDS`
 - `"host"` — `MANIFEST_FIELDS`
 - `"https://experimental.margonem.pl"` — `CHANNEL_HOSTS`
 - `"https://tempest.margonem.pl"` — `CHANNEL_HOSTS`
 - `"main.js"` — `BUNDLE_NAME`
+- `"margonem:client-source"` — `COMMAND_LINE`
 - `"production"` — `MARGONEM_CHANNEL`
 - `"provenance.json"` — `MANIFEST_NAME`
+- `"status"` — `CLIENT_COMMAND`
 
-### `tools/margonem-readings.ts`
-
-- `"current"` — `READING_VERDICT`
-- `"stale"` — `READING_VERDICT`
-- `"unknown"` — `READING_VERDICT`
-
-### `tools/panel-giving-way.ts`
-
-- `".."` — `PARENT`
-- `"dist/giving-way"` — `INTO_DEFAULT`
-- `"src/ui/panel-element.ts"` — `PANEL_FILE`
-
-### `tools/panel-shots.ts`
-
-- `"MARGOMETER_BROWSER"` — `BROWSER_VARIABLE`
-- `"over"` — `SHOT_MOMENT`
-- `"screenshots"` — `SHOT_DIRECTORY`
-- `"taken-at.json"` — `SIDECAR_NAME`
-- `"underway"` — `SHOT_MOMENT`
-
-### `tools/preview-page.ts`
-
-- `"#14171c"` — `MARGONEM_PAGE_COLOUR`
-- `"--preview-column"` — `COLUMN_VARIABLE`
-- `".preview-said"` — `PREVIEW_SAID_SELECTOR`
-- `".preview-split"` — `PREVIEW_SPLIT_SELECTOR`
-- `".preview-strip"` — `PREVIEW_STRIP_SELECTOR`
-- `"preview-bubble"` — `PREVIEW_GUIDE_BUBBLE_ID`
-- `"preview-ring"` — `PREVIEW_GUIDE_RING_ID`
-- `"preview-tips"` — `PREVIEW_TIPS_ID`
-
-### `tools/preview-server.ts`
-
-- `"MargoMeterTool/Preview"` — `FAILURE_LINE`
-- `"deno.json"` — `BUNDLE_SOURCE_PATHS`
-- `"deno.lock"` — `BUNDLE_SOURCE_PATHS`
-- `"fabricated"` — `FLAG_FABRICATED`
-- `"fight"` — `FLAG_FIGHT`
-- `"from"` — `FLAG_FROM`
-- `"frozen"` — `BUNDLE_SOURCE_PATHS`
-- `"libs"` — `BUNDLE_SOURCE_PATHS`
-- `"margometer-dev.meta.js"` — `DEVELOPMENT_METADATA_NAME`
-- `"margometer-dev.user.js"` — `DEVELOPMENT_USERSCRIPT_NAME`
-- `"no-store"` — `HTML_TYPE`, `SCRIPT_TYPE`
-- `"port"` — `FLAG_PORT`
-- `"src"` — `BUNDLE_SOURCE_PATHS`
-
-### `tools/preview-site.ts`
-
-- `"captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json"` — `LANDING_RECORDING`
-- `"dist/preview"` — `OUTPUT_DIRECTORY`
-- `"https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"` — `SUPPORT_PICTURE_ADDRESS`
-- `"https://github.com/KamilGrocholski/margometer"` — `HOMEPAGE`
-- `"https://www.buymeacoffee.com/KamilGrocholski"` — `SUPPORT_ADDRESS`
-- `"index.html"` — `LANDING_PAGE`
-- `"panel-ranking.png"` — `PANEL_PICTURE`
-- `"release"` — `RELEASE_FLAG`
-- `"screenshots"` — `PANEL_PICTURE_DIRECTORY`
-
-### `tools/preview-state.ts`
-
-- `"e"` — `STATE_ENTRY_NAME`
-- `"k"` — `STATE_STORE_NAME`
-- `"s"` — `STATE_SCREEN_NAME`
-
-### `tools/protocol-key-shape.ts`
-
-- `"**"` — `BOLD`
-- ``"*_`.,;:()[]\"'"`` — `WORD_EDGES`
-- `";"` — `CLAIM_SEPARATOR`
-- `"?dmg*"` — `DAMAGE_FAMILY_HEADING`
-- `"_Shape:_"` — `SHAPE_MARKER`
-- `"anywhere"` — `KEY_PLACEMENT`
-- `"occurrence"` — `OCCURRENCE_STEM`
-- `"occurrences"` — `OCCURRENCE_WORD`
-- `"text"` — `KEY_VALUE`
-
-### `tools/protocol-key-table.ts`
+### `tools/margonem-protocol-keys.ts`
 
 - `"$_"` — `NAME_CHARACTERS`
 - `")=="` — `DEFAULT_BRANCH_SHAPES`
@@ -18039,29 +18137,48 @@ suite's material.
 - `"dealtSign"` — `DEFAULT_BRANCH_FIELD`
 - `"default:"` — `DEFAULT_BRANCH_SHAPES`
 - `"digits"` — `SHAPE_STEP`
+- `"freeze"` — `KEYS_COMMAND`
 - `"frozen/protocol-keys.ts"` — `FROZEN_PATH`
 - `"gameBuild"` — `FROZEN_DATE_FIELD`
 - `"manageBattleEffects("` — `SWITCH_ANCHOR`
+- `"margonem:protocol-keys"` — `COMMAND_LINE`
 - `"marker"` — `DEFAULT_BRANCH_FIELD`
 - `"markerAt"` — `DEFAULT_BRANCH_FIELD`
 - `"markerLength"` — `DEFAULT_BRANCH_FIELD`
 - `"quoted"` — `SHAPE_STEP`
 - `"segment-key"` — `SHAPE_STEP`
+- `"status"` — `KEYS_COMMAND`
 - `"text"` — `SHAPE_STEP`
 - `"{"` — `BLOCK_OPEN`
 - `"}"` — `BLOCK_CLOSE`
 
-### `tools/recorded-material.ts`
+### `tools/margonem-published-help.ts`
 
-- `".json"` — `RECORDING_SUFFIX`
-- `"npc"` — `INTAKE_KEYS`
-- `"skills"` — `INTAKE_KEYS`
+- `".cache/help/"` — `CACHE_ROOT`
+- `"fetch"` — `HELP_COMMAND`
+- `"fetchedAt"` — `FROZEN_DATE_FIELD`
+- `"freeze"` — `HELP_COMMAND`
+- `"frozen/help-phrases.ts"` — `FROZEN_PATH`
+- `"https://pomoc.margonem.pl"` — `HELP_HOST`
+- `"margonem:published-help"` — `COMMAND_LINE`
+- `"phrase"` — `COMMAND_LINE`
+- `"pl"` — `LOCALE`
+- `"provenance.json"` — `MANIFEST_NAME`
+- `"search"` — `HELP_COMMAND`
+- `"status"` — `HELP_COMMAND`
+- `"text.txt"` — `TEXT_NAME`
 
-### `tools/shout-holding.ts`
+### `tools/margonem-readings.ts`
 
-- `"before"` — `BASELINE_TURN`
+- `"current"` — `READING_VERDICT`
+- `"margonem:readings"` — `COMMAND_LINE`
+- `"preview"` — `READINGS_COMMAND`
+- `"refresh"` — `READINGS_COMMAND`
+- `"stale"` — `READING_VERDICT`
+- `"status"` — `READINGS_COMMAND`
+- `"unknown"` — `READING_VERDICT`
 
-### `tools/skill-table.ts`
+### `tools/margonem-skill-table.ts`
 
 - `","` — `LEVEL_SEPARATOR`
 - `".cache/skills/"` — `CACHE_ROOT`
@@ -18075,7 +18192,9 @@ suite's material.
 - `"cooldown"` — `COOLDOWN_KEY`
 - `"description"` — `COLUMNS`
 - `"effects"` — `COLUMNS`
+- `"fetch"` — `SKILLS_COMMAND`
 - `"fetchedAt"` — `FROZEN_DATE_FIELD`
+- `"freeze"` — `SKILLS_COMMAND`
 - `"frozen/aura-turns.ts"` — `FROZEN_AURA_PATH`
 - `"frozen/blows-granted.ts"` — `FROZEN_BLOWS_PATH`
 - `"frozen/skill-cooldowns.ts"` — `FROZEN_COOLDOWNS_PATH`
@@ -18083,69 +18202,201 @@ suite's material.
 - `"https://public-api.margonem.pl/we_get/skills/"` — `SKILLS_ADDRESS`
 - `"id"` — `COLUMNS`
 - `"levels"` — `COLUMNS`
+- `"margonem:skill-table"` — `COMMAND_LINE`
 - `"name"` — `COLUMNS`
 - `"needs"` — `COLUMNS`
 - `"profession"` — `COLUMNS`
 - `"provenance.json"` — `MANIFEST_NAME`
 - `"skills.html"` — `PAGE_NAME`
+- `"status"` — `SKILLS_COMMAND`
 - `"tags"` — `COLUMNS`
 
-### `tools/status-bit-table.ts`
+### `tools/margonem-status-bits.ts`
 
 - `"("` — `CALL_OPEN`
 - `")"` — `CALL_CLOSE`
 - `","` — `ARGUMENT_SEPARATOR`
 - `"buff"` — `ROLE`
+- `"freeze"` — `BITS_COMMAND`
 - `"frozen/status-bits.ts"` — `FROZEN_PATH`
 - `"gameBuild"` — `FROZEN_DATE_FIELD`
+- `"margonem:status-bits"` — `COMMAND_LINE`
 - `"null"` — `NOTHING_ARGUMENT`
+- `"status"` — `BITS_COMMAND`
 
-### `tools/turn-count.ts`
+### `tools/panel-card-height.ts`
 
-- `"always"` — `TURN_VERDICT`
-- `"current"` — `WITNESS_KEYS`
-- `"elsewhere"` — `TURN_PLACING`
-- `"exact"` — `TURN_OUTCOME`, `TURN_PLACING`
-- `"never"` — `TURN_VERDICT`
-- `"over"` — `TURN_OUTCOME`
-- `"sometimes"` — `TURN_VERDICT`
-- `"under"` — `TURN_OUTCOME`
+- `"panel:card-height"` — `COMMAND_LINE`
+- `"tallest"` — `COMMAND_LINE`
+
+### `tools/panel-drill-levels.ts`
+
+- `"always"` — `DRILL_VERDICT`
+- `"cases"` — `COMMAND_LINE`
+- `"closing"` — `DRILL_ROW`
+- `"half-named"` — `DRILL_ROW`
+- `"kind"` — `DRILL_ROW`
+- `"never"` — `DRILL_VERDICT`
+- `"opened"` — `DRILL_RUNG`
+- `"opens"` — `OPENS_WORD`
+- `"pair"` — `DRILL_RUNG`
+- `"panel:drill-levels"` — `COMMAND_LINE`
+- `"part"` — `DRILL_RUNG`
+- `"person"` — `DRILL_ROW`
+- `"ranking"` — `DRILL_RUNG`
+- `"screen"` — `COMMAND_LINE`
+- `"skill"` — `DRILL_ROW`
+- `"sometimes"` — `DRILL_VERDICT`
+- `"source"` — `DRILL_ROW`
+- `"unnamed"` — `DRILL_RUNG`
+
+### `tools/panel-giving-way.ts`
+
+- `".."` — `PARENT`
+- `"browser"` — `GIVING_WAY_FLAG`
+- `"directory"` — `COMMAND_LINE`
+- `"dist/giving-way"` — `INTO_DEFAULT`
+- `"into"` — `GIVING_WAY_FLAG`
+- `"panel:giving-way-preview"` — `COMMAND_LINE`
+- `"path"` — `COMMAND_LINE`
+- `"port"` — `COMMAND_LINE`, `GIVING_WAY_FLAG`
+- `"region"` — `COMMAND_LINE`, `GIVING_WAY_FLAG`
+- `"shots"` — `GIVING_WAY_FLAG`
+- `"src/ui/panel-element.ts"` — `PANEL_FILE`
+
+### `tools/panel-screenshots.ts`
+
+- `"MARGOMETER_BROWSER"` — `BROWSER_VARIABLE`
+- `"over"` — `SHOT_MOMENT`
+- `"panel:screenshots"` — `COMMAND_LINE`
+- `"screenshots"` — `SHOT_DIRECTORY`
+- `"taken-at.json"` — `SIDECAR_NAME`
+- `"underway"` — `SHOT_MOMENT`
+
+### `tools/preview-build-site.ts`
+
+- `"captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json"` — `LANDING_RECORDING`
+- `"dist/preview"` — `OUTPUT_DIRECTORY`
+- `"https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"` — `SUPPORT_PICTURE_ADDRESS`
+- `"https://github.com/KamilGrocholski/margometer"` — `HOMEPAGE`
+- `"https://www.buymeacoffee.com/KamilGrocholski"` — `SUPPORT_ADDRESS`
+- `"index.html"` — `LANDING_PAGE`
+- `"panel-ranking.png"` — `PANEL_PICTURE`
+- `"preview:build-site"` — `COMMAND_LINE`
+- `"release"` — `SITE_FLAG`
+- `"screenshots"` — `PANEL_PICTURE_DIRECTORY`
+
+### `tools/preview-page.ts`
+
+- `"#14171c"` — `MARGONEM_PAGE_COLOUR`
+- `"--preview-column"` — `COLUMN_VARIABLE`
+- `".preview-said"` — `PREVIEW_SAID_SELECTOR`
+- `".preview-split"` — `PREVIEW_SPLIT_SELECTOR`
+- `".preview-strip"` — `PREVIEW_STRIP_SELECTOR`
+- `"preview-bubble"` — `PREVIEW_GUIDE_BUBBLE_ID`
+- `"preview-ring"` — `PREVIEW_GUIDE_RING_ID`
+- `"preview-tips"` — `PREVIEW_TIPS_ID`
+
+### `tools/preview-serve.ts`
+
+- `"MargoMeterTool/Preview"` — `FAILURE_LINE`
+- `"deno.json"` — `BUNDLE_SOURCE_PATHS`
+- `"deno.lock"` — `BUNDLE_SOURCE_PATHS`
+- `"fabricated"` — `PREVIEW_FLAG`
+- `"fight"` — `PREVIEW_FLAG`
+- `"from"` — `PREVIEW_FLAG`
+- `"frozen"` — `BUNDLE_SOURCE_PATHS`
+- `"libs"` — `BUNDLE_SOURCE_PATHS`
+- `"margometer-dev.meta.js"` — `DEVELOPMENT_METADATA_NAME`
+- `"margometer-dev.user.js"` — `DEVELOPMENT_USERSCRIPT_NAME`
+- `"name"` — `COMMAND_LINE`
+- `"no-store"` — `HTML_TYPE`, `SCRIPT_TYPE`
+- `"path"` — `COMMAND_LINE`
+- `"port"` — `COMMAND_LINE`, `PREVIEW_FLAG`
+- `"preview:serve"` — `COMMAND_LINE`
+- `"src"` — `BUNDLE_SOURCE_PATHS`
+
+### `tools/preview-state.ts`
+
+- `"e"` — `STATE_ENTRY_NAME`
+- `"k"` — `STATE_STORE_NAME`
+- `"s"` — `STATE_SCREEN_NAME`
+
+### `tools/recorded-material.ts`
+
+- `".json"` — `RECORDING_SUFFIX`
+- `"npc"` — `INTAKE_KEYS`
+- `"recording.json"` — `RECORDING_OPERANDS`
+- `"skills"` — `INTAKE_KEYS`
+
+### `tools/release-notes.ts`
+
+- `"CHANGELOG.md"` — `CHANGELOG_FILE`
+- `"notes"` — `NOTES_COMMAND`
+- `"release:notes"` — `COMMAND_LINE`
+- `"version"` — `COMMAND_LINE`, `NOTES_COMMAND`
 
 ## Tasks
 
 ### `deno.json`
 
 - `build`
+- `build:userscript`
 - `capture:intake`
 - `check`
+- `docs:write-name-register`
 - `e2e`
 - `fight:auras`
+- `fight:auras-standing`
+- `fight:compare-with-develop`
 - `fight:cost`
 - `fight:decoding`
+- `fight:decoding-status`
 - `fight:develop`
 - `fight:fabricate`
 - `fight:figures`
+- `fight:figures-per-combatant`
 - `fight:life`
 - `fight:openers`
+- `fight:payload-cost`
+- `fight:protocol-key-shapes`
 - `fight:shout`
+- `fight:shout-holding`
+- `fight:status-lifetime`
+- `fight:turn-reading`
 - `fight:turns`
+- `fight:turns-taken`
 - `margonem:client`
+- `margonem:client-source`
 - `margonem:help`
 - `margonem:keys`
+- `margonem:protocol-keys`
+- `margonem:published-help`
 - `margonem:readings`
 - `margonem:shape`
+- `margonem:skill-table`
 - `margonem:skills`
+- `margonem:status-bits`
 - `margonem:statuses`
 - `names`
+- `panel:card-height`
 - `panel:cards`
 - `panel:drill`
+- `panel:drill-levels`
 - `panel:giveway`
+- `panel:giving-way-preview`
+- `panel:giving-way-screenshots`
+- `panel:screenshots`
 - `panel:shots`
 - `preview`
+- `preview:build-site`
 - `preview:fabricated`
 - `preview:giveway`
+- `preview:serve`
+- `preview:serve-fabricated`
 - `preview:site`
 - `release:notes`
+- `test:end-to-end`
 
 ### `package.json`
 
@@ -18398,6 +18649,7 @@ suite's material.
 - `docs/adr/0075-the-live-fight-opens-in-the-details-window-and-follows-it-call-by-call.md`
 - `docs/adr/0076-what-opens-a-fight-s-details-closes-them-again.md`
 - `docs/adr/0077-the-published-page-is-a-column-beside-the-live-fight-and-a-picture-on-a-phone.md`
+- `docs/adr/0078-a-tool-answers-help-and-its-task-says-what-it-does.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`
@@ -18641,6 +18893,7 @@ suite's material.
 - `tests/repository/skill-durations.test.ts`
 - `tests/repository/synchronous-bundle.test.ts`
 - `tests/repository/throws.test.ts`
+- `tests/repository/tool-commands.test.ts`
 - `tests/repository/type-assertions.test.ts`
 - `tests/repository/workflows.test.ts`
 - `tests/runtime-world.ts`
@@ -18663,36 +18916,37 @@ suite's material.
 - `tests/simulation.ts`
 - `tests/source-tree.ts`
 - `tests/style-sheet.ts`
-- `tests/tools/aura-lifetime.test.ts`
-- `tests/tools/aura-standing.test.ts`
 - `tests/tools/build-userscript.test.ts`
 - `tests/tools/capture-intake.test.ts`
-- `tests/tools/card-height.test.ts`
-- `tests/tools/changelog.test.ts`
-- `tests/tools/decoding-status.test.ts`
-- `tests/tools/develop-reports.test.ts`
-- `tests/tools/drill-report.test.ts`
-- `tests/tools/fabricated-fight.test.ts`
-- `tests/tools/fight-figures.test.ts`
+- `tests/tools/command-line.test.ts`
+- `tests/tools/fight-auras-standing.test.ts`
+- `tests/tools/fight-compare-with-develop.test.ts`
+- `tests/tools/fight-decoding-status.test.ts`
+- `tests/tools/fight-fabricate.test.ts`
+- `tests/tools/fight-figures-per-combatant.test.ts`
+- `tests/tools/fight-protocol-key-shapes.test.ts`
+- `tests/tools/fight-shout-holding.test.ts`
+- `tests/tools/fight-status-lifetime.test.ts`
+- `tests/tools/fight-turn-reading.test.ts`
+- `tests/tools/fight-turns-taken.test.ts`
 - `tests/tools/frozen-files.test.ts`
-- `tests/tools/help-article.test.ts`
 - `tests/tools/help-claim-register.test.ts`
 - `tests/tools/margonem-client-source.test.ts`
+- `tests/tools/margonem-protocol-keys.test.ts`
+- `tests/tools/margonem-published-help.test.ts`
 - `tests/tools/margonem-readings.test.ts`
+- `tests/tools/margonem-skill-table.test.ts`
+- `tests/tools/margonem-status-bits.test.ts`
+- `tests/tools/panel-card-height.test.ts`
+- `tests/tools/panel-drill-levels.test.ts`
 - `tests/tools/panel-giving-way.test.ts`
-- `tests/tools/panel-shots.test.ts`
+- `tests/tools/panel-screenshots.test.ts`
+- `tests/tools/preview-build-site.test.ts`
 - `tests/tools/preview-page.test.ts`
-- `tests/tools/preview-server.test.ts`
-- `tests/tools/preview-site.test.ts`
+- `tests/tools/preview-serve.test.ts`
 - `tests/tools/preview-state.test.ts`
-- `tests/tools/protocol-key-shape.test.ts`
-- `tests/tools/protocol-key-table.test.ts`
 - `tests/tools/recorded-material.test.ts`
-- `tests/tools/shout-holding.test.ts`
-- `tests/tools/skill-table.test.ts`
-- `tests/tools/status-bit-table.test.ts`
-- `tests/tools/turn-count.test.ts`
-- `tests/tools/turn-reading.test.ts`
+- `tests/tools/release-notes.test.ts`
 - `tests/ui/blow-vocabulary.test.ts`
 - `tests/ui/card-window.test.ts`
 - `tests/ui/details-focus.test.ts`
@@ -18719,35 +18973,36 @@ suite's material.
 - `tests/ui/view-failure.test.ts`
 - `tests/userscript-entry.test.ts`
 - `tests/verb-purities.ts`
-- `tools/aura-lifetime.ts`
-- `tools/aura-standing.ts`
 - `tools/build-userscript.ts`
 - `tools/capture-intake.ts`
-- `tools/card-height.ts`
-- `tools/changelog.ts`
-- `tools/decoding-status.ts`
-- `tools/develop-reports.ts`
-- `tools/drill-report.ts`
-- `tools/fabricated-fight.ts`
-- `tools/fight-figures.ts`
+- `tools/command-line.ts`
+- `tools/fight-auras-standing.ts`
+- `tools/fight-compare-with-develop.ts`
+- `tools/fight-decoding-status.ts`
+- `tools/fight-fabricate.ts`
+- `tools/fight-figures-per-combatant.ts`
+- `tools/fight-payload-cost.ts`
+- `tools/fight-protocol-key-shapes.ts`
+- `tools/fight-shout-holding.ts`
+- `tools/fight-status-lifetime.ts`
+- `tools/fight-turn-reading.ts`
+- `tools/fight-turns-taken.ts`
 - `tools/frozen-files.ts`
-- `tools/help-article.ts`
 - `tools/help-claim-register.ts`
 - `tools/margometer-tool-error.ts`
 - `tools/margonem-client-source.ts`
+- `tools/margonem-protocol-keys.ts`
+- `tools/margonem-published-help.ts`
 - `tools/margonem-readings.ts`
+- `tools/margonem-skill-table.ts`
+- `tools/margonem-status-bits.ts`
+- `tools/panel-card-height.ts`
+- `tools/panel-drill-levels.ts`
 - `tools/panel-giving-way.ts`
-- `tools/panel-shots.ts`
-- `tools/payload-cost.ts`
+- `tools/panel-screenshots.ts`
+- `tools/preview-build-site.ts`
 - `tools/preview-page.ts`
-- `tools/preview-server.ts`
-- `tools/preview-site.ts`
+- `tools/preview-serve.ts`
 - `tools/preview-state.ts`
-- `tools/protocol-key-shape.ts`
-- `tools/protocol-key-table.ts`
 - `tools/recorded-material.ts`
-- `tools/shout-holding.ts`
-- `tools/skill-table.ts`
-- `tools/status-bit-table.ts`
-- `tools/turn-count.ts`
-- `tools/turn-reading.ts`
+- `tools/release-notes.ts`

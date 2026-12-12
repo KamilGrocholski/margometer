@@ -19,9 +19,9 @@ would not.
    make, and a change with no entry.
 3. **The pictures.** Before the release commit, compare `fight` and `entry` in
    `screenshots/taken-at.json` with the set being replaced. The set follows `LANDING_RECORDING` in
-   `tools/preview-site.ts` and `UNDERWAY_ENTRY` in `tools/panel-shots.ts`, so a change to either
-   mid-cycle photographs another fight, and every `alt` in both READMEs becomes a claim nobody has
-   checked. Open every picture (`docs/releasing.md`, step 2).
+   `tools/preview-build-site.ts` and `UNDERWAY_ENTRY` in `tools/panel-screenshots.ts`, so a change
+   to either mid-cycle photographs another fight, and every `alt` in both READMEs becomes a claim
+   nobody has checked. Open every picture (`docs/releasing.md`, step 2).
 4. **The pushes are the maintainer's.** Each takt goes to the user as one command to run with `!`,
    and the next is handed over only once the last one is seen through the API (**G1**, **G7**).
    `git fetch . develop:main` is local, and runs before the second push (`docs/releasing.md`, step

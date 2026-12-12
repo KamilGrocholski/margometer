@@ -14,6 +14,7 @@ import {
 } from "@std/assert";
 import { BUILD_VERSION } from "#/src/build-version.ts";
 import {
+    DeclaredVersionError,
     encodeUserscriptBanner,
     formatDatedDevelopmentVersion,
     lookupAmbientWaysOut,
@@ -26,9 +27,9 @@ import {
     requireBundleInBrowser,
     stampBundleVersion,
     USERSCRIPT_DOWNLOAD_ADDRESS,
+    UserscriptBuildError,
     writeUserscript,
 } from "#/tools/build-userscript.ts";
-import { DeclaredVersionError, UserscriptBuildError } from "#/tools/margometer-tool-error.ts";
 
 /**
  * What a host that forbids minifying takes, in the same rule that forbids it: a file past it has

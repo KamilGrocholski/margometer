@@ -1,7 +1,7 @@
 /**
  * `docs/names.md`, re-earned from the tree it lists: every name the code declares, every string a
  * module-level constant holds, every task, directory and file. The register is composed here and
- * compared line by line, so a name renamed, added or gone reddens this until `deno task names` runs
+ * compared line by line, so a name renamed, added or gone reddens this until `deno task docs:write-name-register` runs
  * this suite with `--write` and the file is written again. Which name is right is `AGENTS.md`'s.
  */
 
@@ -545,7 +545,11 @@ Deno.test("docs/names.md lists every name the tree spells, as the tree spells it
         return;
     }
     const written = Deno.readTextFileSync(REGISTER_PATH);
-    assertStrictEquals(lookupFirstDifference(written, composed), null, "run `deno task names`");
+    assertStrictEquals(
+        lookupFirstDifference(written, composed),
+        null,
+        "run `deno task docs:write-name-register`",
+    );
 });
 
 /**
@@ -588,7 +592,7 @@ function composeNameRegister(tree: NameTree): string {
         "# Names",
         "",
         "Every name this tree spells, composed off it by `tests/repository/name-register.test.ts`,",
-        "which fails while this file and the tree disagree; `deno task names` writes it again. A name",
+        "which fails while this file and the tree disagree; `deno task docs:write-name-register` writes it again. A name",
         "is listed by what declares it and where it stands, and whether it is the right name is",
         `\`AGENTS.md\`'s to say. A name standing in more than ${PATHS_LISTED_MAXIMUM} files is given`,
         "as a count and the layers it stands in. The files under `captures/` are evidence rather",

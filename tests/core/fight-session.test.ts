@@ -16,8 +16,7 @@ import {
     assertStrictEquals,
     assertThrows,
 } from "@std/assert";
-import type { Combatant } from "#/src/core/combatant-roster.ts";
-import { COMBATANTS_MAXIMUM } from "#/src/core/combatant-roster.ts";
+import { type Combatant, COMBATANTS_MAXIMUM } from "#/src/core/combatant-roster.ts";
 import {
     CombatantsExceeded,
     commitPayload,

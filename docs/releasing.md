@@ -17,14 +17,14 @@ Which branch holds what: **G6**. The order the three pushes go in, and where the
 
 ## 1. Before the number moves
 
-- [ ] On `develop`, working tree clean, `deno task check` green, `deno task e2e` green.
+- [ ] On `develop`, working tree clean, `deno task check` green, `deno task test:end-to-end` green.
 - [ ] `deno task margonem:readings status` — every reading current (**W10**). A release standing on
       a table the game has moved past draws figures the game no longer means.
-- [ ] `deno task fight:decoding` — nothing newly unread over `captures/`. A release that decodes
-      less than the last one is a finding, not a release.
+- [ ] `deno task fight:decoding-status` — nothing newly unread over `captures/`. A release that
+      decodes less than the last one is a finding, not a release.
 - [ ] Both READMEs, sentence by sentence, and the band the published page opens with
-      (`tools/preview-site.ts`). Every claim on any of the three is about what a stranger is about
-      to install.
+      (`tools/preview-build-site.ts`). Every claim on any of the three is about what a stranger is
+      about to install.
 
 ## 2. The release commit
 
@@ -34,16 +34,17 @@ then one commit over the lot:
 
 ```bash
 # `CHANGELOG.md` and `deno.json` are edited first, and left in the working tree.
-deno task panel:shots --release
+deno task panel:screenshots --release
 ```
 
 `--release` builds the panel at the declared number instead of the `-dev` mark a build nobody tagged
 wears, and `screenshots/taken-at.json` records the number the set was built at. No picture shows it:
 the panel states its version in its options alone (ADR 0055), and none of the set opens them. The
-shoot is allowed over this edit because `tools/panel-shots.ts` refuses uncommitted work in what the
-bundle is built from, but for a `deno.json` that differs in its version alone. **One commit and not
-two**, because `tests/tools/panel-shots.test.ts` holds the set to the declaration: bump first and
-the set states the release before it, shoot first and it states a number the tree does not declare.
+shoot is allowed over this edit because `tools/panel-screenshots.ts` refuses uncommitted work in
+what the bundle is built from, but for a `deno.json` that differs in its version alone. **One commit
+and not two**, because `tests/tools/panel-screenshots.test.ts` holds the set to the declaration:
+bump first and the set states the release before it, shoot first and it states a number the tree
+does not declare.
 
 - [ ] **Open every one.** No machine can say whether the state in a picture is reachable
       (`DESIGN.md`, _The Frame Is Not A Screen Rule_).
@@ -63,7 +64,8 @@ this commit is where a forgotten section is caught rather than at the tag.
 
 - [ ] `git add`, then `deno task check` — **W2**, **W1**.
 - [ ] Every commit in the release leaves it green on its own — **G5**.
-- [ ] `deno task e2e` — the built file in a real Chrome, outside the gate on purpose — **W9**.
+- [ ] `deno task test:end-to-end` — the built file in a real Chrome, outside the gate on purpose —
+      **W9**.
 
 ## 4. Push, in three takts
 
@@ -104,23 +106,23 @@ hand:
       release skipped there leaves those copies where they are (**develop ADR 0099**).
 - [ ] The published page states the same number, in its band and in its panel's options.
 - [ ] **The published page shows the column of the game's tooltips** beside the panel, at 1920 and
-      at 1366 wide. Only that page runs `tools/preview-site.ts`'s script, and nothing in the gate,
-      the browser suite or the pictures drives it in a browser, so a column hidden there ships
+      at 1366 wide. Only that page runs `tools/preview-build-site.ts`'s script, and nothing in the
+      gate, the browser suite or the pictures drives it in a browser, so a column hidden there ships
       green. A fix to the page alone reaches it only through `main`: the `github-pages` environment
       deploys from `main` and no other branch (its branch policy, read 2026-10-03).
 - [ ] The release notes read as the changelog section, with the install note under them.
 
 ## What is held by a machine, and what is not
 
-| Held                                                 | By                                     |
-| ---------------------------------------------------- | -------------------------------------- |
-| the declaration has a section, and it says something | `tests/repository/changelog.test.ts`   |
-| the set was taken at a version this tree is          | `tests/tools/panel-shots.test.ts`      |
-| the tag and the declaration agree                    | `.github/workflows/release.yml`        |
-| the built files carry the tagged version             | `.github/workflows/release.yml`        |
-| the set was taken at the tagged version, unmarked    | `.github/workflows/release.yml`        |
-| the tag sits on `main`                               | `.github/workflows/release.yml`        |
-| the file stays inside what the second host takes     | `tests/tools/build-userscript.test.ts` |
+| Held                                                 | By                                      |
+| ---------------------------------------------------- | --------------------------------------- |
+| the declaration has a section, and it says something | `tests/repository/changelog.test.ts`    |
+| the set was taken at a version this tree is          | `tests/tools/panel-screenshots.test.ts` |
+| the tag and the declaration agree                    | `.github/workflows/release.yml`         |
+| the built files carry the tagged version             | `.github/workflows/release.yml`         |
+| the set was taken at the tagged version, unmarked    | `.github/workflows/release.yml`         |
+| the tag sits on `main`                               | `.github/workflows/release.yml`         |
+| the file stays inside what the second host takes     | `tests/tools/build-userscript.test.ts`  |
 
 Everything else on this page is held by somebody reading it: the audits in step 1, the pictures, and
 in step 5 the install, the published page and the post to the second host.

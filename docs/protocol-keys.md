@@ -5,8 +5,8 @@ key: some are already settled, and some were investigated and deliberately left 
 
 Each entry carries a **verdict** and its **evidence** — a measurement over the captured fights, a
 citation from the game client with the build it was read on, or the game's published help with the
-date it was read (`deno task margonem:help`). A verdict without evidence is a guess someone will
-later mistake for a fact.
+date it was read (`deno task margonem:published-help`). A verdict without evidence is a guess
+someone will later mistake for a fact.
 
 **A verdict is one of `decoded`, `investigated` or `not a battle key`**, and a word outside that
 list is refused rather than read as silence, the way a phrase outside the vocabularies below is.
@@ -22,10 +22,10 @@ no sentence of the game's is copied in here — an entry carries the locator and
 
 **Guarded** by two tests, one per source an entry stands on.
 `tests/repository/protocol-keys.test.ts` re-counts what this file claims of the published help
-against the frozen table beside it. `tests/tools/protocol-key-shape.test.ts` re-earns every
-`_Shape:_` line over `captures/` through `deno task margonem:shape`, both ways round — a claim the
-recordings no longer produce fails, and so does a key they carry that no entry states. Coverage over
-the material is held elsewhere and as an assertion rather than a report:
+against the frozen table beside it. `tests/tools/fight-protocol-key-shapes.test.ts` re-earns every
+`_Shape:_` line over `captures/` through `deno task fight:protocol-key-shapes`, both ways round — a
+claim the recordings no longer produce fails, and so does a key they carry that no entry states.
+Coverage over the material is held elsewhere and as an assertion rather than a report:
 `tests/core/fight-decoder.test.ts` fails if anything in `captures/` goes unread, and
 `tests/ports/recorded-session.test.ts` fails per recording.
 
@@ -52,7 +52,7 @@ rather than the usual one:
   is what a key fitting none of the four gets. The last two are a chain and not a choice: every
   message on a blow reports damage, and not the other way round. Which keys an announcement and a
   blow are recognised by is `src/core/protocol-key.ts`'s reading of each key, which
-  `tools/protocol-key-shape.ts` asks rather than listing them (**N13**);
+  `tools/fight-protocol-key-shapes.ts` asks rather than listing them (**N13**);
 - **what the key states beside itself** — `no value`, `a whole number`, `a number`, or `text`, read
   through the primitives in `libs/`, not by eye. A whole number is a number, so a key stating both
   is `a number`; a key stating no value on one occurrence and something on another is a shape this
@@ -84,7 +84,7 @@ message twice, in the payload and in the parsed messages both. Both traps were o
 2026-09-17 — a key said to occur once where the corpus carried it twenty times, its reasoning
 resting on the singleness, and a count a day old standing at twice what the key's own `_Shape:_`
 line counted. `tests/repository/protocol-keys.test.ts` re-earns this rule, and
-`deno task margonem:shape` is where a count comes from.
+`deno task fight:protocol-key-shapes` is where a count comes from.
 
 ### Which channel a claim is read on
 
@@ -109,9 +109,9 @@ telling us:
 **The line states an occurrence; the prose states what it means.** `names` claims only that the
 article carries the phrase — whether it _documents_ the key is a paragraph a person has to read, and
 three entries here occur in the article without being documented by it. Every phrase is re-counted
-against `frozen/help-phrases.ts`, which `deno task margonem:help freeze` writes from the cached
-dump, by `tests/repository/protocol-keys.test.ts`. Counts only: the help's own sentences never enter
-this repository, and a count is our measurement of the article rather than a piece of it
+against `frozen/help-phrases.ts`, which `deno task margonem:published-help freeze` writes from the
+cached dump, by `tests/repository/protocol-keys.test.ts`. Counts only: the help's own sentences
+never enter this repository, and a count is our measurement of the article rather than a piece of it
 (NOTICE.md).
 
 **An entry citing the help must carry the line.** Not every entry — a key nobody has asked the help
@@ -1440,10 +1440,10 @@ The same destruction as `+resdmg` above and in the same unit, narrowed to the **
 the target carries. A figure: the client states it with `%val%`, as the bare key does.
 
 ⚠️ **No recording carries it.** `captures/` holds `+resdmg` in quantity and neither this key nor the
-two below, so the entry states no `_Shape:_` line — which `tests/tools/protocol-key-shape.test.ts`
-re-earns on every run, both ways round. It is read because the client settles it and `+resdmg` was
-already read: a blow narrowing the same destruction to an element would otherwise raise a defect
-against a key this register explains.
+two below, so the entry states no `_Shape:_` line — which
+`tests/tools/fight-protocol-key-shapes.test.ts` re-earns on every run, both ways round. It is read
+because the client settles it and `+resdmg` was already read: a blow narrowing the same destruction
+to an element would otherwise raise a defect against a key this register explains.
 
 _Evidence:_ production build `Bb28FQty` composes `msg_+resdmgf %val%` on the one switch that
 composes `msg_+resdmg`, `msg_+resdmgc` and `msg_+resdmgl` the same way — all four cases read
@@ -1453,7 +1453,8 @@ it: this one names fire, where `-c`'s names cold and `-l`'s lightning. The sente
 in that bundle and are not copied here (`AGENTS.md`). The published help names `resdmg` and none of
 the three narrowed keys (read 2026-10-06), so what the unit is comes from the entry above rather
 than from an article of its own. None of the three states a `_Help:_` line: the claim would be one
-the frozen table has never counted, because `deno task margonem:help` has searched `resdmg` alone.
+the frozen table has never counted, because `deno task margonem:published-help` has searched
+`resdmg` alone.
 
 ### `+resdmgc` — decoded
 
@@ -1753,8 +1754,8 @@ two-member value.
 occurrences state 10, on two blows struck by one combatant in
 `captures/2026-09-19-luvia-tropiciel-vs-mag-Bb28FQty-0.17.0.json`, where the documented rule would
 have the second below the first — the same disagreement `-endest` above carries, and read the same
-way. The fabricated fight of `tools/fabricated-fight.ts` states the key as well, which is what
-`tests/tools/fabricated-fight.test.ts` holds every key this register calls `decoded` to.
+way. The fabricated fight of `tools/fight-fabricate.ts` states the key as well, which is what
+`tests/tools/fight-fabricate.test.ts` holds every key this register calls `decoded` to.
 
 ### `+critslow_per` — decoded
 
@@ -2880,8 +2881,8 @@ nothing of frost, so neither the base nor the rule behind this key is documented
 variant for the other two weakeners and none for this one — a claim about the switch, read on
 production `Bb28FQty` 2026-09-16, not an absence of material. `captures/` carries none of the four
 keys this entry and the three below name, as the set stood 2026-09-16, so none states a `_Shape:_`
-line. None states a `_Help:_` line either: `deno task margonem:help` has searched `wound` and the
-stem alone, so a claim about the narrowed keys would be one the frozen table never counted.
+line. None states a `_Help:_` line either: `deno task margonem:published-help` has searched `wound`
+and the stem alone, so a claim about the narrowed keys would be one the frozen table never counted.
 
 _Evidence:_ production build `Bb28FQty` composes `msg_woundfrost %val%` on the one switch that
 composes `msg_+wound`, `msg_woundpoison`, `msg_woundmagic`, `msg_of_woundpoison` and

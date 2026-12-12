@@ -4,10 +4,7 @@
  * because what ships is the file: it names the version it was built at, and it carries no way of
  * leaving the browser (`SECURITY.md` owns that rule).
  *
- *     deno task build            # the version deno.json declares, marked -dev
- *     deno task build 1.2.3      # a release
- *
- * The development edition, which installs beside the release, is served by `deno task preview`.
+ * The development edition, which installs beside the release, is served by `deno task preview:serve`.
  */
 
 import { assert, assertNotStrictEquals, assertStrictEquals } from "@std/assert";
@@ -15,7 +12,22 @@ import { parse as parseJsonc } from "@std/jsonc";
 import * as errors from "#/libs/errors.ts";
 import { isRecord } from "#/libs/unknown-value.ts";
 import { BUILD_VERSION } from "#/src/build-version.ts";
-import { DeclaredVersionError, UserscriptBuildError } from "./margometer-tool-error.ts";
+import { MargoMeterToolError } from "./margometer-tool-error.ts";
+import { type CommandLine, readCommandLine } from "./command-line.ts";
+
+/** The build refused: a bundler that would not run, a file saying nothing, or a way out. */
+export class UserscriptBuildError extends MargoMeterToolError {
+    constructor(reason: string, options?: ErrorOptions) {
+        super("UserscriptBuild", reason, options);
+    }
+}
+
+/** A configuration that declares no version to build at, or is no configuration. */
+export class DeclaredVersionError extends MargoMeterToolError {
+    constructor(reason: string, options?: ErrorOptions) {
+        super("DeclaredVersion", reason, options);
+    }
+}
 
 /** The two texts a build writes, from one call so the two banners cannot disagree. */
 export interface UserscriptFiles {
@@ -155,6 +167,22 @@ const DIRECTIVE_KEY_WIDTH = 12;
 const DATED_SECOND_LENGTH = 14;
 const ISO_SECOND_LENGTH = "YYYY-MM-DDTHH:MM:SS".length;
 const DIGITS = "0123456789";
+
+export const COMMAND_LINE = {
+    task: "build:userscript",
+    summary: "The file a reader installs, built into dist/ at a version, with its metadata block.",
+    commands: [],
+    flags: [],
+    operands: {
+        name: "version",
+        summary: "a release's version, as 1.2.3; none is the one deno.json declares, marked -dev",
+        minimum: 0,
+        maximum: 1,
+        choices: null,
+        isPath: false,
+    },
+    examples: ["deno task build:userscript", "deno task build:userscript 1.2.3"],
+} as const satisfies CommandLine;
 
 /** The file, written where a release picks it up. Answers the path of the script it wrote. */
 export async function writeUserscript(version: string): Promise<string> {
@@ -631,8 +659,8 @@ export function parseDeclaredVersion(configuration: string): string {
 }
 
 if (import.meta.main) {
-    const version = Deno.args[0] ?? readDevelopmentVersion();
-    if (version.length === 0) throw new UserscriptBuildError("a build is asked for at no version");
+    const asked = readCommandLine(COMMAND_LINE);
+    const version = asked.operands[0] ?? readDevelopmentVersion();
     const written = await writeUserscript(version);
     console.log(`${written} at ${version}`);
 }

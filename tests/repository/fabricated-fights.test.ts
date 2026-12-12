@@ -10,7 +10,7 @@
 import { assert, assertEquals, assertStrictEquals } from "@std/assert";
 import { parseJson } from "#/libs/json-text.ts";
 import { RECORDINGS_DIRECTORY } from "#/tests/recording-sources.ts";
-import { FABRICATED_DIRECTORY, isFabricatedEnvelope } from "#/tools/fabricated-fight.ts";
+import { FABRICATED_DIRECTORY, isFabricatedEnvelope } from "#/tools/fight-fabricate.ts";
 
 const IGNORE_FILE = ".gitignore";
 const CONFIGURATION_FILE = "deno.json";

@@ -54,7 +54,7 @@ two systems. A layout figure taken on an engine nobody plays on answers a questi
 What follows from it:
 
 - A measurement of how the panel lays out is taken in Chrome, and carries its version and the date
-  it was taken on, as **V3** asks of any claim about a browser. `deno task preview` serves the
+  it was taken on, as **V3** asks of any claim about a browser. `deno task preview:serve` serves the
   add-on over a recording with no game and no network, on the page the browser suite drives Chrome
   over (`tests/e2e/margonem-page.ts`).
 - A measurement already in the tree that names another engine stays as it was taken. It was true of
@@ -340,11 +340,11 @@ it exists for that browser.
 Three answers, and they are different: _not looked at_, _looked at and clean_, and _a finding_.
 
 - **Only Chrome has ever been run.** Every version above is read from `browser-compat-data`, not
-  observed. The one engine this repository drives is Chrome: `tools/panel-shots.ts` launches it
-  through `tests/e2e/panel-camera.ts`, which asks for the `chrome` channel by name unless handed a
-  path, and `deno task e2e` pins the same channel (**develop ADR 0047**). Firefox is on the machine
-  that wrote this and the panel has never been opened in it by anything here; Safari is on no
-  machine this repository has. Both are **not looked at**.
+  observed. The one engine this repository drives is Chrome: `tools/panel-screenshots.ts` launches
+  it through `tests/e2e/panel-camera.ts`, which asks for the `chrome` channel by name unless handed
+  a path, and `deno task test:end-to-end` pins the same channel (**develop ADR 0047**). Firefox is
+  on the machine that wrote this and the panel has never been opened in it by anything here; Safari
+  is on no machine this repository has. Both are **not looked at**.
 - **Three decisions name an engine other than the one that is run**, and each says so where it is
   written: the `user-select` prefix Safari has never shipped without, the glyph width a star was
   measured at in Firefox, and the blob a download is read from after the click returns in Firefox.

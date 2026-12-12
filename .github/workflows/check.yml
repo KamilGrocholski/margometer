@@ -67,7 +67,7 @@ jobs:
             # step and no download: this image ships Google Chrome, and Playwright is pointed at it
             # by `channel`. A runner that stopped shipping one fails here rather than quietly
             # running nothing.
-            - run: deno task e2e
+            - run: deno task test:end-to-end
 
             - uses: actions/upload-artifact@v4
               if: failure()

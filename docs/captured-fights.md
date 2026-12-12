@@ -343,7 +343,7 @@ evidence.
 - `captures/2026-09-19-luvia-tropiciel-vs-mag-Bb28FQty-0.17.0.json` — **the only recording carrying
   `-manadest`**. Mana is a pool no total here keeps, so the key is read as a declaration beside
   `-endest` (`docs/protocol-keys.md`). The fabricated fight states it too, and that is never
-  material — it is what stands where `captures/` is silent (`tools/fabricated-fight.ts`).
+  material — it is what stands where `captures/` is silent (`tools/fight-fabricate.ts`).
 
   ⚠️ **It carries `-endest` as well, and both keys state one figure for the whole fight** — 10 twice
   and 4 three times — where the published help describes a bonus weakening by 5% of its initial

@@ -63,9 +63,9 @@ the hits, the procs and what it destroyed, so the criticals are a share of the b
 hardest figure at each end is not one of them**, and the panel states it nowhere: damage the game
 puts against a name raises it without ever having been a swing, so it can stand above the largest
 actual blow (**develop ADR 0087**, **develop ADR 0088**). It is read in the handed-over fight file
-and in `deno task fight:figures`. The decoder's own event kind spells it `attack`: that is the data
-contract's word (`src/core/battle-event.ts`), which `docs/design.md` carries over unchanged and this
-file does not rename. _Avoid_: Swing, exchange, hit
+and in `deno task fight:figures-per-combatant`. The decoder's own event kind spells it `attack`:
+that is the data contract's word (`src/core/battle-event.ts`), which `docs/design.md` carries over
+unchanged and this file does not rename. _Avoid_: Swing, exchange, hit
 
 **Hit**: A single damage number inside a blow. One blow can carry several. _Avoid_: Strike, instance
 

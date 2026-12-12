@@ -429,7 +429,7 @@ export function indexShoutsBySkillId(
  * effects**, since a skill running one for three turns and another for five is not over at three.
  * The shout half is dated by its own row and takes no part: skill 25 shouts for 3 turns and stands
  * on its side for 2 (`frozen/skill-durations.ts`, read 2026-09-21), and the longest over both stood
- * the aura a turn past the table. Null where no effect reaches a side. `tools/skill-table.ts`
+ * the aura a turn past the table. Null where no effect reaches a side. `tools/margonem-skill-table.ts`
  * freezes the aura table by this, so the rule and the table cannot be two readings.
  */
 export function lookupAuraTurnsStated(effects: readonly SkillEffectTurns[]): number | null {

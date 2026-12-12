@@ -1,7 +1,7 @@
 /**
- * The browser half of `deno task panel:shots`: Chrome opened as this suite opens it, the page served
+ * The browser half of `deno task panel:screenshots`: Chrome opened as this suite opens it, the page served
  * from memory on this suite's origin, a state reached by a real pointer, and the windows measured.
- * It stands here because Playwright is this directory's to import; `tools/panel-shots.ts`, which
+ * It stands here because Playwright is this directory's to import; `tools/panel-screenshots.ts`, which
  * runs on Deno, decides the frame and writes the set.
  */
 

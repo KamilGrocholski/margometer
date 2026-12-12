@@ -23,7 +23,8 @@ below points at the rule it checks, and the rule's owner is where to read it in 
    noted in the body and committed anyway. A change wider than one file goes through the `review`
    skill first.
 6. **The gate.** `deno task check` after staging (**W1**), read through the `gate` skill. Where the
-   commit touches `src/`, `deno task e2e` as well (**W9**). Note the test count and whether e2e ran.
+   commit touches `src/`, `deno task test:end-to-end` as well (**W9**). Note the test count and
+   whether e2e ran.
 7. **The message**, written to a file in the scratchpad: the header (**G2**), the body (**G3**), the
    gate line, the attribution trailer. Then `git commit -F <file>`, with no `--no-verify` (**G8**).
 8. **Read back.** `git log -1 --stat` and `git status`: the commit holds what step 4 staged and the
@@ -46,7 +47,7 @@ below points at the rule it checks, and the rule's owner is where to read it in 
 
 - [ ] A file added, moved or deleted has its row in `docs/structure.md` (**C9**).
 - [ ] A name, a file or a task added, renamed or gone has `docs/names.md` written again:
-      `deno task names`, which its guard asks for by name.
+      `deno task docs:write-name-register`, which its guard asks for by name.
 - [ ] A new canonical document joins the list in `AGENTS.md`, in this commit (**C9**).
 - [ ] A new guard joins the register, in the commit that makes it pass (Guard register).
 - [ ] A rule changed has its decision record in `docs/adr/`, numbered next (`AGENTS.md` intro).
@@ -71,7 +72,7 @@ below points at the rule it checks, and the rule's owner is where to read it in 
 - [ ] No golden expectation moved to make a behaviour change pass (**W8**).
 - [ ] The frozen readings were current, if the round relied on them (**W10**).
 - [ ] `deno task check` green on what is staged (**W1**, **W2**).
-- [ ] `deno task e2e` green, or the body says why it was not run (**W9**).
+- [ ] `deno task test:end-to-end` green, or the body says why it was not run (**W9**).
 
 ### The message
 

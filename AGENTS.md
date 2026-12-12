@@ -257,10 +257,12 @@ The shapes are `docs/design.md` §3; the fate of each failure is its §10.5.
   is a path, not a file: **an entry into this program with no boundary on it is a bug**.
   `develop ADR 0051`.
 - **E13. A tool fails loudly, with a class of its own.** `tools/` throws subclasses of the abstract
-  `MargoMeterToolError`, each passing its own `code`, with the original in `cause` when wrapping.
-  The brand goes in `name` (`MargoMeterTool/…`), because a console shows it first. Never a bare
-  `new Error`, and outside the bundle never `extends Error` but in that one file. The bundle's
-  failure classes are returned, never thrown (**E1**). `develop ADR 0009`.
+  `MargoMeterToolError`, each passing its own `code` and declared in the file that throws it, with
+  the original in `cause` when wrapping. The brand goes in `name` (`MargoMeterTool/…`), because a
+  console shows it first. Never a bare `new Error`, and outside the bundle never `extends Error` but
+  in that one file. The bundle's failure classes are returned, never thrown (**E1**). One exception:
+  a command line a tool does not understand is not thrown, and answers what was not understood and
+  the tool's help, exit 64. `develop ADR 0009`, ADR 0078.
 
 ## Interfaces
 
@@ -397,6 +399,14 @@ TypeScript idiom, with the naming rules stated here.
   lambda as anywhere. Observation: such a function in `libs/`, `src/` or `tools/` whose name is one
   word, or such a binding in `frozen/`, `libs/`, `src/`, `tools/` or `tests/`. ADR 0027.
   _(`by-reading` whether a method reads as a sentence with its receiver)_
+- **N23. A task says what its tool does, and the tool's file is named for the task.** A task is
+  `area:what-it-does` in full words and runs the file of that name under `tools/`, `:` read as `-`;
+  a task that is another plus a flag runs that one's file. Every tool declares its command line
+  once, as `COMMAND_LINE` (`tools/command-line.ts`), reads it through that declaration and so
+  answers `--help`, and `deno.json` describes its task in the declaration's summary. A former name
+  is kept only as a task pointing at the new one, and no document runs it. Observation: a task whose
+  name, `:` read as `-`, does not start with the name of the file it runs; a tool with an entry and
+  no `COMMAND_LINE`; a document outside `docs/adr/` running a former name. ADR 0078.
 
 ## Code
 
@@ -604,6 +614,7 @@ that has stopped finding its subject; only the second catches one that finds too
 | `tests/repository/decisions.test.ts`               | `docs/adr/`                                            |
 | `tests/repository/workflows.test.ts`               | `.github/workflows/`                                   |
 | `tests/repository/readmes.test.ts`                 | the two READMEs                                        |
+| `tests/repository/tool-commands.test.ts`           | N23, E13: where a tool's failure is declared           |
 | `tests/ui/panel-words.test.ts`                     | L2, L3                                                 |
 | `deno check --config project/browser-lib.json`     | the browser floor                                      |
 | `requireBundleInBrowser` in the build              | Never: the network                                     |

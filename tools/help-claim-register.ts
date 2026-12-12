@@ -5,7 +5,14 @@
  */
 
 import { assert } from "@std/assert";
-import { HelpArticleError } from "./margometer-tool-error.ts";
+import { MargoMeterToolError } from "./margometer-tool-error.ts";
+
+/** The published help could not be read, or a phrase it is asked for is not a phrase. */
+export class HelpArticleError extends MargoMeterToolError {
+    constructor(reason: string, options?: ErrorOptions) {
+        super("HelpArticle", reason, options);
+    }
+}
 
 export interface HelpClaim {
     line: number;

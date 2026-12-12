@@ -381,7 +381,7 @@
    "y": -300,
    "w": 1360,
    "maxH": 230,
-   "text": "Odnowienie to cooldown=N z opublikowanej tabeli, na poziom umiejętności. Frozen trzyma tylko długości po @, więc wartość czyta tools/skill-table.ts z cache. Model: po użyciu w jej turze u umiejętność jest gotowa w turze u + N + 1. Gra potwierdza ten model dla czytelnika: 85 z 85 odczytów pola cooldowns w walce z Amaimonem, dla Podwójnego dechu (6) i Podwójnego trafienia (3)."
+   "text": "Odnowienie to cooldown=N z opublikowanej tabeli, na poziom umiejętności. Frozen trzyma tylko długości po @, więc wartość czyta tools/margonem-skill-table.ts z cache. Model: po użyciu w jej turze u umiejętność jest gotowa w turze u + N + 1. Gra potwierdza ten model dla czytelnika: 85 z 85 odczytów pola cooldowns w walce z Amaimonem, dla Podwójnego dechu (6) i Podwójnego trafienia (3)."
   },
   "cdOpen": {
    "page": "cooldowny",

@@ -24,7 +24,18 @@ import {
     type RecordedFight,
 } from "#/tests/recorded-fights.ts";
 import { RECORDINGS_DIRECTORY } from "#/tests/recording-sources.ts";
-import { RecordingReadError } from "./margometer-tool-error.ts";
+import type { OperandDeclaration } from "./command-line.ts";
+import { MargoMeterToolError } from "./margometer-tool-error.ts";
+
+/**
+ * A recording asked for that is not there, that states no fight the add-on would read, or that
+ * holds more, or less, than the register a tool walks it for can state.
+ */
+export class RecordingReadError extends MargoMeterToolError {
+    constructor(reason: string, options?: ErrorOptions) {
+        super("RecordingRead", reason, options);
+    }
+}
 
 export interface RecordedMaterial {
     /** Named beside the figures, because a report is a claim about what it was taken on (V4). */
@@ -60,19 +71,15 @@ export const INTAKE_KEYS = { nonPlayer: "npc", skills: "skills" } as const;
 export const RECORDINGS_MAXIMUM = 1_000;
 export const RECORDING_SUFFIX = ".json";
 export const DECODER_TABLES: DecoderTables = composeRuntimeTables().decoder;
-
-/**
- * The recordings a command line named, or null where it named one by a number: `parseArgs` reads
- * `12` as a number, and a recording is named by its path.
- */
-export function lookupRecordingPaths(named: readonly (string | number)[]): string[] | null {
-    if (named.length > RECORDINGS_MAXIMUM) {
-        throw new RecordingReadError(`no more than ${RECORDINGS_MAXIMUM} recordings at once`);
-    }
-    const paths = named.filter((argument): argument is string => typeof argument === "string");
-    if (paths.length < named.length) return null;
-    return paths;
-}
+/** What a tool reporting on recordings takes after its flags, declared once for all of them. */
+export const RECORDING_OPERANDS = {
+    name: "recording.json",
+    summary: "a recording on disk; none named is every recording under captures/",
+    minimum: 0,
+    maximum: RECORDINGS_MAXIMUM,
+    choices: null,
+    isPath: true,
+} as const satisfies OperandDeclaration;
 
 /** The recordings where no path was named, the files named otherwise. */
 export function readRecordedMaterial(paths: readonly string[]): RecordedMaterial {

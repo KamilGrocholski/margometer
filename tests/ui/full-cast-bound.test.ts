@@ -4,7 +4,7 @@
  * No recording states this. The corpus is ten against one, and none of it carries a blow the
  * protocol gave no target, so twenty rows with `Nieznany sprawca` and `Nieznany cel` drawn beside
  * them has never been on a screen. `develop` draws it off the fabricated ten-a-side
- * (`tools/fabricated-fight.ts`); the cast here is built from messages instead, and the whole of it
+ * (`tools/fight-fabricate.ts`); the cast here is built from messages instead, and the whole of it
  * drawn, because a bound that fails inside a region says nothing.
  */
 
@@ -22,8 +22,12 @@ import {
     tallyUnreadMessages,
 } from "#/src/core/fight-statistics.ts";
 import type { ShownScreen } from "#/src/ui/panel-element.ts";
-import { NOTHING_SUSPECT, type ScreenContent } from "#/src/ui/panel-content.ts";
-import { presentScreen, UNNAMED_END } from "#/src/ui/panel-content.ts";
+import {
+    NOTHING_SUSPECT,
+    presentScreen,
+    type ScreenContent,
+    UNNAMED_END,
+} from "#/src/ui/panel-content.ts";
 import {
     PANEL_METRIC,
     type PanelMetric,

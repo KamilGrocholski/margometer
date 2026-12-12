@@ -16,6 +16,8 @@ import {
 } from "@std/assert";
 import {
     CACHE_ROOT,
+    MargonemClientSourceError,
+    MargonemUnreachableError,
     readCachedBundle,
     readCachedMargonemClientSource,
     readMargonemAnswerText,
@@ -25,10 +27,6 @@ import {
     requireMargonemWorldPageBuild,
     requireMargonemWorldPageBundleAddress,
 } from "#/tools/margonem-client-source.ts";
-import {
-    MargonemClientSourceError,
-    MargonemUnreachableError,
-} from "#/tools/margometer-tool-error.ts";
 
 const OLDER_PAGE =
     `<script src="https://tempest.margonem.pl/js/main.min1786514810315.js"></script>`;
@@ -151,7 +149,7 @@ Deno.test("a manifest naming a bundle that is gone is refused, naming what fetch
         assertThrows(
             () => readCachedBundle("production"),
             MargonemClientSourceError,
-            "margonem:client fetch production",
+            "margonem:client-source fetch production",
         );
         Deno.writeTextFileSync(bundlePath, "");
         assertThrows(

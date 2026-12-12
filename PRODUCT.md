@@ -67,9 +67,9 @@ When two of these conflict, the earlier one wins:
 
 Panel performance is a constraint on the panel and not follow-up polish: under pressure it draws
 less, it never decodes less, and it never hides that it drew less. **Nothing mechanical holds it
-today** — `docs/releasing.md` has no step for it, and `deno task fight:cost` times the payload and
-the frame's tally but nothing times the drawing, so it is a constraint a person keeps. A gate for it
-starts with a measurement, not with a sentence here.
+today** — `docs/releasing.md` has no step for it, and `deno task fight:payload-cost` times the
+payload and the frame's tally but nothing times the drawing, so it is a constraint a person keeps. A
+gate for it starts with a measurement, not with a sentence here.
 
 ## Success measures
 

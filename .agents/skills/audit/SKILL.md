@@ -16,8 +16,8 @@ what follows.
 1. **The target.** One commit, `HEAD` by default, named by its short hash in the report. The slices
    read the working tree, so a dirty one is said in the header. Never `git stash`: it takes
    `TODO.md` along. The user may narrow the audit to one slice.
-2. **The gate**, through the `gate` skill, and `deno task e2e` (**W9**). Red is one `CRITICAL`, as
-   in `review`, and the audit goes on over what can still be read.
+2. **The gate**, through the `gate` skill, and `deno task test:end-to-end` (**W9**). Red is one
+   `CRITICAL`, as in `review`, and the audit goes on over what can still be read.
 3. **The split.** Every slice goes out in **one message**, as a `general-purpose` agent, and never
    with `isolation: "worktree"`, whose tree starts from an older commit:
 

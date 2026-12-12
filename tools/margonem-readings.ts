@@ -5,8 +5,6 @@
  * that did not answer is a different one. A preview reads the development channel's client against
  * what production froze, and writes nothing under `frozen/`. W10 says when each is run, and
  * `frozen/AGENTS.md` says how.
- *
- *     deno task margonem:readings status | refresh | preview
  */
 
 import { assert, assertNotStrictEquals, assertStrictEquals } from "@std/assert";
@@ -19,11 +17,12 @@ import {
     readFrozenStatusBits,
     requireStatusBits,
     writeFrozenStatusBits,
-} from "./status-bit-table.ts";
+} from "./margonem-status-bits.ts";
 import type { FrozenFiles } from "./frozen-files.ts";
 import {
     type CachedMargonemClientSource,
     MARGONEM_CHANNEL,
+    MargonemUnreachableError,
     readCachedBundle,
     readCachedMargonemClientSource,
     readServedBuild,
@@ -37,19 +36,19 @@ import {
     readFrozenHelpCounts,
     writeFrozenHelpCounts,
     writeHelpArticleCache,
-} from "./help-article.ts";
-import { MargonemReadingsError, MargonemUnreachableError } from "./margometer-tool-error.ts";
+} from "./margonem-published-help.ts";
 import {
     readFrozenKeyTable,
     requireProtocolKeys,
     writeFrozenKeyTable,
-} from "./protocol-key-table.ts";
+} from "./margonem-protocol-keys.ts";
 import {
     readCachedSkillTable,
     readFrozenSkillTable,
     writeFrozenSkillTable,
     writeSkillTableCache,
-} from "./skill-table.ts";
+} from "./margonem-skill-table.ts";
+import { type CommandLine, readCommandLine } from "./command-line.ts";
 
 /** `unknown` is not a third shade of stale: it stands where nobody could ask (W10 tells them apart). */
 export const READING_VERDICT = { current: "current", stale: "stale", unknown: "unknown" } as const;
@@ -97,6 +96,36 @@ const VERDICT_WORDS: Readonly<Record<ReadingVerdict, string>> = {
     [READING_VERDICT.stale]: "STALE",
     [READING_VERDICT.unknown]: "UNKNOWN",
 };
+
+const READINGS_COMMAND = { status: "status", refresh: "refresh", preview: "preview" } as const;
+export const COMMAND_LINE = {
+    task: "margonem:readings",
+    summary:
+        "Whether every reading of the game this repository stands on is still the game's, and the routine that makes them current.",
+    commands: [
+        {
+            name: READINGS_COMMAND.status,
+            summary: "say which readings are current and which went behind; exits 1 where one did",
+            operands: null,
+        },
+        {
+            name: READINGS_COMMAND.refresh,
+            summary: "fetch the client, the help and the skill table, and freeze what moved",
+            operands: null,
+        },
+        {
+            name: READINGS_COMMAND.preview,
+            summary: "read the development channel's client against what production froze",
+            operands: null,
+        },
+    ],
+    flags: [],
+    operands: null,
+    examples: [
+        "deno task margonem:readings status",
+        "deno task margonem:readings refresh",
+    ],
+} as const satisfies CommandLine;
 
 /**
  * The report, and the exit a script reads. Three answers rather than two: a reading behind the
@@ -203,7 +232,7 @@ export function composeFrozenState(
     return { name, verdict, says: `read ${frozen.readDate}  frozen ${held}  ${count} ${unit}` };
 }
 
-/** A fetched page in `.cache/`, against the week `tools/help-article.ts` states as its floor. */
+/** A fetched page in `.cache/`, against the week `tools/margonem-published-help.ts` states as its floor. */
 export function composeDumpState(
     name: string,
     subject: string,
@@ -334,17 +363,14 @@ export function composeBitShifts(
 }
 
 if (import.meta.main) {
-    const [command] = Deno.args;
-    if (command === "refresh") {
+    const asked = readCommandLine(COMMAND_LINE);
+    if (asked.command === READINGS_COMMAND.refresh) {
         await writeRefreshedReadings();
         await writeReadingsStatus();
-    } else if (command === "status") {
+    } else if (asked.command === READINGS_COMMAND.status) {
         await writeReadingsStatus();
-    } else if (command === "preview") {
-        await writeDevelopmentPreview();
     } else {
-        throw new MargonemReadingsError(
-            "usage: deno task margonem:readings status | refresh | preview",
-        );
+        assert(asked.command === READINGS_COMMAND.preview, "every command declared is run");
+        await writeDevelopmentPreview();
     }
 }

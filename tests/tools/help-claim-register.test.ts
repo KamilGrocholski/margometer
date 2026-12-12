@@ -6,13 +6,13 @@
 import { assertEquals, assertStrictEquals, assertThrows } from "@std/assert";
 import {
     HELP_CLAIMS_MAXIMUM,
+    HelpArticleError,
     parseBacktickedPhrases,
     parseCitedHelpPhrases,
     parseHelpClaim,
     parseHelpClaims,
     PHRASES_MAXIMUM,
 } from "#/tools/help-claim-register.ts";
-import { HelpArticleError } from "#/tools/margometer-tool-error.ts";
 
 Deno.test("every backticked phrase is read, in order, and an unclosed one is none", () => {
     assertEquals(parseBacktickedPhrases("names `evade` and `parry`"), ["evade", "parry"], "both");

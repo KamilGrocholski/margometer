@@ -4,7 +4,7 @@
  * landed in the game's tooltips, a store that forgets, and on the published page the band offering
  * the add-on. Every word a reader sees arrives as an option, so this file speaks neither language:
  * a served page is read by whoever is editing `src/`, a published one by a player (L2).
- * `tools/preview-server.ts` answers requests for it and `tools/preview-site.ts` writes it down.
+ * `tools/preview-serve.ts` answers requests for it and `tools/preview-build-site.ts` writes it down.
  */
 
 import { assert, assertStrictEquals, assertStringIncludes } from "@std/assert";

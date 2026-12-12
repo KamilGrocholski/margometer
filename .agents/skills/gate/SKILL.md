@@ -24,7 +24,7 @@ satisfied; the guard is never what gets changed to pass (_Ask first_).
    | `deno check`                                   | a type error: narrow it (**C13**), never `!` (**C12**)         |
    | `deno check --config project/browser-lib.json` | a construct past the browser floor (`docs/browser-support.md`) |
    | `deno test -A`                                 | a suite or a guard: step 4                                     |
-   | `deno task build`                              | the bundle: `tools/build-userscript.ts` names the check        |
+   | `deno task build:userscript`                   | the bundle: `tools/build-userscript.ts` names the check        |
 
 4. **A red test.** Under `tests/repository/`, the guard register in `AGENTS.md` names the rule it
    holds: read the rule, then the assertion message, which names the invariant (**A4**). Anywhere
@@ -32,7 +32,7 @@ satisfied; the guard is never what gets changed to pass (_Ask first_).
    `deno test -A <the test file>`.
 5. **Fix what the rule is about**, then the whole gate again (**W1**). A guard that seems wrong is a
    question for the maintainer, never an exclusion or a skip (_Ask first_).
-6. **Where `src/` changed**, `deno task e2e` as well, outside the gate (**W9**).
+6. **Where `src/` changed**, `deno task test:end-to-end` as well, outside the gate (**W9**).
 
 ## Reds seen before
 

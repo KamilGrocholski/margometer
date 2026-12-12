@@ -2,8 +2,6 @@
  * The game client's own JavaScript, fetched and dated. Production decides and development is only
  * for reading, and what is fetched never leaves `.cache/`: the client is somebody else's work, read
  * locally to understand a protocol the add-on already receives (`NOTICE.md`, `SECURITY.md`).
- *
- *     deno task margonem:client status | fetch [production|development]
  */
 
 import { assert, assertStrictEquals } from "@std/assert";
@@ -15,7 +13,22 @@ import {
     parseMargonemClientBuildId,
     parseMargonemClientBundleName,
 } from "#/src/ports/margonem-client-build.ts";
-import { MargonemClientSourceError, MargonemUnreachableError } from "./margometer-tool-error.ts";
+import { MargoMeterToolError } from "./margometer-tool-error.ts";
+import { type CommandLine, readCommandLine } from "./command-line.ts";
+
+/** The client's page or bundle could not be read the way this tool expects, or its cache is broken. */
+export class MargonemClientSourceError extends MargoMeterToolError {
+    constructor(reason: string, options?: ErrorOptions) {
+        super("MargonemClientSource", reason, options);
+    }
+}
+
+/** A world that did not answer. Its own class, because "the game moved on" and "nobody could ask" lead to different verdicts. */
+export class MargonemUnreachableError extends MargoMeterToolError {
+    constructor(reason: string, options?: ErrorOptions) {
+        super("MargonemUnreachable", reason, options);
+    }
+}
 
 export const MARGONEM_CHANNEL = { production: "production", development: "development" } as const;
 export type MargonemChannel = VocabularyWord<typeof MARGONEM_CHANNEL>;
@@ -44,6 +57,38 @@ const MANIFEST_NAME = "provenance.json";
 const BUNDLE_NAME = "main.js";
 const INDENT_SPACES = 2;
 const MANIFEST_FIELDS = ["build", "host", "fetchedAt", "bundlePath"] as const;
+
+const CLIENT_COMMAND = { status: "status", fetch: "fetch" } as const;
+export const COMMAND_LINE = {
+    task: "margonem:client-source",
+    summary:
+        "The game client's own JavaScript, fetched into .cache/ and dated, so a claim about it names the build it was read on.",
+    commands: [
+        {
+            name: CLIENT_COMMAND.status,
+            summary: "the build each channel serves against the one cached",
+            operands: null,
+        },
+        {
+            name: CLIENT_COMMAND.fetch,
+            summary: "fetch one channel's client into .cache/",
+            operands: {
+                name: "channel",
+                summary: "which channel; none is production",
+                minimum: 0,
+                maximum: 1,
+                choices: MARGONEM_CHANNELS,
+                isPath: false,
+            },
+        },
+    ],
+    flags: [],
+    operands: null,
+    examples: [
+        "deno task margonem:client-source status",
+        "deno task margonem:client-source fetch development",
+    ],
+} as const satisfies CommandLine;
 
 /** A channel named at a terminal, or a refusal naming it. */
 export function requireMargonemChannel(channel: string): MargonemChannel {
@@ -109,7 +154,7 @@ export function readCachedBuild(): string {
     const cached = readCachedMargonemClientSource(MARGONEM_CHANNEL.production);
     if (cached === null) {
         throw new MargonemClientSourceError(
-            "nothing cached for production — run `deno task margonem:client fetch production`",
+            "nothing cached for production — run `deno task margonem:client-source fetch production`",
         );
     }
     assertStrictEquals(
@@ -165,19 +210,19 @@ export function readCachedBundle(channel: MargonemChannel): string {
     const cached = readCachedMargonemClientSource(channel);
     if (cached === null) {
         throw new MargonemClientSourceError(
-            `nothing cached for ${channel} — run \`deno task margonem:client fetch ${channel}\``,
+            `nothing cached for ${channel} — run \`deno task margonem:client-source fetch ${channel}\``,
         );
     }
     const bundle = errors.attempt(() => Deno.readTextFileSync(cached.bundlePath));
     if (bundle instanceof Error) {
         throw new MargonemClientSourceError(
-            `${cached.bundlePath} cannot be read — run \`deno task margonem:client fetch ${channel}\``,
+            `${cached.bundlePath} cannot be read — run \`deno task margonem:client-source fetch ${channel}\``,
             { cause: bundle },
         );
     }
     if (bundle.length === 0) {
         throw new MargonemClientSourceError(
-            `${cached.bundlePath} is empty — run \`deno task margonem:client fetch ${channel}\``,
+            `${cached.bundlePath} is empty — run \`deno task margonem:client-source fetch ${channel}\``,
         );
     }
     return bundle;
@@ -264,17 +309,13 @@ async function writeMargonemClientStatusReport(): Promise<void> {
 }
 
 if (import.meta.main) {
-    const [command, channel] = Deno.args;
-    if (command === "status") {
+    const asked = readCommandLine(COMMAND_LINE);
+    if (asked.command === CLIENT_COMMAND.status) {
         await writeMargonemClientStatusReport();
-    } else if (command === "fetch") {
-        const cached = await writeMargonemClientSourceCache(
-            requireMargonemChannel(channel ?? "production"),
-        );
-        console.log(`cached ${cached.channel} build ${cached.build} → ${cached.bundlePath}`);
     } else {
-        throw new MargonemClientSourceError(
-            "usage: deno task margonem:client status | fetch [channel]",
-        );
+        assert(asked.command === CLIENT_COMMAND.fetch, "every command declared is run");
+        const channel = asked.operands[0] ?? MARGONEM_CHANNEL.production;
+        const cached = await writeMargonemClientSourceCache(requireMargonemChannel(channel));
+        console.log(`cached ${cached.channel} build ${cached.build} → ${cached.bundlePath}`);
     }
 }

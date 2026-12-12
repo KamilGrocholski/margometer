@@ -56,7 +56,7 @@ jobs:
             - name: the tag and deno.json agree
               run: |
                   tagged="${GITHUB_REF_NAME#v}"
-                  declared="$(deno run -A tools/changelog.ts version)"
+                  declared="$(deno run -A tools/release-notes.ts version)"
                   if [ "$tagged" != "$declared" ]; then
                       echo "tag ${GITHUB_REF_NAME} against deno.json ${declared}" >&2
                       exit 1
@@ -88,7 +88,7 @@ jobs:
             # `screenshots/taken-at.json` records and no picture shows: the panel states it in its
             # options alone (ADR 0055). A set taken before the bump, or without `--release`, is of
             # the previous number or a `-dev` build, and nothing about a PNG says so. The gate holds
-            # the set to the declaration (`tests/tools/panel-shots.test.ts`); this holds it to the
+            # the set to the declaration (`tests/tools/panel-screenshots.test.ts`); this holds it to the
             # tag, which is the only place the mark itself can be caught.
             - name: the pictures were taken at the tagged version
               run: |
@@ -99,7 +99,7 @@ jobs:
             # written for players — not a generated list of commit subjects, for the reason develop ADR
             # 0018 gives. A version with no section fails here, before anything is public.
             - name: compose the release notes
-              run: deno run -A tools/changelog.ts notes "${GITHUB_REF_NAME#v}" > release-notes.md
+              run: deno run -A tools/release-notes.ts notes "${GITHUB_REF_NAME#v}" > release-notes.md
 
             # `gh` ships with the runner, so this adds no third-party action to a repository whose
             # add-on has no runtime dependencies either.

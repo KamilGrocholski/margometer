@@ -33,8 +33,8 @@ asked at all; `1` is a throw the tool did not catch, and says nothing of the gam
 and names the keys and the bits it adds, drops or moves; it exits `3` where there are any, and
 writes nothing here. A refresh and a status take no list of what to count: a freeze counts every
 phrase a `_Help:_` line of `docs/protocol-keys.md` cites, and
-`deno task margonem:help freeze <phrase> …` adds one before a claim leans on it (ADR 0007).
-**AGENTS.md W10** says when the routine is run.
+`deno task margonem:published-help freeze <phrase> …` adds one before a claim leans on it (ADR
+0007). **AGENTS.md W10** says when the routine is run.
 
 ## Why they exist
 

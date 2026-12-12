@@ -1,6 +1,6 @@
 /**
  * The page a fight is looked at on: a game, the built file over it, and a fight replayed into it
- * through the game's own method. The browser suite drives it and `tools/preview-server.ts` serves
+ * through the game's own method. The browser suite drives it and `tools/preview-serve.ts` serves
  * it, so the two cannot stand the add-on up on different games. It imports nothing, because Node
  * runs it under Playwright and Deno runs it under the preview.
  */
@@ -50,7 +50,7 @@ export interface PanelPageOptions {
      * `jsr:` respells it (`build-once.ts`), so each side hands in its own.
      */
     userscriptName: string;
-    /** What stands after the driver: nothing for a test, the stepping strip for `deno task preview`. */
+    /** What stands after the driver: nothing for a test, the stepping strip for `deno task preview:serve`. */
     afterDriver?: string;
     /** What runs before the bundle does: the published page seeds where the windows stand. */
     beforeBundle?: string;

@@ -17,7 +17,7 @@ import { indexBlowsGrantedBySkillId } from "#/src/core/fight-decoder.ts";
 import { indexCooldownsBySkillId } from "#/src/core/fight-turns.ts";
 import { isSideWideKey, PROVOCATION_KEY } from "#/src/core/protocol-key.ts";
 import { readRecordedMaterial, replayRecordedMaterial } from "#/tools/recorded-material.ts";
-import { BLOWS_GRANTED_KEY, COOLDOWN_KEY } from "#/tools/skill-table.ts";
+import { BLOWS_GRANTED_KEY, COOLDOWN_KEY } from "#/tools/margonem-skill-table.ts";
 
 Deno.test("all four frozen files were taken off the same page, on the same fetch", () => {
     assertStrictEquals(
@@ -36,7 +36,7 @@ Deno.test("all four frozen files were taken off the same page, on the same fetch
 
 /**
  * ⚠️ **Only the membership is re-earnable here, not the count**: the whole table keeps keys and
- * turns and drops the value, which is all this key states. `tests/tools/skill-table.test.ts` holds
+ * turns and drops the value, which is all this key states. `tests/tools/margonem-skill-table.test.ts` holds
  * the count, against a sample of the page (`develop ADR 0078`).
  */
 Deno.test("the skills granting a blow are the rows of the table carrying that key", () => {

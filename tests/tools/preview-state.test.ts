@@ -1,5 +1,5 @@
 /**
- * What `deno task preview` carries in the address, run rather than read: both halves are text a
+ * What `deno task preview:serve` carries in the address, run rather than read: both halves are text a
  * browser executes, so a test searching them for words would pass over a hash that composes into
  * something the reader hands back as nothing. They run here in a window of this file's making,
  * which also says what they may touch: a location, a history, the probe, and the store.

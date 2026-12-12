@@ -13,11 +13,12 @@ import {
     assertThrows,
 } from "@std/assert";
 import { CALLS_MAXIMUM } from "#/src/ports/fight-capture.ts";
-import { RecordingReadError } from "#/tools/margometer-tool-error.ts";
+import { type CommandLine, CommandLineError, parseCommandLine } from "#/tools/command-line.ts";
 import {
     formatRecordingName,
-    lookupRecordingPaths,
     readRecordedMaterial,
+    RECORDING_OPERANDS,
+    RecordingReadError,
     RECORDINGS_MAXIMUM,
     replayMaterialSteps,
     replayRecordedMaterial,
@@ -31,6 +32,14 @@ import {
 
 /** A short fight of several calls, so every step can be read and the first differs from the last. */
 const STEPPED = "captures/2026-09-19-luvia-tropiciel-vs-mag-Bb28FQty-0.17.0.json";
+const SAMPLE_LINE: CommandLine = {
+    task: "sample:recordings",
+    summary: "A sample over recordings.",
+    commands: [],
+    flags: [],
+    operands: null,
+    examples: [],
+};
 
 Deno.test("no path is every recording, each replayed with the messages it carried", () => {
     const material = readRecordedMaterial([]);
@@ -86,15 +95,12 @@ Deno.test("a file is read up to its bound in calls and refused one past it", () 
 
 Deno.test("a command line names recordings up to the bound and is refused one past it", () => {
     const naming = (count: number) => Array.from({ length: count }, () => STEPPED);
-    assertStrictEquals(
-        lookupRecordingPaths(naming(RECORDINGS_MAXIMUM))?.length,
-        RECORDINGS_MAXIMUM,
-    );
-    assertThrows(
-        () => lookupRecordingPaths(naming(RECORDINGS_MAXIMUM + 1)),
-        RecordingReadError,
-        "no more than",
-    );
+    const line = { ...SAMPLE_LINE, operands: RECORDING_OPERANDS };
+    const atBound = parseCommandLine(line, naming(RECORDINGS_MAXIMUM));
+    assert(!(atBound instanceof CommandLineError), "the bound is taken");
+    assertStrictEquals(atBound.operands.length, RECORDINGS_MAXIMUM, "every recording named");
+    const pastBound = parseCommandLine(line, naming(RECORDINGS_MAXIMUM + 1));
+    assertInstanceOf(pastBound, CommandLineError, "one past it is refused");
     assertThrows(
         () => readRecordedMaterial(naming(RECORDINGS_MAXIMUM + 1)),
         RecordingReadError,

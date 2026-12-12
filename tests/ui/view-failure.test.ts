@@ -22,11 +22,15 @@ import {
 } from "#/src/ui/panel-element.ts";
 import { CHARGED_SKILL_STATE } from "#/src/core/charged-skill.ts";
 import { DEFECT_KIND, initDefectLedger, ROWS_MAXIMUM } from "#/src/runtime/defect-ledger.ts";
-import { SIDE_RELATION } from "#/src/ui/panel-content.ts";
+import {
+    NOTHING_SUSPECT,
+    presentScreen,
+    type ScreenContent,
+    SIDE_RELATION,
+} from "#/src/ui/panel-content.ts";
 import { type HelperContent, STANDING_TURN_STATE } from "#/src/ui/panel-helper.ts";
 import { SIGNAL } from "#/src/ui/panel-palette.ts";
 import { MarkValueUnknown, PANEL_INTENT, PANEL_MARK } from "#/src/ui/panel-intent.ts";
-import { NOTHING_SUSPECT, presentScreen, type ScreenContent } from "#/src/ui/panel-content.ts";
 import { PANEL_METRIC, SIDE_CHOICE } from "#/src/ui/panel-screen.ts";
 import { PANEL_DEFECT_KIND, PANEL_REGION } from "#/src/ui/panel-words.ts";
 import { PANEL_WINDOW } from "#/src/ui/panel-choice.ts";

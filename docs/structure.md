@@ -54,19 +54,19 @@ the map only when a file comes or goes (ADR 0010).
 | `.github/workflows/pages.yml`   | publishes the preview page to GitHub Pages from `main`, after the gate   |
 | `.github/workflows/release.yml` | turns a tag into a release carrying the userscript and its metadata file |
 
-| Path                      | For                                                                                          |
-| ------------------------- | -------------------------------------------------------------------------------------------- |
-| `docs/auras-standing.md`  | what one skill stood on a side, whom a shout held, how long either stood, over `captures/`   |
-| `docs/browser-support.md` | the browser floor the shipped userscript needs, measured off the tree                        |
-| `docs/captured-fights.md` | what each recording in `captures/` holds: who fought, where, and how much protocol           |
-| `docs/design.md`          | the architecture: layers, ports, types, the process, the failure map, the file format        |
-| `docs/drill-levels.md`    | every kind of row the panel draws, and whether pressing it opens anything                    |
-| `docs/names.md`           | every name the tree spells, by what declares it and where, written by `deno task names`      |
-| `docs/protocol-keys.md`   | every protocol key looked into: its verdict, its shape over the recordings, and the evidence |
-| `docs/reading-a-turn.md`  | how a message becomes a turn, and every message where that and the game's numbering disagree |
-| `docs/releasing.md`       | every step of cutting a release, in order                                                    |
-| `docs/structure.md`       | this map of the tree, one row per file                                                       |
-| `docs/turns-taken.md`     | the turns each combatant took, graded recording by recording against the game's numbering    |
+| Path                      | For                                                                                                        |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `docs/auras-standing.md`  | what one skill stood on a side, whom a shout held, how long either stood, over `captures/`                 |
+| `docs/browser-support.md` | the browser floor the shipped userscript needs, measured off the tree                                      |
+| `docs/captured-fights.md` | what each recording in `captures/` holds: who fought, where, and how much protocol                         |
+| `docs/design.md`          | the architecture: layers, ports, types, the process, the failure map, the file format                      |
+| `docs/drill-levels.md`    | every kind of row the panel draws, and whether pressing it opens anything                                  |
+| `docs/names.md`           | every name the tree spells, by what declares it and where, written by `deno task docs:write-name-register` |
+| `docs/protocol-keys.md`   | every protocol key looked into: its verdict, its shape over the recordings, and the evidence               |
+| `docs/reading-a-turn.md`  | how a message becomes a turn, and every message where that and the game's numbering disagree               |
+| `docs/releasing.md`       | every step of cutting a release, in order                                                                  |
+| `docs/structure.md`       | this map of the tree, one row per file                                                                     |
+| `docs/turns-taken.md`     | the turns each combatant took, graded recording by recording against the game's numbering                  |
 
 | Path                                                                                                      | For                                                                                                                                                                  |
 | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -147,6 +147,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0075-the-live-fight-opens-in-the-details-window-and-follows-it-call-by-call.md`                 | the live fight opens in the details window, replayed from its capture in the frame at each call kept                                                                 |
 | `docs/adr/0076-what-opens-a-fight-s-details-closes-them-again.md`                                         | a press on the chart or the row button that opened a fight's details closes them where the window stands on that fight                                               |
 | `docs/adr/0077-the-published-page-is-a-column-beside-the-live-fight-and-a-picture-on-a-phone.md`          | the published page is a column of steps beside the live fight, centred past 1680px, a picture of the panel below the split, and a guide once the fight has played    |
+| `docs/adr/0078-a-tool-answers-help-and-its-task-says-what-it-does.md`                                     | a tool declares its command line once and answers `--help`, a word it does not take gets the help and exit 64, a task is `area:what-it-does` and names its file      |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |
@@ -253,40 +254,41 @@ the map only when a file comes or goes (ADR 0010).
 | `src/ui/ranked-order.ts`   | the order of a ranking, with a tie-break that keeps it stable                        |
 | `src/ui/view-failure.ts`   | what the panel could not do, as records the runtime counts                           |
 
-| Path                              | For                                                                                                                      |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `tools/aura-lifetime.ts`          | how long a status stands on the mask, and whether one lighting goes out together: `fight:life`                           |
-| `tools/aura-standing.ts`          | what stands on a side, whom a shout holds, how many sources stand at once: `fight:auras`                                 |
-| `tools/build-userscript.ts`       | builds the userscript a reader installs, and checks the built text: `build`                                              |
-| `tools/capture-intake.ts`         | turns a recording the add-on wrote into material in `captures/`: `capture:intake`                                        |
-| `tools/card-height.ts`            | how tall the card a ranking row opens stands, over the recordings: `panel:cards`                                         |
-| `tools/changelog.ts`              | a version's `CHANGELOG.md` section as release notes, and the declared version: `release:notes`                           |
-| `tools/decoding-status.ts`        | how much of the protocol the decoder reads, in `develop`'s text: `fight:decoding`                                        |
-| `tools/develop-reports.ts`        | this tree's reports held against `develop`'s at the pinned revision: `fight:develop`                                     |
-| `tools/drill-report.ts`           | which rows of the panel open onto another level, over the recordings: `panel:drill`                                      |
-| `tools/fabricated-fight.ts`       | a fight nobody fought, ten a side, written under `fabricated/` outside git: `fight:fabricate`                            |
-| `tools/fight-figures.ts`          | what a recording adds up to per combatant, as a terminal table: `fight:figures`                                          |
-| `tools/frozen-files.ts`           | what a freeze leaves in `frozen/`: a file re-dated only where its content moved                                          |
-| `tools/margonem-client-source.ts` | fetches and dates the game client's JavaScript into `.cache/`: `margonem:client`                                         |
-| `tools/margonem-readings.ts`      | whether the readings in `frozen/` are current, the refresh, and the development preview: `margonem:readings`             |
-| `tools/help-article.ts`           | the published help, cached, searched and its phrase counts frozen: `margonem:help`                                       |
-| `tools/help-claim-register.ts`    | the claims `docs/protocol-keys.md` makes of the published help, read back into phrases                                   |
-| `tools/margometer-tool-error.ts`  | `MargoMeterToolError`, the abstract base every tool failure extends                                                      |
-| `tools/payload-cost.ts`           | what one payload costs in the game's stack, and the frame's tally, over the recordings: `fight:cost`                     |
-| `tools/panel-giving-way.ts`       | the panel with a region that will not draw, built from a copy of the tree: `preview:giveway`, `panel:giveway`            |
-| `tools/panel-shots.ts`            | photographs the panel in each state worth showing into `screenshots/`: `panel:shots`                                     |
-| `tools/preview-page.ts`           | the page both previews draw: the game page, the bar, the tooltips column, a store that forgets, the install column       |
-| `tools/preview-server.ts`         | serves the preview with a picker, rebuilt and reloaded on change, saying a failed build: `preview`, `preview:fabricated` |
-| `tools/preview-site.ts`           | builds the one-page preview GitHub Pages publishes, which keeps nothing and plays its fight once: `preview:site`         |
-| `tools/preview-state.ts`          | what `deno task preview` carries in its address across a reload                                                          |
-| `tools/protocol-key-shape.ts`     | what each key states about itself over the recordings, beside the register's line: `margonem:shape`                      |
-| `tools/protocol-key-table.ts`     | lifts every protocol key the game client branches on from its bundle: `margonem:keys`                                    |
-| `tools/recorded-material.ts`      | the recordings a tool reports on, each fight replayed through the runtime's chain, whole or call by call                 |
-| `tools/shout-holding.ts`          | whom a character a shout named strikes, turn by turn after it: `fight:shout`                                             |
-| `tools/skill-table.ts`            | every published skill and the turns its effects run for: `margonem:skills`                                               |
-| `tools/status-bit-table.ts`       | lifts the statuses the `buffs` mask is read by from the client bundle: `margonem:statuses`                               |
-| `tools/turn-count.ts`             | the turns each recording's combatants took, graded against the game's numbering: `fight:turns`                           |
-| `tools/turn-reading.ts`           | what each message came to under the turn rule, and the openers in dispute: `fight:openers`                               |
+| Path                                   | For                                                                                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `tools/build-userscript.ts`            | builds the userscript a reader installs, and checks the built text: `build:userscript`                                                |
+| `tools/capture-intake.ts`              | turns a recording the add-on wrote into material in `captures/`: `capture:intake`                                                     |
+| `tools/command-line.ts`                | what a tool takes on its command line, declared once: `--help`, and the help after a word it does not take                            |
+| `tools/fight-auras-standing.ts`        | what stands on a side, whom a shout holds, how many sources stand at once: `fight:auras-standing`                                     |
+| `tools/fight-compare-with-develop.ts`  | this tree's reports held against `develop`'s at the pinned revision: `fight:compare-with-develop`                                     |
+| `tools/fight-decoding-status.ts`       | how much of the protocol the decoder reads, in `develop`'s text: `fight:decoding-status`                                              |
+| `tools/fight-fabricate.ts`             | a fight nobody fought, ten a side, written under `fabricated/` outside git: `fight:fabricate`                                         |
+| `tools/fight-figures-per-combatant.ts` | what a recording adds up to per combatant, as a terminal table: `fight:figures-per-combatant`                                         |
+| `tools/fight-payload-cost.ts`          | what one payload costs in the game's stack, and the frame's tally, over the recordings: `fight:payload-cost`                          |
+| `tools/fight-protocol-key-shapes.ts`   | what each key states about itself over the recordings, beside the register's line: `fight:protocol-key-shapes`                        |
+| `tools/fight-shout-holding.ts`         | whom a character a shout named strikes, turn by turn after it: `fight:shout-holding`                                                  |
+| `tools/fight-status-lifetime.ts`       | how long a status stands on the mask, and whether one lighting goes out together: `fight:status-lifetime`                             |
+| `tools/fight-turn-reading.ts`          | what each message came to under the turn rule, and the openers in dispute: `fight:turn-reading`                                       |
+| `tools/fight-turns-taken.ts`           | the turns each recording's combatants took, graded against the game's numbering: `fight:turns-taken`                                  |
+| `tools/frozen-files.ts`                | what a freeze leaves in `frozen/`: a file re-dated only where its content moved                                                       |
+| `tools/help-claim-register.ts`         | the claims `docs/protocol-keys.md` makes of the published help, read back into phrases                                                |
+| `tools/margometer-tool-error.ts`       | `MargoMeterToolError`, the abstract base every tool failure extends                                                                   |
+| `tools/margonem-client-source.ts`      | fetches and dates the game client's JavaScript into `.cache/`: `margonem:client-source`                                               |
+| `tools/margonem-protocol-keys.ts`      | lifts every protocol key the game client branches on from its bundle: `margonem:protocol-keys`                                        |
+| `tools/margonem-published-help.ts`     | the published help, cached, searched and its phrase counts frozen: `margonem:published-help`                                          |
+| `tools/margonem-readings.ts`           | whether the readings in `frozen/` are current, the refresh, and the development preview: `margonem:readings`                          |
+| `tools/margonem-skill-table.ts`        | every published skill and the turns its effects run for: `margonem:skill-table`                                                       |
+| `tools/margonem-status-bits.ts`        | lifts the statuses the `buffs` mask is read by from the client bundle: `margonem:status-bits`                                         |
+| `tools/panel-card-height.ts`           | how tall the card a ranking row opens stands, over the recordings: `panel:card-height`                                                |
+| `tools/panel-drill-levels.ts`          | which rows of the panel open onto another level, over the recordings: `panel:drill-levels`                                            |
+| `tools/panel-giving-way.ts`            | the panel with a region that will not draw, built from a copy of the tree: `panel:giving-way-preview`, `panel:giving-way-screenshots` |
+| `tools/panel-screenshots.ts`           | photographs the panel in each state worth showing into `screenshots/`: `panel:screenshots`                                            |
+| `tools/preview-build-site.ts`          | builds the one-page preview GitHub Pages publishes, which keeps nothing and plays its fight once: `preview:build-site`                |
+| `tools/preview-page.ts`                | the page both previews draw: the game page, the bar, the tooltips column, a store that forgets, the install column                    |
+| `tools/preview-serve.ts`               | serves the preview with a picker, rebuilt and reloaded on change, saying a failed build: `preview:serve`, `preview:serve-fabricated`  |
+| `tools/preview-state.ts`               | what `deno task preview:serve` carries in its address across a reload                                                                 |
+| `tools/recorded-material.ts`           | the recordings a tool reports on, each fight replayed through the runtime's chain, whole or call by call                              |
+| `tools/release-notes.ts`               | a version's `CHANGELOG.md` section as release notes, and the declared version: `release:notes`                                        |
 
 | Path                | For                                                                                                                                                                           |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

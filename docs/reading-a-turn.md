@@ -7,15 +7,15 @@ disagree.
 with what the count comes to and what it does not claim. What is here is the step before it: how a
 message reaches the rule at all, and which message a disagreement is standing on.
 
-**Read off the recordings, not written from memory.** `tests/tools/turn-reading.test.ts` composes
-the register below through `tools/turn-reading.ts` and refuses a row the tree does not produce and a
-reading the register omits. The same test holds the reading against the aggregate the panel draws,
-so the two cannot count a fight differently.
+**Read off the recordings, not written from memory.** `tests/tools/fight-turn-reading.test.ts`
+composes the register below through `tools/fight-turn-reading.ts` and refuses a row the tree does
+not produce and a reading the register omits. The same test holds the reading against the aggregate
+the panel draws, so the two cannot count a fight differently.
 
 ```bash
-deno task fight:openers                        # the disputed openers
-deno task fight:openers --keys                 # what opened every turn, and what a key adds
-deno task fight:openers captures/<file>.json   # one recording, message by message
+deno task fight:turn-reading                        # the disputed openers
+deno task fight:turn-reading --keys                 # what opened every turn, and what a key adds
+deno task fight:turn-reading captures/<file>.json   # one recording, message by message
 ```
 
 ⚠️ **No message is written down here, and none is printed.** A `prepare` states the client's own
@@ -41,7 +41,7 @@ Four steps, and the rule is applied at the third:
    them says they arrived together.
 3. **Every event is asked whether it opens a turn**, and every event moves the standing, whether it
    opened one or not. `lookupTurnOpener` and `composeTurnStanding` in `src/core/turn-clock.ts` are
-   that rule, and `tools/turn-reading.ts` imports them rather than restating them.
+   that rule, and `tools/fight-turn-reading.ts` imports them rather than restating them.
 4. **The standing carries across payloads**, because the aggregate walks one flat list of events and
    a payload boundary leaves no mark on it.
 

@@ -984,8 +984,8 @@ const NOTE_MARK_CHARACTERS = 2;
  * criticals, the defences, the procs and what a blow destroyed — and the notes. It bounds where a
  * card is placed and never what it holds: a card counted past it draws every line, is placed as if
  * it stood at the bound, and may run past a window that clips it, so the handle reports it.
- * `deno task panel:cards` measures it: on 2026-10-03 the tallest of the 1,304 cards `captures/`
- * opens is 36 lines and the median 24, and of the 80 a ten against ten `tools/fabricated-fight.ts`
+ * `deno task panel:card-height` measures it: on 2026-10-03 the tallest of the 1,304 cards `captures/`
+ * opens is 36 lines and the median 24, and of the 80 a ten against ten `tools/fight-fabricate.ts`
  * writes with no options 68 and 51.
  */
 export const CARD_LINES_MAXIMUM = 128;

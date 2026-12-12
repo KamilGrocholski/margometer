@@ -1272,9 +1272,9 @@ names a departure: ADR 0012 counts what an absorption pool took, and states whic
 report that moves; ADR 0035 keeps out of `report.totals` the figures it never summed; ADR 0043 hands
 an announcement on over its announcer's own heal, which moves the blows behind no announcement in
 three recordings. Any other difference is a finding in one of the two, never a golden value to move
-(`AGENTS.md` W8). `deno task fight:develop` (`tools/develop-reports.ts`) makes the comparison and
-stays out of the gate, because it runs another branch's program; a recording admitted since that
-revision is named apart and compared with nothing.
+(`AGENTS.md` W8). `deno task fight:compare-with-develop` (`tools/fight-compare-with-develop.ts`)
+makes the comparison and stays out of the gate, because it runs another branch's program; a
+recording admitted since that revision is named apart and compared with nothing.
 
 ## 13. Open
 

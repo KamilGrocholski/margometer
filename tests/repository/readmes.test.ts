@@ -1,7 +1,7 @@
 /**
  * `README.md` and `README.en.md` held to one skeleton, and both to one set of pictures. GitHub
  * renders `README.md` alone on the front page, so the second language is a second file, and the
- * second file is where the drift lives. The pictures are the set `deno task panel:shots` took,
+ * second file is where the drift lives. The pictures are the set `deno task panel:screenshots` took,
  * which `screenshots/taken-at.json` names.
  */
 

@@ -19,6 +19,7 @@ import {
 } from "#/src/core/protocol-key.ts";
 import {
     BACKTICK,
+    HelpArticleError,
     parseBacktickedPhrases,
     parseCitedHelpPhrases,
     parseHelpClaim,
@@ -26,14 +27,13 @@ import {
     PHRASES_MAXIMUM,
     REGISTER_PATH,
 } from "#/tools/help-claim-register.ts";
-import { HelpArticleError } from "#/tools/margometer-tool-error.ts";
 import {
     DAMAGE_FAMILY_HEADING,
     parseProseCountClaims,
     parseRegisteredKeys,
     parseStatedCountRule,
     parseStatedVerdicts,
-} from "#/tools/protocol-key-shape.ts";
+} from "#/tools/fight-protocol-key-shapes.ts";
 import { readRecordedFights } from "#/tests/recorded-fights.ts";
 import {
     composeSample,
@@ -113,7 +113,7 @@ Deno.test("the reader knows a help claim from every other line", () => {
 });
 
 Deno.test("the frozen table counts exactly what the register cites, and nothing besides", () => {
-    // `deno task margonem:help freeze` takes its list from the register, so the two sides are one walk
+    // `deno task margonem:published-help freeze` takes its list from the register, so the two sides are one walk
     // over one document. What this catches is the freeze that was not re-run: a claim added since
     // carries no count, and a count outlives the claim that earned it.
     const cited = parseCitedHelpPhrases(REGISTER);

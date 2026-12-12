@@ -1,6 +1,6 @@
 /**
  * The file a reader installs, built once for the whole run. Every other suite here imports
- * TypeScript modules; this one drives what `deno task build` writes, so a bundler that emitted
+ * TypeScript modules; this one drives what `deno task build:userscript` writes, so a bundler that emitted
  * something a browser refuses has somewhere to fail. **`develop ADR 0047`.**
  */
 

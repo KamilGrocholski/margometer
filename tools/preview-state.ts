@@ -1,8 +1,8 @@
 /**
- * What `deno task preview` carries from one page to the next: the entry the replay stopped at, the
+ * What `deno task preview:serve` carries from one page to the next: the entry the replay stopped at, the
  * screen the panel was on, and what the add-on left in the store it was lent. It travels in the
  * address and nowhere else, so a rebuild finds the panel where the reader put it. The published
- * page carries none of it (`tools/preview-site.ts`), and this spells no name the add-on owns but
+ * page carries none of it (`tools/preview-build-site.ts`), and this spells no name the add-on owns but
  * the strip's mark: the panel is found as the one shadow root on the page.
  */
 

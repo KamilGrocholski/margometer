@@ -71,6 +71,23 @@ const CITED_WHILE_ABSENT = [
     "docs/adr/0004-the-frozen-readings-are-develops-at-the-revision.md → frozen/buff-bits.ts",
     // The pin this decision removed.
     "docs/adr/0005-the-readings-are-refreshed-here.md → tests/repository/frozen-readings.test.ts",
+    // The tools ADR 0078 renamed for their tasks, under the names they had when each was decided.
+    "docs/adr/0007-the-protocol-key-register-is-carried-and-a-help-freeze-counts-what-it-cites.md → " +
+    "tools/protocol-key-shape.ts",
+    "docs/adr/0011-a-reading-is-re-dated-only-when-its-content-moves.md → " +
+    "tools/help-article.ts",
+    "docs/adr/0018-a-function-called-from-one-place-is-written-in-its-caller-unless-it-is-pure.md → " +
+    "tools/preview-server.ts",
+    "docs/adr/0022-a-body-nests-five-blocks-deep-and-a-function-that-would-nest-past-it-stays-one.md → " +
+    "tools/drill-report.ts",
+    "docs/adr/0035-a-fights-totals-hold-only-what-is-summed.md → " +
+    "tools/fight-figures.ts",
+    "docs/adr/0042-e10-guards-the-handovers-of-what-the-bundle-carries.md → " +
+    "tools/preview-site.ts",
+    "docs/adr/0049-an-attempt-is-as-pure-as-the-call-it-is-handed.md → " +
+    "tools/panel-shots.ts",
+    "docs/adr/0049-an-attempt-is-as-pure-as-the-call-it-is-handed.md → " +
+    "tools/develop-reports.ts",
 ];
 
 /**

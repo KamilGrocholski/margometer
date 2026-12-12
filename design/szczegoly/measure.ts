@@ -13,7 +13,7 @@ import { addEventTurns, lookupTurnOpener, NO_TURN_STANDING } from "#/src/core/tu
 import { BATTLE_EVENT } from "#/src/core/battle-event.ts";
 import { FROZEN_STATUS_BITS } from "#/frozen/status-bits.ts";
 import { FROZEN_AURA_TURNS } from "#/frozen/aura-turns.ts";
-import { CACHE_ROOT, requireSkillsOfMargonemApi } from "#/tools/skill-table.ts";
+import { CACHE_ROOT, requireSkillsOfMargonemApi } from "#/tools/margonem-skill-table.ts";
 import { PROFESSION_WORD_BY_KEY } from "#/src/ui/panel-words.ts";
 
 const ROOT = new URL("../../", import.meta.url).pathname;

@@ -2,7 +2,7 @@
  * `CHANGELOG.md` against the version declared and the rules its own header states: a version
  * bumped without a section would publish a release saying nothing about itself, an untyped entry
  * is invisible to a player skimming for **Zmiana**, and a second sentence is written for us. The
- * sections are cut by `tools/changelog.ts`, the reader the release workflow runs.
+ * sections are cut by `tools/release-notes.ts`, the reader the release workflow runs.
  */
 
 import {
@@ -14,8 +14,11 @@ import {
     assertThrows,
 } from "@std/assert";
 import { parseDeclaredVersion } from "#/tools/build-userscript.ts";
-import { composeReleaseNotes, lookupChangelogSection } from "#/tools/changelog.ts";
-import { ChangelogError } from "#/tools/margometer-tool-error.ts";
+import {
+    ChangelogError,
+    composeReleaseNotes,
+    lookupChangelogSection,
+} from "#/tools/release-notes.ts";
 
 /** An entry, with the heading of the section it stands in. */
 interface ChangelogEntry {

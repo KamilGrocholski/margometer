@@ -16,17 +16,20 @@ import {
 } from "@std/assert";
 import { type BattleEvent, OUTCOME_RESULT } from "#/src/core/battle-event.ts";
 import { indexSideHeals } from "#/src/core/combatant-health.ts";
-import { COMBATANTS_MAXIMUM, indexCombatantRoster } from "#/src/core/combatant-roster.ts";
+import {
+    type CombatantRoster,
+    COMBATANTS_MAXIMUM,
+    indexCombatantRoster,
+} from "#/src/core/combatant-roster.ts";
 import { decodePayloadMessages } from "#/src/core/fight-decoder.ts";
 import {
     type CombatantFigures,
     createCombatantFigures,
+    type FightStatistics,
     SKILLS_MAXIMUM as SKILLS_KEPT_MAXIMUM,
     tallyFightStatistics,
     tallyUnreadMessages,
 } from "#/src/core/fight-statistics.ts";
-import type { CombatantRoster } from "#/src/core/combatant-roster.ts";
-import type { FightStatistics } from "#/src/core/fight-statistics.ts";
 import {
     OPENED_PART,
     PANEL_METRIC,
@@ -36,26 +39,29 @@ import {
     SIDE_CHOICE,
     SIDE_CHOICES,
 } from "#/src/ui/panel-screen.ts";
-import { PANEL_WORDS } from "#/src/ui/panel-words.ts";
+import {
+    formatDamageKind,
+    formatNoParameterRowSuspicion,
+    formatUnknownKeyRowSuspicion,
+    HEALTH_LOSS_WORD_BY_KEY,
+    PANEL_WORDS,
+} from "#/src/ui/panel-words.ts";
 import { parseSharePoints } from "#/tests/share-text.ts";
-import type {
-    CutPart,
-    ElementRow,
-    HalfNamedOpened,
-    NamedPart,
-    OtherEndRow,
-    UnnamedLevelContent,
-} from "#/src/ui/panel-content.ts";
 import {
     CUT_PARTS_MAXIMUM,
+    type CutPart,
+    type ElementRow,
     formatFightSuspicions,
     formatRowSuspicions,
     getOutcomeForReaderSide,
     getTextForNamedPart,
     HALF_NAMED_OPENED,
+    type HalfNamedOpened,
     isRowSuspect,
     lookupPinnedCase,
+    type NamedPart,
     NOTHING_SUSPECT,
+    type OtherEndRow,
     PINNED_CASE,
     PINNED_PLACING,
     presentOpenedLevel,
@@ -67,13 +73,8 @@ import {
     presentUnnamedPairLevel,
     SKILLS_MAXIMUM,
     UNNAMED_END,
+    type UnnamedLevelContent,
 } from "#/src/ui/panel-content.ts";
-import {
-    formatDamageKind,
-    formatNoParameterRowSuspicion,
-    formatUnknownKeyRowSuspicion,
-    HEALTH_LOSS_WORD_BY_KEY,
-} from "#/src/ui/panel-words.ts";
 import { BLOWS_GRANTED } from "#/tests/frozen-tables.ts";
 import {
     lookupRecordedFight,
@@ -2010,7 +2011,7 @@ Deno.test("a skill under damage dealt states damage, or a swing that landed none
 /**
  * The other side of the same rule, and the material carries no fight where a skill's every swing
  * was stopped — so the sample is the two messages that shape one. `develop`'s
- * `deno task panel:drill` over `captures/` on 2026-08-30: 53 of the 81 skills announced deal
+ * `deno task panel:drill-levels` over `captures/` on 2026-08-30: 53 of the 81 skills announced deal
  * something, and none of the other 28 ever swung.
  */
 Deno.test("a skill whose swings all landed nothing still stands, at nothing", () => {
@@ -3039,7 +3040,7 @@ Deno.test("the fight's own sentence says how big the gap is and whom it reaches"
 
 /**
  * Three sentences and not one: the game having moved past this decoder is the one worth acting on,
- * and the other two are not. `develop ADR 0070`, and `tools/decoding-status.ts` counted two of them
+ * and the other two are not. `develop ADR 0070`, and `tools/fight-decoding-status.ts` counted two of them
  * as one until it landed.
  */
 Deno.test("what could not be read is said under the cause that left it so", () => {
@@ -3691,7 +3692,7 @@ Deno.test("a pair states its parts largest first, the closing row among them", (
 
 /**
  * From `develop:tests/ui/full-cast-bound.test.ts`, on a cast built here: that file widens the
- * fabricated ten-a-side (`tools/fabricated-fight.ts`). The roster refuses a cast past its
+ * fabricated ten-a-side (`tools/fight-fabricate.ts`). The roster refuses a cast past its
  * bound, so the reading is driven past its own the one way the exported surface allows — figures
  * for somebody the roster does not hold. The list is what it costs (**S11**, `develop ADR 0051`).
  */

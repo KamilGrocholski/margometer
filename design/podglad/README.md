@@ -1,7 +1,7 @@
 # Strona podglądu
 
 A design round, asked on 2026-12-12 (`TODO.md`, _In Progress_: a new preview site with more about
-the details window): the published page `tools/preview-site.ts` writes, drawn again from scratch in
+the details window): the published page `tools/preview-build-site.ts` writes, drawn again from scratch in
 several directions, as the maintainer chose. Mockups only: nothing under `src/` or `tools/` draws
 any of it. The README is not part of the round.
 
@@ -10,7 +10,7 @@ these files are what it was seeded with. Its notes are in Polish, as a player re
 
 ## What is here
 
-- `Teraz.dc.html` — the page as `deno task preview:site` writes it at 5dfab46e, photographed in
+- `Teraz.dc.html` — the page as `deno task preview:build-site` writes it at 5dfab46e, photographed in
   Chrome through Playwright on 2026-12-12 at 1440×900 and at 390 wide, 1.2 s after load, before the
   opening replay.
 - `Main.dc.html` — the proposal: the recorded fight in the first screen beside the install steps,

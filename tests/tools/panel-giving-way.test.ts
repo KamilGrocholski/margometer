@@ -9,28 +9,33 @@
 import {
     assert,
     assertEquals,
+    assertInstanceOf,
     assertNotStrictEquals,
     assertStrictEquals,
+    assertStringIncludes,
     assertThrows,
 } from "@std/assert";
 import { PANEL_MARK } from "#/src/ui/panel-intent.ts";
 import { PANEL_REGION } from "#/src/ui/panel-words.ts";
 import { readBundleFiles } from "#/tests/source-tree.ts";
-import { GivingWayError } from "#/tools/margometer-tool-error.ts";
 import {
     CARD_ANCHOR,
+    COMMAND_LINE,
     composeGivingWayShot,
     composeGivingWaySource,
+    decodeGivingWayFlags,
     GIVING_WAY_MARKER,
     GIVING_WAY_REGIONS,
+    GivingWayError,
+    type GivingWayFlags,
     INTO_DEFAULT,
     PANEL_FILE,
-    readGivingWayFlags,
     REGION_ANCHOR,
     REGIONS_ASKED_MAXIMUM,
 } from "#/tools/panel-giving-way.ts";
-import { SHOT_DIRECTORY } from "#/tools/panel-shots.ts";
-import { PORT_MAXIMUM } from "#/tools/preview-server.ts";
+import { SHOT_DIRECTORY } from "#/tools/panel-screenshots.ts";
+import { PORT_MAXIMUM } from "#/tools/preview-serve.ts";
+import { CommandLineError, parseCommandLine } from "#/tools/command-line.ts";
 
 Deno.test("both guards this edits are still the panel's, and each stands once", () => {
     const source = Deno.readTextFileSync(PANEL_FILE);
@@ -67,27 +72,41 @@ Deno.test("a source not carrying each guard once is refused, not edited into not
 
 Deno.test("every region the panel words is one to ask for, and nothing else is", () => {
     assertEquals(GIVING_WAY_REGIONS, Object.values(PANEL_REGION), "the panel's own, in order");
-    assertEquals(readGivingWayFlags([]).regions, GIVING_WAY_REGIONS, "none asked is every one");
-    const asked = readGivingWayFlags(["--region", "list", "--region", "card"]);
+    assertEquals(expectUnderstood([]).regions, GIVING_WAY_REGIONS, "none asked is every one");
+    const asked = expectUnderstood(["--region", "list", "--region", "card"]);
     assertEquals(asked.regions, [PANEL_REGION.list, PANEL_REGION.card], "each asked, in order");
-    assertThrows(
-        () => readGivingWayFlags(["--region", "list", "--region", "nowhere"]),
-        GivingWayError,
-        "no region of the panel is called nowhere",
-    );
+    expectRefused(["--region", "list", "--region", "nowhere"], "--region nowhere is not one of");
 });
+
+function expectUnderstood(args: readonly string[]): GivingWayFlags {
+    const flags = readTestFlags(args);
+    assert(!(flags instanceof CommandLineError), `${args.join(" ")} is understood`);
+    return flags;
+}
+
+function readTestFlags(args: readonly string[]): GivingWayFlags | CommandLineError {
+    const reading = parseCommandLine(COMMAND_LINE, args);
+    if (reading instanceof CommandLineError) return reading;
+    return decodeGivingWayFlags(reading);
+}
+
+function expectRefused(args: readonly string[], reason: string): void {
+    const flags = readTestFlags(args);
+    assertInstanceOf(flags, CommandLineError, `${args.join(" ")} is refused`);
+    assertStringIncludes(flags.message, reason, "saying what was not understood");
+}
 
 Deno.test("regions are asked for up to the bound and refused one past it", () => {
     const flags = (count: number) => {
         return Array.from({ length: count }, () => ["--region", "list"]).flat();
     };
-    const atBound = readGivingWayFlags(flags(REGIONS_ASKED_MAXIMUM));
+    const atBound = expectUnderstood(flags(REGIONS_ASKED_MAXIMUM));
     assertStrictEquals(atBound.regions.length, REGIONS_ASKED_MAXIMUM, "the bound itself is asked");
-    assertThrows(() => readGivingWayFlags(flags(REGIONS_ASKED_MAXIMUM + 1)), GivingWayError);
+    expectRefused(flags(REGIONS_ASKED_MAXIMUM + 1), "");
 });
 
 Deno.test("the flags a person gives are read, and what is not one is refused", () => {
-    const givenFlags = readGivingWayFlags([
+    const givenFlags = expectUnderstood([
         "--shots",
         "--port",
         "4190",
@@ -103,20 +122,16 @@ Deno.test("the flags a person gives are read, and what is not one is refused", (
         },
         { port: 4190, browser: "/bin/chrome", doesShoot: true, into: INTO_DEFAULT },
     );
-    assertStrictEquals(readGivingWayFlags([]).doesShoot, false, "serving is what it does alone");
-    assertThrows(() => readGivingWayFlags(["--port", "four"]), GivingWayError, "not a number");
-    assertStrictEquals(readGivingWayFlags(["--port", "0"]).port, 0, "nought is any free port");
+    assertStrictEquals(expectUnderstood([]).doesShoot, false, "serving is what it does alone");
+    expectRefused(["--port", "four"], "not a number");
+    assertStrictEquals(expectUnderstood(["--port", "0"]).port, 0, "nought is any free port");
     const lastPort = String(PORT_MAXIMUM);
-    assertStrictEquals(readGivingWayFlags(["--port", lastPort]).port, PORT_MAXIMUM, "and the last");
+    assertStrictEquals(expectUnderstood(["--port", lastPort]).port, PORT_MAXIMUM, "and the last");
     const past = String(PORT_MAXIMUM + 1);
-    assertThrows(() => readGivingWayFlags(["--port", past]), GivingWayError, "outside");
-    assertThrows(() => readGivingWayFlags(["--port=-1"]), GivingWayError, "outside");
-    assertThrows(() => readGivingWayFlags(["list"]), GivingWayError, "not a flag this reads");
-    assertThrows(
-        () => readGivingWayFlags(["--regoin", "card"]),
-        GivingWayError,
-        "--regoin is not a flag this reads",
-    );
+    expectRefused(["--port", past], "outside");
+    expectRefused(["--port=-1"], "outside");
+    expectRefused(["list"], "this takes nothing but flags");
+    expectRefused(["--regoin", "card"], "--regoin is not a flag this reads");
 });
 
 /** `screenshots/` is the set a README shows, and a picture of a defect there reads as the panel. */
@@ -128,9 +143,9 @@ Deno.test("the pictures go anywhere but where the READMEs read theirs", () => {
         `${SHOT_DIRECTORY}/..under`,
     ];
     for (const into of inside) {
-        assertThrows(() => readGivingWayFlags(["--into", into]), GivingWayError, "READMEs");
+        expectRefused(["--into", into], "READMEs");
     }
-    const beside = readGivingWayFlags(["--into", `${SHOT_DIRECTORY}-giving-way`]);
+    const beside = expectUnderstood(["--into", `${SHOT_DIRECTORY}-giving-way`]);
     assertStrictEquals(beside.into, `${SHOT_DIRECTORY}-giving-way`, "a name beside it is not it");
     assert(INTO_DEFAULT.startsWith("dist/"), "and by default they go where git carries nothing");
 });

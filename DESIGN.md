@@ -345,10 +345,11 @@ the ground ran on over the air. The `⚠` stays the mark's text, at no size. **A
 **A row whose own figure is short wears the suspect mark**, before the name and drawn only there. It
 is not the second channel the paragraph above refuses: that one would stand on every row to say a
 thing the card already says, and this stands on the rows a suspicion actually reaches — none over
-`captures/`, where nothing in the 37 recordings is unread or unsized (`deno task fight:figures`,
-2026-10-06). What it opens onto is the sentence naming whose figure is short, which the sentence
-under the list cannot: that one qualifies every row at once, and a reader looking at one of them had
-no way to ask whether it meant theirs. _Put a suspicion where its consequence is._
+`captures/`, where nothing in the 37 recordings is unread or unsized
+(`deno task fight:figures-per-combatant`, 2026-10-06). What it opens onto is the sentence naming
+whose figure is short, which the sentence under the list cannot: that one qualifies every row at
+once, and a reader looking at one of them had no way to ask whether it meant theirs. _Put a
+suspicion where its consequence is._
 
 **Pinned row.** Stands apart from the ranking, below it and outside the list, for figures that
 belong to no combatant. It is a row, not a footnote: same height, same shape — with a dashed rule

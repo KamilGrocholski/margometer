@@ -1,17 +1,13 @@
 /**
  * The panel with a region that will not draw, so the states a reader meets when something breaks
  * can be looked at instead of imagined: served beside the ordinary preview, or photographed one
- * picture per region under `dist/giving-way/` by `tools/panel-shots.ts`'s camera. None of them is
+ * picture per region under `dist/giving-way/` by `tools/panel-screenshots.ts`'s camera. None of them is
  * reachable from a protocol message. Nothing here reaches what a reader installs: the bundle is
  * built from a copy of the tree with the panel's two region guards edited, so `src/` carries no
  * seam and the released file is the file it would have been (`develop ADR 0083`).
- *
- *     deno task preview:giveway [--region NAME]… [--port N]
- *     deno task panel:giveway [--region NAME]… [--into DIRECTORY] [--browser PATH]
  */
 
 import { assert, assertStrictEquals } from "@std/assert";
-import { parseArgs } from "@std/cli";
 import { copy } from "@std/fs";
 import { relative, resolve, SEPARATOR } from "@std/path";
 import { parseInteger } from "#/libs/number-text.ts";
@@ -25,7 +21,7 @@ import {
     readUserscriptFiles,
     type UserscriptFiles,
 } from "./build-userscript.ts";
-import { GivingWayError } from "./margometer-tool-error.ts";
+import { MargoMeterToolError } from "./margometer-tool-error.ts";
 import {
     composeShotPage,
     launchShotBrowser,
@@ -35,14 +31,32 @@ import {
     SHOT_MOMENT,
     type ShotStep,
     writeShot,
-} from "./panel-shots.ts";
+} from "./panel-screenshots.ts";
 import {
     BUNDLE_SOURCE_PATHS,
     initPreviewServer,
     isPortInRange,
     PORT_MAXIMUM,
-} from "./preview-server.ts";
-import { LANDING_RECORDING } from "./preview-site.ts";
+} from "./preview-serve.ts";
+import { LANDING_RECORDING } from "./preview-build-site.ts";
+import {
+    type CommandLine,
+    CommandLineError,
+    type CommandLineReading,
+    FLAG_VALUE,
+    getCommandFlagValue,
+    getCommandFlagValues,
+    hasCommandFlag,
+    readCommandLine,
+    refuseCommandLine,
+} from "./command-line.ts";
+
+/** A panel that cannot be made to give way as asked: a region it lacks, or a guard it rewrote. */
+export class GivingWayError extends MargoMeterToolError {
+    constructor(reason: string, options?: ErrorOptions) {
+        super("GivingWay", reason, options);
+    }
+}
 
 export interface GivingWayFlags {
     regions: PanelRegion[];
@@ -74,49 +88,95 @@ const PORT_DEFAULT = 4175;
 const PARENT = "..";
 /** Under `dist/`, never `SHOT_DIRECTORY`: a README showing one would show a broken panel. */
 export const INTO_DEFAULT = "dist/giving-way";
+const GIVING_WAY_FLAG = {
+    region: "region",
+    port: "port",
+    into: "into",
+    browser: "browser",
+    shots: "shots",
+} as const;
 
-/** The flags, with every region asked for checked against the panel's own list. */
-export function readGivingWayFlags(args: readonly string[]): GivingWayFlags {
-    const parsed = parseArgs([...args], {
-        string: ["region", "port", "into", "browser"],
-        boolean: ["shots"],
-        collect: ["region"],
-        unknown: (argument, flag) => {
-            // A flag misspelt would be kept as a key nobody reads, and every region would give way.
-            if (flag === undefined) return true;
-            throw new GivingWayError(`${argument} is not a flag this reads`);
+export const COMMAND_LINE = {
+    task: "panel:giving-way-preview",
+    summary:
+        "The panel with a region that will not draw, built from a copy of the tree: served beside the preview, or photographed.",
+    commands: [],
+    flags: [
+        {
+            name: GIVING_WAY_FLAG.region,
+            value: FLAG_VALUE.many,
+            valueName: "region",
+            choices: GIVING_WAY_REGIONS,
+            summary: "the region that gives way; none named is every one",
         },
-    });
-    if (parsed._.length > 0) {
-        throw new GivingWayError(`${parsed._.join(" ")} is not a flag this reads`);
+        {
+            name: GIVING_WAY_FLAG.port,
+            value: FLAG_VALUE.one,
+            valueName: "port",
+            choices: null,
+            summary: "the port to serve on; 0 is any free one",
+        },
+        {
+            name: GIVING_WAY_FLAG.shots,
+            value: FLAG_VALUE.none,
+            valueName: null,
+            choices: null,
+            summary:
+                "photograph one picture per region instead (what panel:giving-way-screenshots runs)",
+        },
+        {
+            name: GIVING_WAY_FLAG.into,
+            value: FLAG_VALUE.one,
+            valueName: "directory",
+            choices: null,
+            summary: "where the pictures go; dist/giving-way by default, never screenshots/",
+        },
+        {
+            name: GIVING_WAY_FLAG.browser,
+            value: FLAG_VALUE.one,
+            valueName: "path",
+            choices: null,
+            summary: "the Chrome to photograph in, where it is not the one the browser suite finds",
+        },
+    ],
+    operands: null,
+    examples: [
+        "deno task panel:giving-way-preview --region card",
+        "deno task panel:giving-way-screenshots",
+    ],
+} as const satisfies CommandLine;
+
+/** The flags read off a line understood, or what a value given to one is not. */
+export function decodeGivingWayFlags(
+    reading: CommandLineReading<CommandLine>,
+): GivingWayFlags | CommandLineError {
+    assert(!reading.isHelpAsked, "flags are decoded off a line that asked for a panel");
+    const asked = getCommandFlagValues(reading, GIVING_WAY_FLAG.region);
+    if (asked.length > REGIONS_ASKED_MAXIMUM) {
+        return new CommandLineError(`no more than ${REGIONS_ASKED_MAXIMUM} regions at once`);
     }
-    if (parsed.region.length > REGIONS_ASKED_MAXIMUM) {
-        throw new GivingWayError(`no more than ${REGIONS_ASKED_MAXIMUM} regions at once`);
+    const regions = asked.filter((name) => isOneOf(GIVING_WAY_REGIONS, name));
+    assert(regions.length === asked.length, "a region asked for is one the line declares");
+    const stated = getCommandFlagValue(reading, GIVING_WAY_FLAG.port);
+    const port = stated === null ? PORT_DEFAULT : parseInteger(stated);
+    if (port === null) {
+        return new CommandLineError(`--${GIVING_WAY_FLAG.port} ${stated} is not a number`);
     }
-    const regions: PanelRegion[] = [];
-    const unknown: string[] = [];
-    for (const name of parsed.region) {
-        if (isOneOf(GIVING_WAY_REGIONS, name)) regions.push(name);
-        else unknown.push(name);
-    }
-    if (unknown.length > 0) {
-        throw new GivingWayError(`no region of the panel is called ${unknown.join(", ")}`);
-    }
-    const port = parsed.port === undefined ? PORT_DEFAULT : parseInteger(parsed.port);
-    if (port === null) throw new GivingWayError(`--port ${parsed.port} is not a number`);
     if (!isPortInRange(port)) {
-        throw new GivingWayError(`--port ${port} is outside 0 to ${PORT_MAXIMUM}`);
+        return new CommandLineError(
+            `--${GIVING_WAY_FLAG.port} ${port} is outside 0 to ${PORT_MAXIMUM}`,
+        );
     }
-    const into = parsed.into ?? INTO_DEFAULT;
+    const into = getCommandFlagValue(reading, GIVING_WAY_FLAG.into) ?? INTO_DEFAULT;
     if (!isOutsidePictures(into)) {
-        throw new GivingWayError(`${into} is where the READMEs read their pictures from`);
+        return new CommandLineError(`${into} is where the READMEs read their pictures from`);
     }
     return {
         regions: regions.length > 0 ? regions : [...GIVING_WAY_REGIONS],
         port,
         into,
-        browser: parsed.browser ?? null,
-        doesShoot: parsed.shots,
+        browser: getCommandFlagValue(reading, GIVING_WAY_FLAG.browser),
+        doesShoot: hasCommandFlag(reading, GIVING_WAY_FLAG.shots),
     };
 }
 
@@ -222,7 +282,8 @@ async function readGivingWayBundle(regions: readonly PanelRegion[]): Promise<Use
 }
 
 if (import.meta.main) {
-    const flags = readGivingWayFlags(Deno.args);
+    const flags = decodeGivingWayFlags(readCommandLine(COMMAND_LINE));
+    if (flags instanceof CommandLineError) refuseCommandLine(COMMAND_LINE, flags);
     if (flags.doesShoot) {
         for (const path of await writeGivingWayShots(flags)) console.log(path);
         console.log(`${flags.regions.length} of them, each a panel nobody installs`);

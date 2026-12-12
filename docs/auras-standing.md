@@ -7,13 +7,13 @@ What one skill put on more than one combatant, who cast it, and how far through 
 runs for. What the protocol never does is mention the effect again: there is no confirmation, no
 refresh and no expiry anywhere in `captures/`. `develop ADR 0059` carries what follows from that.
 
-**Read off the recordings, not written from memory.** `tests/tools/aura-standing.test.ts` composes
-every row below through `tools/aura-standing.ts` and refuses a row naming a skill the corpus does
-not cast, a skill no row names, or a figure the tree does not produce.
+**Read off the recordings, not written from memory.** `tests/tools/fight-auras-standing.test.ts`
+composes every row below through `tools/fight-auras-standing.ts` and refuses a row naming a skill
+the corpus does not cast, a skill no row names, or a figure the tree does not produce.
 
 ```bash
-deno task fight:auras                 # the register below
-deno task fight:auras captures/<one>  # the same over one recording
+deno task fight:auras-standing                 # the register below
+deno task fight:auras-standing captures/<one>  # the same over one recording
 ```
 
 ## On whom, and why the panel says nobody
@@ -145,8 +145,9 @@ rows are every team-wide key the help dates at all. It dates none of the others,
 
 **What the mask does, measured over `captures/`.** The status mask `develop ADR 0061` set aside —
 `w[].buffs`, one integer per combatant in every payload, its bits named in `frozen/status-bits.ts` —
-is the only channel that says what somebody is carrying right now. `tools/aura-lifetime.ts` asks it
-one question: where one moment lights a status on several combatants, do they all lose it together.
+is the only channel that says what somebody is carrying right now. `tools/fight-status-lifetime.ts`
+asks it one question: where one moment lights a status on several combatants, do they all lose it
+together.
 
 ⚠️ **The mask can carry a bit the table does not name.** Bit 10 (1024) stands in
 `captures/2026-08-25-luvia-grupa-vs-draugr-none-none.json` and
@@ -156,8 +157,8 @@ draws nothing for it, and the add-on names nothing either: `src/core/carried-fig
 a bit with no key, and so does the register below.
 
 ```bash
-deno task fight:life                  # the register below
-deno task fight:life --cases          # every lighting that reached more than one bearer
+deno task fight:status-lifetime                  # the register below
+deno task fight:status-lifetime --cases          # every lighting that reached more than one bearer
 ```
 
 `lit` counts the lightings seen at all, `shared` the ones reaching more than one bearer, `together`
@@ -393,12 +394,12 @@ announcement of it was ever seen to list.
 
 **Something does witness a shout's end, and it is what the held character does.** The protocol never
 mentions the cast again, and `develop ADR 0059` files the length as unwitnessed; the witness is whom
-the provoked then strike. `tools/shout-holding.ts` walks every recording for it, and
+the provoked then strike. `tools/fight-shout-holding.ts` walks every recording for it, and
 `develop ADR 0103` is what the panel does with the answer.
 
 ```bash
-deno task fight:shout                 # the register below
-deno task fight:shout captures/<one>  # the same over one recording
+deno task fight:shout-holding                 # the register below
+deno task fight:shout-holding captures/<one>  # the same over one recording
 ```
 
 `turn` is how many of the **held character's own** turns had opened when the blow was struck; an
@@ -438,5 +439,5 @@ replaced, so what those rows report is a handful of blows. What the register sta
 three rows against every row after them; the baseline under them is 45 blows, thin as well.
 
 ⚠️ **`covers` is reported and drawn nowhere.** No reading takes it as an input (`develop ADR 0064`);
-it is here because it is a true reading of the published table and `tests/tools/skill-table.test.ts`
-holds how it is read.
+it is here because it is a true reading of the published table and
+`tests/tools/margonem-skill-table.test.ts` holds how it is read.

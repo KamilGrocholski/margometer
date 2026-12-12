@@ -47,8 +47,8 @@ The page counts everything in the visitor's own browser, connects to nothing but
 server, for the one picture its button is, and takes the browser's store away before the add-on
 loads — so a visit leaves nothing behind in it. **It keeps nothing in its address either**: a link
 to it is a link to the page, never to a moment inside it, and it offers no way to any other
-recording. The picker and the state in the address belong to `deno task preview`, which is read
-while `src/` is being changed.
+recording. The picker and the state in the address belong to `deno task preview:serve`, which is
+read while `src/` is being changed.
 
 ## GitHub's mark
 

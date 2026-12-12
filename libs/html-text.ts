@@ -46,7 +46,7 @@ const RAW_TEXT_ELEMENTS = ["script", "style"];
  * Past the length of any page these hosts serve, one look per character, so each walk carries a
  * stated bound: help article 372 was 645 883 characters with 16 662 `<`, and the skill table 99 896
  * with 4 662, both read 2026-10-04. Every caller refuses a longer page before it reaches here
- * (`tools/help-article.ts`, `tools/skill-table.ts`), so the assertion holds a bug of ours.
+ * (`tools/margonem-published-help.ts`, `tools/margonem-skill-table.ts`), so the assertion holds a bug of ours.
  */
 export const HTML_CHARACTERS_MAXIMUM = 1_048_576;
 const REFERENCE_OPEN = "&";

@@ -8,7 +8,14 @@
 import { assert, assertExists, assertStrictEquals } from "@std/assert";
 import * as errors from "#/libs/errors.ts";
 import { LiteralTooLong, LiteralUnclosed, lookupQuotedLiteral } from "#/libs/text-walk.ts";
-import { FrozenFilesError } from "./margometer-tool-error.ts";
+import { MargoMeterToolError } from "./margometer-tool-error.ts";
+
+/** A frozen file that stands and cannot be read, which a freeze would otherwise write over blind. */
+export class FrozenFilesError extends MargoMeterToolError {
+    constructor(reason: string, options?: ErrorOptions) {
+        super("FrozenFiles", reason, options);
+    }
+}
 
 /** The texts a freeze would write, the date they carry, and the two dates it chose between. */
 export interface FrozenFiles {

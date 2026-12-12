@@ -17,7 +17,7 @@ nobody needs, a shape that changes and an allocation in a loop most of all.
    user may name a range (`<rev>..<rev>`), a commit or a path instead; say which one was taken.
 2. **The gate**, `deno task check` (**W1**), through the `gate` skill. Red is one `CRITICAL` finding
    naming the first red stage, and the review goes on over what can still be read. Where `src/`
-   changed, `deno task e2e` too, or the header says why not (**W9**).
+   changed, `deno task test:end-to-end` too, or the header says why not (**W9**).
 3. **Read whole.** Every changed file in full, the suite that holds it, and the owner of each rule
    the change touches. A diff hunk alone hides the `else` that is missing and the caller that
    breaks.

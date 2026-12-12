@@ -38,7 +38,7 @@ export function lookupTurnOpener(event: BattleEvent, turnStanding: TurnStanding)
 
 /**
  * The key a declaration would open its turn on: a step before a preparation, since a step is a
- * turn whoever acted before it. Null where it states neither. `tools/turn-reading.ts` names a
+ * turn whoever acted before it. Null where it states neither. `tools/fight-turn-reading.ts` names a
  * turn's opener by this, so the report and the clock cannot read one declaration two ways.
  */
 export function lookupDeclarationOpenerKey(event: DeclarationEvent): string | null {

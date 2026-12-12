@@ -17,7 +17,7 @@
     regression this cycle opened and closed before the release is not an entry — nobody outside
     ever had it, so its fix is not a change anybody can see.
   - At a release, `docs/releasing.md` is every step; `.github/workflows/release.yml` takes this
-    version's section as the body of the release (`tools/changelog.ts`).
+    version's section as the body of the release (`tools/release-notes.ts`).
 
   A section past its tag is not touched — somebody already has that release.
 
