@@ -34,6 +34,11 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 > wszystko może się zmienić w każdej chwili. Do czasu `1.0.0` czytaj wpisy oznaczone **Zmiana**
 > przed aktualizacją.
 
+## [0.26.1] — 2026-12-13
+
+- **Poprawka** — W oknie szczegółów podpowiedzi pod nagłówkiem rankingu i jego kolejnych poziomów
+  mówią, że kliknięty wiersz się otwiera.
+
 ## [0.26.0] — 2026-12-12
 
 - **Nowość** — Okno szczegółów otwiera się na rankingu, nad którym biegnie linia tur: kliknięta tura
