@@ -558,16 +558,14 @@ export function requireWorkflowRuns(answer: unknown): WorkflowRun[] {
     }
     const runs = (listed ?? []).map((run): WorkflowRun => {
         if (!isRecord(run)) throw new ReleaseCutError("a run answered is no record");
-        const conclusion = getTextField(run, RUN_FIELDS, "conclusion");
-        if (conclusion instanceof Error) {
-            throw new ReleaseCutError("a run's conclusion is no text", { cause: conclusion });
-        }
-        return {
-            name: requireText(run, RUN_FIELDS, "name"),
-            branch: requireText(run, RUN_FIELDS, "branch"),
-            status: requireText(run, RUN_FIELDS, "status"),
-            conclusion,
-        };
+        // The API states `"conclusion": null` while a run goes, which the field readers take for
+        // the wrong type, so a conclusion is read only off a run that completed.
+        const name = requireText(run, RUN_FIELDS, "name");
+        const branch = requireText(run, RUN_FIELDS, "branch");
+        const status = requireText(run, RUN_FIELDS, "status");
+        const isCompleted = status === RUN_STATUS_COMPLETED;
+        const conclusion = isCompleted ? requireText(run, RUN_FIELDS, "conclusion") : null;
+        return { name, branch, status, conclusion };
     });
     assert(runs.length <= RUNS_PER_PAGE, "no more runs than a page holds");
     return runs;

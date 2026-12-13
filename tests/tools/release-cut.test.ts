@@ -4,8 +4,9 @@
  * The answers are transcripts, cut to the fields the tool reads with `jq`, 2026-12-12:
  * `curl -s "$api/actions/runs?head_sha=$(git rev-parse v0.25.0^{commit})&per_page=30" | jq -c
  * '{workflow_runs: [.workflow_runs[] | {name, head_branch, status, conclusion}]}'`, the same over
- * `?branch=KamilGrocholski-patch-1`, and `$api/releases/tags/v0.25.0 | jq -c '{body: .body[0:40],
- * assets: [.assets[] | {name, browser_download_url}]}'`.
+ * `?branch=KamilGrocholski-patch-1` and over `4265e34b` while its `check` went (2026-12-13), and
+ * `$api/releases/tags/v0.25.0 | jq -c '{body: .body[0:40], assets: [.assets[] | {name,
+ * browser_download_url}]}'`.
  */
 
 import { assert, assertEquals, assertStrictEquals, assertThrows } from "@std/assert";
@@ -44,6 +45,8 @@ const RUNS_ON_RELEASE_TRANSCRIPT =
     '{"workflow_runs":[{"name":"release","head_branch":"v0.25.0","status":"completed","conclusion":"success"},{"name":"check","head_branch":"v0.25.0","status":"completed","conclusion":"success"},{"name":"pages","head_branch":"main","status":"completed","conclusion":"success"},{"name":"check","head_branch":"main","status":"completed","conclusion":"success"},{"name":"check","head_branch":"develop","status":"completed","conclusion":"success"}]}';
 const RUNS_FAILED_TRANSCRIPT =
     '{"workflow_runs":[{"name":"check","head_branch":"KamilGrocholski-patch-1","status":"completed","conclusion":"failure"},{"name":"check","head_branch":"KamilGrocholski-patch-1","status":"completed","conclusion":"failure"}]}';
+const RUNS_GOING_TRANSCRIPT =
+    '{"workflow_runs":[{"name":"check","head_branch":"develop","status":"in_progress","conclusion":null}]}';
 const RELEASE_TRANSCRIPT =
     '{"body":"- **Nowość** — Zakończona walka otwiera ","assets":[{"name":"margometer.meta.js","browser_download_url":"https://github.com/KamilGrocholski/margometer/releases/download/v0.25.0/margometer.meta.js"},{"name":"margometer.user.js","browser_download_url":"https://github.com/KamilGrocholski/margometer/releases/download/v0.25.0/margometer.user.js"}]}';
 const PORCELAIN_TRANSCRIPT = [
@@ -142,7 +145,7 @@ Deno.test("a workflow's run is green, red, going or absent, on its own branch or
         decodeRunVerdict(failed, WORKFLOW_NAME.check, "KamilGrocholski-patch-1"),
         RUN_VERDICT.red,
     );
-    const going = [{ name: "check", branch: "develop", status: "in_progress", conclusion: null }];
+    const going = requireWorkflowRuns(JSON.parse(RUNS_GOING_TRANSCRIPT));
     assertStrictEquals(decodeRunVerdict(going, WORKFLOW_NAME.check, "develop"), RUN_VERDICT.going);
     assertStrictEquals(decodeRunVerdict([], WORKFLOW_NAME.check, "develop"), RUN_VERDICT.absent);
 });

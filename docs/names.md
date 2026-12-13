@@ -5960,6 +5960,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `RULE_OPENER` — `tests/repository/documents.test.ts`
 - `RUNS_CELL` — `tests/repository/browser-support.test.ts`
 - `RUNS_FAILED_TRANSCRIPT` — `tests/tools/release-cut.test.ts`
+- `RUNS_GOING_TRANSCRIPT` — `tests/tools/release-cut.test.ts`
 - `RUNS_ON_RELEASE_TRANSCRIPT` — `tests/tools/release-cut.test.ts`
 - `RUNS_TIER` — `tests/repository/browser-support.test.ts`
 - `RUNTIME_TABLES` — `tests/runtime-world.ts`
@@ -8084,6 +8085,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isAhead` — `tools/margonem-readings.ts`
 - `isAlike` — `tools/fight-compare-with-develop.ts`
 - `isBanner` — `tools/preview-serve.ts`
+- `isCompleted` — `tools/release-cut.ts`
 - `isCurrent` — `tools/release-cut.ts`
 - `isDash` — `tools/capture-intake.ts`
 - `isDefault` — `tools/fight-fabricate.ts`
@@ -15109,7 +15111,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `bottom` — `tests/e2e/panel-card.spec.ts`, `tests/e2e/panel-helper.spec.ts`,
   `tests/e2e/panel-size.spec.ts`
 - `bounded` — `tests/tools/fight-turns-taken.test.ts`
-- `branch` — `tests/tools/release-cut.test.ts`
 - `breaksWritten` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `broken` — `tests/ports/recorded-session.test.ts`
 - `browser` — `tests/tools/panel-giving-way.test.ts`
@@ -15205,7 +15206,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composed` — `tests/e2e/panel-card.spec.ts`
 - `computed` — `tests/source-tree.ts`
 - `concatTip` — `tests/ports/margonem-engine-tooltip.test.ts`
-- `conclusion` — `tests/tools/release-cut.test.ts`
 - `configFile` — `tests/e2e/build-once.ts`
 - `console` — in 9 files: `tests/`
 - `constant` — `tests/repository/name-register.test.ts`
@@ -16037,7 +16037,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `statistic` — `tests/core/fight-decoder.test.ts`
 - `statistics` — in 9 files: `tests/`
 - `statisticsDestroyed` — `tests/ui/panel-card.test.ts`
-- `status` — in 7 files: `tests/`
+- `status` — in 6 files: `tests/`
 - `statusClearsAtRound` — `tests/tools/fight-fabricate.test.ts`
 - `statusMask` — `tests/tools/fight-fabricate.test.ts`
 - `statusMasksByCombatantId` — `tests/core/fight-figures.test.ts`,
