@@ -69,6 +69,7 @@ export interface PreviewInstallNeed {
 
 /** A button that is somebody else's picture, which `label` says aloud. */
 export interface PreviewPictureOffer extends PreviewOffer {
+    /** Relative, beside the page, as `PreviewPicture.address` is. */
     pictureAddress: string;
 }
 
@@ -200,10 +201,10 @@ const SPLIT_SHORT_PIXELS = 860;
 /** Past which nobody reads as far as the button (S11). */
 const INSTALL_NEEDS_MAXIMUM = 4;
 /**
- * Buy Me a Coffee's picture is 217 by 60 as its generator hands it over; drawn at two thirds, so
- * it stays under the band's own button.
+ * Buy Me a Coffee's picture is 545 by 153 (`tools/buy-me-a-coffee.png`, read 2026-12-13); drawn
+ * 40 high, so it stays under the band's own button, and as wide as that keeps its proportions.
  */
-const SUPPORT_WIDTH_PIXELS = 145;
+const SUPPORT_WIDTH_PIXELS = 142;
 const SUPPORT_HEIGHT_PIXELS = 40;
 const SOURCE_MARK_PIXELS = 32;
 /** What a pressed replay runs for, whatever the recording holds; the step falls out of it. */
@@ -422,7 +423,7 @@ function composePreviewLinks(install: PreviewInstall): string {
         assert(offer.label.length > 0, "a button says what it leads to");
         assert(offer.address.startsWith("https://"), "and leads off the page, not to a path on it");
     }
-    assert(install.support.pictureAddress.startsWith("https://"), "its picture is fetched whole");
+    assert(install.support.pictureAddress.startsWith("./"), "its picture stands beside the page");
     const source = install.source;
     const support = install.support;
     const elsewhere = install.elsewhere;

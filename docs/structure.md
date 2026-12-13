@@ -259,6 +259,7 @@ the map only when a file comes or goes (ADR 0010).
 | Path                                   | For                                                                                                                                   |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `tools/build-userscript.ts`            | builds the userscript a reader installs, and checks the built text: `build:userscript`                                                |
+| `tools/buy-me-a-coffee.png`            | Buy Me a Coffee's button, which the published preview shows beside its link                                                           |
 | `tools/capture-intake.ts`              | turns a recording the add-on wrote into material in `captures/`: `capture:intake`                                                     |
 | `tools/command-line.ts`                | what a tool takes on its command line, declared once: `--help`, and the help after a word it does not take                            |
 | `tools/fight-auras-standing.ts`        | what stands on a side, whom a shout holds, how many sources stand at once: `fight:auras-standing`                                     |

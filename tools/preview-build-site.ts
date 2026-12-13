@@ -65,8 +65,9 @@ const LANDING_PAGE = "index.html";
 const PANEL_PICTURE = "panel-ranking.png";
 const PANEL_PICTURE_DIRECTORY = "screenshots";
 const SUPPORT_ADDRESS = "https://www.buymeacoffee.com/KamilGrocholski";
-/** The picture Buy Me a Coffee's button generator hands over, the one thing the page fetches. */
-const SUPPORT_PICTURE_ADDRESS = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png";
+/** Buy Me a Coffee's yellow button, kept here and published beside the page, which fetches nothing. */
+const SUPPORT_PICTURE = "buy-me-a-coffee.png";
+const SUPPORT_PICTURE_DIRECTORY = "tools";
 const ELSEWHERE_ADDRESS = "https://kamilgrocholski.github.io/chary/";
 export const SITE_FLAG = { release: "release" } as const;
 /** Three rows of one fighter under the heading; less than that reads as a column cut off. */
@@ -187,6 +188,10 @@ export async function composePreviewSiteFiles(version: string): Promise<PreviewS
             name: PANEL_PICTURE,
             contents: await Deno.readFile(`${PANEL_PICTURE_DIRECTORY}/${PANEL_PICTURE}`),
         },
+        {
+            name: SUPPORT_PICTURE,
+            contents: await Deno.readFile(`${SUPPORT_PICTURE_DIRECTORY}/${SUPPORT_PICTURE}`),
+        },
     ];
     const names = new Set<string>();
     for (const file of files) names.add(file.name);
@@ -262,7 +267,7 @@ function composeSiteInstall(version: string): PreviewInstall {
         support: {
             label: "Buy Me a Coffee",
             address: SUPPORT_ADDRESS,
-            pictureAddress: SUPPORT_PICTURE_ADDRESS,
+            pictureAddress: `./${SUPPORT_PICTURE}`,
         },
         elsewhere: {
             opening: "Też ode mnie:",

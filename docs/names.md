@@ -5263,7 +5263,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `SUBSTITUTED_COUNT` — `tools/capture-intake.ts`
 - `SUPPORT_ADDRESS` — `tools/preview-build-site.ts`
 - `SUPPORT_HEIGHT_PIXELS` — `tools/preview-page.ts`
-- `SUPPORT_PICTURE_ADDRESS` — `tools/preview-build-site.ts`
+- `SUPPORT_PICTURE` — `tools/preview-build-site.ts`
+- `SUPPORT_PICTURE_DIRECTORY` — `tools/preview-build-site.ts`
 - `SUPPORT_WIDTH_PIXELS` — `tools/preview-page.ts`
 - `SWITCH_ANCHOR` — `tools/margonem-protocol-keys.ts`
 - `SWITCH_SUBJECT_TAIL` — `tools/margonem-protocol-keys.ts`
@@ -8694,6 +8695,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/tools/build-userscript.test.ts`
 - `bundle` — in 7 files: `tests/`
 - `bundlePath` — `tests/tools/margonem-client-source.test.ts`
+- `button` — `tests/tools/preview-build-site.test.ts`
 - `byCombatantId` — `tests/core/fight-statistics.test.ts`, `tests/ui/panel-content.test.ts`
 - `byId` — `tests/recorded-fights.ts`
 - `byKey` — `tests/ui/panel-content.test.ts`
@@ -9810,7 +9812,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `person` — in 6 files: `tests/`
 - `personNotes` — `tests/ui/panel-element.test.ts`
 - `phrase` — `tests/repository/protocol-keys.test.ts`
-- `picture` — `tests/tools/preview-build-site.test.ts`
 - `pictures` — `tests/repository/readmes.test.ts`
 - `pin` — in 6 files: `tests/`
 - `pinned` — in 12 files: `tests/`
@@ -18539,9 +18540,9 @@ suite's material.
 
 ### `tools/preview-build-site.ts`
 
+- `"buy-me-a-coffee.png"` — `SUPPORT_PICTURE`
 - `"captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json"` — `LANDING_RECORDING`
 - `"dist/preview"` — `OUTPUT_DIRECTORY`
-- `"https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"` — `SUPPORT_PICTURE_ADDRESS`
 - `"https://kamilgrocholski.github.io/chary/"` — `ELSEWHERE_ADDRESS`
 - `"https://www.buymeacoffee.com/KamilGrocholski"` — `SUPPORT_ADDRESS`
 - `"index.html"` — `LANDING_PAGE`
@@ -18549,6 +18550,7 @@ suite's material.
 - `"preview:build-site"` — `COMMAND_LINE`
 - `"release"` — `SITE_FLAG`
 - `"screenshots"` — `PANEL_PICTURE_DIRECTORY`
+- `"tools"` — `SUPPORT_PICTURE_DIRECTORY`
 
 ### `tools/preview-page.ts`
 
@@ -19294,6 +19296,7 @@ suite's material.
 - `tests/userscript-entry.test.ts`
 - `tests/verb-purities.ts`
 - `tools/build-userscript.ts`
+- `tools/buy-me-a-coffee.png`
 - `tools/capture-intake.ts`
 - `tools/command-line.ts`
 - `tools/fight-auras-standing.ts`

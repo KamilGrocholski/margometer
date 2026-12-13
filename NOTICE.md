@@ -43,18 +43,24 @@ as `captures/` itself: player nicknames are substituted by tooling before a reco
 and ability descriptions are stripped from it. Nothing generated for that site is committed; it is
 written under `dist/`, which git does not carry.
 
-The page counts everything in the visitor's own browser, connects to nothing but Buy Me a Coffee's
-server, for the one picture its button is, and takes the browser's store away before the add-on
-loads — so a visit leaves nothing behind in it. **It keeps nothing in its address either**: a link
-to it is a link to the page, never to a moment inside it, and it offers no way to any other
-recording. The picker and the state in the address belong to `deno task preview:serve`, which is
-read while `src/` is being changed.
+The page counts everything in the visitor's own browser, connects to nothing beyond the files
+published with it, and takes the browser's store away before the add-on loads — so a visit leaves
+nothing behind in it. **It keeps nothing in its address either**: a link to it is a link to the
+page, never to a moment inside it, and it offers no way to any other recording. The picker and the
+state in the address belong to `deno task preview:serve`, which is read while `src/` is being
+changed.
 
 ## GitHub's mark
 
 The published preview's link to this repository is GitHub's mark, inlined as the `mark-github` icon
 of [Octicons](https://github.com/primer/octicons), which is MIT licensed. Copyright GitHub, Inc. The
 mark is GitHub's trademark, and it stands there only to say where the link leads.
+
+## Buy Me a Coffee's button
+
+The published preview's link to Buy Me a Coffee is that service's own yellow button, as its button
+generator serves it, kept as `tools/buy-me-a-coffee.png` and published beside the page. The button
+and its mark are Buy Me a Coffee's, and they stand there only to say where the link leads.
 
 ## Everything else
 

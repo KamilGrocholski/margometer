@@ -190,12 +190,10 @@ Deno.test("nothing on a published page asks a domain root, or a process, for any
     assert(!page.includes(`src="/`), "an absolute address asks for a file of no project");
     assert(!page.includes("EventSource"), "a page nobody rebuilds reconnects to nothing");
     assert(!page.includes("build ok"), "and says nothing about a build nobody ran");
-    const picture = `src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"`;
-    assertStrictEquals(page.split(picture).length, 2, "Buy Me a Coffee's button, fetched once");
     assertEquals(
-        readLoadedMarks(page.replace(picture, "")),
+        readLoadedMarks(page),
         [],
-        "and past it no font, no other picture and no counter arrives",
+        "no font, no picture from elsewhere and no counter arrives",
     );
 });
 
@@ -407,13 +405,14 @@ Deno.test("a page that finds no panel says so once, when the wait runs out", () 
     assert(given > waited, "and the try past the bound is a console line, not silence");
 });
 
-Deno.test("the site is one page, the two scripts it names and the picture it shows", async () => {
+Deno.test("the site is one page, the two scripts it names and the two pictures it shows", async () => {
     const files = await composePreviewSiteFiles(VERSION);
     assertEquals(files.map((file) => file.name), [
         "index.html",
         USERSCRIPT_NAME,
         "main.min1785244275300.js",
         "panel-ranking.png",
+        "buy-me-a-coffee.png",
     ]);
     const bundle = files[1]!.contents;
     assert(typeof bundle === "string", "the bundle is text");
@@ -421,6 +420,14 @@ Deno.test("the site is one page, the two scripts it names and the picture it sho
     const page = files[0]!.contents;
     assert(typeof page === "string", "and so is the page");
     assertStringIncludes(page, `src="./panel-ranking.png"`, "which shows the picture beside it");
+    assertStrictEquals(
+        page.split(`src="./buy-me-a-coffee.png"`).length,
+        2,
+        "and Buy Me a Coffee's button, once, beside it as well",
+    );
+    const button = files[4]!.contents;
+    assert(button instanceof Uint8Array, "the button is a picture");
+    assertEquals([...button.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47], "a PNG, by its signature");
 });
 
 Deno.test("a published page names a status in our words, and guides a visitor in three steps", () => {

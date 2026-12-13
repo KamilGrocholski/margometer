@@ -43,7 +43,7 @@ const INSTALL: PreviewInstall = {
     support: {
         label: "a coffee",
         address: "https://example.org/coffee",
-        pictureAddress: "https://example.org/coffee.png",
+        pictureAddress: "./coffee.png",
     },
     elsewhere: {
         opening: "also:",
