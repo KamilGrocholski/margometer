@@ -18,6 +18,7 @@ import {
     PREVIEW_GUIDE_BUBBLE_ID,
     PREVIEW_GUIDE_RING_ID,
     PREVIEW_INSTALL_OPENING,
+    PREVIEW_TIPS_ID,
     type PreviewFightLink,
     type PreviewInstall,
     type PreviewPageOptions,
@@ -518,4 +519,12 @@ Deno.test("the guide is drawn only where asked, over the panel, and walks the ma
         `getPreviewElement("preview-opening").textContent !== ""`,
         "and its opening replay is over",
     );
+});
+
+Deno.test("the ids the browser suite opens the published page by are the page's own", () => {
+    const suite = Deno.readTextFileSync("tests/e2e/preview-site.spec.ts");
+    const page = Deno.readTextFileSync("tools/preview-page.ts");
+    assertStringIncludes(suite, `const TIPS_ID = "${PREVIEW_TIPS_ID}";`, "the column");
+    assertStringIncludes(suite, 'const TIPS_LIST_ID = "preview-tips-list";', "its list");
+    assertStringIncludes(page, '<div id="preview-tips-list">', "which the page draws");
 });

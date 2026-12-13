@@ -14,8 +14,10 @@ on:
     push:
         tags: ["v*"]
 
+# `actions` reads the gate's run on the commit being released.
 permissions:
     contents: write
+    actions: read
 
 jobs:
     release:
@@ -50,6 +52,7 @@ jobs:
             - uses: denoland/setup-deno@v2
               with:
                   deno-version: 2.9.7
+                  cache: true
 
             # The version being tagged has to be the version this tree declares — develop ADR 0018. They
             # come from two places, the tag and `deno.json`, and nothing else compares them.
@@ -62,19 +65,27 @@ jobs:
                       exit 1
                   fi
 
-            # The gate typechecks the browser suite, which imports an npm package —
-            # `.github/workflows/check.yml` says what that costs, develop ADR 0047 why it is paid.
+            # `tools/release-cut.ts` reaches the browser suite's npm package through the pictures'
+            # tool, so the package is installed even though no browser runs here.
             - uses: actions/setup-node@v4
               with:
                   node-version: 24
+                  cache: npm
 
             - run: npm ci
 
-            - run: deno task check
+            # The gate, and the browser suite with it, already ran over this commit on `develop`'s
+            # push, which G7 waits for; it is read rather than run a second time (ADR 0079). A tag
+            # pushed ahead of that run waits for it here; one never pushed to develop waits out the
+            # tool's bound and fails.
+            - name: the gate went green on this commit
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+              run: deno task release:cut await-check "$GITHUB_SHA"
 
-            # The gate builds at the declaration marked `-dev`, which is what a tree nobody
-            # tagged honestly says (develop ADR 0035), so `dist/` is written again at the tag's version
-            # and both files are read back. A release whose banner names the previous version
+            # A build nobody tagged is marked `-dev`, which is what such a tree honestly says
+            # (develop ADR 0035), so the files are built here at the tag's version and both are
+            # read back. A release whose banner names the previous version
             # updates nobody — and the step above has already held the tag and the declaration
             # level, so this is what proves the built file carries what they agreed on.
             - name: the built files carry the tagged version

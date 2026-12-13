@@ -64,6 +64,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `openShelf` — `src/runtime/shelf.ts`
 - `openShelfRowCard` — `tests/runtime/margometer-runtime.test.ts`
 - `openShelfScreen` — `tests/runtime/margometer-runtime.test.ts`
+- `openSitePage` — `tests/e2e/preview-site.spec.ts`
 
 ### `on` — none
 
@@ -864,12 +865,14 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `readWindowPosition` — `src/runtime/settings.ts`
 - `readWindowSize` — `src/runtime/settings.ts`
 - `readWindowWidths` — `src/ui/panel-element.ts`
+- `readWorkflowRuns` — `tools/release-cut.ts`
 - `readWorld` — `src/ports/browser-surroundings.ts`, `tests/runtime-world.ts`,
   `tests/runtime/margometer-runtime.test.ts`
 
 ### `write` — none
 
 - `write` — `src/ports/browser-store.ts`
+- `writeAwaitedCheck` — `tools/release-cut.ts`
 - `writeBrandedLine` — in 9 files: `src/ports/`, `tests/`
 - `writeCarriedTooltips` — `src/runtime/carried-tooltip.ts`
 - `writeDetailsTypeStep` — `src/runtime/settings.ts`
@@ -1874,6 +1877,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `composeAnnouncementStanding` — `src/core/fight-decoder.ts`
 - `composeAnsweringStorage` — `tests/ports/browser-store.test.ts`
 - `composeApiAddress` — `tools/release-cut.ts`
+- `composeApiHeaders` — `tools/release-cut.ts`
 - `composeAsciiLowerCase` — `tools/build-userscript.ts`
 - `composeAuraSkills` — `tools/margonem-skill-table.ts`
 - `composeAxisSpan` — `src/ui/panel-details.ts`
@@ -4893,6 +4897,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `CHANNEL` — `tools/margonem-readings.ts`
 - `CHANNEL_HOSTS` — `tools/margonem-client-source.ts`
 - `CHARGED_SKILL` — `tools/fight-fabricate.ts`
+- `CHECK_ROUNDS_MAXIMUM` — `tools/release-cut.ts`
 - `CHOICE_PER_ROUND` — `tools/fight-fabricate.ts`
 - `CLAIMS_MAXIMUM` — `tools/fight-protocol-key-shapes.ts`
 - `CLAIMS_PER_LINE` — `tools/fight-protocol-key-shapes.ts`
@@ -5274,6 +5279,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `TEXT_ENCODER` — `tools/preview-serve.ts`
 - `TEXT_NAME` — `tools/margonem-published-help.ts`
 - `TIPS_TALL_PIXELS_MINIMUM` — `tools/preview-build-site.ts`
+- `TOKEN_VARIABLE` — `tools/release-cut.ts`
 - `TOOL_NAME` — `tools/fight-fabricate.ts`
 - `TURNS_REPORTED_MAXIMUM` — `tools/fight-shout-holding.ts`
 - `TURN_LOST_SEPARATOR` — `tools/fight-fabricate.ts`
@@ -5834,9 +5840,11 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `PERCENT` — `tests/simulation.ts`, `tests/tools/fight-shout-holding.test.ts`
 - `PERCENT_PLACES` — `tests/core/combatant-health.test.ts`
 - `PERSON` — `tests/runtime/screen-intent.test.ts`
+- `PHONE_SCREEN` — `tests/e2e/preview-site.spec.ts`
 - `PICKER_ID` — `tests/tools/preview-build-site.test.ts`
 - `PICTURE_CLOSER` — `tests/repository/readmes.test.ts`
 - `PICTURE_MARK` — `tests/repository/readmes.test.ts`
+- `PICTURE_SELECTOR` — `tests/e2e/preview-site.spec.ts`
 - `PIN_BY_ACTION` — `tests/repository/workflows.test.ts`
 - `PIN_LINES_BELOW` — `tests/repository/workflows.test.ts`
 - `PLACE` — `tests/runtime/live-fight.test.ts`
@@ -6021,6 +6029,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/repository/name-shapes.test.ts`
 - `SIGNS` — `tests/repository/protocol-keys.test.ts`
 - `SILENT_CONSOLE` — `tests/runtime/margonem-engine-search.test.ts`
+- `SITE_PAGE` — `tests/e2e/preview-site.spec.ts`
 - `SKILLS_DIRECTORY` — `tests/repository/documents.test.ts`
 - `SKILLS_LINK` — `tests/repository/documents.test.ts`
 - `SKILLS_LINK_TARGET` — `tests/repository/documents.test.ts`
@@ -6101,6 +6110,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `TICK_ON_ANNOUNCER` — `tests/core/fight-decoder.test.ts`
 - `TICK_ON_THE_ANNOUNCER` — `tests/core/fight-decoder.test.ts`
 - `TILE` — `tests/e2e/panel-card.spec.ts`
+- `TIPS_ID` — `tests/e2e/preview-site.spec.ts`
+- `TIPS_LIST_ID` — `tests/e2e/preview-site.spec.ts`
 - `TIPS_PINNED_LEFT` — `tests/tools/preview-page.test.ts`
 - `TITLE_OPENER` — `tests/repository/decisions.test.ts`
 - `TOKENS` — `tests/ui/card-window.test.ts`
@@ -6167,6 +6178,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `WIDEST_HELPER_WINDOW` — `tests/ui/share-bound.test.ts`
 - `WIDEST_SCREEN` — `tests/ui/share-bound.test.ts`
 - `WIDEST_SECTION` — `tests/ui/share-bound.test.ts`
+- `WIDE_SCREENS` — `tests/e2e/preview-site.spec.ts`
 - `WIDTH_DECLARATION` — `tests/tools/preview-build-site.test.ts`
 - `WIDTH_ROOM` — `tests/ui/card-window.test.ts`
 - `WINDOW` — `tests/e2e/panel-details.spec.ts`, `tests/ui/panel-drag.test.ts`
@@ -8422,6 +8434,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `textWritten` — `tools/margonem-published-help.ts`
 - `texts` — `tools/frozen-files.ts`
 - `tips` — `tools/preview-page.ts`
+- `token` — `tools/release-cut.ts`
 - `told` — `tools/preview-serve.ts`
 - `took` — `tools/fight-payload-cost.ts`
 - `tookMilliseconds` — `tools/fight-payload-cost.ts`
@@ -8453,7 +8466,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `valueClaim` — `tools/fight-protocol-key-shapes.ts`
 - `valueWord` — `tools/command-line.ts`
 - `values` — `tools/command-line.ts`, `tools/margonem-skill-table.ts`
-- `verdict` — `tools/fight-protocol-key-shapes.ts`, `tools/margonem-readings.ts`
+- `verdict` — `tools/fight-protocol-key-shapes.ts`, `tools/margonem-readings.ts`,
+  `tools/release-cut.ts`
 - `version` — in 4 files: `tools/`
 - `view` — in 4 files: `tools/`
 - `waiting` — `tools/release-cut.ts`
@@ -8795,7 +8809,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `coloured` — `tests/ui/panel-details.test.ts`, `tests/ui/panel-palette.test.ts`
 - `colourless` — `tests/ui/panel-element.test.ts`
 - `colours` — `tests/ui/panel-look.test.ts`
-- `column` — `tests/e2e/panel-details.spec.ts`, `tests/ui/panel-details.test.ts`
+- `column` — `tests/e2e/panel-details.spec.ts`, `tests/e2e/preview-site.spec.ts`,
+  `tests/ui/panel-details.test.ts`
+- `columnBox` — `tests/e2e/preview-site.spec.ts`
 - `columns` — `tests/e2e/panel-details.spec.ts`, `tests/ui/card-window.test.ts`,
   `tests/ui/panel-details.test.ts`
 - `combatant` — in 8 files: `tests/`
@@ -9334,6 +9350,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isAnswering` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `isAppended` — `tests/runtime/carried-tooltip.test.ts`
 - `isAt` — `tests/core/health-witness.test.ts`
+- `isBeside` — `tests/e2e/preview-site.spec.ts`
 - `isBreak` — `tests/repository/names.test.ts`
 - `isChargingById` — `tests/runtime/carried-tooltip.test.ts`
 - `isClipped` — `tests/e2e/panel-targets.spec.ts`
@@ -9372,6 +9389,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `isTold` — `tests/runtime/carried-tooltip.test.ts`
 - `isToolOrSuite` — `tests/repository/tool-commands.test.ts`
 - `isTop` — `tests/repository/name-register.test.ts`
+- `isUnder` — `tests/e2e/preview-site.spec.ts`
 - `isUndivided` — `tests/ui/panel-element.test.ts`
 - `isWrite` — `tests/simulation.ts`
 - `itemised` — `tests/core/turn-detail.test.ts`
@@ -9743,8 +9761,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/ui/panel-details.test.ts`
 - `paladyn` — `tests/core/aura-standing.test.ts`
 - `palette` — `tests/ui/panel-palette.test.ts`
-- `panel` — in 13 files: `tests/`
-- `panelBox` — `tests/e2e/panel-helper.spec.ts`
+- `panel` — in 14 files: `tests/`
+- `panelBox` — `tests/e2e/panel-helper.spec.ts`, `tests/e2e/preview-site.spec.ts`
 - `panelLeft` — `tests/tools/panel-screenshots.test.ts`, `tests/ui/panel-element.test.ts`
 - `parameter` — in 9 files: `tests/`
 - `parameters` — `tests/core/message-grammar.test.ts`
@@ -9978,7 +9996,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `risen` — `tests/e2e/panel-details.spec.ts`
 - `room` — `tests/e2e/panel-card.spec.ts`, `tests/e2e/panel-details.spec.ts`,
   `tests/runtime/shelf.test.ts`
-- `root` — in 16 files: `tests/`
+- `root` — in 17 files: `tests/`
 - `roster` — in 31 files: `tests/`
 - `roundTripped` — `tests/runtime/fight-file.test.ts`
 - `rounded` — `tests/core/combatant-health.test.ts`, `tests/core/injure-rule.test.ts`
@@ -10004,7 +10022,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `running` — in 5 files: `tests/`
 - `runs` — in 4 files: `tests/`
 - `runtime` — `tests/userscript-entry.test.ts`
-- `said` — in 25 files: `tests/`
+- `said` — in 26 files: `tests/`
 - `saidByKey` — `tests/ui/level-drawn.test.ts`
 - `saids` — `tests/ui/panel-words.test.ts`
 - `same` — `tests/tools/margonem-readings.test.ts`
@@ -10021,7 +10039,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `saysItsSide` — `tests/core/aura-standing.test.ts`
 - `scope` — `tests/repository/browser-globals.test.ts`, `tests/ui/panel-details.test.ts`
 - `scoped` — `tests/repository/protocol-keys.test.ts`, `tests/ui/panel-details.test.ts`
-- `screen` — in 8 files: `tests/`
+- `screen` — in 9 files: `tests/`
 - `screens` — `tests/e2e/panel-reload.spec.ts`, `tests/ui/panel-element.test.ts`
 - `screensRead` — `tests/ui/panel-content.test.ts`
 - `script` — `tests/repository/browser-support.test.ts`, `tests/tools/preview-serve.test.ts`
@@ -10242,7 +10260,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `subtitle` — `tests/ui/panel-words.test.ts`
 - `subtitled` — `tests/ui/card-window.test.ts`
 - `suffix` — `tests/repository/names.test.ts`
-- `suite` — `tests/repository/name-register.test.ts`
+- `suite` — `tests/repository/name-register.test.ts`, `tests/tools/preview-page.test.ts`
 - `sum` — `tests/ui/share-bound.test.ts`, `tests/ui/share-column.test.ts`
 - `summary` — `tests/e2e/panel-size.spec.ts`, `tests/repository/tool-commands.test.ts`
 - `summed` — `tests/repository/comment-share.test.ts`, `tests/runtime/fight-file.test.ts`,
@@ -10319,7 +10337,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tint` — `tests/ui/panel-look.test.ts`
 - `tints` — `tests/ui/panel-look.test.ts`
 - `tip` — `tests/ui/details-focus.test.ts`
-- `tips` — `tests/e2e/panel-tooltip.spec.ts`
+- `tips` — `tests/e2e/panel-tooltip.spec.ts`, `tests/e2e/preview-site.spec.ts`
 - `title` — in 4 files: `tests/`
 - `titled` — `tests/ui/panel-element.test.ts`
 - `to` — `tests/repository/called-once.test.ts`, `tests/style-sheet.ts`,
@@ -11907,7 +11925,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `executablePath` — `tests/e2e/panel-camera.ts`
 - `expected` — `tests/libs/unknown-value.test.ts`, `tests/ports/payload-envelope.test.ts`
 - `extra` — `tests/tools/recorded-material.test.ts`, `tests/ui/panel-element.test.ts`
-- `failure` — in 11 files: `tests/`
+- `failure` — in 12 files: `tests/`
 - `fakeElement` — `tests/runtime/margometer-runtime.test.ts`,
   `tests/tools/panel-drill-levels.test.ts`
 - `fate` — `tests/runtime/failure-fate.test.ts`
@@ -12052,7 +12070,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `measured` — `tests/e2e/panel-card.spec.ts`
 - `members` — `tests/core/fight-decoder.test.ts`
 - `mentionIndex` — `tests/repository/declaration-order.test.ts`
-- `message` — in 13 files: `tests/`
+- `message` — in 14 files: `tests/`
 - `messageReading` — `tests/tools/fight-turn-reading.test.ts`
 - `messages` — in 8 files: `tests/`
 - `met` — `tests/runtime/settings.test.ts`
@@ -12103,7 +12121,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `over` — in 8 files: `tests/`
 - `overrides` — `tests/runtime-world.ts`, `tests/runtime/live-fight.test.ts`
 - `owner` — `tests/e2e/panel-helper.spec.ts`
-- `page` — in 13 files: `tests/`
+- `page` — in 14 files: `tests/`
 - `pairPart` — `tests/ui/level-drawn.test.ts`
 - `panel` — in 24 files: `tests/`
 - `parameter` — in 11 files: `tests/`
@@ -12197,8 +12215,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `saids` — `tests/ui/panel-words.test.ts`
 - `sample` — `tests/ui/panel-look.test.ts`
 - `savedIndex` — `tests/runtime/margometer-runtime.test.ts`
-- `screen` — `tests/runtime/panel-frame.test.ts`, `tests/ui/panel-element.test.ts`,
-  `tests/ui/panel-screen.test.ts`
+- `screen` — in 4 files: `tests/`
 - `script` — `tests/e2e/panel-fixture.ts`, `tests/repository/name-register.test.ts`
 - `second` — `tests/runtime/margometer-runtime.test.ts`
 - `secondBox` — `tests/e2e/panel-helper.spec.ts`
@@ -14504,6 +14521,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `atShouter` — `tools/fight-shout-holding.ts`
 - `atSomebodyElse` — `tools/fight-shout-holding.ts`
 - `auras` — `tools/margonem-skill-table.ts`
+- `authorization` — `tools/release-cut.ts`
 - `awaitCheck` — `tools/release-cut.ts`
 - `awaitPages` — `tools/release-cut.ts`
 - `awaitRelease` — `tools/release-cut.ts`
@@ -14636,7 +14654,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `guide` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
 - `halfNamed` — `tools/panel-drill-levels.ts`
 - `hasMoved` — `tools/frozen-files.ts`
-- `headers` — `tools/preview-serve.ts`
+- `headers` — `tools/preview-serve.ts`, `tools/release-cut.ts`
 - `health` — `tools/fight-fabricate.ts`
 - `healthMaximum` — `tools/fight-fabricate.ts`
 - `healthPercent` — `tools/fight-fabricate.ts`
@@ -15466,7 +15484,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `healthRestoredByNobodyByKey` — `tests/core/fight-statistics.test.ts`
 - `healthRestoredToNobody` — `tests/ui/panel-content.test.ts`
 - `healthSource` — `tests/ui/panel-words.test.ts`
-- `height` — in 22 files: `tests/`
+- `height` — in 23 files: `tests/`
 - `heightMaximum` — `tests/ui/panel-drag.test.ts`
 - `heightMinimum` — `tests/ui/panel-drag.test.ts`
 - `heightPixels` — `tests/ui/card-window.test.ts`
@@ -16200,7 +16218,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `wersja` — `tests/tools/capture-intake.test.ts`
 - `where` — `tests/ui/share-column.test.ts`
 - `wholeFight` — `tests/ui/panel-words.test.ts`
-- `width` — in 18 files: `tests/`
+- `width` — in 19 files: `tests/`
 - `widthMaximum` — `tests/ui/panel-drag.test.ts`
 - `widthMinimum` — `tests/ui/panel-drag.test.ts`
 - `widthPixels` — `tests/ui/card-window.test.ts`, `tests/ui/panel-drag.test.ts`
@@ -16230,8 +16248,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `writer` — `tests/ports/margonem-engine-tooltip.test.ts`
 - `written` — `tests/ports/margonem-engine-tooltip.test.ts`,
   `tests/runtime/margometer-runtime.test.ts`, `tests/runtime/panel-frame.test.ts`
-- `x` — in 18 files: `tests/`
-- `y` — in 18 files: `tests/`
+- `x` — in 19 files: `tests/`
+- `y` — in 19 files: `tests/`
 
 ## Vocabularies
 
@@ -16501,7 +16519,8 @@ Each `as const` object of a module, by its keys.
   `moveOpening`, `move`, `originalId`, `otherLevel`, `gender`, `gridRow`, `icon`, `mana`, `energy`,
   `armour`, `resistanceFire`, `resistanceFrost`, `resistanceLight`, `act`, `focus`, `combo`,
   `cooldowns`, `figureNow`, `figureBonus`, `healthPercent`
-- `CUT_COMMAND` — `tools/release-cut.ts`: `status`, `check`, `prepare`, `publish`, `verify`
+- `CUT_COMMAND` — `tools/release-cut.ts`: `status`, `check`, `prepare`, `publish`, `verify`,
+  `awaitCheck`
 - `DEFAULT_BRANCH_FIELD` — `tools/margonem-protocol-keys.ts`: `marker`, `markerAt`, `markerLength`,
   `dealtSign`
 - `DRILL_ROW` — `tools/panel-drill-levels.ts`: `person`, `halfNamed`, `skill`, `source`, `closing`,
@@ -18574,18 +18593,19 @@ suite's material.
 
 - `"."` — `VERSION_SEPARATOR`
 - `".github.io"` — `PAGES_HOST_SUFFIX`
+- `"GITHUB_TOKEN"` — `TOKEN_VARIABLE`
 - `"Niewydane"` — `UNRELEASED`
 - `"TODO.md"` — `KEPT_BY_HAND`
 - `"absent"` — `RUN_VERDICT`
 - `"assets"` — `RELEASE_FIELDS`
-- `"await-check"` — `RELEASE_TAKT`
+- `"await-check"` — `CUT_COMMAND`, `RELEASE_TAKT`
 - `"await-pages"` — `RELEASE_TAKT`
 - `"await-release"` — `RELEASE_TAKT`
 - `"body"` — `RELEASE_FIELDS`
 - `"browser_download_url"` — `ASSET_FIELDS`
 - `"check"` — `CUT_COMMAND`, `WORKFLOW_NAME`
 - `"check-failed"` — `RELEASE_TAKT`
-- `"commit"` — `RELEASE_TAKT`
+- `"commit"` — `COMMAND_LINE`, `RELEASE_TAKT`
 - `"completed"` — `RUN_STATUS_COMPLETED`
 - `"conclusion"` — `RUN_FIELDS`
 - `"develop"` — `DEVELOP`
@@ -18943,6 +18963,7 @@ suite's material.
 - `docs/adr/0077-the-published-page-is-a-column-beside-the-live-fight-and-a-picture-on-a-phone.md`
 - `docs/adr/0078-a-tool-answers-help-and-its-task-says-what-it-does.md`
 - `docs/adr/0079-a-release-is-cut-by-one-tool-and-pushed-by-one-command-the-maintainer-runs.md`
+- `docs/adr/0080-a-commit-is-gated-once-and-the-published-page-is-held-in-chrome-before-the-tag.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`
@@ -19113,6 +19134,7 @@ suite's material.
 - `tests/e2e/panel-targets.spec.ts`
 - `tests/e2e/panel-tooltip.spec.ts`
 - `tests/e2e/panel-type.spec.ts`
+- `tests/e2e/preview-site.spec.ts`
 - `tests/fake-document.ts`
 - `tests/fake-window.ts`
 - `tests/frozen-tables.ts`

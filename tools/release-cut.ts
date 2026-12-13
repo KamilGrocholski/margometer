@@ -2,9 +2,10 @@
  * A release cut in the order `docs/releasing.md` gives: where it stands, what must hold before the
  * number moves, the release commit's changes, the three pushes, and what the tag turned into. Every
  * state is read, never remembered: refs by `git ls-remote` against the public address, runs and the
- * release through GitHub's public API, neither asking for credentials. `publish` pushes in G7's
- * order and waits where G7 waits, so it is the maintainer's to run (G1); nothing here commits, and
- * the release commit stays a person's (ADR 0079).
+ * release through GitHub's public API, neither asking for credentials but a workflow's own token.
+ * `publish` pushes in G7's order and waits where G7 waits, so it is the maintainer's to run (G1);
+ * nothing here commits, and the release commit stays a person's (ADR 0079). `await-check` is what
+ * the workflows publishing a commit ask instead of running the gate over it again.
  */
 
 import { assert, assertStrictEquals } from "@std/assert";
@@ -121,6 +122,7 @@ const CUT_COMMAND = {
     prepare: "prepare",
     publish: "publish",
     verify: "verify",
+    awaitCheck: "await-check",
 } as const;
 const VERSION_OPERAND = {
     name: "version",
@@ -160,6 +162,18 @@ export const COMMAND_LINE = {
             summary: "what the tag turned into: both files, the notes, the metadata, the page",
             operands: { ...VERSION_OPERAND, minimum: 0 },
         },
+        {
+            name: CUT_COMMAND.awaitCheck,
+            summary: "a workflow's: wait for check on develop's push of a commit; 1 unless green",
+            operands: {
+                name: "commit",
+                summary: "the commit's full sha, as a workflow's GITHUB_SHA states it",
+                minimum: 1,
+                maximum: 1,
+                choices: null,
+                isPath: false,
+            },
+        },
     ],
     flags: [],
     operands: null,
@@ -169,6 +183,7 @@ export const COMMAND_LINE = {
         "deno task release:cut prepare 0.27.0",
         "deno task release:cut publish",
         "deno task release:cut verify 0.26.0",
+        'deno task release:cut await-check "$GITHUB_SHA"',
     ],
 } as const satisfies CommandLine;
 
@@ -202,6 +217,10 @@ const REMOTE_REFS_MAXIMUM = 16;
  */
 const POLL_EVERY_MILLISECONDS = 30_000;
 const PUBLISH_ROUNDS_MAXIMUM = 240;
+/** Forty minutes of rounds: a check that has not finished by then is one that hangs. */
+const CHECK_ROUNDS_MAXIMUM = 80;
+/** Set in a workflow, where the runners share an address and its sixty unauthenticated requests. */
+const TOKEN_VARIABLE = "GITHUB_TOKEN";
 const REMOTE = "origin";
 const DEVELOP = "develop";
 const MAIN = "main";
@@ -258,7 +277,6 @@ const READ_AFTER = [
     "install the published file, open a fight and the panel's options: they state the number",
     "post the release's own margometer.user.js to Greasy Fork",
     "the published page's panel states the number in its options",
-    "the published page shows the column of the game's tooltips, at 1920 and at 1366 wide",
 ];
 
 /**
@@ -341,16 +359,7 @@ async function readReleaseState(version: string): Promise<ReleaseState> {
     for (const sha of [remoteDevelop, remoteMain, remoteTag]) {
         if (sha === null) continue;
         if (runsBySha.has(sha)) continue;
-        // Every run of every workflow on the commit.
-        {
-            const address =
-                `${composeApiAddress()}/actions/runs?head_sha=${sha}&per_page=${RUNS_PER_PAGE}`;
-            const text = await readAnswerText(address);
-            if (text === null) {
-                throw new ReleaseCutError(`${address} answered that there is no such list`);
-            }
-            runsBySha.set(sha, requireWorkflowRuns(parseAnswerJson(text, address)));
-        }
+        runsBySha.set(sha, await readWorkflowRuns(sha));
     }
     assert(runsBySha.size <= 3, "runs are asked once a commit, for three refs at most");
     const developRuns = remoteDevelop === localDevelop ? runsBySha.get(localDevelop) ?? [] : [];
@@ -368,6 +377,15 @@ async function readReleaseState(version: string): Promise<ReleaseState> {
     };
 }
 
+/** Every run of every workflow on a commit, newest first. */
+async function readWorkflowRuns(sha: string): Promise<readonly WorkflowRun[]> {
+    assert(sha.length > 0, "runs are asked for a commit");
+    const address = `${composeApiAddress()}/actions/runs?head_sha=${sha}&per_page=${RUNS_PER_PAGE}`;
+    const text = await readAnswerText(address);
+    if (text === null) throw new ReleaseCutError(`${address} answered that there is no such list`);
+    return requireWorkflowRuns(parseAnswerJson(text, address));
+}
+
 /** `owner/name`, off the address the banner already states. */
 function composeApiAddress(): string {
     assert(HOMEPAGE.startsWith(GITHUB_ADDRESS), "the repository lives on GitHub");
@@ -382,7 +400,7 @@ async function readAnswerText(address: string): Promise<string | null> {
     assert(address.startsWith("https://"), "an address is asked over TLS");
     let response: Response;
     try {
-        response = await fetch(address);
+        response = await fetch(address, { headers: composeApiHeaders(address) });
     } catch (failure) {
         throw new ReleaseCutError(`${address} did not answer`, { cause: failure });
     }
@@ -396,6 +414,15 @@ async function readAnswerText(address: string): Promise<string | null> {
     } catch (failure) {
         throw new ReleaseCutError(`${address} broke off its answer`, { cause: failure });
     }
+}
+
+/** A workflow's token, and only to the API: a file or a page is asked for as anybody asks. */
+function composeApiHeaders(address: string): Record<string, string> {
+    assert(address.startsWith("https://"), "a token goes nowhere but over TLS");
+    const token = Deno.env.get(TOKEN_VARIABLE) ?? "";
+    if (token.length === 0) return {};
+    if (!address.startsWith(GITHUB_API_ADDRESS)) return {};
+    return { authorization: `Bearer ${token}` };
 }
 
 function parseAnswerJson(text: string, address: string): unknown {
@@ -978,6 +1005,23 @@ export function composePagesAddress(homepage: string): string {
     return `https://${owner.toLowerCase()}${PAGES_HOST_SUFFIX}/${name}/`;
 }
 
+/**
+ * Whether `check` went green on develop's push of a commit, waited for while it runs. A workflow
+ * publishing that commit asks this instead of running the gate again over the same tree.
+ */
+async function writeAwaitedCheck(sha: string): Promise<boolean> {
+    assert(sha.length > 0, "a check is awaited on a commit");
+    for (let round = 0; round < CHECK_ROUNDS_MAXIMUM; round += 1) {
+        const verdict = decodeRunVerdict(await readWorkflowRuns(sha), WORKFLOW_NAME.check, DEVELOP);
+        console.log(`${formatClock(new Date())} check on ${DEVELOP}'s push of ${sha}: ${verdict}`);
+        if (verdict === RUN_VERDICT.green) return true;
+        if (verdict === RUN_VERDICT.red) return false;
+        await delay(POLL_EVERY_MILLISECONDS);
+    }
+    console.log(`no verdict in ${CHECK_ROUNDS_MAXIMUM} rounds: push ${DEVELOP} first (G7)`);
+    return false;
+}
+
 if (import.meta.main) {
     const asked = readCommandLine(COMMAND_LINE);
     if (asked.command === CUT_COMMAND.status) {
@@ -992,6 +1036,10 @@ if (import.meta.main) {
         writePreparedRelease(version);
     } else if (asked.command === CUT_COMMAND.publish) {
         if (!await writePublishedRelease()) Deno.exitCode = 1;
+    } else if (asked.command === CUT_COMMAND.awaitCheck) {
+        const sha = asked.operands[0];
+        assert(sha !== undefined, "a check is awaited on a commit");
+        if (!await writeAwaitedCheck(sha)) Deno.exitCode = 1;
     } else {
         assert(asked.command === CUT_COMMAND.verify, "every command declared is run");
         const declared = parseDeclaredVersion(readTextFile(CONFIGURATION_FILE));

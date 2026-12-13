@@ -12,7 +12,10 @@ on:
     # v1's outlived the branch it named by a month — it still said `rewrite/2026-08` is where the
     # work happens long after that branch had been merged.
     # `pull_request` stays: it is the only thing that runs the gate on a fork.
+    # A tag is no branch: the commit it names went green on `develop`'s push before it was tagged,
+    # and `release.yml` reads that run rather than run the gate again (ADR 0079).
     push:
+        branches: ["**"]
     pull_request:
 
 jobs:
@@ -33,6 +36,7 @@ jobs:
             - uses: denoland/setup-deno@v2
               with:
                   deno-version: 2.9.7
+                  cache: true
 
             # ⚠️ The gate typechecks the browser suite, and that suite imports an npm package, so
             # `deno check` resolves it through the `node_modules` npm installs — develop ADR 0047, and
@@ -43,6 +47,7 @@ jobs:
             - uses: actions/setup-node@v4
               with:
                   node-version: 24
+                  cache: npm
 
             - run: npm ci
 
@@ -56,10 +61,12 @@ jobs:
             - uses: denoland/setup-deno@v2
               with:
                   deno-version: 2.9.7
+                  cache: true
 
             - uses: actions/setup-node@v4
               with:
                   node-version: 24
+                  cache: npm
 
             - run: npm ci
 

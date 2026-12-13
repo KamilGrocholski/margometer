@@ -1,7 +1,7 @@
 /**
- * The file a reader installs, built once for the whole run. Every other suite here imports
- * TypeScript modules; this one drives what `deno task build:userscript` writes, so a bundler that emitted
- * something a browser refuses has somewhere to fail. **`develop ADR 0047`.**
+ * The file a reader installs and the page Pages publishes, built once for the whole run. Every other
+ * suite in this repository imports TypeScript modules; this one drives what the build writes, so a
+ * bundler that emitted something a browser refuses has somewhere to fail. **`develop ADR 0047`.**
  */
 
 import { execFileSync } from "node:child_process";
@@ -43,10 +43,14 @@ export function readBuiltVersion(rootDirectory: string): string {
     return stated;
 }
 
-/** Shelled out to rather than re-implemented: `tools/build-userscript.ts` owns how a build runs. */
+/**
+ * Shelled out to rather than re-implemented: `tools/build-userscript.ts` owns how a build runs, and
+ * `tools/preview-build-site.ts` how the published page is written, which `preview-site.spec.ts` opens.
+ */
 export default function setBuiltOnce(config: FullConfig): void {
     const root = getRepositoryRoot(config);
-    execFileSync("deno", ["task", "build"], { cwd: root, stdio: "inherit" });
+    execFileSync("deno", ["task", "build:userscript"], { cwd: root, stdio: "inherit" });
+    execFileSync("deno", ["task", "preview:build-site"], { cwd: root, stdio: "inherit" });
     expect(readBuiltUserscript(root).length, "the bundle says something").toBeGreaterThan(0);
     expect(readBuiltVersion(root).length, "and states a version").toBeGreaterThan(0);
 }

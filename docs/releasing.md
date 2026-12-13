@@ -114,14 +114,15 @@ prints `! [rejected] … (non-fast-forward)`, leaves the ref where it was and ex
 deno task release:cut verify [version]
 ```
 
-`.github/workflows/release.yml` builds again at the tag's version, holds the tag to the declaration
-and to `main`, and publishes. `.github/workflows/pages.yml` publishes the page from `main`.
-`publish` ends by running `verify`, which checks the release for both files, `margometer.user.js`
-and `margometer.meta.js`. An installed copy polls the second for its next version, and a release
-without it leaves every copy checking a 404 for good, silently. `verify` also checks that the
-release's notes are the changelog's section and the install note, that the attached
-`margometer.meta.js` is this version's banner, that the `pages` run went green, and that the
-published page states the number in its band.
+`.github/workflows/release.yml` waits for the gate's run on `develop`'s push of the tagged commit
+instead of running the gate again (ADR 0080), builds at the tag's version, holds the tag to the
+declaration and to `main`, and publishes. `.github/workflows/pages.yml` reads the same run and
+publishes the page from `main`. `publish` ends by running `verify`, which checks the release for
+both files, `margometer.user.js` and `margometer.meta.js`. An installed copy polls the second for
+its next version, and a release without it leaves every copy checking a 404 for good, silently.
+`verify` also checks that the release's notes are the changelog's section and the install note, that
+the attached `margometer.meta.js` is this version's banner, that the `pages` run went green, and
+that the published page states the number in its band.
 
 By a person, which it prints after them:
 
@@ -131,31 +132,34 @@ By a person, which it prints after them:
       build. A copy installed there polls Greasy Fork's own copy and never this repository's, so a
       release skipped there leaves those copies where they are (**develop ADR 0099**).
 - [ ] The published page's panel states the same number in its options.
-- [ ] **The published page shows the column of the game's tooltips** beside the panel, at 1920 and
-      at 1366 wide. Only that page runs `tools/preview-build-site.ts`'s script, and nothing in the
-      gate, the browser suite or the pictures drives it in a browser, so a column hidden there ships
-      green. A fix to the page alone reaches it only through `main`: the `github-pages` environment
-      deploys from `main` and no other branch (its branch policy, read 2026-10-03).
+
+The page itself — the column of the game's tooltips beside the live fight at 1920 and 1366 wide, and
+the picture on a phone — is held before the tag, by `tests/e2e/preview-site.spec.ts` over what
+`deno task preview:build-site` writes. A fix to the page alone reaches it only through `main`: the
+`github-pages` environment deploys from `main` and no other branch (its branch policy, read
+2026-10-03).
 
 ## What is held by a machine, and what is not
 
-| Held                                                       | By                                      |
-| ---------------------------------------------------------- | --------------------------------------- |
-| the declaration has a section, and it says something       | `tests/repository/changelog.test.ts`    |
-| the set was taken at a version this tree is                | `tests/tools/panel-screenshots.test.ts` |
-| the readings are current, and every key is read            | `release:cut check`                     |
-| the changelog and the declaration move to the number alone | `release:cut prepare`                   |
-| the gate and the browser suite pass over the release       | `release:cut prepare`                   |
-| the pushes go in G7's order, and wait where it waits       | `release:cut publish`                   |
-| `main` was advanced, by fast-forward, before its push      | `release:cut publish`                   |
-| the tag and the declaration agree                          | `.github/workflows/release.yml`         |
-| the built files carry the tagged version                   | `.github/workflows/release.yml`         |
-| the set was taken at the tagged version, unmarked          | `.github/workflows/release.yml`         |
-| the tag sits on `main`                                     | `.github/workflows/release.yml`         |
-| both files are attached, and the metadata is the banner    | `release:cut verify`                    |
-| the notes are the section, and the page states the number  | `release:cut verify`                    |
-| the file stays inside what the second host takes           | `tests/tools/build-userscript.test.ts`  |
+| Held                                                          | By                                           |
+| ------------------------------------------------------------- | -------------------------------------------- |
+| the declaration has a section, and it says something          | `tests/repository/changelog.test.ts`         |
+| the set was taken at a version this tree is                   | `tests/tools/panel-screenshots.test.ts`      |
+| the readings are current, and every key is read               | `release:cut check`                          |
+| the changelog and the declaration move to the number alone    | `release:cut prepare`                        |
+| the gate and the browser suite pass over the release          | `release:cut prepare`                        |
+| the pushes go in G7's order, and wait where it waits          | `release:cut publish`                        |
+| `main` was advanced, by fast-forward, before its push         | `release:cut publish`                        |
+| the tag and the declaration agree                             | `.github/workflows/release.yml`              |
+| the built files carry the tagged version                      | `.github/workflows/release.yml`              |
+| the set was taken at the tagged version, unmarked             | `.github/workflows/release.yml`              |
+| the tag sits on `main`                                        | `.github/workflows/release.yml`              |
+| the gate went green on the commit released and published      | `release:cut await-check`, release and pages |
+| both files are attached, and the metadata is the banner       | `release:cut verify`                         |
+| the notes are the section, and the page states the number     | `release:cut verify`                         |
+| the file stays inside what the second host takes              | `tests/tools/build-userscript.test.ts`       |
+| the page's tooltips stand beside the fight, a phone's picture | `tests/e2e/preview-site.spec.ts`             |
 
 Everything else on this page is held by somebody reading it: the audit and the READMEs in step 1,
-the pictures in step 2, and in step 5 the install, the published page's options and tooltips, and
-the post to the second host.
+the pictures in step 2, and in step 5 the install, the published page's options, and the post to the
+second host.
