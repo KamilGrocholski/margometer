@@ -33,8 +33,8 @@ Zainstalowana kopia sama sprawdza, czy jest nowsza wersja.
 ## Panel
 
 Panel liczy od pierwszej tury: kto ile zadał, kto ile oberwał, kto ile wyleczył i czym. Kliknięcie
-wiersza wchodzi głębiej, najechanie na postać otwiera jej kartę, a Pomocnik obok mówi, czyja jest
-tura i kto szykuje cios specjalny. Zakończone walki zostają na półce.
+wiersza pokazuje, z czego się składa, najechanie na postać otwiera jej kartę, a Pomocnik obok mówi,
+czyja jest tura i kto szykuje cios specjalny. Zakończone walki zostają na półce.
 
 <table>
 <tr>
@@ -81,7 +81,7 @@ po niej. Z prawej strony okno mówi o tym, co wskazane: o postaci, o turze, o um
 ### Ranking
 
 Wszyscy walczący po wybranej turze: zadane, otrzymane, leczenie oddane i otrzymane, ile przybyło w
-tej turze. Nagłówek sortuje, a kliknięcie wiersza wchodzi w niego tak jak w panelu.
+tej turze. Nagłówek sortuje, a kliknięcie wiersza otwiera go tak jak w panelu.
 
 <img src="screenshots/panel-details-ranking.png" width="800"
 alt="Zakładka Ranking: tabela walczących po ostatniej turze walki">
