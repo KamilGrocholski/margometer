@@ -3873,6 +3873,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `PreviewDetails` — `tools/preview-page.ts`
 - `PreviewDetailsTab` — `tools/preview-page.ts`
 - `PreviewDictionary` — `tools/preview-page.ts`
+- `PreviewElsewhere` — `tools/preview-page.ts`
 - `PreviewFightLink` — `tools/preview-page.ts`
 - `PreviewFlags` — `tools/preview-serve.ts`
 - `PreviewGuide` — `tools/preview-page.ts`
@@ -4960,6 +4961,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `EFFECT_ASSIGNMENT` — `tools/margonem-skill-table.ts`
 - `EFFECT_TERMINATOR` — `tools/margonem-skill-table.ts`
 - `ELEMENTS` — `tools/fight-fabricate.ts`
+- `ELSEWHERE_ADDRESS` — `tools/preview-build-site.ts`
 - `ENERGY_STATED` — `tools/fight-fabricate.ts`
 - `ENVELOPE_BEFORE_ENGLISH` — `tools/capture-intake.ts`
 - `EPISODES_MAXIMUM` — `tools/fight-shout-holding.ts`
@@ -7974,7 +7976,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `effects` — `tools/margonem-skill-table.ts`
 - `elapsed` — `tools/fight-shout-holding.ts`
 - `elementKeys` — `tools/fight-fabricate.ts`
-- `elsewhere` — `tools/fight-turns-taken.ts`
+- `elsewhere` — `tools/fight-turns-taken.ts`, `tools/preview-page.ts`
 - `emptied` — `tools/fight-compare-with-develop.ts`
 - `encoded` — `tools/fight-fabricate.ts`
 - `end` — in 5 files: `tools/`
@@ -9009,7 +9011,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `elements` — `tests/core/fight-decoder.test.ts`, `tests/ui/details-focus.test.ts`,
   `tests/ui/panel-words.test.ts`
 - `elementsWithin` — `tests/fake-document.ts`
-- `elsewhere` — in 7 files: `tests/`
+- `elsewhere` — in 8 files: `tests/`
 - `elsewhereLabels` — `tests/ui/panel-details.test.ts`
 - `elsewhereLane` — `tests/ui/panel-details.test.ts`
 - `emptied` — `tests/core/granted-blow-rule.test.ts`, `tests/core/injure-rule.test.ts`
@@ -14607,7 +14609,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `edition` — `tools/preview-serve.ts`
 - `effects` — `tools/margonem-skill-table.ts`, `tools/preview-build-site.ts`
 - `element` — `tools/panel-drill-levels.ts`
-- `elsewhere` — `tools/fight-turns-taken.ts`
+- `elsewhere` — `tools/fight-turns-taken.ts`, `tools/preview-build-site.ts`, `tools/preview-page.ts`
 - `end` — `tools/preview-build-site.ts`, `tools/preview-page.ts`, `tools/preview-serve.ts`
 - `ending` — `tools/fight-fabricate.ts`
 - `endings` — `tools/fight-status-lifetime.ts`
@@ -15338,6 +15340,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `eitherKind` — `tests/ui/panel-words.test.ts`
 - `element` — in 16 files: `tests/`
 - `elements` — in 4 files: `tests/`
+- `elsewhere` — `tests/tools/preview-page.test.ts`
 - `end` — in 7 files: `tests/`
 - `endBattle` — in 4 files: `tests/`
 - `endedAtOrdinal` — `tests/runtime/panel-frame.test.ts`, `tests/ui/helper-window.test.ts`,
@@ -18539,6 +18542,7 @@ suite's material.
 - `"captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json"` — `LANDING_RECORDING`
 - `"dist/preview"` — `OUTPUT_DIRECTORY`
 - `"https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"` — `SUPPORT_PICTURE_ADDRESS`
+- `"https://kamilgrocholski.github.io/chary/"` — `ELSEWHERE_ADDRESS`
 - `"https://www.buymeacoffee.com/KamilGrocholski"` — `SUPPORT_ADDRESS`
 - `"index.html"` — `LANDING_PAGE`
 - `"panel-ranking.png"` — `PANEL_PICTURE`

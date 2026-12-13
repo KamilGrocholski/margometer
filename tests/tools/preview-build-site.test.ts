@@ -300,7 +300,7 @@ Deno.test("the button hands over the file an installed copy polls for its next v
     assertStringIncludes(encodeUserscriptBanner(VERSION), asset, "and the file it hands polls");
 });
 
-Deno.test("the page offers its code and a coffee, each behind its own picture", () => {
+Deno.test("the page offers its code and a coffee, each behind its own picture, and MargoStat under them", () => {
     const page = composeLandingPage();
     assertStringIncludes(
         page,
@@ -311,6 +311,11 @@ Deno.test("the page offers its code and a coffee, each behind its own picture", 
         page,
         `<a class="preview-coffee" href="https://www.buymeacoffee.com/KamilGrocholski">`,
         "and a coffee, beside it",
+    );
+    assertStringIncludes(
+        page,
+        `<a href="https://kamilgrocholski.github.io/chary/"><strong>MargoStat</strong></a>`,
+        "and the author's other project, under them",
     );
 });
 

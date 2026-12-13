@@ -67,6 +67,7 @@ const PANEL_PICTURE_DIRECTORY = "screenshots";
 const SUPPORT_ADDRESS = "https://www.buymeacoffee.com/KamilGrocholski";
 /** The picture Buy Me a Coffee's button generator hands over, the one thing the page fetches. */
 const SUPPORT_PICTURE_ADDRESS = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png";
+const ELSEWHERE_ADDRESS = "https://kamilgrocholski.github.io/chary/";
 export const SITE_FLAG = { release: "release" } as const;
 /** Three rows of one fighter under the heading; less than that reads as a column cut off. */
 const TIPS_TALL_PIXELS_MINIMUM = 140;
@@ -262,6 +263,12 @@ function composeSiteInstall(version: string): PreviewInstall {
             label: "Buy Me a Coffee",
             address: SUPPORT_ADDRESS,
             pictureAddress: SUPPORT_PICTURE_ADDRESS,
+        },
+        elsewhere: {
+            opening: "Też ode mnie:",
+            name: "MargoStat",
+            sentence: "statystyki światów Margonem.",
+            address: ELSEWHERE_ADDRESS,
         },
     };
 }

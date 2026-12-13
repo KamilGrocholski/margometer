@@ -45,6 +45,12 @@ const INSTALL: PreviewInstall = {
         address: "https://example.org/coffee",
         pictureAddress: "https://example.org/coffee.png",
     },
+    elsewhere: {
+        opening: "also:",
+        name: "Another",
+        sentence: "what it shows",
+        address: "https://example.org/another/",
+    },
 };
 const WORDS: PreviewWords = {
     language: "en",
@@ -316,6 +322,12 @@ Deno.test("the band over the page is the caller's, and a served page carries non
         dressed,
         `<img src="${INSTALL.support.pictureAddress}"`,
         "the second a picture",
+    );
+    const elsewhere = `<a href="${INSTALL.elsewhere.address}"><strong>Another</strong></a>`;
+    assertStringIncludes(dressed, elsewhere, "and the other project, by its name");
+    assert(
+        dressed.indexOf(elsewhere) > dressed.indexOf(`href="${INSTALL.support.address}"`),
+        "under the links, not among them",
     );
     assert(
         dressed.indexOf(PREVIEW_INSTALL_OPENING) < dressed.indexOf(`<div class="preview-strip">`),

@@ -72,6 +72,14 @@ export interface PreviewPictureOffer extends PreviewOffer {
     pictureAddress: string;
 }
 
+/** The author's other project, named under the links: `opening` leads into its name. */
+export interface PreviewElsewhere {
+    opening: string;
+    name: string;
+    sentence: string;
+    address: string;
+}
+
 /** The panel as a file, where a screen is too narrow for the live one, and what stands over it. */
 export interface PreviewPicture {
     /** Relative, beside the page: a picture fetched from elsewhere is a request the page makes. */
@@ -93,6 +101,7 @@ export interface PreviewInstall {
     /** Under the sentence over the recording: GitHub's mark alone, `label` its tooltip. */
     source: PreviewOffer;
     support: PreviewPictureOffer;
+    elsewhere: PreviewElsewhere;
 }
 
 /** One tab of the details window, told to somebody who has not opened it. */
@@ -404,7 +413,10 @@ ${composePreviewInstallNeeds(install)}
 </header>`;
 }
 
-/** Where the code stands, as GitHub's mark, and Buy Me a Coffee's own button beside it. */
+/**
+ * Where the code stands, as GitHub's mark, and Buy Me a Coffee's own button beside it; under them,
+ * the author's other project, as a plain link, so the page fetches nothing more for it.
+ */
 function composePreviewLinks(install: PreviewInstall): string {
     for (const offer of [install.source, install.support]) {
         assert(offer.label.length > 0, "a button says what it leads to");
@@ -413,11 +425,18 @@ function composePreviewLinks(install: PreviewInstall): string {
     assert(install.support.pictureAddress.startsWith("https://"), "its picture is fetched whole");
     const source = install.source;
     const support = install.support;
+    const elsewhere = install.elsewhere;
+    assert(elsewhere.name.length > 0, "the other project is named");
+    assert(elsewhere.sentence.length > 0, "and said what it is, to somebody who has not seen it");
+    assert(elsewhere.address.startsWith("https://"), "and it stands off the page, not on it");
     return `<p class="preview-links">` +
         `<a class="preview-source" href="${source.address}">${GITHUB_MARK}<span>${source.label}</span></a>` +
         `<a class="preview-coffee" href="${support.address}">` +
         `<img src="${support.pictureAddress}" alt="${support.label}"` +
-        ` width="${SUPPORT_WIDTH_PIXELS}" height="${SUPPORT_HEIGHT_PIXELS}"></a></p>`;
+        ` width="${SUPPORT_WIDTH_PIXELS}" height="${SUPPORT_HEIGHT_PIXELS}"></a></p>\n` +
+        `<p class="preview-elsewhere">${elsewhere.opening} ` +
+        `<a href="${elsewhere.address}"><strong>${elsewhere.name}</strong></a> — ` +
+        `${elsewhere.sentence}</p>`;
 }
 
 /** Numbered, with the step whose failure is silent marked where it stands (`develop ADR 0099`). */
@@ -482,9 +501,12 @@ function composePreviewStyle(): string {
   stroke-linejoin: round; }
 .preview-after { margin: 10px 0 20px; text-align: center; font-size: 12px;
   color: ${formatColour(TEXT.quiet)}; }
-.preview-links { margin: 0 auto; padding: 0 20px 28px; max-width: ${COLUMN_WIDTH_MAXIMUM};
+.preview-links { margin: 0 auto; padding: 0 20px 12px; max-width: ${COLUMN_WIDTH_MAXIMUM};
   display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .preview-links a { display: inline-flex; align-items: center; gap: 8px; }
+.preview-elsewhere { margin: 0 auto; padding: 0 20px 28px; max-width: ${COLUMN_WIDTH_MAXIMUM};
+  font-size: 14px; color: ${formatColour(TEXT.quiet)}; }
+.preview-elsewhere a { color: ${formatColour(SIGNAL.caveat)}; }
 .preview-source { color: ${formatColour(TEXT.plain)}; font-size: 14px; text-decoration: none; }
 .preview-icon { width: ${SOURCE_MARK_PIXELS}px; height: ${SOURCE_MARK_PIXELS}px;
   fill: currentColor; }
@@ -579,7 +601,8 @@ function composeSplitStyle(): string {
     background: ${formatColour(SURFACE.panel)}; border-right: 1px solid ${border};
     overflow-y: auto; }
   .preview-stage { display: block; flex-grow: 1; background: ${MARGONEM_PAGE_COLOUR}; }
-  .preview-install, .preview-details, .preview-links { padding-left: 0; padding-right: 0; }
+  .preview-install, .preview-details, .preview-links, .preview-elsewhere { padding-left: 0;
+    padding-right: 0; }
   .preview-install { padding-top: 0; }
   .preview-strip { left: calc(${margin} + ${column}); right: ${margin};
     border-right: 1px solid ${border}; }
