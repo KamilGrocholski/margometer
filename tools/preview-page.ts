@@ -169,6 +169,8 @@ export const PREVIEW_TIPS_WIDTH_PIXELS = 272;
 export const PREVIEW_STRIP_SELECTOR = ".preview-strip";
 export const PREVIEW_SPLIT_SELECTOR = ".preview-split";
 export const PREVIEW_SAID_SELECTOR = ".preview-said";
+/** A link off the page opens beside it, so the fight a visitor was watching stays open. */
+export const PREVIEW_TAB_ATTRIBUTES = ' target="_blank" rel="noopener"';
 /** What the two windows take across: inset, panel, the gap between, and the window beside it. */
 export const WINDOWS_ACROSS_PIXELS = PLACE.insetPixels +
     TYPE_TOKENS[TYPE_STEP_DEFAULT].meterWidthPixels + HELPER_GAP_PIXELS +
@@ -431,12 +433,12 @@ function composePreviewLinks(install: PreviewInstall): string {
     assert(elsewhere.sentence.length > 0, "and said what it is, to somebody who has not seen it");
     assert(elsewhere.address.startsWith("https://"), "and it stands off the page, not on it");
     return `<p class="preview-links">` +
-        `<a class="preview-source" href="${source.address}">${GITHUB_MARK}<span>${source.label}</span></a>` +
-        `<a class="preview-coffee" href="${support.address}">` +
+        `<a class="preview-source" href="${source.address}"${PREVIEW_TAB_ATTRIBUTES}>${GITHUB_MARK}<span>${source.label}</span></a>` +
+        `<a class="preview-coffee" href="${support.address}"${PREVIEW_TAB_ATTRIBUTES}>` +
         `<img src="${support.pictureAddress}" alt="${support.label}"` +
         ` width="${SUPPORT_WIDTH_PIXELS}" height="${SUPPORT_HEIGHT_PIXELS}"></a></p>\n` +
         `<p class="preview-elsewhere">${elsewhere.opening} ` +
-        `<a href="${elsewhere.address}"><strong>${elsewhere.name}</strong></a> — ` +
+        `<a href="${elsewhere.address}"${PREVIEW_TAB_ATTRIBUTES}><strong>${elsewhere.name}</strong></a> — ` +
         `${elsewhere.sentence}</p>`;
 }
 

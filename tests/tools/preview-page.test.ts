@@ -316,14 +316,19 @@ Deno.test("the band over the page is the caller's, and a served page carries non
     assertStringIncludes(dressed, "the switch nothing tells you about</li>", "and the silent need");
     assertStringIncludes(dressed, INSTALL.afterLine, "and what follows once it is pressed");
     assertStringIncludes(dressed, `href="${INSTALL.source.address}"`, "where the code stands");
-    assertStringIncludes(dressed, `href="${INSTALL.support.address}">`, "and where a coffee is");
+    assertStringIncludes(
+        dressed,
+        `href="${INSTALL.support.address}" target="_blank"`,
+        "and where a coffee is",
+    );
     assertStringIncludes(dressed, '<svg class="preview-icon"', "the first as GitHub's mark");
     assertStringIncludes(
         dressed,
         `<img src="${INSTALL.support.pictureAddress}"`,
         "the second a picture",
     );
-    const elsewhere = `<a href="${INSTALL.elsewhere.address}"><strong>Another</strong></a>`;
+    const elsewhere = `<a href="${INSTALL.elsewhere.address}" target="_blank" rel="noopener">` +
+        `<strong>Another</strong></a>`;
     assertStringIncludes(dressed, elsewhere, "and the other project, by its name");
     assert(
         dressed.indexOf(elsewhere) > dressed.indexOf(`href="${INSTALL.support.address}"`),

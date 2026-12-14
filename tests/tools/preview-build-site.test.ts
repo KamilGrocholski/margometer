@@ -302,19 +302,38 @@ Deno.test("the page offers its code and a coffee, each behind its own picture, a
     const page = composeLandingPage();
     assertStringIncludes(
         page,
-        `<a class="preview-source" href="https://github.com/KamilGrocholski/margometer"`,
+        `<a class="preview-source" href="https://github.com/KamilGrocholski/margometer"` +
+            ` target="_blank" rel="noopener">`,
         "the code, behind GitHub's mark",
     );
     assertStringIncludes(
         page,
-        `<a class="preview-coffee" href="https://www.buymeacoffee.com/KamilGrocholski">`,
+        `<a class="preview-coffee" href="https://www.buymeacoffee.com/KamilGrocholski"` +
+            ` target="_blank" rel="noopener">`,
         "and a coffee, beside it",
     );
     assertStringIncludes(
         page,
-        `<a href="https://kamilgrocholski.github.io/chary/"><strong>MargoStat</strong></a>`,
+        `<a href="https://kamilgrocholski.github.io/margostat/" target="_blank" rel="noopener">` +
+            `<strong>MargoStat</strong></a>`,
         "and the author's other project, under them",
     );
+});
+
+Deno.test("every link leaving the page opens beside it, but the one handing over the add-on", () => {
+    const anchors = composeLandingPage().split("<a ").slice(1);
+    const leaving = anchors.filter((anchor) => anchor.includes(`href="https://`));
+    const handing = leaving.filter((anchor) => anchor.startsWith(`class="preview-get"`));
+    assertStrictEquals(handing.length, 1, "one button hands over the add-on");
+    assert(
+        !handing[0]!.includes(`target="_blank"`),
+        "and the userscript manager takes it in place",
+    );
+    const opening = leaving.filter((anchor) => !anchor.startsWith(`class="preview-get"`));
+    assertStrictEquals(opening.length, 5, "the two managers, the code, a coffee and MargoStat");
+    for (const anchor of opening) {
+        assertStringIncludes(anchor, ` target="_blank" rel="noopener">`, "a tab of its own");
+    }
 });
 
 Deno.test("the band states the version behind its button", () => {

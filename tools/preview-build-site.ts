@@ -34,6 +34,7 @@ import {
     PREVIEW_SAID_SELECTOR,
     PREVIEW_SPLIT_SELECTOR,
     PREVIEW_STRIP_SELECTOR,
+    PREVIEW_TAB_ATTRIBUTES,
     PREVIEW_TIPS_ID,
     PREVIEW_TIPS_WIDTH_PIXELS,
     type PreviewDetails,
@@ -68,7 +69,7 @@ const SUPPORT_ADDRESS = "https://www.buymeacoffee.com/KamilGrocholski";
 /** Buy Me a Coffee's yellow button, kept here and published beside the page, which fetches nothing. */
 const SUPPORT_PICTURE = "buy-me-a-coffee.png";
 const SUPPORT_PICTURE_DIRECTORY = "tools";
-const ELSEWHERE_ADDRESS = "https://kamilgrocholski.github.io/chary/";
+const ELSEWHERE_ADDRESS = "https://kamilgrocholski.github.io/margostat/";
 export const SITE_FLAG = { release: "release" } as const;
 /** Three rows of one fighter under the heading; less than that reads as a column cut off. */
 const TIPS_TALL_PIXELS_MINIMUM = 140;
@@ -246,8 +247,9 @@ function composeSiteInstall(version: string): PreviewInstall {
         },
         needs: [
             {
-                text: '<a href="https://www.tampermonkey.net/">Tampermonkey</a> albo ' +
-                    '<a href="https://violentmonkey.github.io/">Violentmonkey</a>, dodatek do' +
+                text: `<a href="https://www.tampermonkey.net/"${PREVIEW_TAB_ATTRIBUTES}>` +
+                    `Tampermonkey</a> albo <a href="https://violentmonkey.github.io/"` +
+                    `${PREVIEW_TAB_ATTRIBUTES}>Violentmonkey</a>, dodatek do` +
                     " przeglądarki.",
                 isSilent: false,
             },

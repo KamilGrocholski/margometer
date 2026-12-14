@@ -5159,6 +5159,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `PREVIEW_SPLIT_SELECTOR` — `tools/preview-page.ts`
 - `PREVIEW_STRIP_LAYER` — `tools/preview-page.ts`
 - `PREVIEW_STRIP_SELECTOR` — `tools/preview-page.ts`
+- `PREVIEW_TAB_ATTRIBUTES` — `tools/preview-page.ts`
 - `PREVIEW_TIPS_ID` — `tools/preview-page.ts`
 - `PREVIEW_TIPS_LAYER` — `tools/preview-page.ts`
 - `PREVIEW_TIPS_WIDTH_PIXELS` — `tools/preview-page.ts`
@@ -8559,8 +8560,9 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `amount` — in 4 files: `tests/`
 - `amounts` — `tests/ui/share-bound.test.ts`
 - `ancestor` — in 6 files: `tests/`
-- `anchor` — in 4 files: `tests/`
+- `anchor` — in 5 files: `tests/`
 - `anchorless` — `tests/ports/browser-file.test.ts`
+- `anchors` — `tests/tools/preview-build-site.test.ts`
 - `annotation` — `tests/repository/purity.test.ts`
 - `announced` — in 9 files: `tests/`
 - `announcedByPlayer` — `tests/core/charged-skill.test.ts`
@@ -9230,6 +9232,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `halved` — `tests/repository/design-tokens.test.ts`
 - `handed` — in 4 files: `tests/`
 - `handedChanges` — `tests/repository/purity.test.ts`
+- `handing` — `tests/tools/preview-build-site.test.ts`
 - `handle` — in 4 files: `tests/`
 - `handlePick` — `tests/tools/preview-page.test.ts`
 - `hasFallen` — `tests/ui/panel-details.test.ts`
@@ -9457,6 +9460,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `leader` — `tests/ui/view-failure.test.ts`
 - `leadingCharacter` — `tests/repository/changelog.test.ts`
 - `leaves` — `tests/ui/panel-element.test.ts`
+- `leaving` — `tests/tools/preview-build-site.test.ts`
 - `lede` — `tests/tools/preview-build-site.test.ts`
 - `ledger` — `tests/runtime/defect-ledger.test.ts`, `tests/ui/view-failure.test.ts`
 - `left` — in 6 files: `tests/`
@@ -11754,6 +11758,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
   `tests/ui/panel-content.test.ts`
 - `alpha` — `tests/ui/panel-look.test.ts`
 - `amount` — in 5 files: `tests/`
+- `anchor` — `tests/tools/preview-build-site.test.ts`
 - `announced` — `tests/core/injure-rule.test.ts`, `tests/ui/panel-content.test.ts`
 - `announcementPosition` — `tests/core/granted-blow-rule.test.ts`
 - `answer` — in 12 files: `tests/`
@@ -18543,7 +18548,7 @@ suite's material.
 - `"buy-me-a-coffee.png"` — `SUPPORT_PICTURE`
 - `"captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json"` — `LANDING_RECORDING`
 - `"dist/preview"` — `OUTPUT_DIRECTORY`
-- `"https://kamilgrocholski.github.io/chary/"` — `ELSEWHERE_ADDRESS`
+- `"https://kamilgrocholski.github.io/margostat/"` — `ELSEWHERE_ADDRESS`
 - `"https://www.buymeacoffee.com/KamilGrocholski"` — `SUPPORT_ADDRESS`
 - `"index.html"` — `LANDING_PAGE`
 - `"panel-ranking.png"` — `PANEL_PICTURE`
