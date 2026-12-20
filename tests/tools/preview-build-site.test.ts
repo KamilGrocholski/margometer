@@ -284,18 +284,25 @@ Deno.test("the reader of a language flags a Polish sentence and not an English o
     assertStrictEquals(readTextInClassName("<p>no class</p>", "preview-lede"), null, "or nothing");
 });
 
-Deno.test("the button hands over the file an installed copy polls for its next version", () => {
-    // Spelled out rather than taken from the constant: both sides would move together, and a typo
+Deno.test("the button leads to Greasy Fork, and the release's file polls the release", () => {
+    // Spelled out rather than taken from the constants: both sides would move together, and a typo
     // in the one address every installed copy polls strands all of them, silently.
+    const install = "https://greasyfork.org/pl/scripts/610629-margometer";
     const asset = "https://github.com/KamilGrocholski/margometer" +
         "/releases/latest/download/margometer.user.js";
+    const page = composeLandingPage();
+    assertStringIncludes(
+        page,
+        `<a class="preview-get" href="${install}" target="_blank" rel="noopener">`,
+        "the button opens the script's page on Greasy Fork, which counts the install",
+    );
+    assert(!page.includes(asset), "and never hands over the release's file itself");
     assertStrictEquals(
         USERSCRIPT_DOWNLOAD_ADDRESS,
         asset,
         "the release's own asset, at its address",
     );
-    assertStringIncludes(composeLandingPage(), `href="${asset}"`, "which the button offers");
-    assertStringIncludes(encodeUserscriptBanner(VERSION), asset, "and the file it hands polls");
+    assertStringIncludes(encodeUserscriptBanner(VERSION), asset, "which the file it builds polls");
 });
 
 Deno.test("the page offers its code and a coffee, each behind its own picture, and MargoStat under them", () => {
@@ -308,7 +315,7 @@ Deno.test("the page offers its code and a coffee, each behind its own picture, a
     );
     assertStringIncludes(
         page,
-        `<a class="preview-coffee" href="https://www.buymeacoffee.com/KamilGrocholski"` +
+        `<a class="preview-coffee" href="https://buycoffee.to/kamil-grocholski"` +
             ` target="_blank" rel="noopener">`,
         "and a coffee, beside it",
     );
@@ -320,18 +327,15 @@ Deno.test("the page offers its code and a coffee, each behind its own picture, a
     );
 });
 
-Deno.test("every link leaving the page opens beside it, but the one handing over the add-on", () => {
+Deno.test("every link leaving the page opens beside it", () => {
     const anchors = composeLandingPage().split("<a ").slice(1);
     const leaving = anchors.filter((anchor) => anchor.includes(`href="https://`));
-    const handing = leaving.filter((anchor) => anchor.startsWith(`class="preview-get"`));
-    assertStrictEquals(handing.length, 1, "one button hands over the add-on");
-    assert(
-        !handing[0]!.includes(`target="_blank"`),
-        "and the userscript manager takes it in place",
+    assertStrictEquals(
+        leaving.length,
+        6,
+        "the add-on, the two managers, the code, a coffee and MargoStat",
     );
-    const opening = leaving.filter((anchor) => !anchor.startsWith(`class="preview-get"`));
-    assertStrictEquals(opening.length, 5, "the two managers, the code, a coffee and MargoStat");
-    for (const anchor of opening) {
+    for (const anchor of leaving) {
         assertStringIncludes(anchor, ` target="_blank" rel="noopener">`, "a tab of its own");
     }
 });
@@ -431,7 +435,7 @@ Deno.test("the site is one page, the two scripts it names and the two pictures i
         USERSCRIPT_NAME,
         "main.min1785244275300.js",
         "panel-ranking.png",
-        "buy-me-a-coffee.png",
+        "buycoffee-to.png",
     ]);
     const bundle = files[1]!.contents;
     assert(typeof bundle === "string", "the bundle is text");
@@ -440,9 +444,9 @@ Deno.test("the site is one page, the two scripts it names and the two pictures i
     assert(typeof page === "string", "and so is the page");
     assertStringIncludes(page, `src="./panel-ranking.png"`, "which shows the picture beside it");
     assertStrictEquals(
-        page.split(`src="./buy-me-a-coffee.png"`).length,
+        page.split(`src="./buycoffee-to.png"`).length,
         2,
-        "and Buy Me a Coffee's button, once, beside it as well",
+        "and buycoffee.to's button, once, beside it as well",
     );
     const button = files[4]!.contents;
     assert(button instanceof Uint8Array, "the button is a picture");

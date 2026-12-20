@@ -49,7 +49,7 @@ the map only when a file comes or goes (ADR 0010).
 
 | Path                            | For                                                                      |
 | ------------------------------- | ------------------------------------------------------------------------ |
-| `.github/FUNDING.yml`           | the repository's Sponsor button, pointing at Buy Me a Coffee             |
+| `.github/FUNDING.yml`           | the repository's Sponsor button, pointing at buycoffee.to                |
 | `.github/workflows/check.yml`   | the gate on every push and pull request: `deno task check`               |
 | `.github/workflows/pages.yml`   | publishes the preview page to GitHub Pages from `main`, after the gate   |
 | `.github/workflows/release.yml` | turns a tag into a release carrying the userscript and its metadata file |
@@ -150,6 +150,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0078-a-tool-answers-help-and-its-task-says-what-it-does.md`                                     | a tool declares its command line once and answers `--help`, a word it does not take gets the help and exit 64, a task is `area:what-it-does` and names its file            |
 | `docs/adr/0079-a-release-is-cut-by-one-tool-and-pushed-by-one-command-the-maintainer-runs.md`             | `release:cut` reads where a release stands and takes its steps; the maintainer runs its one push command, and the release commit stays a person's                          |
 | `docs/adr/0080-a-commit-is-gated-once-and-the-published-page-is-held-in-chrome-before-the-tag.md`         | the release and the page read the gate's run on `develop` rather than run it again, a tag runs no `check`, every workflow caches, and the published page is held in Chrome |
+| `docs/adr/0081-a-player-installs-from-greasy-fork-and-an-installed-copy-polls-the-release.md`             | the page and both READMEs send a player to Greasy Fork's page, the banner keeps polling the release, and support goes through buycoffee.to                                 |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |
@@ -259,7 +260,7 @@ the map only when a file comes or goes (ADR 0010).
 | Path                                   | For                                                                                                                                   |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `tools/build-userscript.ts`            | builds the userscript a reader installs, and checks the built text: `build:userscript`                                                |
-| `tools/buy-me-a-coffee.png`            | Buy Me a Coffee's button, which the published preview shows beside its link                                                           |
+| `tools/buycoffee-to.png`               | buycoffee.to's button, which the published preview shows beside its link                                                              |
 | `tools/capture-intake.ts`              | turns a recording the add-on wrote into material in `captures/`: `capture:intake`                                                     |
 | `tools/command-line.ts`                | what a tool takes on its command line, declared once: `--help`, and the help after a word it does not take                            |
 | `tools/fight-auras-standing.ts`        | what stands on a side, whom a shout holds, how many sources stand at once: `fight:auras-standing`                                     |

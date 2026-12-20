@@ -19,13 +19,13 @@ i otwiera się instalacją: co trzeba mieć, przycisk i wersja za nim.
 2. **W Chrome i Edge włącz obsługę skryptów użytkownika** na stronie rozszerzenia, w
    `chrome://extensions`. Bez tego nic się nie uruchomi i nic o tym nie powie. W Safari zamiast tego
    włącz menedżera w ustawieniach rozszerzeń przeglądarki.
-3. **Kliknij [plik dodatku][install]** — menedżer zaproponuje instalację. Poprzednie wydania leżą na
-   [stronie wydań][latest].
+3. **Kliknij „Zainstaluj” na [stronie dodatku w Greasy Fork][install]** — menedżer zaproponuje
+   instalację. Poprzednie wydania leżą na [stronie wydań][latest].
 4. **Wejdź do gry i zacznij walkę.** Panel pojawi się nad grą. Jeśli go nie ma, wróć do kroku 2.
 
 Zainstalowana kopia sama sprawdza, czy jest nowsza wersja.
 
-[install]: https://github.com/KamilGrocholski/margometer/releases/latest/download/margometer.user.js
+[install]: https://greasyfork.org/pl/scripts/610629-margometer
 [latest]: https://github.com/KamilGrocholski/margometer/releases/latest
 [tampermonkey]: https://www.tampermonkey.net/
 [violentmonkey]: https://violentmonkey.github.io/
@@ -141,3 +141,9 @@ także odnowienia, które podała gra, i każdy status, który na niej stał.
 
 <img src="screenshots/panel-details-person.png" width="800"
 alt="Zakładka Postać: życie, tury, umiejętności i statusy jednej postaci">
+
+## Wsparcie
+
+Jeśli MargoMeter ci się przydaje, możesz [postawić mi kawę na buycoffee.to][coffee], także BLIKiem.
+
+[coffee]: https://buycoffee.to/kamil-grocholski

@@ -203,10 +203,10 @@ const SPLIT_SHORT_PIXELS = 860;
 /** Past which nobody reads as far as the button (S11). */
 const INSTALL_NEEDS_MAXIMUM = 4;
 /**
- * Buy Me a Coffee's picture is 545 by 153 (`tools/buy-me-a-coffee.png`, read 2026-12-13); drawn
- * 40 high, so it stays under the band's own button, and as wide as that keeps its proportions.
+ * buycoffee.to's picture is 351 by 92 (`tools/buycoffee-to.png`, read 2026-12-20); drawn 40 high,
+ * so it stays under the band's own button, and as wide as that keeps its proportions.
  */
-const SUPPORT_WIDTH_PIXELS = 142;
+const SUPPORT_WIDTH_PIXELS = 153;
 const SUPPORT_HEIGHT_PIXELS = 40;
 const SOURCE_MARK_PIXELS = 32;
 /** What a pressed replay runs for, whatever the recording holds; the step falls out of it. */
@@ -396,12 +396,14 @@ function composePreviewInstall(install: PreviewInstall, introduction: string): s
     assert(install.name.length > 0, "the band says what is on offer");
     assert(install.sentence.length > 0, "and what it does, to somebody who has not seen it");
     assert(install.versionLine.length > 0, "and which build the button hands over");
-    // Absolute where every other address is relative: a reader saving or sending this one must
-    // land on the same file, and `./` beside a page is whatever that host last deployed.
-    assert(install.offer.address.startsWith("https://"), "and it hands over a file, not a path");
+    assert(
+        install.offer.address.startsWith("https://"),
+        "and it leads off the page, not to a path on it",
+    );
     assert(install.picture.address.startsWith("./"), "the picture is a file of the page's own");
     assert(install.picture.description.length > 0, "and says what it shows to who cannot see it");
-    const button = `<a class="preview-get" href="${install.offer.address}">` +
+    const button =
+        `<a class="preview-get" href="${install.offer.address}"${PREVIEW_TAB_ATTRIBUTES}>` +
         `${install.offer.label}</a>`;
     return `${PREVIEW_INSTALL_OPENING}
   <h1>${install.name}</h1>
@@ -417,7 +419,7 @@ ${composePreviewInstallNeeds(install)}
 }
 
 /**
- * Where the code stands, as GitHub's mark, and Buy Me a Coffee's own button beside it; under them,
+ * Where the code stands, as GitHub's mark, and buycoffee.to's own button beside it; under them,
  * the author's other project, as a plain link, so the page fetches nothing more for it.
  */
 function composePreviewLinks(install: PreviewInstall): string {

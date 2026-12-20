@@ -20,14 +20,14 @@ behind it.
 2. **In Chrome and Edge, turn on user scripts** on the extension's own page, in
    `chrome://extensions`. Without it nothing runs and nothing says so. In Safari, enable the manager
    in the browser's extension settings instead.
-3. **Click [the add-on file][install]** — the manager offers to install it. Earlier releases are on
-   [the releases page][latest].
+3. **Click “Install” on [the add-on's page on Greasy Fork][install]** — the manager offers to
+   install it. Earlier releases are on [the releases page][latest].
 4. **Open the game and start a fight.** The panel appears over it. If it does not, go back to
    step 2.
 
 An installed copy checks for a newer version on its own.
 
-[install]: https://github.com/KamilGrocholski/margometer/releases/latest/download/margometer.user.js
+[install]: https://greasyfork.org/en/scripts/610629-margometer
 [latest]: https://github.com/KamilGrocholski/margometer/releases/latest
 [tampermonkey]: https://www.tampermonkey.net/
 [violentmonkey]: https://violentmonkey.github.io/
@@ -145,3 +145,9 @@ the cooldowns the game stated too, and every status that stood on them.
 
 <img src="screenshots/panel-details-person.png" width="800"
 alt="The Combatant tab: one combatant's health, turns, skills and statuses">
+
+## Support
+
+If MargoMeter is useful to you, you can [buy me a coffee on buycoffee.to][coffee], BLIK included.
+
+[coffee]: https://buycoffee.to/kamil-grocholski

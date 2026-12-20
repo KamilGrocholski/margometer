@@ -5043,6 +5043,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `INDENT_SPACES` — in 5 files: `tools/`
 - `INDEX_OPEN` — `tools/build-userscript.ts`
 - `INLINE_SCHEME` — `tools/build-userscript.ts`
+- `INSTALL_ADDRESS` — `tools/preview-build-site.ts`
 - `INSTALL_NEEDS_MAXIMUM` — `tools/preview-page.ts`
 - `INTAKE_FLAG` — `tools/capture-intake.ts`
 - `INTAKE_KEYS` — `tools/recorded-material.ts`
@@ -9240,7 +9241,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `halved` — `tests/repository/design-tokens.test.ts`
 - `handed` — in 4 files: `tests/`
 - `handedChanges` — `tests/repository/purity.test.ts`
-- `handing` — `tests/tools/preview-build-site.test.ts`
 - `handle` — in 4 files: `tests/`
 - `handlePick` — `tests/tools/preview-page.test.ts`
 - `hasFallen` — `tests/ui/panel-details.test.ts`
@@ -9359,6 +9359,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `inspected` — `tests/ui/panel-details.test.ts`
 - `inspector` — `tests/e2e/panel-details.spec.ts`, `tests/ui/details-focus.test.ts`,
   `tests/ui/panel-details.test.ts`
+- `install` — `tests/tools/preview-build-site.test.ts`
 - `intake` — `tests/tools/capture-intake.test.ts`
 - `intent` — `tests/ui/panel-intent.test.ts`
 - `interval` — `tests/ports/browser-interval.test.ts`
@@ -18548,11 +18549,12 @@ suite's material.
 
 ### `tools/preview-build-site.ts`
 
-- `"buy-me-a-coffee.png"` — `SUPPORT_PICTURE`
+- `"buycoffee-to.png"` — `SUPPORT_PICTURE`
 - `"captures/2026-09-11-luvia-grupa-vs-amaimon-Cl9U89Zr-0.15.0.json"` — `LANDING_RECORDING`
 - `"dist/preview"` — `OUTPUT_DIRECTORY`
+- `"https://buycoffee.to/kamil-grocholski"` — `SUPPORT_ADDRESS`
+- `"https://greasyfork.org/pl/scripts/610629-margometer"` — `INSTALL_ADDRESS`
 - `"https://kamilgrocholski.github.io/margostat/"` — `ELSEWHERE_ADDRESS`
-- `"https://www.buymeacoffee.com/KamilGrocholski"` — `SUPPORT_ADDRESS`
 - `"index.html"` — `LANDING_PAGE`
 - `"panel-ranking.png"` — `PANEL_PICTURE`
 - `"preview:build-site"` — `COMMAND_LINE`
@@ -18978,6 +18980,7 @@ suite's material.
 - `docs/adr/0078-a-tool-answers-help-and-its-task-says-what-it-does.md`
 - `docs/adr/0079-a-release-is-cut-by-one-tool-and-pushed-by-one-command-the-maintainer-runs.md`
 - `docs/adr/0080-a-commit-is-gated-once-and-the-published-page-is-held-in-chrome-before-the-tag.md`
+- `docs/adr/0081-a-player-installs-from-greasy-fork-and-an-installed-copy-polls-the-release.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`
@@ -19304,7 +19307,7 @@ suite's material.
 - `tests/userscript-entry.test.ts`
 - `tests/verb-purities.ts`
 - `tools/build-userscript.ts`
-- `tools/buy-me-a-coffee.png`
+- `tools/buycoffee-to.png`
 - `tools/capture-intake.ts`
 - `tools/command-line.ts`
 - `tools/fight-auras-standing.ts`

@@ -56,11 +56,11 @@ The published preview's link to this repository is GitHub's mark, inlined as the
 of [Octicons](https://github.com/primer/octicons), which is MIT licensed. Copyright GitHub, Inc. The
 mark is GitHub's trademark, and it stands there only to say where the link leads.
 
-## Buy Me a Coffee's button
+## buycoffee.to's button
 
-The published preview's link to Buy Me a Coffee is that service's own yellow button, as its button
-generator serves it, kept as `tools/buy-me-a-coffee.png` and published beside the page. The button
-and its mark are Buy Me a Coffee's, and they stand there only to say where the link leads.
+The published preview's link to buycoffee.to is that service's own button, as its share page serves
+it, kept as `tools/buycoffee-to.png` and published beside the page. The button and its mark are
+buycoffee.to's, and they stand there only to say where the link leads.
 
 ## Everything else
 

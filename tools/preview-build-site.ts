@@ -25,7 +25,6 @@ import {
     parseDeclaredVersion,
     readDevelopmentVersion,
     readUserscriptFiles,
-    USERSCRIPT_DOWNLOAD_ADDRESS,
     USERSCRIPT_NAME,
 } from "./build-userscript.ts";
 import {
@@ -65,9 +64,14 @@ const LANDING_PAGE = "index.html";
  */
 const PANEL_PICTURE = "panel-ranking.png";
 const PANEL_PICTURE_DIRECTORY = "screenshots";
-const SUPPORT_ADDRESS = "https://www.buymeacoffee.com/KamilGrocholski";
-/** Buy Me a Coffee's yellow button, kept here and published beside the page, which fetches nothing. */
-const SUPPORT_PICTURE = "buy-me-a-coffee.png";
+/**
+ * The script's page on Greasy Fork, whose own button counts an install; a copy installed there polls
+ * Greasy Fork, and one from the release polls the release (ADR 0081).
+ */
+const INSTALL_ADDRESS = "https://greasyfork.org/pl/scripts/610629-margometer";
+const SUPPORT_ADDRESS = "https://buycoffee.to/kamil-grocholski";
+/** buycoffee.to's own button, kept here and published beside the page, which fetches nothing. */
+const SUPPORT_PICTURE = "buycoffee-to.png";
 const SUPPORT_PICTURE_DIRECTORY = "tools";
 const ELSEWHERE_ADDRESS = "https://kamilgrocholski.github.io/margostat/";
 export const SITE_FLAG = { release: "release" } as const;
@@ -260,14 +264,14 @@ function composeSiteInstall(version: string): PreviewInstall {
             },
             { text: "Zainstaluj i wejdź do walki. Panel pojawi się sam.", isSilent: false },
         ],
-        offer: { label: "Zainstaluj MargoMeter", address: USERSCRIPT_DOWNLOAD_ADDRESS },
+        offer: { label: "Zainstaluj MargoMeter", address: INSTALL_ADDRESS },
         versionLine: formatSiteVersionLine(version),
         // Both claims are held elsewhere: the build refuses a bundle that calls out
         // (`requireBundleInBrowser`), and the add-on runs where the game does.
         afterLine: "nic nie wysyła · działa na komputerze",
         source: { label: "Kod źródłowy", address: HOMEPAGE },
         support: {
-            label: "Buy Me a Coffee",
+            label: "Postaw kawę na buycoffee.to",
             address: SUPPORT_ADDRESS,
             pictureAddress: `./${SUPPORT_PICTURE}`,
         },

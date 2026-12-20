@@ -129,8 +129,10 @@ By a person, which it prints after them:
 - [ ] Install the published file into a browser, open a fight and the panel's options. They state
       the released number.
 - [ ] **The same file is posted to Greasy Fork** — the asset this release attached, never a local
-      build. A copy installed there polls Greasy Fork's own copy and never this repository's, so a
-      release skipped there leaves those copies where they are (**develop ADR 0099**).
+      build. A copy installed there polls Greasy Fork's own copy and never this repository's, and
+      the published page and both READMEs send a new player there (ADR 0081), so a release skipped
+      there leaves those copies where they are (**develop ADR 0099**) and installs the previous
+      version.
 - [ ] The published page's panel states the same number in its options.
 
 The page itself — the column of the game's tooltips beside the live fight at 1920 and 1366 wide, and
