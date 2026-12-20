@@ -151,6 +151,7 @@ the map only when a file comes or goes (ADR 0010).
 | `docs/adr/0079-a-release-is-cut-by-one-tool-and-pushed-by-one-command-the-maintainer-runs.md`             | `release:cut` reads where a release stands and takes its steps; the maintainer runs its one push command, and the release commit stays a person's                          |
 | `docs/adr/0080-a-commit-is-gated-once-and-the-published-page-is-held-in-chrome-before-the-tag.md`         | the release and the page read the gate's run on `develop` rather than run it again, a tag runs no `check`, every workflow caches, and the published page is held in Chrome |
 | `docs/adr/0081-a-player-installs-from-greasy-fork-and-an-installed-copy-polls-the-release.md`             | the page and both READMEs send a player to Greasy Fork's page, the banner keeps polling the release, and support goes through buycoffee.to                                 |
+| `docs/adr/0082-greasy-fork-takes-each-release-through-github-s-release-webhook.md`                        | Greasy Fork syncs the release's file through the repository's release webhook, and `verify` reads the version it serves                                                    |
 
 | Path                        | For                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------ |

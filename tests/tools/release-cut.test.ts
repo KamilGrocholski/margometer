@@ -27,6 +27,7 @@ import {
     ReleaseCutError,
     type ReleaseState,
     requirePublishedRelease,
+    requirePublishedScriptVersion,
     requireShotSet,
     requireWorkflowRuns,
     RUN_VERDICT,
@@ -49,6 +50,9 @@ const RUNS_GOING_TRANSCRIPT =
     '{"workflow_runs":[{"name":"check","head_branch":"develop","status":"in_progress","conclusion":null}]}';
 const RELEASE_TRANSCRIPT =
     '{"body":"- **Nowość** — Zakończona walka otwiera ","assets":[{"name":"margometer.meta.js","browser_download_url":"https://github.com/KamilGrocholski/margometer/releases/download/v0.25.0/margometer.meta.js"},{"name":"margometer.user.js","browser_download_url":"https://github.com/KamilGrocholski/margometer/releases/download/v0.25.0/margometer.user.js"}]}';
+/** `greasyfork.org/pl/scripts/610629-margometer.json`, 2026-12-20, cut to the fields around it. */
+const GREASY_FORK_SCRIPT_TRANSCRIPT =
+    '{"id":610629,"name":"MargoMeter","url":"https://greasyfork.org/scripts/610629-margometer","code_url":"https://update.greasyfork.org/scripts/610629/MargoMeter.user.js","code_size":799436,"license":"MIT License","version":"0.26.1","locale":"pl","deleted":false}';
 const PORCELAIN_TRANSCRIPT = [
     " M TODO.md",
     " M deno.json",
@@ -176,6 +180,16 @@ Deno.test("a release's files and notes are read off its answer, and a file is no
     assertEquals(requirePublishedRelease({}), { body: "", assets: [] });
     assertThrows(() => requirePublishedRelease({ assets: [7] }), ReleaseCutError, "no record");
     assertThrows(() => requirePublishedRelease({ body: 7 }), ReleaseCutError, "no text");
+});
+
+Deno.test("the version Greasy Fork serves is read off its answer, and an answer without it refused", () => {
+    assertStrictEquals(
+        requirePublishedScriptVersion(JSON.parse(GREASY_FORK_SCRIPT_TRANSCRIPT)),
+        "0.26.1",
+    );
+    assertThrows(() => requirePublishedScriptVersion([]), ReleaseCutError, "no record");
+    assertThrows(() => requirePublishedScriptVersion({}), ReleaseCutError, "not stated");
+    assertThrows(() => requirePublishedScriptVersion({ version: 26 }), ReleaseCutError, "no text");
 });
 
 Deno.test("the set a release reads is its number, its fight and each picture's entry", () => {

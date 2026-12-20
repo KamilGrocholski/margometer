@@ -68,7 +68,7 @@ const PANEL_PICTURE_DIRECTORY = "screenshots";
  * The script's page on Greasy Fork, whose own button counts an install; a copy installed there polls
  * Greasy Fork, and one from the release polls the release (ADR 0081).
  */
-const INSTALL_ADDRESS = "https://greasyfork.org/pl/scripts/610629-margometer";
+export const INSTALL_ADDRESS = "https://greasyfork.org/pl/scripts/610629-margometer";
 const SUPPORT_ADDRESS = "https://buycoffee.to/kamil-grocholski";
 /** buycoffee.to's own button, kept here and published beside the page, which fetches nothing. */
 const SUPPORT_PICTURE = "buycoffee-to.png";

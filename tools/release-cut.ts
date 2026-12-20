@@ -2,7 +2,8 @@
  * A release cut in the order `docs/releasing.md` gives: where it stands, what must hold before the
  * number moves, the release commit's changes, the three pushes, and what the tag turned into. Every
  * state is read, never remembered: refs by `git ls-remote` against the public address, runs and the
- * release through GitHub's public API, neither asking for credentials but a workflow's own token.
+ * release through GitHub's public API, Greasy Fork's copy through its own, none asking for
+ * credentials but a workflow's own token.
  * `publish` pushes in G7's order and waits where G7 waits, so it is the maintainer's to run (G1);
  * nothing here commits, and the release commit stays a person's (ADR 0079). `await-check` is what
  * the workflows publishing a commit ask instead of running the gate over it again.
@@ -29,7 +30,7 @@ import {
 } from "./build-userscript.ts";
 import { tallyDecodingStatus } from "./fight-decoding-status.ts";
 import { isSameBesideVersion, SHOT_DIRECTORY, SIDECAR_NAME } from "./panel-screenshots.ts";
-import { formatSiteVersionLine } from "./preview-build-site.ts";
+import { formatSiteVersionLine, INSTALL_ADDRESS } from "./preview-build-site.ts";
 import { readRecordedMaterial, replayRecordedMaterial } from "./recorded-material.ts";
 import {
     CHANGELOG_FILE,
@@ -159,7 +160,8 @@ export const COMMAND_LINE = {
         },
         {
             name: CUT_COMMAND.verify,
-            summary: "what the tag turned into: both files, the notes, the metadata, the page",
+            summary:
+                "what the tag turned into: both files, the notes, the metadata, the page, Greasy Fork",
             operands: { ...VERSION_OPERAND, minimum: 0 },
         },
         {
@@ -203,6 +205,9 @@ const RUN_FIELDS = {
 } as const;
 const RELEASE_FIELDS = { body: "body", assets: "assets" } as const;
 const ASSET_FIELDS = { name: "name", address: "browser_download_url" } as const;
+/** Greasy Fork answers a script's page as JSON where `.json` follows it (read 2026-12-20). */
+const GREASY_FORK_ANSWER_SUFFIX = ".json";
+const GREASY_FORK_SCRIPT_FIELDS = { version: "version" } as const;
 const SET_FIELDS = { version: "version", fight: "fight", shots: "shots" } as const;
 const SHOT_FIELDS = { name: "name", entry: "entry" } as const;
 /** The API's page; a commit carries one run per workflow and push, three workflows and a retry. */
@@ -275,7 +280,6 @@ const READ_BEFORE = [
 ];
 const READ_AFTER = [
     "install the published file, open a fight and the panel's options: they state the number",
-    "post the release's own margometer.user.js to Greasy Fork",
     "the published page's panel states the number in its options",
 ];
 
@@ -968,6 +972,20 @@ async function writeReleaseVerification(version: string): Promise<boolean> {
         isHeld: page.includes(formatSiteVersionLine(version)),
         says: `${pagesAddress} states ${version} in its band`,
     });
+    // Greasy Fork takes the release from GitHub's webhook as it is published (ADR 0082).
+    const scriptAddress = `${INSTALL_ADDRESS}${GREASY_FORK_ANSWER_SUFFIX}`;
+    const scriptAnswer = await readAnswerText(scriptAddress);
+    const served = scriptAnswer === null
+        ? null
+        : requirePublishedScriptVersion(parseAnswerJson(scriptAnswer, scriptAddress));
+    rows.push({
+        isHeld: served === version,
+        says: served === version
+            ? `Greasy Fork serves ${version}`
+            : `Greasy Fork serves ${
+                served ?? "nothing"
+            }, not ${version}: read the webhook's deliveries`,
+    });
     console.log(rows.map(formatCheckedRow).join("\n"));
     console.log(["read by a person:", ...READ_AFTER.map((line) => `  - ${line}`)].join("\n"));
     return rows.every((row) => row.isHeld);
@@ -992,6 +1010,12 @@ export function requirePublishedRelease(answer: unknown): PublishedRelease {
         throw new ReleaseCutError("the release's notes are no text", { cause: body });
     }
     return { body: body ?? "", assets };
+}
+
+/** Greasy Fork's answer for the script, narrowed to the version it serves. */
+export function requirePublishedScriptVersion(answer: unknown): string {
+    if (!isRecord(answer)) throw new ReleaseCutError("Greasy Fork's script answered is no record");
+    return requireText(answer, GREASY_FORK_SCRIPT_FIELDS, "version");
 }
 
 /** Where GitHub Pages serves a repository: the owner's host, then the repository's name. */

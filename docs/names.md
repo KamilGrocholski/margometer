@@ -1834,6 +1834,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `requirePageInsideBound` — `tools/margonem-skill-table.ts`
 - `requireProtocolKeys` — `tools/margonem-protocol-keys.ts`
 - `requirePublishedRelease` — `tools/release-cut.ts`
+- `requirePublishedScriptVersion` — `tools/release-cut.ts`
 - `requireQuotedLiteral` — `tools/margonem-protocol-keys.ts`, `tools/margonem-status-bits.ts`
 - `requireRecordingFought` — `tools/capture-intake.ts`
 - `requireRecordingIsNew` — `tools/capture-intake.ts`
@@ -5019,6 +5020,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `GIVING_WAY_MARKER` — `tools/panel-giving-way.ts`
 - `GIVING_WAY_REGIONS` — `tools/panel-giving-way.ts`
 - `GLOBAL_OBJECT_NAMES` — `tools/build-userscript.ts`
+- `GREASY_FORK_ANSWER_SUFFIX` — `tools/release-cut.ts`
+- `GREASY_FORK_SCRIPT_FIELDS` — `tools/release-cut.ts`
 - `GRID_PLACES` — `tools/fight-fabricate.ts`
 - `GUIDE_STEPS` — `tools/preview-page.ts`
 - `GUIDE_TICK_MILLISECONDS` — `tools/preview-page.ts`
@@ -5618,6 +5621,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `GRANTED_FIRST` — `tests/core/fight-decoder.test.ts`
 - `GRANTED_SECOND` — `tests/core/fight-decoder.test.ts`
 - `GRANTED_TWICE` — `tests/core/fight-decoder.test.ts`
+- `GREASY_FORK_SCRIPT_TRANSCRIPT` — `tests/tools/release-cut.test.ts`
 - `GROWING` — `tests/e2e/panel-level.spec.ts`
 - `GUARDS` — `tests/repository/handed-callbacks.test.ts`
 - `GUARD_DIRECTORY` — `tests/repository/documents.test.ts`
@@ -8346,6 +8350,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `screen` — `tools/panel-card-height.ts`, `tools/panel-drill-levels.ts`, `tools/preview-state.ts`
 - `screens` — `tools/panel-drill-levels.ts`
 - `script` — `tools/build-userscript.ts`, `tools/preview-page.ts`
+- `scriptAddress` — `tools/release-cut.ts`
+- `scriptAnswer` — `tools/release-cut.ts`
 - `scriptWritten` — `tools/build-userscript.ts`
 - `second` — `tools/build-userscript.ts`
 - `section` — `tools/fight-compare-with-develop.ts`, `tools/release-cut.ts`,
@@ -16554,6 +16560,7 @@ Each `as const` object of a module, by its keys.
   `fabricationScript`, `fabricatedShape`
 - `FLAG_VALUE` — `tools/command-line.ts`: `none`, `one`, `many`
 - `GIVING_WAY_FLAG` — `tools/panel-giving-way.ts`: `region`, `port`, `into`, `browser`, `shots`
+- `GREASY_FORK_SCRIPT_FIELDS` — `tools/release-cut.ts`: `version`
 - `HELP_COMMAND` — `tools/margonem-published-help.ts`: `status`, `fetch`, `search`, `freeze`
 - `INTAKE_FLAG` — `tools/capture-intake.ts`: `name`
 - `INTAKE_KEYS` — `tools/recorded-material.ts`: `nonPlayer`, `skills`
@@ -18609,6 +18616,7 @@ suite's material.
 
 - `"."` — `VERSION_SEPARATOR`
 - `".github.io"` — `PAGES_HOST_SUFFIX`
+- `".json"` — `GREASY_FORK_ANSWER_SUFFIX`
 - `"GITHUB_TOKEN"` — `TOKEN_VARIABLE`
 - `"Niewydane"` — `UNRELEASED`
 - `"TODO.md"` — `KEPT_BY_HAND`
@@ -18653,7 +18661,7 @@ suite's material.
 - `"success"` — `RUN_CONCLUSION_SUCCESS`
 - `"v"` — `TAG_PREFIX`
 - `"verify"` — `CUT_COMMAND`
-- `"version"` — `SET_FIELDS`, `VERSION_OPERAND`
+- `"version"` — `GREASY_FORK_SCRIPT_FIELDS`, `SET_FIELDS`, `VERSION_OPERAND`
 - `"workflow_runs"` — `RUNS_FIELDS`
 
 ### `tools/release-notes.ts`
@@ -18981,6 +18989,7 @@ suite's material.
 - `docs/adr/0079-a-release-is-cut-by-one-tool-and-pushed-by-one-command-the-maintainer-runs.md`
 - `docs/adr/0080-a-commit-is-gated-once-and-the-published-page-is-held-in-chrome-before-the-tag.md`
 - `docs/adr/0081-a-player-installs-from-greasy-fork-and-an-installed-copy-polls-the-release.md`
+- `docs/adr/0082-greasy-fork-takes-each-release-through-github-s-release-webhook.md`
 - `docs/auras-standing.md`
 - `docs/browser-support.md`
 - `docs/captured-fights.md`

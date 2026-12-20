@@ -121,18 +121,20 @@ publishes the page from `main`. `publish` ends by running `verify`, which checks
 both files, `margometer.user.js` and `margometer.meta.js`. An installed copy polls the second for
 its next version, and a release without it leaves every copy checking a 404 for good, silently.
 `verify` also checks that the release's notes are the changelog's section and the install note, that
-the attached `margometer.meta.js` is this version's banner, that the `pages` run went green, and
-that the published page states the number in its band.
+the attached `margometer.meta.js` is this version's banner, that the `pages` run went green, that
+the published page states the number in its band, and that Greasy Fork serves the number.
+
+Greasy Fork takes the release by itself (ADR 0082). The repository's webhook sends it the release as
+it is published, and Greasy Fork fetches the asset its sync URL names,
+`releases/latest/download/margometer.user.js`. A copy installed there polls Greasy Fork's own copy,
+and the published page and both READMEs send a new player there (ADR 0081), so a release Greasy Fork
+missed installs the previous version. When `verify`'s row is red, the delivery's response in the
+repository's webhook settings says why; once Greasy Fork serves the number, `verify` is run again.
 
 By a person, which it prints after them:
 
 - [ ] Install the published file into a browser, open a fight and the panel's options. They state
       the released number.
-- [ ] **The same file is posted to Greasy Fork** — the asset this release attached, never a local
-      build. A copy installed there polls Greasy Fork's own copy and never this repository's, and
-      the published page and both READMEs send a new player there (ADR 0081), so a release skipped
-      there leaves those copies where they are (**develop ADR 0099**) and installs the previous
-      version.
 - [ ] The published page's panel states the same number in its options.
 
 The page itself — the column of the game's tooltips beside the live fight at 1920 and 1366 wide, and
@@ -159,9 +161,9 @@ the picture on a phone — is held before the tag, by `tests/e2e/preview-site.sp
 | the gate went green on the commit released and published      | `release:cut await-check`, release and pages |
 | both files are attached, and the metadata is the banner       | `release:cut verify`                         |
 | the notes are the section, and the page states the number     | `release:cut verify`                         |
+| Greasy Fork serves the released number                        | `release:cut verify`                         |
 | the file stays inside what the second host takes              | `tests/tools/build-userscript.test.ts`       |
 | the page's tooltips stand beside the fight, a phone's picture | `tests/e2e/preview-site.spec.ts`             |
 
 Everything else on this page is held by somebody reading it: the audit and the READMEs in step 1,
-the pictures in step 2, and in step 5 the install, the published page's options, and the post to the
-second host.
+the pictures in step 2, and in step 5 the install and the published page's options.

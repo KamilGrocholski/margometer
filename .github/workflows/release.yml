@@ -113,7 +113,8 @@ jobs:
               run: deno run -A tools/release-notes.ts notes "${GITHUB_REF_NAME#v}" > release-notes.md
 
             # `gh` ships with the runner, so this adds no third-party action to a repository whose
-            # add-on has no runtime dependencies either.
+            # add-on has no runtime dependencies either. Given files, it publishes only after they
+            # are uploaded, so Greasy Fork's release webhook finds the asset it syncs (ADR 0082).
             - name: publish
               env:
                   GH_TOKEN: ${{ github.token }}
