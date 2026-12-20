@@ -6,7 +6,7 @@
 
 export const FROZEN_SKILL_COOLDOWNS = {
     /** When the page these were read from was fetched, not when a person read it. */
-    fetchedAt: "2026-12-08T14:46:45.507Z",
+    fetchedAt: "2026-12-20T11:03:16.921Z",
     skills: [
         { id: 8, cooldowns: [16] },
         { id: 21, cooldowns: [1, 1, 1, 1, 1, 2, 2, 2, 2, 2] },

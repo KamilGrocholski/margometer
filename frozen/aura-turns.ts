@@ -8,7 +8,7 @@
 
 export const FROZEN_AURA_TURNS = {
     /** When the page these were read from was fetched, not when a person read it. */
-    fetchedAt: "2026-12-08T14:46:45.507Z",
+    fetchedAt: "2026-12-20T11:03:16.921Z",
     skills: [
         { id: 25, turns: 2 },
         { id: 76, turns: 8 },

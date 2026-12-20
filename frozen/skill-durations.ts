@@ -5,7 +5,7 @@
 
 export const FROZEN_SKILL_DURATIONS = {
     /** When the page these were read from was fetched, not when a person read it. */
-    fetchedAt: "2026-12-08T14:46:45.507Z",
+    fetchedAt: "2026-12-20T11:03:16.921Z",
     skills: [
         {
             id: 7,
@@ -1541,7 +1541,6 @@ export const FROZEN_SKILL_DURATIONS = {
         {
             id: 263,
             effects: [
-                { key: "test", turns: [5, 5, 5] },
                 { key: "hp", turns: [] },
             ],
         },
@@ -1674,7 +1673,8 @@ export const FROZEN_SKILL_DURATIONS = {
         {
             id: 284,
             effects: [
-                { key: "dmg-force-4_fire", turns: [] },
+                { key: "dmg-force-10_frost-per", turns: [] },
+                { key: "dmg_hpp-force-10_frost-per", turns: [] },
             ],
         },
         {
@@ -1724,7 +1724,7 @@ export const FROZEN_SKILL_DURATIONS = {
         {
             id: 291,
             effects: [
-                { key: "slow", turns: [] },
+                { key: "resfrost", turns: [] },
             ],
         },
         {
@@ -1833,10 +1833,8 @@ export const FROZEN_SKILL_DURATIONS = {
         {
             id: 305,
             effects: [
-                { key: "dmg-target_fire-per", turns: [3] },
-                { key: "dmg-target_frost-per", turns: [3] },
-                { key: "dmg-target_light-per", turns: [3] },
-                { key: "dmg-target_poison-per", turns: [3] },
+                { key: "woundchance", turns: [] },
+                { key: "energyrestore_per", turns: [] },
             ],
         },
         {
