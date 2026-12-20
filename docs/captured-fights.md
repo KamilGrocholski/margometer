@@ -31,14 +31,14 @@ How many of ours against how many of theirs, and how many recordings of each.
 
 | shape     | recordings |
 | --------- | ---------- |
-| `1 vs 1`  | `4`        |
+| `1 vs 1`  | `5`        |
 | `1 vs 2`  | `1`        |
 | `1 vs 3`  | `1`        |
 | `1 vs 5`  | `1`        |
 | `2 vs 1`  | `1`        |
 | `5 vs 1`  | `1`        |
 | `9 vs 1`  | `1`        |
-| `10 vs 1` | `27`       |
+| `10 vs 1` | `28`       |
 
 ## The fights
 
@@ -81,6 +81,8 @@ How many of ours against how many of theirs, and how many recordings of each.
 | `captures/2026-09-21-luvia-grupa-vs-amaimon-Bb28FQty-0.17.0.json`                 | `10 vs 1` | `ours won`   | `10 players · b 1, m 3, p 2, t 3, w 1 · levels 73–101`      | `1 NPC · p 1 · level 83`                          | `209110`             |
 | `captures/2026-10-02-luvia-grupa-vs-amaimon-auto-BTPBneEN-0.21.0.json`            | `10 vs 1` | `ours won`   | `10 players · b 1, h 1, m 4, p 1, t 1, w 2 · levels 83–105` | `1 NPC · p 1 · level 83`                          | `209110`             |
 | `captures/2026-10-04-tempest-grupa-vs-umibozu-DHSqC3Uh-0.22.0.json`               | `10 vs 1` | `ours won`   | `10 players · b 1, h 2, m 2, p 1, w 4 · levels 103–136`     | `1 NPC · b 1 · level 114`                         | `370386`             |
+| `captures/2026-12-15-luvia-trop-vs-wzmocniony-snieznorog-1h_7gdt5-0.26.1.json`    | `1 vs 1`  | `ours won`   | `1 player · t 1 · level 83`                                 | `1 NPC · t 1 · level 83`                          | `66424`              |
+| `captures/2026-12-20-luvia-grupa-vs-amaimon-CbZruYO9-0.26.1.json`                 | `10 vs 1` | `ours won`   | `10 players · b 3, h 1, m 2, p 1, t 2, w 1 · levels 83–105` | `1 NPC · p 1 · level 83`                          | `209110`             |
 
 ## The recordings
 
@@ -123,6 +125,8 @@ How many of ours against how many of theirs, and how many recordings of each.
 | `captures/2026-09-21-luvia-grupa-vs-amaimon-Bb28FQty-0.17.0.json`                 | `luvia`        | `Bb28FQty`      | `0.17.0`      | `126` | `836`    |
 | `captures/2026-10-02-luvia-grupa-vs-amaimon-auto-BTPBneEN-0.21.0.json`            | `luvia`        | `BTPBneEN`      | `0.21.0`      | `2`   | `655`    |
 | `captures/2026-10-04-tempest-grupa-vs-umibozu-DHSqC3Uh-0.22.0.json`               | `tempest`      | `DHSqC3Uh`      | `0.22.0`      | `95`  | `697`    |
+| `captures/2026-12-15-luvia-trop-vs-wzmocniony-snieznorog-1h_7gdt5-0.26.1.json`    | `luvia`        | `1h_7gdt5`      | `0.26.1`      | `65`  | `168`    |
+| `captures/2026-12-20-luvia-grupa-vs-amaimon-CbZruYO9-0.26.1.json`                 | `luvia`        | `CbZruYO9`      | `0.26.1`      | `36`  | `664`    |
 
 ## What the material does not hold
 

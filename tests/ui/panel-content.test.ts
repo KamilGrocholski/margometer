@@ -1030,12 +1030,12 @@ Deno.test("every point a kind cut is made of states its kind, on every recording
     }
     // Zero is a boundary (**W5**): a walk that opened nothing would agree with every screen it
     // never cut, so the count it reached is stated beside what it found.
-    assertStrictEquals(cut, 2208, "the kind rows the corpus draws, 2026-10-07");
+    assertStrictEquals(cut, 2301, "the kind rows the corpus draws, 2026-12-20");
     // What a blow never carried, which the cut would have to call unknown were the key it moved
     // under not read as a kind.
     assertStrictEquals(
         byKey,
-        775402,
+        804317,
         "and the health that moved outside a blow is named by its key",
     );
 });
@@ -1689,10 +1689,10 @@ Deno.test("a one-side list divides by the figure the strip states for that side"
             }
         }
     }
-    assertStrictEquals(checked, 592, "every seat of the corpus, on every screen, both ways round");
+    assertStrictEquals(checked, 624, "every seat of the corpus, on every screen, both ways round");
     assertStrictEquals(
         charged,
-        106,
+        110,
         "and this many of them stand over a figure charged to that side",
     );
 });
@@ -1739,8 +1739,8 @@ Deno.test("what one side dealt with no striker named is what the other took from
             together += apart?.figure ?? 0;
         }
     }
-    assertStrictEquals(seats, 74, "every seat of the corpus reads the mirror");
-    assertStrictEquals(together, 737527, "and this is what it comes to over all of them");
+    assertStrictEquals(seats, 78, "every seat of the corpus reads the mirror");
+    assertStrictEquals(together, 766187, "and this is what it comes to over all of them");
 });
 
 /**
@@ -2118,7 +2118,7 @@ Deno.test("every recording states how it ended, and every seat in it reads a wor
         readRecordedFights().map((fight) => fight.path).length,
         "every recording carries an outcome",
     );
-    assertStrictEquals(seats, 74, "and every one of them states two sides apiece");
+    assertStrictEquals(seats, 78, "and every one of them states two sides apiece");
 });
 
 /**
@@ -3645,8 +3645,8 @@ Deno.test("the closing row stands where its figure puts it, first in half the se
     }
     assertEquals(
         [...places.entries()].sort((left, right) => left[0] - right[0]),
-        [[1, 159], [2, 69], [3, 48], [4, 21], [5, 7], [6, 3]],
-        "every section the corpus draws one in, 2026-10-04",
+        [[1, 168], [2, 72], [3, 48], [4, 24], [5, 8], [6, 3]],
+        "every section the corpus draws one in, 2026-12-20",
     );
 });
 
@@ -3687,7 +3687,7 @@ Deno.test("a pair states its parts largest first, the closing row among them", (
             }
         }
     }
-    assertStrictEquals(closing, 484, "and the pairs a closing row stands in, 2026-10-04");
+    assertStrictEquals(closing, 508, "and the pairs a closing row stands in, 2026-12-20");
 });
 
 /**

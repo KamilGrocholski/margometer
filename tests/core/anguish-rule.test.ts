@@ -44,7 +44,7 @@ Deno.test("every tick names the combatant it bleeds in the actor slot and nobody
             );
         }
     }
-    assertStrictEquals(ticks, 74, "every tick the material carries was read, 2026-10-02");
+    assertStrictEquals(ticks, 86, "every tick the material carries was read, 2026-12-20");
 });
 
 function parseOrFail(text: string, path: string): ProtocolMessage {
@@ -70,8 +70,8 @@ Deno.test("the announcement carries no figure, so nothing says which application
     }
     assertStrictEquals(
         announcements,
-        21,
-        "every announcement the material carries was read, 2026-10-02",
+        24,
+        "every announcement the material carries was read, 2026-12-20",
     );
 });
 

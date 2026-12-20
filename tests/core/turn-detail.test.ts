@@ -80,8 +80,8 @@ Deno.test("every turn's items add up to what the core counts over the same event
     }
     assertEquals(
         counts,
-        { blows: 6294, named: 1430, heals: 3547, bonuses: 210, statuses: 352 },
-        "the recordings, 2026-12-11",
+        { blows: 6651, named: 1501, heals: 3735, bonuses: 222, statuses: 359 },
+        "the recordings, 2026-12-20",
     );
 });
 

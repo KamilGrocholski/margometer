@@ -162,7 +162,7 @@ Deno.test("every level stands as tall as it drew, with one card per row and no t
     );
     // The reader is proved by what it reached as well as by what it passed: a walk that stopped
     // opening rows would agree with every level it never drew.
-    assertStrictEquals(walked, 17_208, "every level the corpus draws, 2026-10-07");
+    assertStrictEquals(walked, 17_944, "every level the corpus draws, 2026-12-20");
 });
 
 /** One screen of one recording, with nothing open — the view every level is reached from. */
@@ -693,8 +693,8 @@ Deno.test("the closing row stands where its figure puts it, first in half the se
     }
     assertEquals(
         [...places.entries()].sort((left, right) => left[0] - right[0]),
-        [[1, 159], [2, 69], [3, 48], [4, 21], [5, 7], [6, 3]],
-        "every section the corpus draws one in, 2026-10-04",
+        [[1, 168], [2, 72], [3, 48], [4, 24], [5, 8], [6, 3]],
+        "every section the corpus draws one in, 2026-12-20",
     );
 });
 
@@ -733,5 +733,5 @@ Deno.test("a pair states its parts largest first, the closing row among them", (
             }
         }
     }
-    assertStrictEquals(closing, 484, "and the pairs a closing row stands in, 2026-10-04");
+    assertStrictEquals(closing, 508, "and the pairs a closing row stands in, 2026-12-20");
 });

@@ -97,7 +97,7 @@ turns across the corpus, 16 of them where the game's own numbering can see it (m
 recordings of `captures/` on 2026-09-07, for **develop ADR 0057**).
 
 The third row is where the suppression stops, and it is load-bearing: health moving on a combatant
-is not that combatant acting, so a preparation after one opens a turn. The corpus stands 177
+is not that combatant acting, so a preparation after one opens a turn. The corpus stands 185
 preparations on that shape.
 
 ## The register
@@ -128,9 +128,9 @@ event kind and, for a declaration, the key that decided it.
 
 | opened by             | turns |
 | --------------------- | ----- |
-| `skill-used`          | 4102  |
-| `attack`              | 1855  |
-| `declaration/prepare` | 216   |
+| `skill-used`          | 4309  |
+| `attack`              | 1950  |
+| `declaration/prepare` | 227   |
 | `declaration/step`    | 185   |
 
 ## The keys a turn was read off
@@ -164,82 +164,82 @@ reduction against each of them. That register counts the occurrences; this one c
 
 | key                           | messages | opened | adds | lost |
 | ----------------------------- | -------- | ------ | ---- | ---- |
-| `tspell`                      | 4095     | 4095   | 4095 | 0    |
-| `skillId`                     | 3658     | 3658   | 0    | 0    |
-| `+dmgd`                       | 1925     | 993    | 0    | 0    |
-| `-dmgd`                       | 1925     | 993    | 0    | 0    |
-| `+resdmg`                     | 1558     | 626    | 0    | 0    |
-| `+dmg`                        | 2085     | 576    | 0    | 0    |
-| `-dmg`                        | 2085     | 576    | 0    | 0    |
-| `+dmgc`                       | 1637     | 571    | 0    | 0    |
-| `active_absorbdest_per`       | 564      | 564    | 0    | 0    |
+| `tspell`                      | 4302     | 4302   | 4302 | 0    |
+| `skillId`                     | 3834     | 3834   | 0    | 0    |
+| `+dmgd`                       | 2095     | 1053   | 0    | 0    |
+| `-dmgd`                       | 2095     | 1053   | 0    | 0    |
+| `+resdmg`                     | 1676     | 685    | 0    | 0    |
+| `+dmgc`                       | 1799     | 637    | 0    | 0    |
+| `+dmg`                        | 2169     | 597    | 0    | 0    |
+| `-dmg`                        | 2169     | 597    | 0    | 0    |
+| `-dmgc`                       | 1689     | 590    | 0    | 0    |
+| `active_absorbdest_per`       | 569      | 569    | 0    | 0    |
+| `+acdmg`                      | 1305     | 559    | 0    | 0    |
 | `-dmga`                       | 1520     | 558    | 0    | 0    |
 | `+taken_dmg`                  | 1497     | 543    | 0    | 0    |
-| `+acdmg`                      | 1212     | 536    | 0    | 0    |
-| `-dmgc`                       | 1544     | 530    | 0    | 0    |
-| `combo-max`                   | 488      | 488    | 0    | 0    |
-| `+crit`                       | 1079     | 400    | 0    | 0    |
+| `combo-max`                   | 511      | 511    | 0    | 0    |
+| `+crit`                       | 1126     | 416    | 0    | 0    |
+| `+dmgl`                       | 933      | 350    | 0    | 0    |
 | `active_decblock_per`         | 341      | 341    | 0    | 0    |
-| `+dmgl`                       | 917      | 337    | 0    | 0    |
-| `+oth_dmg`                    | 555      | 328    | 0    | 0    |
-| `+dmgf`                       | 732      | 295    | 0    | 0    |
-| `-dmgl`                       | 834      | 295    | 0    | 0    |
-| `-poison_lowdmg_per`          | 714      | 263    | 0    | 0    |
-| `+pierce`                     | 466      | 251    | 0    | 0    |
-| `prepare`                     | 378      | 216    | 216  | 0    |
-| `-dmgf`                       | 558      | 199    | 0    | 0    |
-| `-absorb`                     | 631      | 185    | 0    | 0    |
+| `+oth_dmg`                    | 573      | 331    | 0    | 0    |
+| `-dmgl`                       | 850      | 308    | 0    | 0    |
+| `+dmgf`                       | 748      | 296    | 0    | 0    |
+| `-poison_lowdmg_per`          | 749      | 271    | 0    | 0    |
+| `+pierce`                     | 504      | 261    | 0    | 0    |
+| `prepare`                     | 397      | 227    | 227  | 0    |
+| `-dmgf`                       | 574      | 200    | 0    | 0    |
+| `shout`                       | 190      | 190    | 0    | 0    |
+| `-absorb`                     | 646      | 185    | 0    | 0    |
 | `step`                        | 185      | 185    | 185  | 0    |
-| `shout`                       | 182      | 182    | 0    | 0    |
 | `active_block_per`            | 166      | 166    | 0    | 0    |
-| `mana`                        | 149      | 149    | 0    | 0    |
-| `healall_per`                 | 138      | 138    | 0    | 0    |
-| `-blok`                       | 302      | 136    | 0    | 0    |
-| `allslow_per`                 | 136      | 136    | 0    | 0    |
+| `-blok`                       | 352      | 154    | 0    | 0    |
+| `mana`                        | 151      | 151    | 0    | 0    |
+| `healall_per`                 | 141      | 141    | 0    | 0    |
+| `allslow_per`                 | 140      | 140    | 0    | 0    |
 | `active_decblock_per-enemies` | 134      | 134    | 0    | 0    |
 | `alllowdmg`                   | 134      | 134    | 0    | 0    |
-| `heal_target`                 | 131      | 131    | 0    | 0    |
-| `aura-sa_per`                 | 104      | 104    | 0    | 0    |
-| `+dmgo`                       | 474      | 96     | 0    | 0    |
-| `-dmgo`                       | 456      | 94     | 0    | 0    |
-| `energy`                      | 90       | 90     | 0    | 0    |
+| `heal_target`                 | 133      | 133    | 0    | 0    |
+| `aura-sa_per`                 | 108      | 108    | 0    | 0    |
+| `+dmgo`                       | 526      | 107    | 0    | 0    |
+| `-dmgo`                       | 504      | 105    | 0    | 0    |
+| `energy`                      | 92       | 92     | 0    | 0    |
 | `+spell-taken_dmg-all`        | 75       | 75     | 0    | 0    |
 | `+abdest_per`                 | 260      | 71     | 0    | 0    |
 | `+abmdest_per`                | 260      | 71     | 0    | 0    |
-| `-absorbm`                    | 317      | 59     | 0    | 0    |
-| `aura-ac_per`                 | 48       | 48     | 0    | 0    |
-| `aura-adddmg2_per-meele`      | 48       | 48     | 0    | 0    |
-| `aura-resall`                 | 48       | 48     | 0    | 0    |
-| `+injure`                     | 93       | 47     | 0    | 0    |
-| `-evade`                      | 77       | 45     | 0    | 0    |
-| `+fastarrow`                  | 68       | 32     | 0    | 0    |
-| `+acdmg_destroyed`            | 51       | 24     | 0    | 0    |
+| `-absorbm`                    | 332      | 60     | 0    | 0    |
+| `aura-adddmg2_per-meele`      | 56       | 56     | 0    | 0    |
+| `-evade`                      | 95       | 51     | 0    | 0    |
+| `aura-ac_per`                 | 50       | 50     | 0    | 0    |
+| `aura-resall`                 | 50       | 50     | 0    | 0    |
+| `+injure`                     | 94       | 47     | 0    | 0    |
+| `+fastarrow`                  | 72       | 36     | 0    | 0    |
+| `+acdmg_destroyed`            | 54       | 25     | 0    | 0    |
+| `+engback`                    | 420      | 23     | 0    | 0    |
 | `+legbon_holytouch`           | 70       | 22     | 0    | 0    |
-| `+engback`                    | 404      | 21     | 0    | 0    |
-| `+thirdatt`                   | 48       | 20     | 0    | 0    |
-| `-thirdatt`                   | 47       | 19     | 0    | 0    |
+| `+thirdatt`                   | 59       | 21     | 0    | 0    |
+| `-thirdatt`                   | 58       | 20     | 0    | 0    |
+| `-legbon_critred`             | 25       | 18     | 0    | 0    |
+| `+legbon_anguish`             | 24       | 17     | 0    | 0    |
 | `+crush_physical`             | 23       | 15     | 0    | 0    |
-| `-legbon_critred`             | 21       | 15     | 0    | 0    |
-| `+legbon_anguish`             | 21       | 14     | 0    | 0    |
-| `+stun2-c`                    | 19       | 13     | 0    | 0    |
+| `+absorb`                     | 19       | 13     | 0    | 0    |
+| `+stun2-c`                    | 20       | 13     | 0    | 0    |
+| `+absorbm`                    | 29       | 12     | 0    | 0    |
 | `+legbon_verycrit`            | 32       | 11     | 0    | 0    |
+| `+of_crit`                    | 102      | 11     | 0    | 0    |
 | `+stun2`                      | 14       | 11     | 0    | 0    |
-| `+of_crit`                    | 93       | 10     | 0    | 0    |
+| `+critsa`                     | 63       | 9      | 0    | 0    |
 | `-pierceb`                    | 12       | 9      | 0    | 0    |
-| `+critsa`                     | 55       | 8      | 0    | 0    |
-| `-legbon_facade`              | 17       | 8      | 0    | 0    |
+| `-legbon_facade`              | 18       | 8      | 0    | 0    |
 | `-legbon_cleanse`             | 25       | 7      | 0    | 0    |
 | `tcustom`                     | 7        | 7      | 7    | 0    |
 | `+legbon_puncture`            | 11       | 6      | 0    | 0    |
-| `+absorb`                     | 8        | 5      | 0    | 0    |
+| `+legbon_curse`               | 23       | 5      | 0    | 0    |
 | `+woundpoison`                | 6        | 5      | 0    | 0    |
 | `en-regen-cast`               | 5        | 5      | 0    | 0    |
-| `+absorbm`                    | 18       | 4      | 0    | 0    |
-| `+legbon_curse`               | 19       | 4      | 0    | 0    |
-| `-legbon_glare`               | 8        | 4      | 0    | 0    |
+| `-legbon_glare`               | 9        | 4      | 0    | 0    |
 | `legbon_lastheal`             | 13       | 4      | 0    | 0    |
 | `lowheal_per-enemies`         | 4        | 4      | 0    | 0    |
-| `+critslow_per`               | 24       | 2      | 0    | 0    |
+| `+critslow_per`               | 25       | 3      | 0    | 0    |
 | `+swing`                      | 2        | 2      | 0    | 0    |
 | `+wound`                      | 18       | 2      | 0    | 0    |
 | `-contra`                     | 3        | 2      | 0    | 0    |
@@ -247,6 +247,7 @@ reduction against each of them. That register counts the occurrences; this one c
 | `removedot-allies`            | 2        | 2      | 0    | 0    |
 | `+critpoison_per`             | 10       | 1      | 0    | 0    |
 | `+rage`                       | 2        | 1      | 0    | 0    |
+| `+superspell-dispel`          | 53       | 1      | 0    | 0    |
 | `+superspell-prevented`       | 1        | 1      | 0    | 0    |
 | `-arrowblock`                 | 1        | 1      | 0    | 0    |
 | `-manadest`                   | 2        | 1      | 0    | 0    |
@@ -257,7 +258,7 @@ reduction against each of them. That register counts the occurrences; this one c
 | `removeslow-allies`           | 1        | 1      | 0    | 0    |
 | `removestun-allies`           | 1        | 1      | 0    | 0    |
 | `sunshield_per`               | 1        | 1      | 0    | 0    |
-| `txt`                         | 498      | 0      | 0    | 468  |
+| `txt`                         | 522      | 0      | 0    | 489  |
 
 ## What this cannot answer
 

@@ -231,7 +231,7 @@ that value alone, and what puts a fight there is the cap on a fight's turns the 
 `docs/captured-fights.md` holds no drawn fight, so this rests on the client and the help rather than
 on a recording.
 
-_Shape:_ 37 occurrences; alone in its message; text
+_Shape:_ 39 occurrences; alone in its message; text
 
 _Help:_ names `max_moves`
 
@@ -246,7 +246,7 @@ The same, for the losing side. The client's case for this key has no branch for 
 entry above reads is not a value this one carries, and `loser=?` is left unread rather than read as
 a side of that name.
 
-_Shape:_ 37 occurrences; alone in its message; text
+_Shape:_ 39 occurrences; alone in its message; text
 
 _Evidence:_ as above, which measures the pair.
 
@@ -290,7 +290,16 @@ second element beside `dmg`, splitting 107 952 points of physical damage into tw
 screen could tell apart (the corpus as it stood on 2026-08-13). Held by
 `tests/core/fight-decoder.test.ts`.
 
-_Shape:_ 1430 occurrences; on a message reporting damage; text
+⚠️ **A fourth member may follow: the whole percent the amount was weakened by, which moves
+nothing.** Production build `CbZruYO9` reads it as `L[3]` and, wherever it is not `0`, composes
+`msg_+oth_dmg %val% %name% %reduced%` instead of the plain key; the Polish dictionary words that key
+as damage weakened by the percent (read 2026-12-20). The amount before it is already what reached
+health: over `captures/2026-12-15-luvia-trop-vs-wzmocniony-snieznorog-1h_7gdt5-0.26.1.json` the
+named combatant's snapshots fall by exactly the amounts stated (2026-12-20): in call 42, 11 403 −
+698 − 823 = 9 882. The decoder checks it is a whole number from 0 to 100 and reads past it, and a
+fifth member is unread. Held by `tests/core/fight-decoder.test.ts`.
+
+_Shape:_ 1501 occurrences; on a message reporting damage; text
 
 _Evidence:_ in every call where a target lost more health than the attack accounted for, the
 shortfall equalled this amount exactly — 110, 247 and 123 in three separate calls (the corpus as it
@@ -386,7 +395,7 @@ _Help:_ names `( heal )`
 value and no direction. This entry is why production decides: read there, the member looks like a
 plain number, and the half that makes it legible is missing.
 
-_Shape:_ 2834 occurrences; alone in its message; text
+_Shape:_ 3020 occurrences; alone in its message; text
 
 _Evidence:_ of the four ways to sign `heal` and `poison`, only healing added and poison subtracted
 closes the stated percentages, which `tests/core/health-witness.test.ts` holds over every recording.
@@ -409,7 +418,7 @@ _Health:_ moves health
 
 _Cause:_ nobody
 
-_Shape:_ 1182 occurrences; anywhere; text
+_Shape:_ 1238 occurrences; anywhere; text
 
 _Help:_ names `poison`
 
@@ -451,7 +460,7 @@ _Health:_ moves health
 
 _Cause:_ nobody
 
-_Shape:_ 123 occurrences; alone in its message; text
+_Shape:_ 137 occurrences; alone in its message; text
 
 _Help:_ names `( fire )`
 
@@ -490,7 +499,7 @@ _Health:_ moves health
 
 _Cause:_ nobody
 
-_Shape:_ 112 occurrences; alone in its message; text
+_Shape:_ 115 occurrences; alone in its message; text
 
 _Help:_ names `( light )`
 
@@ -519,7 +528,7 @@ _Health:_ moves health
 
 _Cause:_ nobody
 
-_Shape:_ 74 occurrences; alone in its message; a whole number
+_Shape:_ 86 occurrences; alone in its message; a whole number
 
 _Help:_ names `anguish`
 
@@ -557,7 +566,7 @@ _Health:_ moves health
 
 _Cause:_ the announcement's actor
 
-_Shape:_ 131 occurrences; on a skill announcement; a whole number
+_Shape:_ 133 occurrences; on a skill announcement; a whole number
 
 _Evidence:_ reading it on the target closed every comparison in the calls that carry it, first try
 and with no adjustment. Read on the actor instead, the same calls disagree.
@@ -626,7 +635,7 @@ _Health:_ moves health
 
 _Cause:_ the wound's actor
 
-_Shape:_ 222 occurrences; alone in its message; text
+_Shape:_ 225 occurrences; alone in its message; text
 
 _Evidence:_ it could not be settled at all until `heal` and `poison` were read, because every call
 containing it also contains one of those and the witness declined them all. Once they were read, the
@@ -704,7 +713,7 @@ _Health:_ moves health
 
 _Cause:_ the message actor
 
-_Shape:_ 138 occurrences; on a skill announcement; a number
+_Shape:_ 141 occurrences; on a skill announcement; a number
 
 _Help:_ names `healall_per`, `lowheal_per-enemies`, `heal_per-enemies`
 
@@ -816,7 +825,7 @@ The **Third Blow** rolled: an extra auxiliary attack fired alongside the ordinar
 Damage the shape above cannot reach, because the key carries no `dmg` marker — `DAMAGE_KEYS` in
 `src/core/protocol-key.ts` names this pair instead, which is the one exception the family rule has.
 
-_Shape:_ 48 occurrences; on a blow; a whole number
+_Shape:_ 59 occurrences; on a blow; a whole number
 
 _Help:_ names `thirdatt`, `trzeci cios`
 
@@ -841,7 +850,7 @@ _Health:_ moves health
 
 _Cause:_ the message actor
 
-_Shape:_ 47 occurrences; on a blow; a whole number
+_Shape:_ 58 occurrences; on a blow; a whole number
 
 _Help:_ names `thirdatt`, `trzeci cios`
 
@@ -858,7 +867,7 @@ Damage physical absorption stopped before it reached the target's health. It is 
 the character began the fight with, so it is counted as dealt and taken (ADR 0012), under the
 element it took from (ADR 0045).
 
-_Shape:_ 631 occurrences; on a blow; a whole number
+_Shape:_ 646 occurrences; on a blow; a whole number
 
 _Help:_ names `absorb`, `absorpcja`
 
@@ -890,7 +899,7 @@ the message, so the part stands under every element that could have given it (AD
 in proportion would state a figure the game never gave. Physical absorption meets the same where
 physical and ranged damage ride one blow.
 
-_Shape:_ 317 occurrences; on a blow; a whole number
+_Shape:_ 332 occurrences; on a blow; a whole number
 
 _Help:_ names `absorbm`, `absorpcja magiczna`
 
@@ -906,7 +915,7 @@ Damage a block stopped. The help ties the event to defending and to carrying a s
 two above it can be absent from a combatant entirely. A block is a chance and drains no pool, so it
 stays prevented rather than dealt (ADR 0012).
 
-_Shape:_ 302 occurrences; on a blow; a whole number
+_Shape:_ 352 occurrences; on a blow; a whole number
 
 _Help:_ names `blok`
 
@@ -920,7 +929,7 @@ which is why it is grouped with them.
 A critical hit fired on this blow. **Carries no figure at all**: the protocol states the key and
 stops, and the client's branch composes its sentence without reading a value.
 
-_Shape:_ 1079 occurrences; on a blow; no value
+_Shape:_ 1126 occurrences; on a blow; no value
 
 _Help:_ names `crit`
 
@@ -934,7 +943,7 @@ it unread again rather than a flag with a number dropped beside it.
 A critical hit with the **offhand weapon** fired on this blow. Carries no figure: the protocol
 states the key and stops.
 
-_Shape:_ 93 occurrences; on a blow; no value
+_Shape:_ 102 occurrences; on a blow; no value
 
 _Help:_ names `crit`
 
@@ -957,7 +966,7 @@ corroborates the meaning outside the battle log — `this.of_crit` writes the ch
 Armour piercing fired on this blow — the help states that within such a blow the target's armour
 does not reduce the damage. No figure, like `+crit`.
 
-_Shape:_ 466 occurrences; on a blow; no value
+_Shape:_ 504 occurrences; on a blow; no value
 
 _Help:_ names `pierce`
 
@@ -996,7 +1005,7 @@ the key's **stem**: `verycrit`, `curse`, `cleanse`, `holytouch`. Searched by the
 The target's turn was blocked by this blow. The help documents the event, and notes it also appears
 under several other display names — which is why the key, not the sentence, is what identifies it.
 
-_Shape:_ 125 occurrences; on a blow; no value
+_Shape:_ 129 occurrences; on a blow; no value
 
 _Help:_ names `stun`
 
@@ -1057,7 +1066,7 @@ frost-shaped stun from any other, and production states only that the key compos
 recording against this monster settles it. The variant is the development build's answer — see the
 evidence below.
 
-_Shape:_ 19 occurrences; on a blow; no value
+_Shape:_ 20 occurrences; on a blow; no value
 
 _Help:_ names `stun2`
 
@@ -1127,7 +1136,7 @@ from `captures/` as the set stood 2026-09-16.
 The same stun, from the effect the help documents separately as its own passive: a chance to freeze,
 which blocks the target's turn.
 
-_Shape:_ 73 occurrences; on a blow; no value
+_Shape:_ 75 occurrences; on a blow; no value
 
 _Help:_ names `freeze`
 
@@ -1159,7 +1168,7 @@ groups it with two siblings the client also has keys for — `+distract` and `-l
 states that only one of the three may sit on a combatant at a time, and that stunning is spent
 before any of them.
 
-_Shape:_ 19 occurrences; on a blow; no value
+_Shape:_ 23 occurrences; on a blow; no value
 
 _Help:_ names `curse`
 
@@ -1189,7 +1198,7 @@ on `captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json`.
 The third of the siblings `+legbon_curse`'s entry names. What it carries is the `_Shape:_` line
 below, which is the only place a count of it lives.
 
-_Shape:_ 8 occurrences; on a blow; no value
+_Shape:_ 9 occurrences; on a blow; no value
 
 _Help:_ names `glare`
 
@@ -1226,7 +1235,7 @@ number anybody checks. Measured over every recording as the set stood 2026-08-25
 `-dmg=0` and thirteen beside `-dmgd=0`, none beside a non-zero one, and none beside no applied
 figure at all.
 
-_Shape:_ 77 occurrences; on a blow; no value
+_Shape:_ 95 occurrences; on a blow; no value
 
 _Help:_ names `evade`
 
@@ -1270,7 +1279,7 @@ The Fast Arrow fired on this blow: a chance event that shortens the attack's dur
 figure, and says nothing about how hard the blow landed — what it changes is time, which no total
 here keeps.
 
-_Shape:_ 68 occurrences; on a blow; no value
+_Shape:_ 72 occurrences; on a blow; no value
 
 _Help:_ names `fastarrow`
 
@@ -1321,7 +1330,7 @@ A dispel fired alongside the blow. The client renders it through a sentence name
 rather than for the key — one of the few places where the two differ, and a reason not to identify a
 key by the sentence it produces.
 
-_Shape:_ 51 occurrences; on a blow; no value
+_Shape:_ 53 occurrences; on a blow; no value
 
 _Help:_ names nothing of `superspell-dispel`, `dispel`, `superspell`
 
@@ -1360,7 +1369,7 @@ settles nothing here.
 The target's armour was destroyed outright by this blow — the floor `+acdmg` counts down to. **Not a
 figure**, unlike `+acdmg`: this key states that the armour is gone and no amount.
 
-_Shape:_ 51 occurrences; on a blow; no value
+_Shape:_ 54 occurrences; on a blow; no value
 
 _Help:_ names nothing of `acdmg_destroyed`, `destroyed`
 
@@ -1377,7 +1386,7 @@ pedantic: the help describes it as lowering a statistic before the blow's reduct
 with a floor below which it cannot go. Summed together with `dealt` it would be a total of two
 different things.
 
-_Shape:_ 1212 occurrences; on a blow; a whole number
+_Shape:_ 1305 occurrences; on a blow; a whole number
 
 _Help:_ names `acdmg`
 
@@ -1426,7 +1435,7 @@ Elemental resistance of the target destroyed by this blow, which the help states
 points** rather than in the points `+acdmg` uses. The two are kept in one shape here because the
 protocol gives no unit either way; what the figure means is the entry's job, not the type's.
 
-_Shape:_ 1558 occurrences; on a blow; a whole number
+_Shape:_ 1676 occurrences; on a blow; a whole number
 
 _Help:_ names `resdmg`
 
@@ -1527,7 +1536,7 @@ This is the key an announcement always carries where `skillId` is the one it som
 that asymmetry decides how far the announcement reaches: `skillId` says which. `tcustom` is the
 id-less spelling by construction and takes the same answer.
 
-_Shape:_ 4095 occurrences; on a skill announcement; text
+_Shape:_ 4302 occurrences; on a skill announcement; text
 
 _Help:_ names nothing of `tspell`, `( tspell )`, `skillId`, `( skillId )`
 
@@ -1557,7 +1566,7 @@ bound `src/core/fight-decoder.ts` states. Every id any announcement carries is o
 carries, which is what makes a missing id the whole of that case, and
 `tests/repository/skill-durations.test.ts` re-earns it.
 
-_Shape:_ 3658 occurrences; on a skill announcement; a whole number
+_Shape:_ 3834 occurrences; on a skill announcement; a whole number
 
 _Evidence:_ production build `1785244275300` for the empty branch. Measured over the 37 recordings
 of `captures/` on 2026-10-06: absent from 437 announcements, and never once on a message that does
@@ -1608,7 +1617,7 @@ The deep wound an attack has just applied, announced inside that attack's own me
 health where it appears: the wound arrives on later calls as its own `injure` message, which is the
 entry above.
 
-_Shape:_ 93 occurrences; on a blow; a whole number
+_Shape:_ 94 occurrences; on a blow; a whole number
 
 _Help:_ names `injure`
 
@@ -1630,7 +1639,7 @@ inside that blow's own message. A **percentage, not points**, and unlike the thr
 not a figure that was subtracted from anything we can see: the damage keys beside it already have it
 applied.
 
-_Shape:_ 1429 occurrences; anywhere; a whole number
+_Shape:_ 1508 occurrences; anywhere; a whole number
 
 _Help:_ names `poison_lowdmg_per-enemies`
 
@@ -1655,7 +1664,7 @@ descriptions (production build `DHSqC3Uh`, fetched 2026-10-06, spells it twice).
 about battle messages, and the frozen table is bounded by brace balance so it holds only the battle
 one — the trap of matching a name rather than the shape it stands in, met again here.
 
-_Shape:_ 564 occurrences; on a skill announcement; a whole number
+_Shape:_ 569 occurrences; on a skill announcement; a whole number
 
 _Help:_ names `active_absorbdest_per`
 
@@ -1678,7 +1687,7 @@ How many accumulated combination points the announced skill will spend. A **coun
 `captures/2026-08-27-luvia-grupa-vs-amaimon-2-53XkBRxF-0.9.0.json` — and like the share above it
 qualifies the skill rather than reporting anything that happened.
 
-_Shape:_ 488 occurrences; on a skill announcement; a whole number
+_Shape:_ 511 occurrences; on a skill announcement; a whole number
 
 _Help:_ names `combo-max`
 
@@ -1703,7 +1712,7 @@ Energy returned to the actor by this blow. Rides the blow, states a whole number
 2026-10-08). Nothing here re-measures a claim about which keys a key arrives _with_, so a universal
 like this one goes stale as silently as a count (**V5**).
 
-_Shape:_ 404 occurrences; on a blow; a whole number
+_Shape:_ 420 occurrences; on a blow; a whole number
 
 _Help:_ names `engback`
 
@@ -1762,7 +1771,7 @@ way. The fabricated fight of `tools/fight-fabricate.ts` states the key as well, 
 An attack-speed reduction applied by a critical hit. States a whole number, and every occurrence
 rides a blow carrying `+crit` (read 2026-08-19).
 
-_Shape:_ 24 occurrences; on a blow; a whole number
+_Shape:_ 25 occurrences; on a blow; a whole number
 
 _Help:_ names `critslow_per`
 
@@ -1787,7 +1796,7 @@ over every recording sits beside `+crit` and states the same value (read 2026-09
 A legendary bonus riding the blow, stating a whole number. Nothing establishes what the number
 counts.
 
-_Shape:_ 17 occurrences; on a blow; a whole number
+_Shape:_ 18 occurrences; on a blow; a whole number
 
 ⚠️ **The help prints the engine name without the protocol's prefix**, so a search for
 `legbon_facade` and `legbon` matches nothing and reads as undocumented. A protocol key carrying a
@@ -1820,7 +1829,7 @@ The aura that grants the reduction `-poison_lowdmg_per` reports, declared once p
 per blow. Described in full in that entry above; it has a heading of its own because it is a
 distinct key.
 
-_Shape:_ 40 occurrences; alone in its message; a whole number
+_Shape:_ 42 occurrences; alone in its message; a whole number
 
 _Help:_ names `poison_lowdmg_per-enemies`
 
@@ -1892,7 +1901,7 @@ no entry.
 Attack speed granted on a critical hit. A unit no total here keeps, which is the same reason
 `+critslow_per` above is read and never added to anything.
 
-_Shape:_ 55 occurrences; on a blow; a number
+_Shape:_ 63 occurrences; on a blow; a number
 
 _Help:_ names `critsa`
 
@@ -1914,7 +1923,7 @@ Critical Cover: the share by which the damage of this critical blow was reduced,
 defending side. Already applied to the figures beside it, so reading it as a reduction would
 subtract it twice — the same argument as `-poison_lowdmg_per`.
 
-_Shape:_ 21 occurrences; on a blow; a whole number
+_Shape:_ 25 occurrences; on a blow; a whole number
 
 _Help:_ names `critred`
 
@@ -1969,7 +1978,7 @@ makes it one. **What is a decision rather than an unknown** is whether a row car
 is read and totalled by nothing here, and moving it out of a declaration is a change to what the
 decoder hands over.
 
-_Shape:_ 18 occurrences; on a blow; a whole number
+_Shape:_ 29 occurrences; on a blow; a whole number
 
 _Help:_ names `absorbm`, `absagain_per`
 
@@ -2006,7 +2015,7 @@ The message still names an actor and the combatant whose absorption stopped dama
 gained nowhere, so both keys stay declarations: carrying the figure on a row is a decision, not an
 unknown.
 
-_Shape:_ 8 occurrences; on a blow; a whole number
+_Shape:_ 19 occurrences; on a blow; a whole number
 
 _Help:_ names `absorb`, `absagain_per`
 
@@ -2080,7 +2089,7 @@ two of the other.
 
 An attack-speed reduction applied across the opposing side.
 
-_Shape:_ 136 occurrences; on a skill announcement; a whole number
+_Shape:_ 140 occurrences; on a skill announcement; a whole number
 
 _Help:_ names `allslow_per`
 
@@ -2093,7 +2102,7 @@ additively to change attack speed. On
 
 An aura raising armour, granted to the announcer's team.
 
-_Shape:_ 48 occurrences; on a skill announcement; a whole number
+_Shape:_ 50 occurrences; on a skill announcement; a whole number
 
 _Help:_ names `aura-ac_per`, `wykonanych przez nich tur`
 
@@ -2106,7 +2115,7 @@ On `captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json`, 4 occu
 
 An aura raising the team's resistances to fire, cold and lightning, in percentage points.
 
-_Shape:_ 48 occurrences; on a skill announcement; a whole number
+_Shape:_ 50 occurrences; on a skill announcement; a whole number
 
 _Help:_ names `aura-resall`, `wykonanych przez nich tur`
 
@@ -2119,7 +2128,7 @@ _Evidence:_ article view,372 (read 2026-08-09) at the engine name `aura-resall`.
 
 An aura raising the team's attack speed.
 
-_Shape:_ 104 occurrences; on a skill announcement; a whole number
+_Shape:_ 108 occurrences; on a skill announcement; a whole number
 
 _Help:_ names `aura-sa_per`, `wykonanych przez nich tur`
 
@@ -2320,7 +2329,7 @@ _Evidence:_ production build `Bb28FQty` composes it on the case that composes `h
 Mana the announced skill costs. **Signed, and negative in every occurrence** — the protocol states
 the change, not the price as a positive number.
 
-_Shape:_ 149 occurrences; on a skill announcement; a whole number
+_Shape:_ 151 occurrences; on a skill announcement; a whole number
 
 _Help:_ names `mana`
 
@@ -2333,7 +2342,7 @@ _Evidence:_ article view,372 (read 2026-08-09) documents mana as a resource some
 Energy the announced skill costs, the same shape as `mana`. The figure is stated `0` on some
 occurrences and negative on others, and no total here keeps it either way.
 
-_Shape:_ 90 occurrences; on a skill announcement; a whole number
+_Shape:_ 92 occurrences; on a skill announcement; a whole number
 
 _Help:_ names `energy`
 
@@ -2368,7 +2377,7 @@ The client agrees without settling it: it interpolates the value **whole** into 
 branch splits its own on commas first (production build `1785244275300`, read 2026-09-09). So it
 prints a list unsplit rather than refusing one.
 
-_Shape:_ 182 occurrences; on a skill announcement; text
+_Shape:_ 190 occurrences; on a skill announcement; text
 
 _Help:_ names `shout`
 
@@ -2415,7 +2424,7 @@ The share by which an aura raises the melee damage of the team members standing 
 position. Stated on the announcement as an input; what it comes to arrives later as ordinary damage,
 already raised.
 
-_Shape:_ 48 occurrences; on a skill announcement; a whole number
+_Shape:_ 56 occurrences; on a skill announcement; a whole number
 
 _Help:_ names `adddmg2`, `wykonanych przez nich tur`
 
@@ -2584,7 +2593,7 @@ acted in the message before it, the preparation rides that turn rather than bein
 documents no such mechanic, so unlike `step` this is measured and not cited — `docs/turns-taken.md`
 carries both shapes and what each costs (**develop ADR 0048**).
 
-_Shape:_ 378 occurrences; alone in its message; text
+_Shape:_ 397 occurrences; alone in its message; text
 
 _Help:_ names nothing of `prepare`
 
@@ -2606,7 +2615,7 @@ separator, the 4 about something else end in a full stop and every other one is 
 `docs/turns-taken.md` counts. The decoder resolves the name against the roster and passes on an id
 (**develop ADR 0049**); `docs/turns-taken.md` carries what that comes to.
 
-_Shape:_ 498 occurrences; alone in its message; text
+_Shape:_ 522 occurrences; alone in its message; text
 
 _Help:_ names nothing of `txt`
 
@@ -2679,7 +2688,7 @@ own parameter. The two coincide in every occurrence here, because each recipient
 the figure stated, so `min` returns the parameter either way. The client's sentence reads as the
 figure restored; nothing measurable here proves it, and nothing downstream depends on which it is.
 
-_Shape:_ 7 occurrences; alone in its message; a whole number
+_Shape:_ 8 occurrences; alone in its message; a whole number
 
 _Help:_ names `afterheal`
 
@@ -2919,7 +2928,7 @@ neighbour rather than an answer. The absence is asserted over the material rathe
 here (`tests/core/anguish-rule.test.ts`), so a recording that brings a figure fails rather than
 passing under a reading it invalidates.
 
-_Shape:_ 21 occurrences; on a blow; no value
+_Shape:_ 24 occurrences; on a blow; no value
 
 _Help:_ names `anguish`
 

@@ -179,6 +179,12 @@ const AGAINST_NAMES = "-10000249=99.57;445202=36.65;-poison_lowdmg_per=10;" +
  */
 const BLANK_ELEMENT = "-10000542=2.12;439807=0.00;+oth_dmg=2579, ,Gracz 1(8.97%)";
 const HILDUR = "captures/2026-08-06-tempest-grupa-vs-hildur-1785244275300-none.json";
+/**
+ * `2026-12-15-luvia-trop-vs-wzmocniony-snieznorog-1h_7gdt5-0.26.1.json`: a fourth member, the
+ * percent the figure was weakened by, on both figures one blow spread.
+ */
+const WEAKENED_AGAINST_NAME = "-10000501=34.40;54115=73.54;" +
+    "+oth_dmg=698,c,Gracz 1(79.66%),24;+oth_dmg=823,a,Gracz 1(73.54%),0";
 
 /**
  * `2026-08-12-tempest-grupa-vs-draugr-1-1786514810315-none.json`: a blow with a figure no total
@@ -565,6 +571,21 @@ Deno.test("a blank element is the plain one, not an element of its own", () => {
         hits[0].damage.element,
         "dmg",
         "the same element the family's own keys carry",
+    );
+});
+
+Deno.test("the percent a figure was weakened by is read past, and the figure kept whole", () => {
+    const events = decode([WEAKENED_AGAINST_NAME]);
+    const hits = events.filter((event) => event.kind === "damage-to-named-combatant");
+    assertStrictEquals(hits.length, 2, "both figures of the blow are read");
+    assertStrictEquals(hits[0]?.kind, "damage-to-named-combatant", "the weakened one");
+    assertEquals(hits[0].damage, { element: "dmgc", amount: 698 }, "as the health it took");
+    assertStrictEquals(hits[1]?.kind, "damage-to-named-combatant", "and the one weakened by none");
+    assertEquals(hits[1].damage, { element: "dmga", amount: 823 }, "the same way");
+    assertStrictEquals(
+        events.filter((event) => event.kind === "unknown-message").length,
+        0,
+        "nothing left",
     );
 });
 
@@ -1158,6 +1179,19 @@ function getOnlyUnread(events: readonly BattleEvent[]): readonly string[] {
     assertStrictEquals(event.kind, "unknown-message", "and that event is a message unread");
     return event.unreadKeys;
 }
+
+Deno.test("a weakened percent is read up to everything, and one past it goes unread", () => {
+    const weakened = (text: string) => `1=50.00;2=50.00;+oth_dmg=100,c,Gracz 3(40.00%),${text}`;
+    for (const text of ["0", "1", "100"]) {
+        const [hit] = decode([weakened(text)]);
+        assertStrictEquals(hit?.kind, BATTLE_EVENT.damageToNamedCombatant, `${text} is read`);
+        assertStrictEquals(hit.damage.amount, 100, "and leaves the figure as it was stated");
+    }
+    for (const text of ["101", "-1", "", "x"]) {
+        assertEquals(getOnlyUnread(decode([weakened(text)])), ["+oth_dmg"], `"${text}" is not`);
+    }
+    assertEquals(getOnlyUnread(decode([`${weakened("0")},0`])), ["+oth_dmg"], "nor a fifth member");
+});
 
 /**
  * Probes: the largest figure over `captures/` sits far inside the bound (`FIGURE_MAXIMUM`). Past

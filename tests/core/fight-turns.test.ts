@@ -238,8 +238,8 @@ Deno.test("a turn lost is charged to one key standing, to the game's stun, or to
     }
     assertEquals(
         verdicts,
-        { both: 239, cause: 85, neither: 144, bothReduced: 201, curseOrGlareReduced: 0 },
-        "the recordings, 2026-12-11",
+        { both: 250, cause: 87, neither: 152, bothReduced: 206, curseOrGlareReduced: 0 },
+        "the recordings, 2026-12-20",
     );
 });
 

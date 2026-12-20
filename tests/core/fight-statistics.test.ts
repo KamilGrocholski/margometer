@@ -542,8 +542,8 @@ Deno.test("the corpus says who gave every point of health it put back", () => {
         given += statistics.totals.healthGiven;
         nobody += statistics.healthGivenByNobody;
     }
-    assertStrictEquals(restored, 4_433_584, "the health the recordings put back, 2026-10-04");
-    assertStrictEquals(given, 4_433_584, "all of which has a giver the reading can name");
+    assertStrictEquals(restored, 4_547_163, "the health the recordings put back, 2026-12-20");
+    assertStrictEquals(given, 4_547_163, "all of which has a giver the reading can name");
     assertStrictEquals(nobody, 0, "and none of it is left charged to nobody");
     assertStrictEquals(
         given + nobody,
@@ -1346,7 +1346,7 @@ Deno.test("every recording charges a turn to somebody who was already in the fig
             turns += figures.turnsTaken;
         }
     }
-    assertStrictEquals(turns, 6358, "the turns the recordings hold, 2026-10-04");
+    assertStrictEquals(turns, 6671, "the turns the recordings hold, 2026-12-20");
 });
 
 Deno.test("a turn the game says was spent on nothing lands on the row it names", () => {
@@ -1413,7 +1413,7 @@ Deno.test("every turn the recordings say was lost is charged to somebody in the 
         assertStrictEquals(placed, stated, `${path}: a turn was lost by nobody the roster holds`);
         lost += placed;
     }
-    assertStrictEquals(lost, 468, "the turns the recordings say were lost, 2026-10-12");
+    assertStrictEquals(lost, 489, "the turns the recordings say were lost, 2026-12-20");
 });
 
 /**

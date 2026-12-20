@@ -170,14 +170,14 @@ one bearer carried it.
 | status                | lit | shared | together | apart | agreeing | apart+agree | own | runs | longest |
 | --------------------- | --: | -----: | -------: | ----: | -------: | ----------: | --: | ---: | ------: |
 | `deep_wound`          |   7 |      0 |        0 |     0 |        0 |           0 |   9 |    2 |       9 |
-| `wound`               |  50 |      0 |        0 |     0 |        0 |           0 |   3 |   17 |      17 |
+| `wound`               |  51 |      0 |        0 |     0 |        0 |           0 |   3 |   17 |      17 |
 | `critical_deep_wound` |   0 |      0 |        0 |     0 |        0 |           0 |   0 |    0 |       0 |
-| `poisoned`            |  47 |      2 |        0 |     2 |        1 |           1 |   5 |   16 |      53 |
-| `fire`                |  19 |      0 |        0 |     0 |        0 |           0 |   2 |   10 |       6 |
-| `swow_down`           |  74 |     13 |        1 |    12 |        2 |           2 |   3 |   25 |      56 |
-| `speed_up`            |  88 |     18 |        3 |    15 |        7 |           6 |   8 |   29 |      23 |
+| `poisoned`            |  49 |      2 |        0 |     2 |        1 |           1 |   5 |   16 |      53 |
+| `fire`                |  22 |      0 |        0 |     0 |        0 |           0 |   2 |   11 |       6 |
+| `swow_down`           |  87 |     14 |        1 |    13 |        2 |           2 |   3 |   32 |      56 |
+| `speed_up`            |  97 |     21 |        5 |    16 |        7 |           6 |   8 |   30 |      23 |
 | `frostbite`           |   0 |      0 |        0 |     0 |        0 |           0 |   0 |    0 |       0 |
-| `shock`               |  16 |      0 |        0 |     0 |        0 |           0 |   3 |    8 |      20 |
+| `shock`               |  17 |      0 |        0 |     0 |        0 |           0 |   3 |    9 |      20 |
 
 ⚠️ **`apart+agree` is the column that settles it.** One moment lights several bearers, each carries
 it for the same count of their own turns, and they go out at different moments. A clock on the
@@ -292,7 +292,7 @@ one combatant held it twice. `at once` is the most that ever stood together.
 | `+spell-taken_dmg-all`        | 248 |        0 |         0 |       2 |
 | `active_decblock_per-enemies` |   3 |        0 |         0 |       2 |
 | `alllowdmg`                   |   3 |        0 |         0 |       2 |
-| `allslow_per`                 | 586 |       96 |         0 |       3 |
+| `allslow_per`                 | 617 |       96 |         0 |       3 |
 | `aura-ac_per`                 | 115 |        0 |         0 |       2 |
 | `aura-resall`                 | 115 |        0 |         0 |       2 |
 | `aura-sa_per`                 | 370 |       98 |         0 |       4 |
@@ -337,10 +337,10 @@ whoever cast it (_What a shout holds_), and over `captures/` **168 of 168 charac
 
 |  id | skill              | on | fights | at once | stated | reaches  |
 | --: | ------------------ | -: | -----: | ------: | -----: | -------- |
-|  25 | Prowokujący okrzyk |  4 |      6 |       1 |      2 | both     |
-|  76 | Aura ochrony       | 13 |     17 |       2 |      8 | caster's |
-|  89 | Podwójny dech      | 19 |     20 |       4 |      8 | caster's |
-| 123 | Szadź              | 26 |     25 |       3 |      8 | other    |
+|  25 | Prowokujący okrzyk |  5 |      7 |       1 |      2 | both     |
+|  76 | Aura ochrony       | 14 |     18 |       2 |      8 | caster's |
+|  89 | Podwójny dech      | 19 |     21 |       4 |      8 | caster's |
+| 123 | Szadź              | 28 |     26 |       3 |      8 | other    |
 | 188 | Wyzywający okrzyk  | 12 |     19 |       2 |      5 | other    |
 | 219 | Jadowity podmuch   |  1 |      1 |       1 |      8 | other    |
 | 264 | Piętno bestii      | 16 |     19 |       2 |      8 | other    |
@@ -387,7 +387,7 @@ announcement of it was ever seen to list.
 
 |  id | skill              | casters | fights | at once | stated | covers | names |
 | --: | ------------------ | ------: | -----: | ------: | -----: | -----: | ----: |
-|  25 | Prowokujący okrzyk |       3 |      5 |       1 |      3 |      6 |     1 |
+|  25 | Prowokujący okrzyk |       4 |      6 |       1 |      3 |      6 |     1 |
 | 188 | Wyzywający okrzyk  |      10 |     16 |       2 |      3 |      6 |     2 |
 
 ## How long a shout holds somebody
@@ -410,23 +410,23 @@ once a pair — before a later shout stand the blows an earlier one forced.
 
 | turn   | at the shouter | elsewhere | share |
 | ------ | -------------: | --------: | ----: |
-| before |             19 |        26 |   42% |
-| 1      |             78 |         0 |  100% |
-| 2      |             68 |         0 |  100% |
-| 3      |             56 |         2 |   97% |
-| 4      |             29 |         7 |   81% |
-| 5      |             21 |         9 |   70% |
+| before |             19 |        27 |   41% |
+| 1      |             82 |         0 |  100% |
+| 2      |             69 |         0 |  100% |
+| 3      |             57 |         2 |   97% |
+| 4      |             30 |         8 |   79% |
+| 5      |             21 |        10 |   68% |
 | 6      |              6 |         8 |   43% |
-| 7      |              4 |         5 |   44% |
-| 8      |              4 |         5 |   44% |
+| 7      |              4 |         7 |   36% |
+| 8      |              4 |         6 |   40% |
 
 ⚠️ **The baseline is what those rows have to beat, and it is thin.** The same characters, before the
-first shout that named them, sent 19 of 45 blows at whoever would shout: a shout mostly lands in a
+first shout that named them, sent 19 of 46 blows at whoever would shout: a shout mostly lands in a
 fight's opening turns, before the held character has struck much. Where two casters shouted at one
 character, a blow before both counts in both pairs, and a blow at whoever shouted first counts as
-elsewhere for the other. The first three turns stand at 202 of 204 against it; the fourth and the
-fifth are still well above it, and from the sixth on the share is back at it, 14 of 32 (`captures/`,
-37 recordings, 2026-10-06).
+elsewhere for the other. The first three turns stand at 208 of 210 against it; the fourth and the
+fifth are still well above it, and from the sixth on the share is back at it, 14 of 35 (`captures/`,
+39 recordings, 2026-12-20).
 
 **The edge sits exactly where the published table puts it.** The table gives a shout three turns,
 and three of the held character's own turns is where the share stops being total. Past them it does
@@ -436,7 +436,7 @@ witness.
 
 ⚠️ **The tail is thin and is not the claim.** Six turns in, an episode has usually ended or been
 replaced, so what those rows report is a handful of blows. What the register stands on is the first
-three rows against every row after them; the baseline under them is 45 blows, thin as well.
+three rows against every row after them; the baseline under them is 46 blows, thin as well.
 
 ⚠️ **`covers` is reported and drawn nowhere.** No reading takes it as an input (`develop ADR 0064`);
 it is here because it is a true reading of the published table and

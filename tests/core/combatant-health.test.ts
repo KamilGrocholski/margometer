@@ -368,7 +368,7 @@ Deno.test("every cast in the recordings is sized, and the cap is what does the w
             }
         }
     }
-    assertStrictEquals(casts, 138, "every occurrence the corpus holds is sized");
+    assertStrictEquals(casts, 141, "every occurrence the corpus holds is sized");
     assertStrictEquals(whole, casts, "and every one of them reaches its whole side");
     assert(capped > atShare, "the cap binds more figures than the share does");
 });

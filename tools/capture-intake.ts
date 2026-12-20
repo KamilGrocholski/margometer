@@ -123,7 +123,7 @@ const OFFERED_MAXIMUM = 256;
 const DAY_SHAPE = "dddd-dd-dd";
 /** What a slug is made of besides its single dashes, walked rather than matched (C7). */
 const SLUG_CHARACTERS = "abcdefghijklmnopqrstuvwxyz0123456789";
-const VERSION_CHARACTERS = `${SLUG_CHARACTERS}ABCDEFGHIJKLMNOPQRSTUVWXYZ`;
+const VERSION_CHARACTERS = `${SLUG_CHARACTERS}ABCDEFGHIJKLMNOPQRSTUVWXYZ_`;
 const VERSION_PUNCTUATION = ".-";
 /**
  * What replaces a skill description. Visible on purpose: a blank would read as "the game sent

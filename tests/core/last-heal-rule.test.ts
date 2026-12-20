@@ -129,21 +129,22 @@ function getOccurrencesOfMessage(running: RunningStatement, parsed: ProtocolMess
 /**
  * ⚠️ The member layout is restated here rather than read off the decoder: a test that asks the
  * decoder how it splits a value holds it to itself (`develop:tests/AGENTS.md`). The healing
- * states `amount,name(percent%)` and the named damage `amount,element,name(percent%)`, so the
- * name and the percentage are the last member in both and the element is what differs.
+ * states `amount,name(percent%)` and the named damage `amount,element,name(percent%)`, with the
+ * percent it was weakened by after it from build `CbZruYO9` on, so the name and the percentage
+ * are the last member that closes a percentage in all three.
  */
 function readNamed(figureText: string): NamedFigure {
     const members = figureText.split(",");
-    const lastMember = members[members.length - 1];
-    assertExists(lastMember, "a value that split has a last member");
-    const open = lastMember.lastIndexOf("(");
-    const close = lastMember.lastIndexOf("%)");
+    const namedMember = members.findLast((member) => member.endsWith("%)"));
+    assertExists(namedMember, "a value names somebody and the percentage they were left on");
+    const open = namedMember.lastIndexOf("(");
+    const close = namedMember.lastIndexOf("%)");
     assert(open > 0, "the name is followed by the percentage it was left on");
     assert(close > open, "and that percentage is closed");
     return {
         amount: Number(members[0]),
-        name: lastMember.slice(0, open),
-        percent: Number(lastMember.slice(open + 1, close)),
+        name: namedMember.slice(0, open),
+        percent: Number(namedMember.slice(open + 1, close)),
     };
 }
 

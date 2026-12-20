@@ -193,11 +193,11 @@ reader's own row would be their own swings under somebody else's heading.
 ## An announcement is kept on the row that made it
 
 ⚠️ **The protocol announces on both sides, and _nothing announces a blow you take_ is a trap**
-(`develop ADR 0078`): a claim about the protocol standing on a fact about our own aggregation. 34 of
-the 41 combatants on side 2 across the 37 recordings of `captures/` announce something, Amaimon,
+(`develop ADR 0078`): a claim about the protocol standing on a fact about our own aggregation. 36 of
+the 43 combatants on side 2 across the 39 recordings of `captures/` announce something, Amaimon,
 Hildur, Draugr, Centaur and Mamlambo among them (`deno task fight:figures-per-combatant`,
-2026-10-06), and 80.9% of all damage dealt in the corpus stands under an announcement — 11,200,306
-of 13,851,581, read 2026-10-04, what a pool took counted in as ADR 0012 counts it.
+2026-12-20), and 80.8% of all damage dealt in the corpus stands under an announcement — 11,560,094
+of 14,313,269, read 2026-12-20, what a pool took counted in as ADR 0012 counts it.
 
 What is true is narrower. `SkillFigures` hangs off the record of whoever **made** the announcement,
 so a figure somebody received carries no announcement of its own. `damageTaken` therefore reads its

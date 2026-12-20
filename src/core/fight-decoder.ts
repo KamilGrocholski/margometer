@@ -229,10 +229,13 @@ const MEMBER_SEPARATOR = ",";
  */
 export const HEALTH_CHANGE_MEMBERS_MAXIMUM = 8;
 /**
- * `amount,element,name(percent%)`. A blank middle member is the plain element, not one of its own:
- * 314 of the 1131 occurrences in `captures/` write it blank, 2026-08-28.
+ * `amount,element,name(percent%)`, and after it the whole percent the amount was weakened by, which
+ * production build `CbZruYO9` prints and nothing here reads: the amount is already what reached
+ * health (`docs/protocol-keys.md`, `+oth_dmg`). A blank middle member is the plain element, not one
+ * of its own: 314 of the 1131 occurrences in `captures/` write it blank, 2026-08-28.
  */
-const NAMED_DAMAGE_MEMBERS = 3;
+const NAMED_DAMAGE_MEMBERS_MAXIMUM = 4;
+const WEAKENED_PERCENT_MAXIMUM = 100;
 /** `amount,name(percent%)`: the figure first, the opposite order from `+oth_dmg`. */
 const NAMED_HEALING_MEMBERS = 2;
 const PERCENT_OPENER = "(";
@@ -756,8 +759,14 @@ function decodeNamedDamage(
     valueText: string,
 ): (NamedTargetDecoded & { damage: DamageFigure }) | null {
     const members = valueText.split(MEMBER_SEPARATOR);
-    if (members.length !== NAMED_DAMAGE_MEMBERS) return null;
-    const [amountText = "", elementText = "", namedText = ""] = members;
+    if (members.length > NAMED_DAMAGE_MEMBERS_MAXIMUM) return null;
+    const [amountText = "", elementText = "", namedText = "", weakenedText = null] = members;
+    if (weakenedText !== null) {
+        const weakenedPercent = parseInteger(weakenedText);
+        if (weakenedPercent === null) return null;
+        if (weakenedPercent < 0) return null;
+        if (weakenedPercent > WEAKENED_PERCENT_MAXIMUM) return null;
+    }
     const amount = parseInteger(amountText);
     if (amount === null) return null;
     if (amount < 0) return null;

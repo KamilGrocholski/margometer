@@ -150,6 +150,8 @@ stated, and every turn before it is one the span never saw.
 | 2026-09-21-luvia-grupa-vs-amaimon-Bb28FQty-0.17.0                 | `always`        | 122   | 122    | 238     | 226   | 12    | 12   | 2      |
 | 2026-10-02-luvia-grupa-vs-amaimon-auto-BTPBneEN-0.21.0            | `in a lump`     | —     | —      | —       | —     | —     | —    | —      |
 | 2026-10-04-tempest-grupa-vs-umibozu-DHSqC3Uh-0.22.0               | `always`        | 91    | 91     | 238     | 204   | 34    | 34   | 3      |
+| 2026-12-15-luvia-trop-vs-wzmocniony-snieznorog-1h_7gdt5-0.26.1    | `always`        | 63    | 63     | 76      | 70    | 6     | 6    | 1      |
+| 2026-12-20-luvia-grupa-vs-amaimon-CbZruYO9-0.26.1                 | `always`        | 32    | 32     | 118     | 116   | 2     | 2    | 2      |
 
 ## What the register says
 
@@ -158,8 +160,8 @@ time it can be asked.** No boundary of one turn is placed `elsewhere`, on any re
 sharp test and it is unbeaten; what it is not is most of the evidence, because a boundary of one
 turn is the minority case.
 
-**Where the game numbers several, the count agrees on all but three boundaries in the corpus.** 1332
-of the 1335 graded agree, 2026-10-04. The three that do not are a short list rather than a tendency:
+**Where the game numbers several, the count agrees on all but three boundaries in the corpus.** 1427
+of the 1430 graded agree, 2026-12-20. The three that do not are a short list rather than a tendency:
 each is short by a single turn, and `deno task fight:turns-taken captures/<file>.json` names each by
 its two ordinals. A recording carrying one is `sometimes`, which is what the verdict is for.
 
@@ -178,10 +180,11 @@ against.
 **`in a lump` is not a failure of the reading.** It is a recording the game numbered once: a fast
 fight delivers its log in one payload and states its numbering once, so there is no second statement
 for a count to stand against. Every `auto` recording sits there, and so does every recording with
-one player on the reader's side but `2026-09-19-luvia-tropiciel-vs-mag`, which the game numbers
-`always` (`deno task fight:turns-taken`, 2026-10-09); no grading change reaches them. The count is
-still drawn on those fights, because it comes from what the combatants did and not from the
-numbering, and nothing divides by it (`CONTEXT.md`, **Turn**).
+one player on the reader's side but `2026-09-19-luvia-tropiciel-vs-mag` and
+`2026-12-15-luvia-trop-vs-wzmocniony-snieznorog`, which the game numbers `always`
+(`deno task fight:turns-taken`, 2026-12-20); no grading change reaches them. The count is still
+drawn on those fights, because it comes from what the combatants did and not from the numbering, and
+nothing divides by it (`CONTEXT.md`, **Turn**).
 
 **No combatant enters a fight by stepping or preparing alone**, 2026-09-02: counting the two
 declarations adds turns to rows that exist and creates none, so the fights
@@ -204,7 +207,7 @@ line and divided from them by a slash.
 another language: the line opens with the combatant's own name and the separator the game puts after
 it, and it does not end in the full stop the game's other lines about a combatant end in. Measured
 over `captures/` on 2026-09-03 with no other condition: **319 matches, all 319 a turn nobody spent,
-nothing missed, nothing else caught.** The corpus states 468 of them, 2026-10-12 (the pin in
+nothing missed, nothing else caught.** The corpus states 489 of them, 2026-12-20 (the pin in
 `tests/core/fight-statistics.test.ts`); what the recordings admitted since 2026-09-03 have not had
 is the second half of that reading, which is a person going through every match. The three lines
 about striking a target already dead end in a full stop; loot lines put a colon after the name.
@@ -221,8 +224,8 @@ stopped working — the one failure the shape fails **silently** at — so
 recording, never a licence to bend either figure. It licenses no figure either way: that reading
 counted 140 stuns against 410 lost turns, and six recordings read lost turns with no stun at all.
 
-**The two columns are close and are not held to be equal.** Over the register above, 2026-10-06, the
-ordinal says 260 turns went missing where the game announces 245: exact on 20 of the 24 recordings
+**The two columns are close and are not held to be equal.** Over the register above, 2026-12-20, the
+ordinal says 268 turns went missing where the game announces 253: exact on 22 of the 26 recordings
 that can be asked, one turn apart on three more, and one that is not. An over-count seen from this
 side is the game announcing **more** lost turns than the ordinal has room for (**develop ADR
 0057**). The gate holds both as numbers rather than forcing them together, because a guard that
@@ -290,7 +293,7 @@ reading `a01bf11` refused, and it is not what `grooove.pl` does either.
 
 ## What this cannot answer
 
-- **How many turns a fight ran.** The ordinal span would say, and it is not drawn: 25 of the 28
+- **How many turns a fight ran.** The ordinal span would say, and it is not drawn: 26 of the 30
   recordings the game numbered open on an ordinal past 1, as far as 260 (`opened` above), so the
   span is short by the turns before it, an amount nothing states where the recording joined a fight
   already in progress, and a fight the game numbered once has no span at all. No figure on the panel
@@ -302,7 +305,7 @@ reading `a01bf11` refused, and it is not what `grooove.pl` does either.
   count is zero on everybody, and the card states no second figure at all rather than a nought — so
   nothing on screen becomes false. What it still cannot say is **which** of the two a quiet fight
   is: a fight where nobody was stunned and a world this reading cannot hear draw the same card. 4 of
-  the 37 recordings are quiet that way. That is the cost of reading a shape rather than a key
+  the 39 recordings are quiet that way. That is the cost of reading a shape rather than a key
   (**develop ADR 0110**), and it is carried rather than closed — the stun keys above make the
   failure loud without making the quiet fight legible.
 

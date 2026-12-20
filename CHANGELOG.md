@@ -34,6 +34,12 @@ Wszystkie istotne zmiany w tym dodatku są tu notowane.
 > wszystko może się zmienić w każdej chwili. Do czasu `1.0.0` czytaj wpisy oznaczone **Zmiana**
 > przed aktualizacją.
 
+## [Niewydane]
+
+- **Poprawka** — Obrażenia, które cios zadaje innym postaciom niż swój cel, znów są liczone także
+  wtedy, gdy gra dopisuje, o ile procent je osłabiła — od jej grudniowej aktualizacji wypadały z
+  panelu z ostrzeżeniem, że części walki nie dało się odczytać.
+
 ## [0.26.1] — 2026-12-13
 
 - **Poprawka** — W oknie szczegółów podpowiedzi pod nagłówkiem rankingu i jego kolejnych poziomów

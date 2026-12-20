@@ -3304,6 +3304,10 @@ By the verb a name opens with, and the purity N2 states for that verb.
 
 - `warrior` — `tests/runtime/margometer-runtime.test.ts`
 
+### `weakened` — not in N2's table
+
+- `weakened` — `tests/core/fight-decoder.test.ts`
+
 ### `widths` — not in N2's table
 
 - `widths` — `tests/ui/panel-drag.test.ts`
@@ -4300,7 +4304,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `MESSAGES_MAXIMUM` — `src/core/fight-decoder.ts`
 - `MESSAGE_END` — `src/core/fight-decoder.ts`
 - `MESSAGE_PARTS_MAXIMUM` — `src/core/fight-decoder.ts`
-- `NAMED_DAMAGE_MEMBERS` — `src/core/fight-decoder.ts`
+- `NAMED_DAMAGE_MEMBERS_MAXIMUM` — `src/core/fight-decoder.ts`
 - `NAMED_HEALING_MEMBERS` — `src/core/fight-decoder.ts`
 - `NAME_LENGTH_MAXIMUM` — `src/core/fight-decoder.ts`
 - `NAME_SEPARATOR` — `src/core/protocol-key.ts`
@@ -4365,6 +4369,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `VALUELESS_DECLARATION_KEYS` — `src/core/protocol-key.ts`
 - `VALUE_SEPARATOR` — `src/core/fight-decoder.ts`
 - `VERYCRIT_KEY` — `src/core/protocol-key.ts`
+- `WEAKENED_PERCENT_MAXIMUM` — `src/core/fight-decoder.ts`
 - `WORD_SEPARATOR` — `src/core/fight-decoder.ts`
 - `WOUND_ANNOUNCEMENT_KEY` — `src/core/protocol-key.ts`
 - `WOUND_TICK_KEY` — `src/core/protocol-key.ts`
@@ -6175,6 +6180,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `VIEW_HEIGHT_PIXELS` — `tests/ui/details-focus.test.ts`
 - `VISIBLE_LEAST` — `tests/e2e/panel-drag.spec.ts`
 - `WARRIOR_FIELDS` — `tests/recorded-fights.ts`
+- `WEAKENED_AGAINST_NAME` — `tests/core/fight-decoder.test.ts`
 - `WEAKENED_WOUND` — `tests/core/fight-decoder.test.ts`
 - `WHEEL_DOWN` — `tests/e2e/panel-scroll.spec.ts`
 - `WHITE` — `tests/ui/panel-look.test.ts`
@@ -6651,6 +6657,8 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `walk` — `src/core/aura-standing.ts`
 - `walked` — `src/core/fight-turns.ts`, `src/core/turn-detail.ts`
 - `wasOver` — `src/core/fight-session.ts`
+- `weakenedPercent` — `src/core/fight-decoder.ts`
+- `weakenedText` — `src/core/fight-decoder.ts`
 - `weakeningPercent` — `src/core/fight-statistics.ts`
 - `wound` — `src/core/fight-statistics.ts`
 - `woundTicking` — `src/core/fight-statistics.ts`
@@ -9442,7 +9450,6 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `largest` — in 4 files: `tests/`
 - `lastIndex` — `tests/ui/details-focus.test.ts`, `tests/ui/panel-details.test.ts`
 - `lastLine` — `tests/e2e/panel-options.spec.ts`
-- `lastMember` — `tests/core/last-heal-rule.test.ts`
 - `lastPort` — `tests/tools/panel-giving-way.test.ts`
 - `lastQuestion` — `tests/e2e/panel-options.spec.ts`
 - `lastShout` — `tests/core/aura-standing.test.ts`
@@ -9604,6 +9611,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `name` — in 46 files: `tests/`
 - `nameCell` — `tests/ui/panel-element.test.ts`
 - `named` — in 35 files: `tests/`
+- `namedMember` — `tests/core/last-heal-rule.test.ts`
 - `nameless` — in 4 files: `tests/`
 - `names` — in 14 files: `tests/`
 - `namesRead` — `tests/repository/redacted-names.test.ts`
@@ -10315,7 +10323,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `tearing` — `tests/ports/margonem-engine-battle.test.ts`
 - `tenacity` — `tests/core/protocol-key.test.ts`
 - `terms` — `tests/ui/panel-look.test.ts`
-- `text` — in 27 files: `tests/`
+- `text` — in 28 files: `tests/`
 - `textNode` — `tests/ui/view-failure.test.ts`
 - `texts` — `tests/tools/frozen-files.test.ts`, `tests/ui/panel-details.test.ts`,
   `tests/ui/panel-words.test.ts`
@@ -12078,6 +12086,7 @@ By the verb a name opens with, and the purity N2 states for that verb.
 - `material` — `tests/ui/panel-details.test.ts`
 - `maximum` — `tests/libs/unknown-value.test.ts`, `tests/repository/nesting-depth.test.ts`
 - `measured` — `tests/e2e/panel-card.spec.ts`
+- `member` — `tests/core/last-heal-rule.test.ts`
 - `members` — `tests/core/fight-decoder.test.ts`
 - `mentionIndex` — `tests/repository/declaration-order.test.ts`
 - `message` — in 14 files: `tests/`
